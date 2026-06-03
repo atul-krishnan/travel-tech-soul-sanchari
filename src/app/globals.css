@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f7f1e8;
+  --foreground: #22170f;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-ivory: #f7f1e8;
+  --color-ink: #22170f;
+  --color-forest: #173f35;
+  --color-rust: #a7472a;
+  --color-brass: #c69b54;
+  --color-clay: #ead7c1;
+  --color-mist: #dfe8e2;
+  --font-sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: "Cormorant Garamond", "Iowan Old Style", Georgia, Cambria, "Times New Roman", serif;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+::selection {
+  background: #c69b54;
+  color: #22170f;
+}
+
+img {
+  max-width: 100%;
+}
+
+.prose-ss h2 {
+  margin-top: 2.5rem;
+  font-family: "Cormorant Garamond", "Iowan Old Style", Georgia, Cambria, "Times New Roman", serif;
+  font-size: clamp(2rem, 5vw, 3rem);
+  line-height: 1;
+  color: #22170f;
+}
+
+.prose-ss p {
+  margin-top: 1rem;
+  font-size: 1.075rem;
+  line-height: 1.9;
+  color: rgb(34 23 15 / 0.74);
+}
+
+.prose-ss a {
+  color: #a7472a;
+  font-weight: 700;
+}

@@ -1,0 +1,48 @@
+import Link from "next/link";
+import { categories, site } from "@/lib/content";
+import { Logo } from "./logo";
+
+export function Footer() {
+  return (
+    <footer className="border-t border-black/10 bg-forest text-ivory">
+      <div className="mx-auto grid max-w-7xl gap-10 px-5 py-12 md:grid-cols-[1.2fr_0.8fr_0.8fr] lg:px-8">
+        <div>
+          <Logo inverted />
+          <p className="mt-5 max-w-md text-sm leading-7 text-ivory/72">
+            {site.description}
+          </p>
+          <p className="mt-5 text-sm text-ivory/65">
+            Launch domain: soulsanchari.com
+          </p>
+        </div>
+        <div>
+          <h2 className="text-sm font-semibold uppercase text-brass">
+            Explore
+          </h2>
+          <div className="mt-4 grid gap-3 text-sm text-ivory/75">
+            <Link href="/about">About</Link>
+            <Link href="/start-here">Start Here</Link>
+            <Link href="/destinations">Destinations</Link>
+            <Link href="/videos">Videos</Link>
+            <Link href="/resources">Resources</Link>
+          </div>
+        </div>
+        <div>
+          <h2 className="text-sm font-semibold uppercase text-brass">
+            Sections
+          </h2>
+          <div className="mt-4 grid gap-3 text-sm text-ivory/75">
+            {categories.map((category) => (
+              <Link key={category.slug} href={category.href}>
+                {category.title}
+              </Link>
+            ))}
+          </div>
+        </div>
+      </div>
+      <div className="border-t border-ivory/10 px-5 py-5 text-center text-xs text-ivory/55">
+        © 2026 Soul Sanchari. Travel deeper into roads, cultures and stories.
+      </div>
+    </footer>
+  );
+}

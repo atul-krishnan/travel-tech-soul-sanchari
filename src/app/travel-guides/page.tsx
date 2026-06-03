@@ -15,9 +15,8 @@ export default function TravelGuidesPage() {
       eyebrow="Travel guides"
       title="Practical guides that balance story and planning."
       text="Clear, reusable guides for Indian destinations — when to go, how to reach, what to do, where to stay, and what it will cost."
-      image="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=80"
+      image="/images/travel-planning-desk.jpg"
       articles={getArticlesByCategory("travel-guides")}
     />
   );
 }
-

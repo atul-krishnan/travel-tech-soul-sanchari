@@ -15,9 +15,8 @@ export default function CultureHistoryPage() {
       eyebrow="Culture & history"
       title="Travel writing that treats culture as living context."
       text="Stories about forts, heritage, rituals, memory, architecture, and the responsibilities of travelling through cultural places."
-      image="https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1600&q=80"
+      image="/images/maharashtra-fort.jpg"
       articles={getArticlesByCategory("culture-history")}
     />
   );
 }
-

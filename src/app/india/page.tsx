@@ -15,9 +15,8 @@ export default function IndiaPage() {
       eyebrow="India travel"
       title="Indian journeys shaped by season, culture and road."
       text="Guides and field notes for monsoon hills, historic places, weekend escapes, and deeper cultural travel across India."
-      image="https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=1600&q=80"
+      image="/images/cultural-travel-street.jpg"
       articles={getArticlesByCategory("india-travel")}
     />
   );
 }
-

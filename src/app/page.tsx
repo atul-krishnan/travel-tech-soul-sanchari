@@ -14,8 +14,8 @@ export default function Home() {
     <>
       <section className="relative min-h-[82vh] overflow-hidden bg-forest text-ivory">
         <Image
-          src="https://images.unsplash.com/photo-1502082553048-f009c37129b9?auto=format&fit=crop&w=1800&q=85"
-          alt="A cinematic green forest road through monsoon hills"
+          src="/images/sahyadri-monsoon-road.jpg"
+          alt="A wet Sahyadri ghat road curving through monsoon hills"
           fill
           priority
           sizes="100vw"

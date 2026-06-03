@@ -18,8 +18,8 @@ export default function StartHerePage() {
         eyebrow="Start here"
         title="Choose a path into deeper travel."
         text="Begin with the strongest launch stories, then move into destination hubs, road-trip routes, cultural history, and guide templates."
-        image="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=1600&q=80"
-        imageAlt="Open road through mountains"
+        image="/images/sahyadri-monsoon-road.jpg"
+        imageAlt="Wet Sahyadri ghat road curving through monsoon hills"
       />
       <section className="mx-auto max-w-7xl px-5 py-16 lg:px-8">
         <div className="grid gap-5 md:grid-cols-3">
@@ -51,4 +51,3 @@ export default function StartHerePage() {
     </>
   );
 }
-

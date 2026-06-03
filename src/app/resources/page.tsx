@@ -20,8 +20,8 @@ export default function ResourcesPage() {
         eyebrow="Resources"
         title="Useful tools for better prepared journeys."
         text="A lightweight launch resource library for packing, planning, safety, cultural etiquette, and creator workflows."
-        image="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1600&q=80"
-        imageAlt="Notebook and travel planning workspace"
+        image="/images/travel-planning-desk.jpg"
+        imageAlt="Notebook, map, compass and phone arranged for Indian travel planning"
       />
       <section className="mx-auto max-w-7xl px-5 py-16 lg:px-8">
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">

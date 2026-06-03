@@ -17,8 +17,8 @@ export default function AboutPage() {
         eyebrow="About the brand"
         title="A travel journal for roads, cultures and stories that stay."
         text="Soul Sanchari is built for Indian travellers who want to understand a place, not just pass through it."
-        image="https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=1600&q=80"
-        imageAlt="Indian heritage monument in warm light"
+        image="/images/cultural-travel-street.jpg"
+        imageAlt="Travellers walking respectfully through an Indian heritage town lane"
       />
       <section className="mx-auto grid max-w-6xl gap-10 px-5 py-16 lg:grid-cols-[0.8fr_1.2fr] lg:px-8">
         <div>

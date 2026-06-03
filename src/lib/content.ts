@@ -126,8 +126,8 @@ export const destinations = [
     description:
       "Viewpoints wrapped in cloud, old market lanes, strawberry farms, forest roads, and wet-season drives across the Sahyadris.",
     image:
-      "https://images.unsplash.com/photo-1502082553048-f009c37129b9?auto=format&fit=crop&w=1400&q=80",
-    imageAlt: "Green forest road landscape during monsoon",
+      "/images/sahyadri-monsoon-road.jpg",
+    imageAlt: "Wet winding ghat road through misty Sahyadri hills",
     highlights: ["Monsoon viewpoints", "Panchgani detours", "Slow hill drives"],
   },
   {
@@ -137,8 +137,8 @@ export const destinations = [
     description:
       "A state made for road trips: basalt forts, Konkan villages, monsoon ghats, temple towns, and long motorcycle weekends.",
     image:
-      "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=1400&q=80",
-    imageAlt: "Open road through a dramatic landscape",
+      "/images/maharashtra-fort.jpg",
+    imageAlt: "Basalt hill fort gateway in Maharashtra at golden hour",
     highlights: ["Weekend road trips", "Forts and ghats", "Konkan coast"],
   },
   {
@@ -159,8 +159,8 @@ export const destinations = [
     description:
       "Practical first-abroad routes with visa clarity, comfort, culture, food familiarity, and realistic budgets.",
     image:
-      "https://images.unsplash.com/photo-1488085061387-422e29b40080?auto=format&fit=crop&w=1400&q=80",
-    imageAlt: "Traveller looking over a scenic international city",
+      "/images/first-international-planning.jpg",
+    imageAlt: "Indian passport, travel adapter, rupee notes and planning tools for a first international trip",
     highlights: ["Visa-friendly ideas", "Budget planning", "Culture notes"],
   },
   {
@@ -170,8 +170,8 @@ export const destinations = [
     description:
       "Temple towns, Theyyam season in the north, backwater routes, spice hills, and a green coastline made for slow travel.",
     image:
-      "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1400&q=80",
-    imageAlt: "Calm blue water along a tropical coastline",
+      "/images/kerala-backwaters.jpg",
+    imageAlt: "Kerala backwater canal with coconut palms and a small wooden boat",
     highlights: ["Theyyam season", "Temple towns", "Backwaters"],
   },
   {
@@ -181,8 +181,8 @@ export const destinations = [
     description:
       "Pine forests, alpine meadows, and high passes — a base for treks that range from easy day walks to demanding climbs.",
     image:
-      "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1400&q=80",
-    imageAlt: "Wide Himalayan mountain valley under open sky",
+      "/images/manali-trekking.jpg",
+    imageAlt: "Hikers on a Manali trail with pine forest and snow-capped Himalayan peaks",
     highlights: ["Beginner treks", "High passes", "Acclimatisation"],
   },
   {
@@ -192,8 +192,8 @@ export const destinations = [
     description:
       "Living root bridges, high-altitude lakes, river valleys, and slow hill roads across some of India's greenest, least-rushed states.",
     image:
-      "https://images.unsplash.com/photo-1502082553048-f009c37129b9?auto=format&fit=crop&w=1400&q=80",
-    imageAlt: "Lush green forested hills fading into mist",
+      "/images/northeast-root-bridge.jpg",
+    imageAlt: "Living root bridge over a stream in a misty Meghalaya forest",
     highlights: ["Living root bridges", "Permits and planning", "Slow valleys"],
   },
 ];
@@ -221,8 +221,8 @@ export const articles: Article[] = [
     },
     featured: true,
     image:
-      "https://images.unsplash.com/photo-1502082553048-f009c37129b9?auto=format&fit=crop&w=1600&q=80",
-    imageAlt: "Green monsoon forest road",
+      "/images/sahyadri-monsoon-road.jpg",
+    imageAlt: "Wet winding ghat road through misty Sahyadri hills",
     tags: ["Mahabaleshwar", "Monsoon", "Maharashtra", "Hill stations"],
     sections: [
       {
@@ -270,8 +270,8 @@ export const articles: Article[] = [
     },
     featured: true,
     image:
-      "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=1600&q=80",
-    imageAlt: "A road leading through mountains",
+      "/images/sahyadri-monsoon-road.jpg",
+    imageAlt: "Western Ghats road curving through monsoon forest and mist",
     tags: ["Road trips", "Maharashtra", "Weekend travel", "Ghats"],
     sections: [
       {
@@ -304,8 +304,8 @@ export const articles: Article[] = [
     bestVehicle: "Any vehicle plus good walking shoes",
     leadMagnet: "Fort Visit Etiquette Cheat Sheet",
     image:
-      "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1600&q=80",
-    imageAlt: "Historic Indian architecture under warm light",
+      "/images/maharashtra-fort.jpg",
+    imageAlt: "Basalt hill fort gateway in Maharashtra at golden hour",
     tags: ["Indian forts", "History", "Culture", "Heritage travel"],
     sections: [
       {
@@ -337,8 +337,8 @@ export const articles: Article[] = [
     bestVehicle: "Walk, public transport or local guide-led route",
     leadMagnet: "Cultural Etiquette Cheat Sheet",
     image:
-      "https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=1600&q=80",
-    imageAlt: "Indian monument seen in morning light",
+      "/images/cultural-travel-street.jpg",
+    imageAlt: "Travellers walking respectfully through an Indian heritage town lane",
     tags: ["Cultural travel", "India", "Responsible travel", "Storytelling"],
     sections: [
       {
@@ -372,8 +372,8 @@ export const articles: Article[] = [
     leadMagnet: "First International Trip Document Checklist",
     featured: true,
     image:
-      "https://images.unsplash.com/photo-1488085061387-422e29b40080?auto=format&fit=crop&w=1600&q=80",
-    imageAlt: "Traveller overlooking an old city",
+      "/images/first-international-planning.jpg",
+    imageAlt: "Indian passport, travel adapter, rupee notes and planning tools for a first international trip",
     tags: ["International travel", "Indian travellers", "First trip", "Visa"],
     sections: [
       {
@@ -413,8 +413,8 @@ export const articles: Article[] = [
       warnings: ["Fog, moss and oil slicks reduce grip", "Avoid riding cold and tired", "Turn back before water crossings worsen"],
     },
     image:
-      "https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=1600&q=80",
-    imageAlt: "Motorcycle on an open road",
+      "/images/motorcycle-monsoon-ghats.jpg",
+    imageAlt: "Touring motorcycle parked beside a wet Western Ghats road in monsoon mist",
     tags: ["Motorcycle travel", "Monsoon", "Western Ghats", "Safety"],
     sections: [
       {
@@ -446,8 +446,8 @@ export const articles: Article[] = [
     bestVehicle: "Depends on destination",
     leadMagnet: "Travel Creator Field Notes Template",
     image:
-      "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=80",
-    imageAlt: "A coastline with blue water and sand",
+      "/images/travel-planning-desk.jpg",
+    imageAlt: "Notebook, map, compass and phone arranged for Indian travel planning",
     tags: ["Travel guides", "Template", "SEO", "India"],
     sections: [
       {
@@ -514,8 +514,8 @@ export const articles: Article[] = [
     bestVehicle: "Car or two-wheeler, ideally with a local host or guide",
     leadMagnet: "Kerala temple etiquette guide",
     image:
-      "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1600&q=80",
-    imageAlt: "Warm light on intricate South Indian temple architecture",
+      "/images/theyyam-north-kerala.jpg",
+    imageAlt: "Theyyam performer in a North Kerala shrine courtyard at night",
     tags: ["Theyyam", "Kerala", "Cultural travel", "Ritual art", "North Malabar"],
     sections: [
       {
@@ -555,8 +555,8 @@ export const articles: Article[] = [
     bestVehicle: "Car, KSRTC buses or a two-wheeler for short hops",
     leadMagnet: "Kerala temple etiquette guide",
     image:
-      "https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=1600&q=80",
-    imageAlt: "South Indian temple gopuram in soft morning light",
+      "/images/kerala-temple-courtyard.jpg",
+    imageAlt: "Traditional Kerala temple courtyard with brass lamps and tiled roofs",
     tags: ["Kerala temples", "Culture", "Heritage travel", "South India"],
     sections: [
       {
@@ -607,8 +607,8 @@ export const articles: Article[] = [
       ],
     },
     image:
-      "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1600&q=80",
-    imageAlt: "Wide Himalayan valley with meadows and distant peaks",
+      "/images/manali-trekking.jpg",
+    imageAlt: "Hikers on a Manali trail with pine forest and snow-capped Himalayan peaks",
     tags: ["Manali", "Trekking", "Himachal", "Himalayas", "Adventure"],
     sections: [
       {
@@ -648,8 +648,8 @@ export const articles: Article[] = [
     bestVehicle: "Shared Sumo, private cab, or careful self-drive",
     leadMagnet: "Northeast permits and ILP guide",
     image:
-      "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=1600&q=80",
-    imageAlt: "Mountain road winding through green hills",
+      "/images/northeast-root-bridge.jpg",
+    imageAlt: "Living root bridge over a stream in a misty Meghalaya forest",
     tags: ["Northeast India", "Meghalaya", "Arunachal Pradesh", "Permits", "Slow travel"],
     sections: [
       {

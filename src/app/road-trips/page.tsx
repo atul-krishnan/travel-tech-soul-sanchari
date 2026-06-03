@@ -15,9 +15,8 @@ export default function RoadTripsPage() {
       eyebrow="Road trips"
       title="Routes for cars, motorcycles, rain and slow discovery."
       text="Road-trip notes with terrain, timing, fuel stops, monsoon warnings, and enough context to make the road meaningful."
-      image="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=1600&q=80"
+      image="/images/sahyadri-monsoon-road.jpg"
       articles={getArticlesByCategory("road-trips")}
     />
   );
 }
-

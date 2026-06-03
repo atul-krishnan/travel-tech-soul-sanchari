@@ -61,10 +61,10 @@ export const metadata: Metadata = {
     description: site.description,
     images: [
       {
-        url: "https://images.unsplash.com/photo-1502082553048-f009c37129b9?auto=format&fit=crop&w=1200&q=80",
+        url: "/images/sahyadri-monsoon-road.jpg",
         width: 1200,
         height: 630,
-        alt: "Green forest road through misty hills",
+        alt: "Wet Sahyadri ghat road through misty hills",
       },
     ],
   },

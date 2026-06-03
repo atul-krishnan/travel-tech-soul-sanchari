@@ -15,9 +15,8 @@ export default function InternationalPage() {
       eyebrow="International travel"
       title="First trips abroad, planned from India with clarity."
       text="Practical international travel coverage for Indian travellers who want comfort, culture, realistic budgets, and fewer surprises."
-      image="https://images.unsplash.com/photo-1488085061387-422e29b40080?auto=format&fit=crop&w=1600&q=80"
+      image="/images/first-international-planning.jpg"
       articles={getArticlesByCategory("international-travel")}
     />
   );
 }
-

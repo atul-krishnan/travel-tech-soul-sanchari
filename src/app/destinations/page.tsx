@@ -17,8 +17,8 @@ export default function DestinationsPage() {
         eyebrow="Destination hubs"
         title="Places collected by season, road and story."
         text="Each hub gathers articles, guides, road notes, cultural context, and future video companions."
-        image="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1600&q=80"
-        imageAlt="Large mountain valley landscape"
+        image="/images/kerala-backwaters.jpg"
+        imageAlt="Kerala backwaters with coconut palms and a small wooden boat"
       />
       <section className="mx-auto grid max-w-7xl gap-6 px-5 py-16 md:grid-cols-2 lg:grid-cols-4 lg:px-8">
         {destinations.map((destination) => (
@@ -28,4 +28,3 @@ export default function DestinationsPage() {
     </>
   );
 }
-

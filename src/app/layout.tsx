@@ -1,8 +1,27 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { Cormorant_Garamond, Inter } from "next/font/google";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { site } from "@/lib/content";
 import "./globals.css";
+
+const inter = Inter({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-inter",
+});
+
+const cormorant = Cormorant_Garamond({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  display: "swap",
+  variable: "--font-cormorant",
+});
+
+export const viewport: Viewport = {
+  themeColor: "#173f35",
+  colorScheme: "light",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.domain),
@@ -12,6 +31,18 @@ export const metadata: Metadata = {
   },
   description: site.description,
   applicationName: site.name,
+  authors: [{ name: site.name }],
+  creator: site.name,
+  publisher: site.name,
+  keywords: [
+    "Indian travel",
+    "India road trips",
+    "monsoon travel",
+    "Western Ghats motorcycle routes",
+    "cultural travel India",
+    "international travel for Indian travellers",
+    "travel guides India",
+  ],
   icons: {
     icon: [
       { url: "/favicon.svg", type: "image/svg+xml" },
@@ -44,6 +75,25 @@ export const metadata: Metadata = {
   },
 };
 
+const organizationJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: site.name,
+  url: site.domain,
+  description: site.description,
+  email: site.email,
+  logo: `${site.domain}/soul-sanchari-mark.svg`,
+};
+
+const websiteJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: site.name,
+  url: site.domain,
+  description: site.description,
+  inLanguage: "en-IN",
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -51,12 +101,26 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
-      className="h-full scroll-smooth antialiased"
+      lang="en-IN"
+      className={`${inter.variable} ${cormorant.variable} h-full scroll-smooth antialiased`}
     >
       <body className="min-h-full bg-ivory text-ink">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
+        />
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-forest focus:px-5 focus:py-3 focus:text-sm focus:font-bold focus:text-ivory"
+        >
+          Skip to content
+        </a>
         <Header />
-        <main>{children}</main>
+        <main id="main-content">{children}</main>
         <Footer />
       </body>
     </html>

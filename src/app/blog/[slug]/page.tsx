@@ -137,14 +137,6 @@ export default async function BlogArticlePage({ params }: Props) {
                   type: "article",
                 }}
               />
-              {article.leadMagnet ? (
-                <a
-                  href="#newsletter"
-                  className="rounded-full border border-rust/25 px-4 py-2 text-xs font-bold text-rust transition hover:bg-rust hover:text-ivory"
-                >
-                  Get {article.leadMagnet}
-                </a>
-              ) : null}
             </div>
             <details className="not-prose mb-8 rounded-lg border border-black/10 bg-white p-5 shadow-sm lg:hidden">
               <summary className="cursor-pointer text-sm font-bold text-forest">

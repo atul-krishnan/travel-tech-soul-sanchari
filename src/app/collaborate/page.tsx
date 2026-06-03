@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   title: "Contact & Collaborate",
   description:
     "Collaborate with Soul Sanchari on sponsored travel stories, tourism board campaigns, hotel partnerships, gear reviews, and YouTube/blog packages.",
+  alternates: { canonical: "/collaborate" },
 };
 
 const offers = [
@@ -58,7 +59,7 @@ export default function CollaboratePage() {
           <p className="mt-5 text-lg leading-9 text-ink/70">
             Soul Sanchari is a fit for partners who care about Indian travellers,
             cultural respect, road journeys, practical planning, and slower travel
-            stories. V1 does not sell generic listicles or shallow placements.
+            stories. We do not publish generic listicles or shallow placements.
           </p>
         </div>
       </section>

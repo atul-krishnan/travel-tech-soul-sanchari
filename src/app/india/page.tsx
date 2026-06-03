@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   title: "India Travel",
   description:
     "India travel stories and guides from Soul Sanchari, covering Mahabaleshwar, Maharashtra, monsoon travel, forts, and cultural journeys.",
+  alternates: { canonical: "/india" },
 };
 
 export default function IndiaPage() {

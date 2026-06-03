@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   title: "About",
   description:
     "About Soul Sanchari, a premium Indian travel-content brand for roads, cultures, history, and deeper travel stories.",
+  alternates: { canonical: "/about" },
 };
 
 export default function AboutPage() {
@@ -42,9 +43,9 @@ export default function AboutPage() {
             conditions, weather, people, and time.
           </p>
           <p>
-            V1 is intentionally simple: articles, destination hubs, route
-            guides, video companions, and collaboration pages. That gives the
-            brand a strong foundation without adding features that slow launch.
+            The site is intentionally simple: stories, destination hubs, route
+            guides, video companions, and a place to collaborate. The focus stays
+            on the writing and the journeys behind it, not on clutter.
           </p>
           <Link href="/collaborate">Work with Soul Sanchari</Link>
         </div>

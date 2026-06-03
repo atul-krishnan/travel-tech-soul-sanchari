@@ -58,8 +58,8 @@ export function SavedLibrary() {
         </div>
       ) : (
         <p className="mt-4 text-sm leading-7 text-ink/65">
-          Save articles and checklists while planning. V1 stores them locally in this browser,
-          without requiring login.
+          Save articles and guides as you plan. They are kept privately in this
+          browser — no account needed.
         </p>
       )}
     </div>

@@ -15,6 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/videos",
     "/resources",
     "/collaborate",
+    "/privacy",
   ];
 
   return [

@@ -15,9 +15,6 @@ export function ContentIndex({ headings }: { headings: string[] }) {
             {heading}
           </a>
         ))}
-        <a href="#newsletter" className="hover:text-rust">
-          Get the checklist
-        </a>
       </div>
     </nav>
   );

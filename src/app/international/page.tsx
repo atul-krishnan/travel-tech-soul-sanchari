@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   title: "International Travel",
   description:
     "International travel guides for Indian travellers, with first-trip ideas, visa notes, budgets, culture, and planning context.",
+  alternates: { canonical: "/international" },
 };
 
 export default function InternationalPage() {

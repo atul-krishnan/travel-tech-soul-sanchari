@@ -51,7 +51,7 @@ export const founderProfile = {
     "Travel should slow you down enough to notice how roads, weather, food, architecture, language, and memory shape a place.",
   bio: [
     "Soul Sanchari is written from the point of view of an Indian traveller building a long-term archive of roads, cultures, and practical field notes. The work favours context over hurry: why a fort stands where it does, how a monsoon route changes with visibility, where local food belongs in a road story, and how first-time Indian travellers can move abroad with confidence.",
-    "The brand is intentionally personal in V1. Readers should know that the editorial lens values cultural respect, route honesty, seasonal caution, local spending, and clear planning. The goal is not to collect places, but to understand them well enough to travel better.",
+    "The writing is intentionally personal. The editorial lens values cultural respect, route honesty, seasonal caution, supporting local economies, and clear planning. The goal is not to collect places, but to understand them well enough to travel better.",
   ],
   values: [
     "Cultural context before checklists",
@@ -105,7 +105,7 @@ export const categories: {
     title: "Travel Guides",
     navTitle: "Guides",
     description:
-      "Useful, rankable guides with timing, budgets, packing notes, local context, and simple itineraries.",
+      "Useful, clear guides with timing, budgets, packing notes, local context, and simple itineraries.",
     href: "/travel-guides",
   },
   {
@@ -163,6 +163,39 @@ export const destinations = [
     imageAlt: "Traveller looking over a scenic international city",
     highlights: ["Visa-friendly ideas", "Budget planning", "Culture notes"],
   },
+  {
+    slug: "kerala",
+    title: "Kerala",
+    eyebrow: "Backwaters, temples and ritual art",
+    description:
+      "Temple towns, Theyyam season in the north, backwater routes, spice hills, and a green coastline made for slow travel.",
+    image:
+      "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1400&q=80",
+    imageAlt: "Calm blue water along a tropical coastline",
+    highlights: ["Theyyam season", "Temple towns", "Backwaters"],
+  },
+  {
+    slug: "manali",
+    title: "Manali",
+    eyebrow: "Himalayan trails and mountain towns",
+    description:
+      "Pine forests, alpine meadows, and high passes — a base for treks that range from easy day walks to demanding climbs.",
+    image:
+      "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1400&q=80",
+    imageAlt: "Wide Himalayan mountain valley under open sky",
+    highlights: ["Beginner treks", "High passes", "Acclimatisation"],
+  },
+  {
+    slug: "northeast-india",
+    title: "Northeast India",
+    eyebrow: "The Seven Sisters and the eastern hills",
+    description:
+      "Living root bridges, high-altitude lakes, river valleys, and slow hill roads across some of India's greenest, least-rushed states.",
+    image:
+      "https://images.unsplash.com/photo-1502082553048-f009c37129b9?auto=format&fit=crop&w=1400&q=80",
+    imageAlt: "Lush green forested hills fading into mist",
+    highlights: ["Living root bridges", "Permits and planning", "Slow valleys"],
+  },
 ];
 
 export const articles: Article[] = [
@@ -218,7 +251,7 @@ export const articles: Article[] = [
   {
     slug: "maharashtra-road-trips-for-weekends",
     title: "Maharashtra Road Trips for Long Weekends: Ghats, Forts and Coast",
-    dek: "A founder-friendly route list for future Soul Sanchari road-trip coverage across Maharashtra.",
+    dek: "A starter set of Maharashtra routes, sorted by mood and season, for drivers and riders planning a long weekend away.",
     category: "road-trips",
     destination: "maharashtra",
     region: "Maharashtra, India",
@@ -244,8 +277,8 @@ export const articles: Article[] = [
       {
         heading: "Build routes around a mood",
         body: [
-          "Maharashtra is too varied for one generic road-trip list. A better structure is mood-led: monsoon ghats, fort climbs, Konkan food roads, temple-town loops, and motorcycle-friendly sunrise rides.",
-          "For V1, Soul Sanchari can treat each route as a living guide that grows with fuel stops, stays, map screenshots, video embeds, and seasonal warnings.",
+          "Maharashtra is too varied for one generic road-trip list. A better way to choose is by mood: monsoon ghats, fort climbs, Konkan food roads, temple-town loops, and motorcycle-friendly sunrise rides.",
+          "Treat each route as a living plan rather than a fixed itinerary. Note the fuel stops, the stays worth booking ahead, the viewpoints that depend on weather, and the seasonal warnings that change how you drive it.",
         ],
       },
       {
@@ -318,8 +351,8 @@ export const articles: Article[] = [
       {
         heading: "A repeatable article structure",
         body: [
-          "Start with the story, then explain the context, then give the traveller practical ways to experience it respectfully. Close with local voices, reading links, and what not to do.",
-          "This format gives Soul Sanchari a premium editorial voice while staying practical for search and social discovery.",
+          "Start with the story, then explain the context, then give the traveller practical ways to experience it respectfully. Close with local voices, suggested reading, and what not to do.",
+          "Done well, this keeps a place vivid on the page without flattening the people who live there into background — and it leaves the reader better prepared to visit with care.",
         ],
       },
     ],
@@ -402,8 +435,8 @@ export const articles: Article[] = [
   },
   {
     slug: "travel-guide-template-indian-destinations",
-    title: "The Soul Sanchari Travel Guide Template for Indian Destinations",
-    dek: "A reusable structure for future destination guides that balances search, story, and practical planning.",
+    title: "How to Research Any Indian Destination Before You Go",
+    dek: "A simple checklist for turning a vague travel idea into a real plan: when to go, how to reach, what to do, and what it will cost.",
     category: "travel-guides",
     region: "India",
     publishedAt: "2026-06-03",
@@ -418,25 +451,25 @@ export const articles: Article[] = [
     tags: ["Travel guides", "Template", "SEO", "India"],
     sections: [
       {
-        heading: "Use one repeatable guide format",
+        heading: "Answer the same ten questions every time",
         body: [
-          "Every destination guide should answer the same reader questions: why go, when to go, how to reach, what to do, where to stay, what to eat, budget, local context, safety, and a simple itinerary.",
-          "The story can be cinematic, but the structure should be predictable. That is how a content brand becomes easier to maintain.",
+          "Before any trip, work through the same short list: why go, when to go, how to reach, what to do, where to stay, what to eat, what it costs, the local context, the safety notes, and a rough day-by-day plan.",
+          "The destination changes, but the questions do not. Once you have a checklist you trust, planning a new place stops feeling overwhelming.",
         ],
       },
       {
-        heading: "Ranking-friendly sections",
+        heading: "Get the practical details right",
         body: [
-          "Use clear H2s, short answers, internal links to related categories, original notes from the road, and practical details in INR where possible.",
-          "Add photos, map notes, and embedded video later, but publish the written guide first when the route is clear.",
+          "Pin down the things that derail trips: realistic budgets in rupees, how local transport actually works, opening days and timings, and whether the season you have chosen helps or hurts the experience.",
+          "Write the plan down first, then add photos, map notes, and bookings as they firm up. A clear written plan is worth more than a folder of half-saved links.",
         ],
       },
     ],
   },
   {
     slug: "video-story-template-road-trip",
-    title: "Video Story Template: Turning a Road Trip into a Searchable Article",
-    dek: "A companion format for YouTube travel videos that gives viewers maps, context, gear notes, and related reading.",
+    title: "Turning a Road Trip Video into a Plan You Can Actually Follow",
+    dek: "Why every Soul Sanchari video comes with a companion page of maps, stops, gear notes, and honest lessons from the road.",
     category: "videos",
     destination: "maharashtra",
     region: "India",
@@ -452,17 +485,192 @@ export const articles: Article[] = [
     tags: ["Video", "YouTube", "Road trip", "Creator workflow"],
     sections: [
       {
-        heading: "Make every video post useful",
+        heading: "A video is the story; the page is the plan",
         body: [
-          "A video article should not simply embed a YouTube link. It should add route notes, chapter timestamps, gear used, lessons from the trip, and links to destination guides.",
-          "This helps viewers who want to plan the journey, readers who arrive from Google, and future brand partners who want to understand the story format.",
+          "Watching a route is inspiring, but it rarely tells you where to stop for fuel, which turn-off is easy to miss, or what the rider wishes they had packed. The companion page fills those gaps with route notes, timestamps, gear lists, and the honest lessons from the trip.",
+          "That way the video can stay cinematic while the page does the practical work of helping you plan the same journey.",
         ],
       },
       {
-        heading: "Suggested layout",
+        heading: "What you will find on every companion page",
         body: [
-          "Start with a short intro, add the video embed, list the route and stops, share behind-the-scenes choices, then link to the destination, road-trip, and gear resources pages.",
-          "This turns each video into a durable web asset instead of a one-platform post.",
+          "A short intro, the video itself, the route and its key stops, the behind-the-scenes choices that shaped the day, and links to the relevant destination, road-trip, and gear pages.",
+          "The aim is simple: you should be able to watch the story, then leave with everything you need to drive or ride it yourself.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "theyyam-ritual-art-north-kerala",
+    title: "Theyyam: Watching a God Take Human Form in North Kerala",
+    dek: "A respectful guide to witnessing Theyyam — where it happens, how the season works, and how to attend without turning ritual into spectacle.",
+    category: "culture-history",
+    destination: "kerala",
+    region: "Kannur and Kasaragod, Kerala",
+    publishedAt: "2026-06-03",
+    readingTime: "8 min read",
+    difficulty: "Easy",
+    terrain: "Village shrine courtyards (kavus) and temple grounds",
+    bestVehicle: "Car or two-wheeler, ideally with a local host or guide",
+    leadMagnet: "Kerala temple etiquette guide",
+    image:
+      "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1600&q=80",
+    imageAlt: "Warm light on intricate South Indian temple architecture",
+    tags: ["Theyyam", "Kerala", "Cultural travel", "Ritual art", "North Malabar"],
+    sections: [
+      {
+        heading: "What Theyyam actually is",
+        body: [
+          "Theyyam is not a dance performance staged for visitors. It is a centuries-old ritual of North Malabar in which a performer, after long preparation, is believed to become a deity or ancestral spirit. Devotees come not to watch a show but to seek blessings, make vows, and speak with the god who has, for a few hours, taken human form.",
+          "The costumes, towering headdresses, fire, and face paint are extraordinary to see — but they sit on top of a living belief system tied to specific shrines, families, and oral histories. Understanding that changes how you stand at the edge of a kavu and what you do with your camera.",
+        ],
+      },
+      {
+        heading: "When and where to see it",
+        body: [
+          "The main Theyyam season runs roughly from October or November to April or May, with performances tied to individual shrine calendars rather than a single ticketed schedule. Most happen in and around Kannur and Kasaragod districts, often overnight or beginning before dawn.",
+          "There is no central booking office. The most reliable way in is through a local homestay, a Kannur-based host, or someone from the community who can tell you which kavu has a Theyyam on which night, and whether visitors are welcome that day.",
+        ],
+      },
+      {
+        heading: "How to attend with respect",
+        body: [
+          "Dress modestly, arrive quietly, and let devotees have the front. Always ask before photographing the performer or the rituals, and accept a no — some moments are not for cameras at all. Never treat the costume as a backdrop for portraits of yourself.",
+          "Switch off flash, do not block the path of the Theyyam as it moves, and follow the lead of locals on where to sit or stand. If you are offered prasadam or a blessing, receive it graciously. The best way to thank a community is to spend locally and to leave the place exactly as you found it.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "kerala-temples-slow-travel-guide",
+    title: "A Slow Traveller's Guide to Kerala's Temples",
+    dek: "Beyond the famous names — how to visit Kerala's temples with an eye for ritual, architecture, dress codes, and the rhythm of the day.",
+    category: "culture-history",
+    destination: "kerala",
+    region: "Kerala, India",
+    publishedAt: "2026-06-03",
+    readingTime: "9 min read",
+    difficulty: "Easy",
+    terrain: "Temple complexes with dress codes and fixed timings",
+    bestVehicle: "Car, KSRTC buses or a two-wheeler for short hops",
+    leadMagnet: "Kerala temple etiquette guide",
+    image:
+      "https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=1600&q=80",
+    imageAlt: "South Indian temple gopuram in soft morning light",
+    tags: ["Kerala temples", "Culture", "Heritage travel", "South India"],
+    sections: [
+      {
+        heading: "Temples are living spaces, not monuments",
+        body: [
+          "Kerala's temples — from the grandeur of Padmanabhaswamy in Thiruvananthapuram to small village shrines under banyan trees — are working places of worship first. The architecture is worth slowing down for: tiled roofs, wooden carvings, lamp-lined sanctums, and the koothambalams where temple arts are still performed.",
+          "Visit early and you will catch the temple at its most alive: oil lamps, the smell of incense and camphor, and a steady rhythm of devotees that has nothing to do with tourism.",
+        ],
+      },
+      {
+        heading: "Dress codes and timings to know",
+        body: [
+          "Many Kerala temples follow strict dress codes. Men are often required to remove shirts or wear a mundu, and women are expected to dress in a sari, set-mundu, or salwar — shorts and short skirts are usually not allowed. Some temples, including Guruvayur and Padmanabhaswamy, permit entry only to Hindus, so check before you plan a visit.",
+          "Temples typically close for a few hours in the afternoon, so plan around morning and evening darshan windows. Photography inside sanctums is frequently prohibited; look for signage or simply ask, and keep your phone away during rituals.",
+        ],
+      },
+      {
+        heading: "A respectful temple day",
+        body: [
+          "Leave your footwear at the designated stand, keep your voice low, and follow the clockwise flow of devotees around the sanctum. Carry a little cash for offerings and the footwear counter, and avoid leather items where they are discouraged.",
+          "Pair a temple visit with the life around it — the flower sellers, the meals served on banana leaves, the tank where people bathe before prayer. That context turns a quick photo stop into something you actually remember.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "treks-around-manali-beginner-guide",
+    title: "Treks Around Manali: A First-Timer's Guide to the Trails",
+    dek: "Beginner-friendly to demanding trails near Manali — when to go, how hard each is, and how to acclimatise before you climb.",
+    category: "india-travel",
+    destination: "manali",
+    region: "Himachal Pradesh, India",
+    publishedAt: "2026-06-03",
+    readingTime: "8 min read",
+    difficulty: "Easy to hard, by trail",
+    terrain: "Pine forest, alpine meadows, high passes and snow",
+    bestVehicle: "Shared cab or bus to trailheads, then on foot",
+    leadMagnet: "Himalayan trek packing list",
+    route: {
+      title: "Manali trekking trailheads",
+      embedUrl:
+        "https://www.google.com/maps?q=Manali%20Hampta%20Pass%20Beas%20Kund%20Bhrigu%20Lake%20Himachal&output=embed",
+      stops: ["Manali (acclimatise)", "Jogini Falls / Lamadugh", "Beas Kund", "Hampta Pass or Bhrigu Lake"],
+      warnings: [
+        "Spend a day acclimatising before climbing high",
+        "Weather changes fast above the treeline",
+        "Avoid high passes in heavy monsoon and early snow",
+      ],
+    },
+    image:
+      "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1600&q=80",
+    imageAlt: "Wide Himalayan valley with meadows and distant peaks",
+    tags: ["Manali", "Trekking", "Himachal", "Himalayas", "Adventure"],
+    sections: [
+      {
+        heading: "Acclimatise before you climb",
+        body: [
+          "Manali sits at a comfortable altitude, but the trails around it rise quickly. Give yourself at least a day in town before a high trek, drink plenty of water, and watch for headaches, nausea, or breathlessness — the early signs of altitude sickness. If symptoms build, descend rather than push on.",
+          "A short warm-up walk like Jogini Falls or the Lamadugh meadow on your first full day is a smart way to test your legs and lungs before committing to anything higher.",
+        ],
+      },
+      {
+        heading: "Trails by difficulty",
+        body: [
+          "For easy days, Jogini Falls and Lamadugh offer forest paths and meadow views without serious altitude. For a step up, Beas Kund — the glacial source of the Beas river — is a popular moderate trek through the Solang valley.",
+          "For more demanding multi-day routes, Hampta Pass crosses from green Kullu valleys into the stark Lahaul desert, and Bhrigu Lake climbs to a high alpine lake above the treeline. Both reward fitness, layered clothing, and a guide who knows the conditions.",
+        ],
+      },
+      {
+        heading: "Season, guides and safety",
+        body: [
+          "Late May to June and September to mid-October are the most reliable trekking windows. The monsoon brings landslides and slippery trails, while winter buries the higher routes in snow. Always check current conditions locally before you set out.",
+          "Use a registered local guide or operator for anything beyond a day walk, carry proper layers and rain protection, and never trek high alone. Leaving an itinerary with your homestay is a simple habit that matters when phone signal disappears.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "northeast-india-first-trip-guide",
+    title: "Northeast India: How to Plan a First Trip to the Seven Sisters",
+    dek: "Living root bridges, high lakes and slow valleys — a grounded first-trip plan for Northeast India, including permits and seasons.",
+    category: "india-travel",
+    destination: "northeast-india",
+    region: "Northeast India",
+    publishedAt: "2026-06-03",
+    readingTime: "9 min read",
+    difficulty: "Easy to moderate",
+    terrain: "Hill roads, river valleys, forests and high passes",
+    bestVehicle: "Shared Sumo, private cab, or careful self-drive",
+    leadMagnet: "Northeast permits and ILP guide",
+    image:
+      "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=1600&q=80",
+    imageAlt: "Mountain road winding through green hills",
+    tags: ["Northeast India", "Meghalaya", "Arunachal Pradesh", "Permits", "Slow travel"],
+    sections: [
+      {
+        heading: "One region, very different states",
+        body: [
+          "The Northeast is not one place. Meghalaya is waterfalls, caves, and Cherrapunji's famous living root bridges; Assam is the Brahmaputra, tea gardens, and Kaziranga's rhinos; Arunachal is high monasteries and remote valleys; Sikkim, Nagaland, Manipur, Mizoram, and Tripura each have their own pace and culture.",
+          "For a first trip, resist the urge to cover everything. Pairing Assam with Meghalaya, or basing a slower loop around Sikkim and the Darjeeling hills, gives you depth instead of a blur of overnight drives.",
+        ],
+      },
+      {
+        heading: "Permits and paperwork",
+        body: [
+          "Some states require an Inner Line Permit (ILP) for Indian travellers — Arunachal Pradesh, Nagaland, Mizoram, and Manipur among them — while certain border areas need additional Protected Area Permits. Rules change, so confirm the current requirement for your specific destination before you book.",
+          "ILPs can often be applied for online or on arrival, but carry printed copies and your ID. Building a buffer day into your plan for paperwork and slow mountain roads will save you a lot of stress.",
+        ],
+      },
+      {
+        heading: "When to go and a realistic first route",
+        body: [
+          "October to April is generally the most settled season, with clear skies and easier roads; the monsoon is lush but brings landslides, especially in Meghalaya and the hills. Spring adds rhododendrons and festivals in several states.",
+          "A grounded first route: land in Guwahati, give Kaziranga a couple of days, then climb to Shillong and Cherrapunji for the root bridges and canyons. Travel by shared Sumo or a hired cab, eat local, and let the region's slowness set your pace rather than fighting it.",
         ],
       },
     ],
@@ -476,6 +684,9 @@ export const resources = [
   "Fort visit etiquette guide",
   "Weekend road-trip budget sheet",
   "Travel creator field notes template",
+  "Kerala temple etiquette guide",
+  "Himalayan trek packing list",
+  "Northeast permits and ILP guide",
 ];
 
 export const upcomingArticleClusters = [

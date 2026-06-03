@@ -12,7 +12,13 @@ export function Footer() {
             {site.description}
           </p>
           <p className="mt-5 text-sm text-ivory/65">
-            Launch domain: soulsanchari.com
+            Partnerships and hellos:{" "}
+            <a
+              href={`mailto:${site.email}`}
+              className="font-semibold text-brass underline-offset-2 hover:underline"
+            >
+              {site.email}
+            </a>
           </p>
         </div>
         <div>
@@ -25,6 +31,8 @@ export function Footer() {
             <Link href="/destinations">Destinations</Link>
             <Link href="/videos">Videos</Link>
             <Link href="/resources">Resources</Link>
+            <Link href="/collaborate">Collaborate</Link>
+            <Link href="/privacy">Privacy</Link>
           </div>
         </div>
         <div>
@@ -41,7 +49,7 @@ export function Footer() {
         </div>
       </div>
       <div className="border-t border-ivory/10 px-5 py-5 text-center text-xs text-ivory/55">
-        © 2026 Soul Sanchari. Travel deeper into roads, cultures and stories.
+        © {new Date().getFullYear()} Soul Sanchari. Travel deeper into roads, cultures and stories.
       </div>
     </footer>
   );

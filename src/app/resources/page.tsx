@@ -10,6 +10,7 @@ export const metadata: Metadata = {
   title: "Resources",
   description:
     "Travel resources from Soul Sanchari: monsoon packing, motorcycle prep, fort etiquette, budgets, documents, and creator field notes.",
+  alternates: { canonical: "/resources" },
 };
 
 export default function ResourcesPage() {
@@ -27,11 +28,12 @@ export default function ResourcesPage() {
           {resources.map((resource) => (
             <div key={resource} className="rounded-lg border border-black/10 bg-white p-6 shadow-sm">
               <p className="text-xs font-bold uppercase text-rust">
-                Download-ready idea
+                Coming soon
               </p>
               <h2 className="mt-3 font-serif text-3xl text-ink">{resource}</h2>
               <p className="mt-3 text-sm leading-7 text-ink/65">
-                Create this as a PDF, checklist, email freebie, or guide upgrade after launch.
+                A free, field-tested companion for your trip. Save it for later, or
+                join the Sanchari Letter to get it the moment it is ready.
               </p>
               <div className="mt-5">
                 <BookmarkButton
@@ -51,16 +53,17 @@ export default function ResourcesPage() {
           <NewsletterForm source="resources" leadMagnet="Monsoon Road Trip Packing Checklist" />
         </div>
         <div className="mt-12 rounded-lg bg-forest p-8 text-ivory">
-          <h2 className="font-serif text-4xl">Founder note</h2>
+          <h2 className="font-serif text-4xl">A note on these guides</h2>
           <p className="mt-4 max-w-3xl leading-8 text-ivory/75">
-            V1 resources are intentionally simple placeholders. Convert the strongest
-            ones into newsletter lead magnets after the first 10-15 published stories.
+            Each guide is built from real trips, then refined as we travel more of
+            the routes ourselves. If your brand or destination would like to help
+            shape one, we would love to hear from you.
           </p>
           <Link
             href="/collaborate"
             className="mt-6 inline-flex rounded-full bg-brass px-5 py-3 text-sm font-bold text-ink"
           >
-            Partner on a resource
+            Partner on a guide
           </Link>
         </div>
       </section>

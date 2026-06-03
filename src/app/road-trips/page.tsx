@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   title: "Road Trips",
   description:
     "Road-trip and motorcycle journey stories across Maharashtra, the Western Ghats, monsoon routes, forts, and coastal roads.",
+  alternates: { canonical: "/road-trips" },
 };
 
 export default function RoadTripsPage() {

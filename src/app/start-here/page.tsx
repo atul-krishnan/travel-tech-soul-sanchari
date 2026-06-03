@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   title: "Start Here",
   description:
     "Start exploring Soul Sanchari through India travel, culture and history, road trips, travel guides, videos, and first international trips.",
+  alternates: { canonical: "/start-here" },
 };
 
 export default function StartHerePage() {

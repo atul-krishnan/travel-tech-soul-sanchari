@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   title: "Culture & History",
   description:
     "Cultural history travel stories from India, including forts, living traditions, heritage etiquette, and context-rich travel writing.",
+  alternates: { canonical: "/culture-history" },
 };
 
 export default function CultureHistoryPage() {

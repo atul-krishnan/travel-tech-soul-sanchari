@@ -7,7 +7,7 @@ import { SectionHeading } from "@/components/section-heading";
 import { articles, categories, destinations, founderProfile, site, upcomingArticleClusters } from "@/lib/content";
 
 const featuredArticles = articles.filter((article) => article.featured);
-const latestArticles = articles.filter((article) => !article.featured).slice(0, 3);
+const latestArticles = articles.filter((article) => !article.featured).slice(-3);
 
 export default function Home() {
   return (
@@ -70,9 +70,9 @@ export default function Home() {
         <SectionHeading
           eyebrow="Featured stories"
           title="Start with monsoon roads, forts and first journeys abroad."
-          text="These launch articles establish the editorial lanes Soul Sanchari can grow into: Indian seasons, cultural history, useful road-trip guidance, and international travel for Indian readers."
+          text="A handful of stories to begin with — Indian seasons, cultural history, road-trip routes, and first international trips planned from India."
           href="/start-here"
-          action="Read the editorial map"
+          action="See where to start"
         />
         <div className="mt-10 grid gap-6 lg:grid-cols-[1.25fr_0.75fr]">
           <ArticleCard article={featuredArticles[0]} large />
@@ -106,8 +106,8 @@ export default function Home() {
         <div className="mx-auto max-w-7xl">
           <SectionHeading
             eyebrow="Destinations"
-            title="Destination pages built for depth, not just pins on a map."
-            text="Each destination page can collect stories, guides, videos, route notes, and partner opportunities as the brand grows."
+            title="Destinations explored for depth, not just pins on a map."
+            text="Each destination gathers our stories, guides, route notes, and cultural context in one place — so you can plan the whole trip, not just the highlights."
             href="/destinations"
             action="View all destinations"
           />
@@ -122,10 +122,10 @@ export default function Home() {
       <section className="mx-auto grid max-w-7xl gap-10 px-5 py-16 lg:grid-cols-[0.8fr_1.2fr] lg:px-8">
         <div>
           <p className="text-xs font-bold uppercase text-rust">
-            Editorial sections
+            Explore by section
           </p>
           <h2 className="mt-3 font-serif text-5xl leading-none text-ink">
-            A site architecture ready for search and storytelling.
+            Find stories by the kind of journey you are planning.
           </h2>
         </div>
         <div className="grid gap-4 sm:grid-cols-2">
@@ -146,15 +146,15 @@ export default function Home() {
         <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[1fr_1.2fr]">
           <div>
             <p className="text-xs font-bold uppercase text-brass">
-              Latest templates
+              More from the road
             </p>
             <h2 className="mt-3 font-serif text-5xl leading-none">
-              Publish fast today. Improve each guide after every trip.
+              Notes, routes and stories worth a slower read.
             </h2>
             <p className="mt-5 text-base leading-8 text-ivory/70">
-              V1 avoids heavy features and keeps momentum on the work that matters:
-              searchable articles, destination hubs, route stories, video companions,
-              and collaboration pages.
+              Beyond the featured pieces, these are the working notes and route
+              stories we keep adding to after every trip — practical, honest, and
+              meant to be useful when you plan your own.
             </p>
           </div>
           <div className="grid gap-5">
@@ -177,9 +177,9 @@ export default function Home() {
 
       <section className="mx-auto max-w-7xl px-5 py-16 lg:px-8">
         <SectionHeading
-          eyebrow="Next editorial clusters"
-          title="The V1 map now points to the next stories."
-          text="These planned clusters keep the brand focused on culture, monsoon routes, first international trips, and practical road guidance."
+          eyebrow="Coming soon"
+          title="Stories we are working on next."
+          text="A look at what is on the way — cultural deep-dives, monsoon routes, first international trips, and practical road guidance."
         />
         <div className="mt-8 grid gap-5 md:grid-cols-3">
           {upcomingArticleClusters.map((cluster) => (
@@ -204,9 +204,9 @@ export default function Home() {
             Premium travel stories for tourism boards, stays, brands and cultural journeys.
           </h2>
           <p className="mt-5 max-w-2xl text-base leading-8 text-ink/68">
-            The V1 collaboration page is ready for sponsored travel stories,
-            hotel and homestay partnerships, destination campaigns, gear reviews,
-            and YouTube/blog packages.
+            We partner on sponsored travel stories, hotel and homestay features,
+            destination campaigns, field-tested gear reviews, and YouTube and blog
+            packages — always with cultural respect and practical value.
           </p>
           <Link
             href="/collaborate"

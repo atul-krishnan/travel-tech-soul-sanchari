@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   title: "Destinations",
   description:
     "Destination hubs for Mahabaleshwar, Maharashtra, Rajasthan, and first international trips for Indian travellers.",
+  alternates: { canonical: "/destinations" },
 };
 
 export default function DestinationsPage() {

@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   title: "Videos",
   description:
     "Video companion articles for Soul Sanchari road trips, travel stories, cultural explainers, and YouTube journeys.",
+  alternates: { canonical: "/videos" },
 };
 
 export default function VideosPage() {

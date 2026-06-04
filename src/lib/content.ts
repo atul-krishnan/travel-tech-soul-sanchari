@@ -519,15 +519,14 @@ export const destinations: Destination[] = [
       { day: "Day 2", detail: "Dubare elephant camp, the Cauvery at Nisargadhama, and a spice-plantation walk." },
     ],
   },
-  // NOTE: Destinations below reuse existing photography as placeholders.
   {
     slug: "goa",
     title: "Goa",
     eyebrow: "Beaches, heritage and coastal roads",
     description:
       "Portuguese churches, red-laterite villages, spice farms in the interior, and a coastline that rewards those who explore beyond the beach-shack strip. Goa is richer for slow travellers than its party reputation suggests.",
-    image: "/images/sahyadri-monsoon-road.jpg",
-    imageAlt: "Green coastal road through tropical forest",
+    image: "/images/goa-heritage-lanes.jpg",
+    imageAlt: "Colorful Portuguese-era houses and a white church on a quiet Goan heritage lane",
     highlights: ["Old Goa churches", "Spice farms", "Coastal drives"],
     bestTime:
       "November to February for dry, comfortable weather and a lively atmosphere. The monsoon (June to September) is lush, quiet, and cheap — many shacks close, but the green interior is at its best.",
@@ -572,8 +571,8 @@ export const destinations: Destination[] = [
     eyebrow: "Himalayan temples and trekking for Indian travellers",
     description:
       "No passport required for Indian citizens — just Aadhaar or voter ID. Nepal combines Himalayan trekking, UNESCO-listed temple squares, and lakeside towns at budgets that work well for Indian travellers.",
-    image: "/images/manali-trekking.jpg",
-    imageAlt: "Snow-capped Himalayan peaks above a high mountain trail",
+    image: "/images/nepal-himalayan-temple-view.jpg",
+    imageAlt: "Nepal temple rooftops and prayer flags overlooking a Himalayan valley",
     highlights: ["No passport needed", "Pokhara lakeside", "Poon Hill trek"],
     bestTime:
       "October and November for the clearest skies and the best mountain views. March to May is also reliable. Monsoon (June to September) is green but clouds hide the Himalayas.",
@@ -595,8 +594,8 @@ export const destinations: Destination[] = [
     eyebrow: "Dal Lake, mountain meadows and valley roads",
     description:
       "Dal Lake houseboats at dawn, the wide meadows of Gulmarg, the Lidder valley road to Pahalgam — Kashmir is a place of real scale and beauty, best experienced slowly and with local guidance.",
-    image: "/images/manali-trekking.jpg",
-    imageAlt: "Snow-capped peaks above a mountain meadow",
+    image: "/images/kashmir-dal-lake-summer.jpg",
+    imageAlt: "Dal Lake shikaras and houseboats below snow-capped Kashmir mountains",
     highlights: ["Dal Lake houseboats", "Gulmarg meadows", "Pahalgam valley"],
     bestTime:
       "April to June for blooming meadows, mild temperatures, and clear mountain views. December to February for snow in Gulmarg and Pahalgam, but cold in Srinagar.",
@@ -1865,7 +1864,6 @@ export const articles: Article[] = [
       },
     ],
   },
-  // NOTE: Articles below use placeholder photography. Swap images for original shots before publishing.
   {
     slug: "goa-beyond-the-beaches-cultural-guide",
     title: "Goa Beyond the Beaches: Old Churches, Spice Farms and the Portuguese Interior",
@@ -1876,8 +1874,8 @@ export const articles: Article[] = [
     publishedAt: "2026-06-04",
     readingTime: "7 min read",
     bestSeason: "November to February",
-    image: "/images/maharashtra-fort.jpg",
-    imageAlt: "Colonial-era heritage architecture with tropical greenery",
+    image: "/images/goa-heritage-lanes.jpg",
+    imageAlt: "Colorful Portuguese-era houses and a white church on a quiet Goan heritage lane",
     tags: ["Goa", "Portuguese heritage", "Culture", "Churches", "India"],
     sections: [
       {
@@ -1933,8 +1931,8 @@ export const articles: Article[] = [
     terrain: "Coastal highway, village roads and ghat lanes",
     bestVehicle: "Two-wheeler (scooter or motorcycle)",
     bestSeason: "November to February",
-    image: "/images/sahyadri-monsoon-road.jpg",
-    imageAlt: "Coastal road curving through green tropical forest",
+    image: "/images/goa-coastal-road.jpg",
+    imageAlt: "Scooter riding along a coconut-lined Goan coastal village road",
     tags: ["Goa", "Road trips", "Coastal roads", "India", "Weekend travel"],
     sections: [
       {
@@ -2085,8 +2083,8 @@ export const articles: Article[] = [
     publishedAt: "2026-06-04",
     readingTime: "9 min read",
     bestSeason: "October to November",
-    image: "/images/manali-trekking.jpg",
-    imageAlt: "Himalayan peaks above a valley trail with rhododendron forest",
+    image: "/images/nepal-himalayan-temple-view.jpg",
+    imageAlt: "Nepal temple rooftops and prayer flags overlooking a Himalayan valley",
     tags: ["Nepal", "International travel", "Trekking", "Poon Hill", "Kathmandu"],
     sections: [
       {
@@ -2139,8 +2137,8 @@ export const articles: Article[] = [
     publishedAt: "2026-06-04",
     readingTime: "6 min read",
     bestSeason: "October to November",
-    image: "/images/manali-trekking.jpg",
-    imageAlt: "Himalayan snow peaks above a valley at dawn",
+    image: "/images/kathmandu-valley-temples.jpg",
+    imageAlt: "Kathmandu Valley temple square with carved wood, stupa and butter lamps",
     tags: ["Nepal", "Kathmandu", "Travel guides", "Temples", "International travel"],
     sections: [
       {
@@ -2188,8 +2186,8 @@ export const articles: Article[] = [
     publishedAt: "2026-06-04",
     readingTime: "8 min read",
     bestSeason: "April to June",
-    image: "/images/manali-trekking.jpg",
-    imageAlt: "Snow-capped Himalayan peaks above a green mountain meadow",
+    image: "/images/kashmir-dal-lake-summer.jpg",
+    imageAlt: "Dal Lake shikaras and houseboats below snow-capped Kashmir mountains",
     tags: ["Kashmir", "Dal Lake", "Gulmarg", "India", "Himalayan travel"],
     sections: [
       {
@@ -2245,8 +2243,8 @@ export const articles: Article[] = [
     terrain: "National highway and valley roads",
     bestVehicle: "Car with local driver recommended",
     bestSeason: "April to June",
-    image: "/images/manali-trekking.jpg",
-    imageAlt: "Mountain road winding through a Himalayan valley",
+    image: "/images/kashmir-valley-drive.jpg",
+    imageAlt: "Kashmir valley road following a river toward snow-capped mountains",
     tags: ["Kashmir", "Road trips", "Pahalgam", "India", "Valley drives"],
     sections: [
       {

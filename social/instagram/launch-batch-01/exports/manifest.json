@@ -1,0 +1,144 @@
+{
+  "generatedAt": "2026-06-04T05:21:36.880Z",
+  "size": {
+    "width": 1080,
+    "height": 1350
+  },
+  "account": "soul.sanchari",
+  "posts": [
+    {
+      "id": "01-brand-introduction",
+      "title": "What Soul Sanchari Is About",
+      "type": "carousel",
+      "publishNote": "Launch first. Pin this post if the page is still empty.",
+      "files": [
+        "exports/01-brand-introduction/01-brand-introduction-slide-01.png",
+        "exports/01-brand-introduction/01-brand-introduction-slide-02.png",
+        "exports/01-brand-introduction/01-brand-introduction-slide-03.png",
+        "exports/01-brand-introduction/01-brand-introduction-slide-04.png",
+        "exports/01-brand-introduction/01-brand-introduction-slide-05.png",
+        "exports/01-brand-introduction/01-brand-introduction-slide-06.png"
+      ],
+      "captionFile": "exports/01-brand-introduction/caption.txt",
+      "altTextFile": "exports/01-brand-introduction/alt-text.txt"
+    },
+    {
+      "id": "02-mahabaleshwar-monsoon",
+      "title": "Mahabaleshwar in Monsoon",
+      "type": "carousel",
+      "articleUrl": "https://soulsanchari.com/blog/mahabaleshwar-in-monsoon",
+      "publishNote": "Best posted early in monsoon season. Strong save/share potential.",
+      "files": [
+        "exports/02-mahabaleshwar-monsoon/02-mahabaleshwar-monsoon-slide-01.png",
+        "exports/02-mahabaleshwar-monsoon/02-mahabaleshwar-monsoon-slide-02.png",
+        "exports/02-mahabaleshwar-monsoon/02-mahabaleshwar-monsoon-slide-03.png",
+        "exports/02-mahabaleshwar-monsoon/02-mahabaleshwar-monsoon-slide-04.png",
+        "exports/02-mahabaleshwar-monsoon/02-mahabaleshwar-monsoon-slide-05.png",
+        "exports/02-mahabaleshwar-monsoon/02-mahabaleshwar-monsoon-slide-06.png"
+      ],
+      "captionFile": "exports/02-mahabaleshwar-monsoon/caption.txt",
+      "altTextFile": "exports/02-mahabaleshwar-monsoon/alt-text.txt"
+    },
+    {
+      "id": "03-indian-forts-context",
+      "title": "How to Visit Indian Forts with Context",
+      "type": "carousel",
+      "articleUrl": "https://soulsanchari.com/blog/indian-forts-cultural-travel-guide",
+      "publishNote": "Good evergreen culture/history carousel.",
+      "files": [
+        "exports/03-indian-forts-context/03-indian-forts-context-slide-01.png",
+        "exports/03-indian-forts-context/03-indian-forts-context-slide-02.png",
+        "exports/03-indian-forts-context/03-indian-forts-context-slide-03.png",
+        "exports/03-indian-forts-context/03-indian-forts-context-slide-04.png",
+        "exports/03-indian-forts-context/03-indian-forts-context-slide-05.png",
+        "exports/03-indian-forts-context/03-indian-forts-context-slide-06.png"
+      ],
+      "captionFile": "exports/03-indian-forts-context/caption.txt",
+      "altTextFile": "exports/03-indian-forts-context/alt-text.txt"
+    },
+    {
+      "id": "04-motorcycle-monsoon-checklist",
+      "title": "Motorcycle Monsoon Checklist",
+      "type": "carousel",
+      "articleUrl": "https://soulsanchari.com/blog/motorcycle-monsoon-travel-checklist",
+      "publishNote": "Post before a weekend to catch ride-planning saves.",
+      "files": [
+        "exports/04-motorcycle-monsoon-checklist/04-motorcycle-monsoon-checklist-slide-01.png",
+        "exports/04-motorcycle-monsoon-checklist/04-motorcycle-monsoon-checklist-slide-02.png",
+        "exports/04-motorcycle-monsoon-checklist/04-motorcycle-monsoon-checklist-slide-03.png",
+        "exports/04-motorcycle-monsoon-checklist/04-motorcycle-monsoon-checklist-slide-04.png",
+        "exports/04-motorcycle-monsoon-checklist/04-motorcycle-monsoon-checklist-slide-05.png",
+        "exports/04-motorcycle-monsoon-checklist/04-motorcycle-monsoon-checklist-slide-06.png"
+      ],
+      "captionFile": "exports/04-motorcycle-monsoon-checklist/caption.txt",
+      "altTextFile": "exports/04-motorcycle-monsoon-checklist/alt-text.txt"
+    },
+    {
+      "id": "05-first-international-trips",
+      "title": "First International Trips for Indian Travellers",
+      "type": "carousel",
+      "articleUrl": "https://soulsanchari.com/blog/first-international-trips-for-indian-travellers",
+      "publishNote": "Good for broad reach beyond India-only travel audience.",
+      "files": [
+        "exports/05-first-international-trips/05-first-international-trips-slide-01.png",
+        "exports/05-first-international-trips/05-first-international-trips-slide-02.png",
+        "exports/05-first-international-trips/05-first-international-trips-slide-03.png",
+        "exports/05-first-international-trips/05-first-international-trips-slide-04.png",
+        "exports/05-first-international-trips/05-first-international-trips-slide-05.png",
+        "exports/05-first-international-trips/05-first-international-trips-slide-06.png"
+      ],
+      "captionFile": "exports/05-first-international-trips/caption.txt",
+      "altTextFile": "exports/05-first-international-trips/alt-text.txt"
+    },
+    {
+      "id": "06-kerala-temple-theyyam-etiquette",
+      "title": "Kerala Temple and Theyyam Etiquette",
+      "type": "carousel",
+      "articleUrl": "https://soulsanchari.com/blog/theyyam-ritual-art-north-kerala",
+      "publishNote": "Culture-forward post. Use respectful caption and avoid spectacle framing.",
+      "files": [
+        "exports/06-kerala-temple-theyyam-etiquette/06-kerala-temple-theyyam-etiquette-slide-01.png",
+        "exports/06-kerala-temple-theyyam-etiquette/06-kerala-temple-theyyam-etiquette-slide-02.png",
+        "exports/06-kerala-temple-theyyam-etiquette/06-kerala-temple-theyyam-etiquette-slide-03.png",
+        "exports/06-kerala-temple-theyyam-etiquette/06-kerala-temple-theyyam-etiquette-slide-04.png",
+        "exports/06-kerala-temple-theyyam-etiquette/06-kerala-temple-theyyam-etiquette-slide-05.png",
+        "exports/06-kerala-temple-theyyam-etiquette/06-kerala-temple-theyyam-etiquette-slide-06.png"
+      ],
+      "captionFile": "exports/06-kerala-temple-theyyam-etiquette/caption.txt",
+      "altTextFile": "exports/06-kerala-temple-theyyam-etiquette/alt-text.txt"
+    },
+    {
+      "id": "07-founder-philosophy",
+      "title": "Founder Philosophy",
+      "type": "single",
+      "publishNote": "Use as a quieter grid post between practical carousels.",
+      "files": [
+        "exports/07-founder-philosophy/07-founder-philosophy-slide-01.png"
+      ],
+      "captionFile": "exports/07-founder-philosophy/caption.txt",
+      "altTextFile": "exports/07-founder-philosophy/alt-text.txt"
+    },
+    {
+      "id": "08-save-worthy-resources",
+      "title": "Save-Worthy Travel Resources",
+      "type": "single",
+      "publishNote": "Use to signal practical value and future newsletter/lead magnets.",
+      "files": [
+        "exports/08-save-worthy-resources/08-save-worthy-resources-slide-01.png"
+      ],
+      "captionFile": "exports/08-save-worthy-resources/caption.txt",
+      "altTextFile": "exports/08-save-worthy-resources/alt-text.txt"
+    },
+    {
+      "id": "09-coming-soon",
+      "title": "Coming Soon Editorial Calendar",
+      "type": "single",
+      "publishNote": "Use as the ninth grid post to make the page feel active.",
+      "files": [
+        "exports/09-coming-soon/09-coming-soon-slide-01.png"
+      ],
+      "captionFile": "exports/09-coming-soon/caption.txt",
+      "altTextFile": "exports/09-coming-soon/alt-text.txt"
+    }
+  ]
+}

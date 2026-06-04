@@ -18,6 +18,7 @@ export default function Home() {
           alt="A wet Sahyadri ghat road curving through monsoon hills"
           fill
           priority
+          loading="eager"
           sizes="100vw"
           className="object-cover opacity-45"
         />

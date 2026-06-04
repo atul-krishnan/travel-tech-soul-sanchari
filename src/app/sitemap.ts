@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { articles, categories, destinations, site } from "@/lib/content";
+import { articles, categories, destinations, resourceGuides, site } from "@/lib/content";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes = [
@@ -37,6 +37,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly" as const,
       priority: 0.75,
     })),
+    ...resourceGuides.map((resource) => ({
+      url: `${site.domain}/resources/${resource.slug}`,
+      lastModified: new Date(resource.updatedAt),
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    })),
     ...categories.map((category) => ({
       url: `${site.domain}${category.href}`,
       lastModified: new Date("2026-06-03"),
@@ -45,4 +51,3 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
   ];
 }
-

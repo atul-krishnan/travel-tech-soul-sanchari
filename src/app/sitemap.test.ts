@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import sitemap from "./sitemap";
-import { articles, categories, destinations, site } from "@/lib/content";
+import { articles, categories, destinations, resourceGuides, site } from "@/lib/content";
 
 describe("sitemap", () => {
   const entries = sitemap();
@@ -44,15 +44,29 @@ describe("sitemap", () => {
     }
   });
 
+  it("includes an entry for every resource guide", () => {
+    for (const resource of resourceGuides) {
+      const entry = entries.find(
+        (e) => e.url === `${site.domain}/resources/${resource.slug}`
+      );
+      expect(entry).toBeDefined();
+      expect(entry?.priority).toBe(0.7);
+    }
+  });
+
   it("all URLs start with the site domain", () => {
     const domainPrefix = new RegExp(`^${site.domain}`);
     entries.forEach((e) => expect(e.url).toMatch(domainPrefix));
   });
 
-  it("total entry count matches static + articles + destinations + categories", () => {
+  it("total entry count matches static + articles + destinations + resources + categories", () => {
     const staticCount = 13;
     const expected =
-      staticCount + articles.length + destinations.length + categories.length;
+      staticCount +
+      articles.length +
+      destinations.length +
+      resourceGuides.length +
+      categories.length;
     expect(entries.length).toBe(expected);
   });
 

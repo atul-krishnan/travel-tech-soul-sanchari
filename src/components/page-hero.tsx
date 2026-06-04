@@ -17,6 +17,7 @@ export function PageHero({ eyebrow, title, text, image, imageAlt }: PageHeroProp
           alt={imageAlt ?? ""}
           fill
           priority
+          loading="eager"
           sizes="100vw"
           className="object-cover opacity-35"
         />
@@ -32,4 +33,3 @@ export function PageHero({ eyebrow, title, text, image, imageAlt }: PageHeroProp
     </section>
   );
 }
-

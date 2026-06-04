@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { BookmarkButton } from "@/components/bookmark-button";
+import { ArticleCard } from "@/components/article-card";
 import { NewsletterForm } from "@/components/newsletter-form";
 import { PageHero } from "@/components/page-hero";
 import { SavedLibrary } from "@/components/saved-library";
-import { resources } from "@/lib/content";
+import { articles, resourceGuides } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Resources",
@@ -24,28 +24,35 @@ export default function ResourcesPage() {
         imageAlt="Notebook, map, compass and phone arranged for Indian travel planning"
       />
       <section className="mx-auto max-w-7xl px-5 py-16 lg:px-8">
-        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {resources.map((resource) => (
-            <div key={resource} className="rounded-lg border border-black/10 bg-white p-6 shadow-sm">
-              <p className="text-xs font-bold uppercase text-rust">
-                Coming soon
-              </p>
-              <h2 className="mt-3 font-serif text-3xl text-ink">{resource}</h2>
-              <p className="mt-3 text-sm leading-7 text-ink/65">
-                A free, field-tested companion for your trip. Save it for later, or
-                join the Sanchari Letter to get it the moment it is ready.
-              </p>
-              <div className="mt-5">
-                <BookmarkButton
-                  item={{
-                    id: `resource:${resource}`,
-                    title: resource,
-                    href: "/resources",
-                    type: "resource",
-                  }}
-                />
-              </div>
+        <div className="mb-10 grid gap-5 md:grid-cols-3">
+          {[
+            ["Ready guides", `${resourceGuides.length} practical resources`],
+            ["Best use", "Pack, budget, document, and travel with context"],
+            ["Privacy", "Save resources locally without creating an account"],
+          ].map(([label, value]) => (
+            <div key={label} className="rounded-lg border border-black/10 bg-white p-5 shadow-sm">
+              <p className="text-xs font-bold uppercase text-rust">{label}</p>
+              <p className="mt-2 font-serif text-2xl leading-tight text-ink">{value}</p>
             </div>
+          ))}
+        </div>
+        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {resourceGuides.map((resource) => (
+            <article key={resource.slug} className="rounded-lg border border-black/10 bg-white p-6 shadow-sm">
+              <p className="text-xs font-bold uppercase text-rust">
+                {resource.category} / {resource.status === "ready" ? "Ready" : "Draft"}
+              </p>
+              <h2 className="mt-3 font-serif text-3xl leading-tight text-ink">{resource.title}</h2>
+              <p className="mt-3 text-sm leading-7 text-ink/65">
+                {resource.deck}
+              </p>
+              <Link
+                href={`/resources/${resource.slug}`}
+                className="mt-5 inline-flex rounded-full bg-forest px-5 py-3 text-sm font-bold text-ivory transition hover:bg-rust"
+              >
+                Open resource
+              </Link>
+            </article>
           ))}
         </div>
         <div className="mt-12 grid gap-6 lg:grid-cols-[0.85fr_1.15fr]">
@@ -65,6 +72,19 @@ export default function ResourcesPage() {
           >
             Partner on a guide
           </Link>
+        </div>
+      </section>
+      <section className="bg-mist/70 px-5 py-16 lg:px-8">
+        <div className="mx-auto max-w-7xl">
+          <p className="text-xs font-bold uppercase text-rust">Where to start</p>
+          <h2 className="mt-3 max-w-4xl font-serif text-5xl leading-none text-ink">
+            Pair each resource with a story that shows when it matters.
+          </h2>
+          <div className="mt-8 grid gap-6 md:grid-cols-3">
+            {articles.slice(0, 3).map((article) => (
+              <ArticleCard key={article.slug} article={article} />
+            ))}
+          </div>
         </div>
       </section>
     </>

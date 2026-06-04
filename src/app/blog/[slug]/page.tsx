@@ -2,12 +2,19 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ArticlePlan } from "@/components/article-plan";
 import { ArticleCard } from "@/components/article-card";
 import { BookmarkButton } from "@/components/bookmark-button";
 import { ContentIndex, contentAnchor } from "@/components/content-index";
 import { NewsletterForm } from "@/components/newsletter-form";
 import { RouteMap } from "@/components/route-map";
-import { articles, getCategory, site } from "@/lib/content";
+import {
+  articles,
+  getArticlePlanningSnapshot,
+  getCategory,
+  getResourceGuideByTitle,
+  site,
+} from "@/lib/content";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -52,7 +59,10 @@ export default async function BlogArticlePage({ params }: Props) {
   const related = articles
     .filter((item) => item.slug !== article.slug && item.category === article.category)
     .slice(0, 3);
+  const plan = getArticlePlanningSnapshot(article.slug);
+  const companionResource = getResourceGuideByTitle(article.leadMagnet);
   const contentHeadings = [
+    ...(plan ? ["Quick plan"] : []),
     ...article.sections.map((section) => section.heading),
     ...(article.route ? ["Route map"] : []),
   ];
@@ -120,6 +130,7 @@ export default async function BlogArticlePage({ params }: Props) {
                 alt={article.imageAlt}
                 fill
                 priority
+                loading="eager"
                 sizes="(min-width: 1024px) 50vw, 100vw"
                 className="object-cover"
               />
@@ -153,6 +164,11 @@ export default async function BlogArticlePage({ params }: Props) {
             <p className="text-xl font-medium text-ink">
               {article.dek}
             </p>
+            {plan ? (
+              <section id="quick-plan" className="not-prose mt-8">
+                <ArticlePlan plan={plan} resource={companionResource} />
+              </section>
+            ) : null}
             {article.sections.map((section) => (
               <section key={section.heading} id={contentAnchor(section.heading)}>
                 <h2>{section.heading}</h2>

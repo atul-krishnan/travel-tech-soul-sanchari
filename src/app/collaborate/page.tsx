@@ -19,6 +19,30 @@ const offers = [
   "Digital travel guide and newsletter integrations",
 ];
 
+const proofPoints = [
+  ["Audience lens", "Indian travellers planning roads, culture, monsoon routes, and first international trips."],
+  ["Editorial style", "Long-lived guides, route notes, companion resources, and cinematic storytelling."],
+  ["Brand guardrail", "No shallow listicles, hidden placements, or disrespectful cultural framing."],
+];
+
+const packages = [
+  {
+    title: "Destination story package",
+    fit: "Tourism boards, regional campaigns, cultural routes, and seasonal destination pushes.",
+    includes: "Hero article, route/context notes, practical resource tie-in, social cutdowns, and usage-ready excerpts.",
+  },
+  {
+    title: "Stay and experience feature",
+    fit: "Hotels, homestays, retreats, food walks, guides, and experiential stays.",
+    includes: "Field-tested feature, photo-led narrative, who-it-suits section, nearby route ideas, and honest traveller notes.",
+  },
+  {
+    title: "Video companion package",
+    fit: "Brands and destinations that want YouTube or reel storytelling to become searchable planning content.",
+    includes: "Video companion page, key stops, route warnings, timestamps, gear/context notes, and internal links.",
+  },
+];
+
 export default function CollaboratePage() {
   return (
     <>
@@ -53,6 +77,39 @@ export default function CollaboratePage() {
           ))}
         </div>
       </section>
+      <section className="bg-forest px-5 py-16 text-ivory lg:px-8">
+        <div className="mx-auto max-w-7xl">
+          <p className="text-xs font-bold uppercase text-brass">Why partners come here</p>
+          <h2 className="mt-3 max-w-4xl font-serif text-5xl leading-none">
+            Built for travellers who want useful depth, not disposable mentions.
+          </h2>
+          <div className="mt-8 grid gap-5 md:grid-cols-3">
+            {proofPoints.map(([label, text]) => (
+              <div key={label} className="rounded-lg border border-ivory/12 bg-ivory/7 p-6">
+                <h3 className="font-serif text-3xl leading-tight">{label}</h3>
+                <p className="mt-3 text-sm leading-7 text-ivory/70">{text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+      <section className="mx-auto max-w-7xl px-5 py-16 lg:px-8">
+        <p className="text-xs font-bold uppercase text-rust">Partnership formats</p>
+        <h2 className="mt-3 max-w-4xl font-serif text-5xl leading-none text-ink">
+          Clear starting points before we scope the final brief.
+        </h2>
+        <div className="mt-8 grid gap-5 lg:grid-cols-3">
+          {packages.map((item) => (
+            <article key={item.title} className="rounded-lg border border-black/10 bg-white p-6 shadow-sm">
+              <h3 className="font-serif text-3xl leading-tight text-ink">{item.title}</h3>
+              <p className="mt-4 text-sm font-bold uppercase text-rust">Best fit</p>
+              <p className="mt-2 text-sm leading-7 text-ink/66">{item.fit}</p>
+              <p className="mt-4 text-sm font-bold uppercase text-rust">Includes</p>
+              <p className="mt-2 text-sm leading-7 text-ink/66">{item.includes}</p>
+            </article>
+          ))}
+        </div>
+      </section>
       <section className="bg-mist/70 px-5 py-16 lg:px-8">
         <div className="mx-auto max-w-4xl">
           <h2 className="font-serif text-5xl text-ink">Brand fit</h2>
@@ -61,9 +118,23 @@ export default function CollaboratePage() {
             cultural respect, road journeys, practical planning, and slower travel
             stories. We do not publish generic listicles or shallow placements.
           </p>
+          <div className="mt-8 rounded-lg border border-black/10 bg-white p-6 shadow-sm">
+            <p className="text-xs font-bold uppercase text-rust">Best first email</p>
+            <p className="mt-3 text-base leading-8 text-ink/70">
+              Send the destination or product, intended travel dates, campaign goal,
+              usage needs, deliverables you already have in mind, and whether local
+              hosts or guides can support field access. We will reply with a scoped
+              editorial fit and next questions.
+            </p>
+            <Link
+              href={`mailto:${site.email}?subject=Soul%20Sanchari%20collaboration%20enquiry`}
+              className="mt-5 inline-flex rounded-full bg-forest px-5 py-3 text-sm font-bold text-ivory transition hover:bg-rust"
+            >
+              Email collaboration brief
+            </Link>
+          </div>
         </div>
       </section>
     </>
   );
 }
-

@@ -83,7 +83,7 @@ export default async function BlogArticlePage({ params }: Props) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <div className="mx-auto max-w-7xl px-5 pt-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-5 pt-4 pb-6 lg:px-8">
         <Breadcrumbs
           items={[
             { name: "Home", href: "/" },

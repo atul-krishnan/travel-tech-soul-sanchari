@@ -291,16 +291,14 @@ export const destinations: Destination[] = [
     imageAlt: "Living root bridge over a stream in a misty Meghalaya forest",
     highlights: ["Living root bridges", "Permits and planning", "Slow valleys"],
   },
-  // NOTE: The destinations below reuse existing photography as placeholders.
-  // Swap `image`/`imageAlt` for original shots before publishing.
   {
     slug: "spiti",
     title: "Spiti Valley",
     eyebrow: "High Himalayan cold desert",
     description:
       "Monasteries above 4,000 m, river crossings, fossil villages, and one of India's most demanding and rewarding mountain road trips.",
-    image: "/images/manali-trekking.jpg",
-    imageAlt: "Snow-capped Himalayan peaks above a high mountain trail",
+    image: "/images/spiti-valley-road.jpg",
+    imageAlt: "High mountain road cutting through Spiti Valley's cold desert landscape",
     highlights: ["Key Monastery", "High passes", "Acclimatisation"],
     bestTime:
       "Mid-June to September for the full Manali–Spiti circuit; the Shimla side stays open longer. Winter is for the truly prepared only.",
@@ -322,8 +320,8 @@ export const destinations: Destination[] = [
     eyebrow: "High passes and cold desert",
     description:
       "The big one for Indian riders and road-trippers: 5,000 m passes, turquoise lakes, Buddhist monasteries, and serious altitude.",
-    image: "/images/motorcycle-monsoon-ghats.jpg",
-    imageAlt: "Touring motorcycle parked on a high mountain road",
+    image: "/images/ladakh-high-pass-road.jpg",
+    imageAlt: "Ladakh high-pass road with prayer flags and cold desert mountains",
     highlights: ["Pangong Tso", "High passes", "Acclimatisation"],
     bestTime:
       "Mid-June to September, when the Srinagar and Manali highways are both open and lake roads are clear.",
@@ -345,8 +343,8 @@ export const destinations: Destination[] = [
     eyebrow: "An easy first trip abroad",
     description:
       "Temples, street food, islands, and friendly logistics — one of the smoothest first international trips for Indian travellers.",
-    image: "/images/first-international-planning.jpg",
-    imageAlt: "Passport, currency and planning tools for a first international trip",
+    image: "/images/thailand-temple-market.jpg",
+    imageAlt: "Thai temple market scene with street food and warm evening light",
     highlights: ["Visa on arrival", "Street food", "Island routes"],
     bestTime:
       "November to February for cool, dry weather. March to May is hot; June to October is the green, rainy, cheaper season.",
@@ -367,8 +365,8 @@ export const destinations: Destination[] = [
     eyebrow: "Value-rich Southeast Asia",
     description:
       "Old towns, limestone bays, coffee culture, and long scenic routes — a high-value, culturally rich trip that still feels familiar to Indian palates.",
-    image: "/images/travel-planning-desk.jpg",
-    imageAlt: "Notebook, map and phone arranged for trip planning",
+    image: "/images/vietnam-lantern-riverside.jpg",
+    imageAlt: "Lantern-lit riverside street in Vietnam at dusk",
     highlights: ["E-visa", "Ha Long Bay", "Coffee culture"],
     bestTime:
       "Vietnam is long, so seasons vary: March to April and September to November are the safest country-wide windows.",
@@ -390,8 +388,8 @@ export const destinations: Destination[] = [
     eyebrow: "Close, green and familiar",
     description:
       "Tea hills, ancient cities, train rides, and a south coast of beaches — a short hop from India with familiar food and an easy pace.",
-    image: "/images/kerala-backwaters.jpg",
-    imageAlt: "Tropical green coastline with palms and calm water",
+    image: "/images/sri-lanka-hill-train.jpg",
+    imageAlt: "Blue train crossing Sri Lanka's misty tea country hills",
     highlights: ["ETA online", "Hill-country train", "Beaches and ruins"],
     bestTime:
       "December to March for the west and south coasts and hill country; April to September suits the east coast.",
@@ -413,8 +411,8 @@ export const destinations: Destination[] = [
     eyebrow: "An easy, polished first trip",
     description:
       "Clean, safe, and effortless to navigate — gardens, hawker food, Little India, and a city that works perfectly for nervous first-timers.",
-    image: "/images/first-international-planning.jpg",
-    imageAlt: "Passport, currency and planning tools for a first international trip",
+    image: "/images/singapore-marina-bay.jpg",
+    imageAlt: "Singapore Marina Bay waterfront and Gardens by the Bay at blue hour",
     highlights: ["Easy transit", "Hawker food", "Family friendly"],
     bestTime:
       "Year-round, though February to April is slightly drier. Expect warm, humid weather and short tropical showers any time.",
@@ -436,8 +434,8 @@ export const destinations: Destination[] = [
     eyebrow: "Short hop, big variety",
     description:
       "Desert and skyline, souks and malls, easy Indian food everywhere — a quick, well-connected first trip that suits families and first-timers.",
-    image: "/images/first-international-planning.jpg",
-    imageAlt: "Passport, currency and planning tools for a first international trip",
+    image: "/images/dubai-creek-souks.jpg",
+    imageAlt: "Dubai Creek at golden hour with souks, abra boats and skyline",
     highlights: ["Visa on arrival options", "Desert safari", "Family friendly"],
     bestTime:
       "November to March for pleasant weather. Avoid June to August, when summer heat is extreme.",
@@ -459,8 +457,8 @@ export const destinations: Destination[] = [
     eyebrow: "Temples, rice fields and surf",
     description:
       "Rice terraces, temple culture, volcano sunrises, and beach towns — a famously easy and value-rich introduction to long-haul travel.",
-    image: "/images/kerala-backwaters.jpg",
-    imageAlt: "Tropical green landscape with palms",
+    image: "/images/bali-rice-temple.jpg",
+    imageAlt: "Balinese temple gate overlooking green rice terraces near Ubud",
     highlights: ["Visa on arrival", "Rice terraces", "Beach towns"],
     bestTime:
       "April to October is the dry season and the best time to visit. November to March is wetter but greener and quieter.",
@@ -482,8 +480,8 @@ export const destinations: Destination[] = [
     eyebrow: "Himalayan valleys and pilgrim roads",
     description:
       "Flower valleys, glacial sources, pilgrim towns, and forested foothills — a Himalayan state for treks, road trips, and slow mountain time.",
-    image: "/images/manali-trekking.jpg",
-    imageAlt: "Snow-capped Himalayan peaks above a mountain trail",
+    image: "/images/uttarakhand-valley-flowers.jpg",
+    imageAlt: "Misty Uttarakhand Himalayan valley trail lined with monsoon wildflowers",
     highlights: ["Valley of Flowers", "Char Dham roads", "Forest foothills"],
     bestTime:
       "July to early September for the Valley of Flowers in bloom; April to June and October for clear trekking and road trips.",
@@ -505,8 +503,8 @@ export const destinations: Destination[] = [
     eyebrow: "Coffee hills of the Western Ghats",
     description:
       "Misty coffee estates, spice plantations, forest streams, and easy ghat drives — Karnataka's green hill country, made for slow weekends.",
-    image: "/images/sahyadri-monsoon-road.jpg",
-    imageAlt: "Green Western Ghats road winding through forest and mist",
+    image: "/images/coorg-coffee-estate-road.jpg",
+    imageAlt: "Wet coffee estate road curving through misty Coorg plantations",
     highlights: ["Coffee estates", "Monsoon greenery", "Easy ghat drives"],
     bestTime:
       "October to March for clear, cool weather; June to September for full monsoon green (and heavier rain).",
@@ -1025,8 +1023,8 @@ export const articles: Article[] = [
         "Afternoon river crossings run higher — cross early",
       ],
     },
-    image: "/images/manali-trekking.jpg",
-    imageAlt: "Snow-capped Himalayan peaks above a high mountain trail",
+    image: "/images/spiti-valley-road.jpg",
+    imageAlt: "High mountain road cutting through Spiti Valley's cold desert landscape",
     tags: ["Spiti Valley", "Road trips", "Himachal", "High altitude", "Motorcycle travel"],
     sections: [
       {
@@ -1099,8 +1097,8 @@ export const articles: Article[] = [
         "Mobile signal is patchy — only postpaid Indian SIMs work",
       ],
     },
-    image: "/images/motorcycle-monsoon-ghats.jpg",
-    imageAlt: "Touring motorcycle parked on a high mountain road",
+    image: "/images/ladakh-high-pass-road.jpg",
+    imageAlt: "Ladakh high-pass road with prayer flags and cold desert mountains",
     tags: ["Ladakh", "Road trips", "Motorcycle travel", "High altitude", "Pangong"],
     sections: [
       {
@@ -1162,8 +1160,8 @@ export const articles: Article[] = [
     bestVehicle: "Trains, ferries, domestic flights and metered taxis",
     bestSeason: "November to February",
     leadMagnet: "First International Trip Document Checklist",
-    image: "/images/first-international-planning.jpg",
-    imageAlt: "Passport, currency and planning tools for a first international trip",
+    image: "/images/thailand-temple-market.jpg",
+    imageAlt: "Thai temple market scene with street food and warm evening light",
     tags: ["Thailand", "International travel", "Indian travellers", "First trip", "Southeast Asia"],
     sections: [
       {
@@ -1225,8 +1223,8 @@ export const articles: Article[] = [
     bestVehicle: "Domestic flights, trains, sleeper buses and ride-hailing",
     bestSeason: "March–April and September–November",
     leadMagnet: "First International Trip Document Checklist",
-    image: "/images/travel-planning-desk.jpg",
-    imageAlt: "Notebook, map and phone arranged for trip planning",
+    image: "/images/vietnam-lantern-riverside.jpg",
+    imageAlt: "Lantern-lit riverside street in Vietnam at dusk",
     tags: ["Vietnam", "International travel", "Indian travellers", "Southeast Asia", "Budget travel"],
     sections: [
       {
@@ -1283,9 +1281,8 @@ export const articles: Article[] = [
     bestVehicle: "Car or hired cab between towns, then on foot",
     bestSeason: "October to March",
     leadMagnet: "Rajasthan heritage etiquette guide",
-    image:
-      "https://images.unsplash.com/photo-1477587458883-47145ed94245?auto=format&fit=crop&w=1400&q=80",
-    imageAlt: "Historic Rajasthan stone architecture",
+    image: "/images/rajasthan-stepwell.jpg",
+    imageAlt: "Rajasthan stepwell with sandstone stairs descending toward a shaded water level",
     tags: ["Rajasthan", "Stepwells", "Baori", "Culture", "Heritage travel", "Architecture"],
     sections: [
       {
@@ -1341,8 +1338,8 @@ export const articles: Article[] = [
     bestVehicle: "Not applicable",
     bestSeason: "Year-round planning",
     leadMagnet: "First International Trip Document Checklist",
-    image: "/images/first-international-planning.jpg",
-    imageAlt: "Indian passport, currency and planning tools laid out for a first international trip",
+    image: "/images/first-international-documents.jpg",
+    imageAlt: "Passport, boarding pass, currency, travel adapter and packing items for a first trip abroad",
     tags: ["First international trip", "Passport", "Visa", "Travel guides", "Indian travellers"],
     sections: [
       {
@@ -1404,8 +1401,8 @@ export const articles: Article[] = [
     bestVehicle: "Trains, hired cars with drivers, and tuk-tuks",
     bestSeason: "December to March",
     leadMagnet: "First International Trip Document Checklist",
-    image: "/images/kerala-backwaters.jpg",
-    imageAlt: "Tropical green coastline with palms and calm water",
+    image: "/images/sri-lanka-hill-train.jpg",
+    imageAlt: "Blue train crossing Sri Lanka's misty tea country hills",
     tags: ["Sri Lanka", "International travel", "Indian travellers", "First trip", "Beaches"],
     sections: [
       {
@@ -1467,8 +1464,8 @@ export const articles: Article[] = [
     bestVehicle: "The MRT metro, buses and taxis",
     bestSeason: "Year-round",
     leadMagnet: "First International Trip Document Checklist",
-    image: "/images/first-international-planning.jpg",
-    imageAlt: "Passport, currency and planning tools for a first international trip",
+    image: "/images/singapore-marina-bay.jpg",
+    imageAlt: "Singapore Marina Bay waterfront and Gardens by the Bay at blue hour",
     tags: ["Singapore", "International travel", "Indian travellers", "First trip", "Family travel"],
     sections: [
       {
@@ -1525,8 +1522,8 @@ export const articles: Article[] = [
     bestVehicle: "The Metro, taxis and ride-hailing",
     bestSeason: "November to March",
     leadMagnet: "First International Trip Document Checklist",
-    image: "/images/first-international-planning.jpg",
-    imageAlt: "Passport, currency and planning tools for a first international trip",
+    image: "/images/dubai-creek-souks.jpg",
+    imageAlt: "Dubai Creek at golden hour with souks, abra boats and skyline",
     tags: ["Dubai", "UAE", "International travel", "Indian travellers", "Family travel"],
     sections: [
       {
@@ -1583,8 +1580,8 @@ export const articles: Article[] = [
     bestVehicle: "Private driver for day trips; scooter for confident riders",
     bestSeason: "April to October",
     leadMagnet: "First International Trip Document Checklist",
-    image: "/images/kerala-backwaters.jpg",
-    imageAlt: "Tropical green landscape with palms",
+    image: "/images/bali-rice-temple.jpg",
+    imageAlt: "Balinese temple gate overlooking green rice terraces near Ubud",
     tags: ["Bali", "Indonesia", "International travel", "Indian travellers", "Beaches"],
     sections: [
       {
@@ -1657,8 +1654,8 @@ export const articles: Article[] = [
         "Acclimatise at Joshimath before the trek",
       ],
     },
-    image: "/images/manali-trekking.jpg",
-    imageAlt: "Snow-capped Himalayan peaks above a mountain trail",
+    image: "/images/uttarakhand-valley-flowers.jpg",
+    imageAlt: "Misty Uttarakhand Himalayan valley trail lined with monsoon wildflowers",
     tags: ["Uttarakhand", "Valley of Flowers", "Road trips", "Trekking", "Himalayas", "Garhwal"],
     sections: [
       {
@@ -1731,8 +1728,8 @@ export const articles: Article[] = [
         "Fuel up in Madikeri before remote estate stays",
       ],
     },
-    image: "/images/sahyadri-monsoon-road.jpg",
-    imageAlt: "Green Western Ghats road winding through forest and mist",
+    image: "/images/coorg-coffee-estate-road.jpg",
+    imageAlt: "Wet coffee estate road curving through misty Coorg plantations",
     tags: ["Coorg", "Road trips", "Karnataka", "Western Ghats", "Weekend travel", "Coffee"],
     sections: [
       {

@@ -519,6 +519,99 @@ export const destinations: Destination[] = [
       { day: "Day 2", detail: "Dubare elephant camp, the Cauvery at Nisargadhama, and a spice-plantation walk." },
     ],
   },
+  // NOTE: Destinations below reuse existing photography as placeholders.
+  {
+    slug: "goa",
+    title: "Goa",
+    eyebrow: "Beaches, heritage and coastal roads",
+    description:
+      "Portuguese churches, red-laterite villages, spice farms in the interior, and a coastline that rewards those who explore beyond the beach-shack strip. Goa is richer for slow travellers than its party reputation suggests.",
+    image: "/images/sahyadri-monsoon-road.jpg",
+    imageAlt: "Green coastal road through tropical forest",
+    highlights: ["Old Goa churches", "Spice farms", "Coastal drives"],
+    bestTime:
+      "November to February for dry, comfortable weather and a lively atmosphere. The monsoon (June to September) is lush, quiet, and cheap — many shacks close, but the green interior is at its best.",
+    howToReach:
+      "Goa Dabolim airport (GOI) has direct flights from most Indian cities; the new Mopa airport (GOX) covers the north. The Konkan Railway connects Goa to Mumbai, Mangaluru, and Kerala.",
+    gettingAround:
+      "A two-wheeler — scooter or motorcycle — is the best way to move around Goa. Hire from reputable shops in Panaji or Mapusa; carry your licence. Taxis are metered but costly for short hops.",
+    budget:
+      "A relaxed week for one runs roughly ₹18,000–35,000 including stays, food, bike hire, and local travel. Budget guesthouses in the north cost ₹800–1,500 per night in season.",
+    itinerary: [
+      { day: "Day 1", detail: "Arrive in Panaji: the Latin Quarter of Fontainhas, the Church of Our Lady of the Immaculate Conception, and a Goan thali dinner." },
+      { day: "Day 2", detail: "Old Goa — the Basilica of Bom Jesus and Sé Cathedral early morning — then a spice farm near Ponda in the afternoon." },
+      { day: "Day 3", detail: "Ride the northern beaches — Vagator, Morjim, and Arambol — with a sunset stop on the cliffs above Vagator." },
+    ],
+  },
+  {
+    slug: "meghalaya",
+    title: "Meghalaya",
+    eyebrow: "Cloud forests and living root bridges",
+    description:
+      "One of the wettest places on earth, with living root bridges grown over centuries, waterfalls that drop into green gorges, and a plateau culture that is distinct from mainland India in food, music, and pace.",
+    image: "/images/northeast-root-bridge.jpg",
+    imageAlt: "Living root bridge over a stream in a misty Meghalaya forest",
+    highlights: ["Living root bridges", "Cherrapunji waterfalls", "Shillong plateau"],
+    bestTime:
+      "October to May for manageable rain and clear views. The monsoon (June to September) brings the heaviest rainfall in the world to Cherrapunji — spectacular but wet.",
+    howToReach:
+      "Fly to Guwahati (GAU) — the main gateway — then drive roughly 2.5 hours to Shillong on NH6. No Inner Line Permit is required for Indian citizens visiting Meghalaya.",
+    gettingAround:
+      "Shared sumo jeeps and local buses connect Shillong with Cherrapunji and Mawlynnong. A hired cab gives more flexibility for the scattered viewpoints and village trails.",
+    budget:
+      "A five-day trip from Guwahati runs roughly ₹15,000–25,000 per person including stays, food, and local transport. The trek to the root bridges charges a small local entry fee.",
+    itinerary: [
+      { day: "Day 1", detail: "Guwahati to Shillong: settle in, explore Bara Bazar and Police Bazar, try jadoh rice with pork at a local dhaba." },
+      { day: "Day 2", detail: "Cherrapunji: Nohkalikai Falls, Mawsmai Cave, and the viewpoints above the Bangladesh plains." },
+      { day: "Day 3", detail: "Tyrna village and the full root bridge trek — down 3,500 steps to the double-decker bridge and back up." },
+    ],
+  },
+  {
+    slug: "nepal",
+    title: "Nepal",
+    eyebrow: "Himalayan temples and trekking for Indian travellers",
+    description:
+      "No passport required for Indian citizens — just Aadhaar or voter ID. Nepal combines Himalayan trekking, UNESCO-listed temple squares, and lakeside towns at budgets that work well for Indian travellers.",
+    image: "/images/manali-trekking.jpg",
+    imageAlt: "Snow-capped Himalayan peaks above a high mountain trail",
+    highlights: ["No passport needed", "Pokhara lakeside", "Poon Hill trek"],
+    bestTime:
+      "October and November for the clearest skies and the best mountain views. March to May is also reliable. Monsoon (June to September) is green but clouds hide the Himalayas.",
+    howToReach:
+      "Direct flights to Kathmandu (KTM) from Delhi, Mumbai, Kolkata, and Bengaluru. Indian citizens need only a valid Aadhaar card or voter ID — no passport, no visa fee.",
+    gettingAround:
+      "Kathmandu taxis and ride-hailing apps cover the valley. Tourist buses run Kathmandu–Pokhara (around 7 hours). Domestic flights to Pokhara or Lukla are available for time-pressed travellers.",
+    budget:
+      "A 7-day trip runs roughly ₹35,000–60,000 per person including flights, mid-range stays, food, and local transport. Indian rupees up to ₹100 denominations are accepted in Nepal.",
+    itinerary: [
+      { day: "Days 1–2", detail: "Kathmandu: Pashupatinath at dawn, Boudhanath stupa, and Bhaktapur Durbar Square." },
+      { day: "Days 3–4", detail: "Bus or fly to Pokhara: Phewa Lake, the World Peace Pagoda, and the Annapurna skyline at dawn." },
+      { day: "Days 5–7", detail: "Poon Hill trek from Nayapul — 3 to 4 days of moderate walking through Ghorepani for a sunrise view of Dhaulagiri and the Annapurnas." },
+    ],
+  },
+  {
+    slug: "kashmir",
+    title: "Kashmir",
+    eyebrow: "Dal Lake, mountain meadows and valley roads",
+    description:
+      "Dal Lake houseboats at dawn, the wide meadows of Gulmarg, the Lidder valley road to Pahalgam — Kashmir is a place of real scale and beauty, best experienced slowly and with local guidance.",
+    image: "/images/manali-trekking.jpg",
+    imageAlt: "Snow-capped peaks above a mountain meadow",
+    highlights: ["Dal Lake houseboats", "Gulmarg meadows", "Pahalgam valley"],
+    bestTime:
+      "April to June for blooming meadows, mild temperatures, and clear mountain views. December to February for snow in Gulmarg and Pahalgam, but cold in Srinagar.",
+    howToReach:
+      "Fly into Srinagar (SXR) — direct flights from Delhi take around 1.5 hours. The road from Jammu via the NH44 tunnel is also an option if you prefer not to fly.",
+    gettingAround:
+      "Hired cars with local drivers are the practical choice for Gulmarg and Pahalgam. Shikaras on Dal Lake are slow and cheap. The gondola at Gulmarg is the main attraction for the upper meadows.",
+    budget:
+      "A week in Kashmir runs roughly ₹25,000–55,000 per person including flights, a houseboat or guesthouse, food, and travel within the valley. Houseboat prices vary widely — negotiate directly.",
+    itinerary: [
+      { day: "Days 1–2", detail: "Srinagar: morning shikara on Dal Lake, old city Jama Masjid, Nishat and Shalimar Bagh Mughal gardens." },
+      { day: "Day 3", detail: "Gulmarg: the two-stage gondola to 3,980 m, flower meadows in June and July, ski season in winter." },
+      { day: "Days 4–5", detail: "Drive to Pahalgam via the Pampore saffron fields and Awantipora temple ruins, then Betaab Valley and the Lidder river walk." },
+    ],
+  },
 ];
 
 export const articles: Article[] = [
@@ -1769,6 +1862,425 @@ export const articles: Article[] = [
         question: "Is Coorg good for a first road trip?",
         answer:
           "Yes. The roads are good, the distances are short, the terrain is gentle, and there are plenty of estate homestays. It is one of the easiest and most rewarding weekend road trips in South India.",
+      },
+    ],
+  },
+  // NOTE: Articles below use placeholder photography. Swap images for original shots before publishing.
+  {
+    slug: "goa-beyond-the-beaches-cultural-guide",
+    title: "Goa Beyond the Beaches: Old Churches, Spice Farms and the Portuguese Interior",
+    dek: "How to spend time in Goa away from the beach strip — the Latin Quarter, Old Goa's UNESCO churches, spice farms near Ponda, and the inland roads south.",
+    category: "culture-history",
+    destination: "goa",
+    region: "Goa, India",
+    publishedAt: "2026-06-04",
+    readingTime: "7 min read",
+    bestSeason: "November to February",
+    image: "/images/maharashtra-fort.jpg",
+    imageAlt: "Colonial-era heritage architecture with tropical greenery",
+    tags: ["Goa", "Portuguese heritage", "Culture", "Churches", "India"],
+    sections: [
+      {
+        heading: "Old Goa before the tour buses",
+        body: [
+          "Arrive at the Basilica of Bom Jesus and Sé Cathedral before 9 a.m. The UNESCO complex is nearly empty in the first hour, the light is soft, and the scale of the buildings — built to impress a colonial frontier — reads clearly without the noise of groups. The Archaeology Museum beside the Convent of St. Francis of Assisi is undervisited and worth 30 minutes.",
+          "Fontainhas, Panaji's Latin Quarter, is where Goa's Portuguese domestic architecture survives in real use: ochre and indigo houses on narrow lanes, tile-fronted storefronts, a corner chapel, and residents who have lived here for generations. It photographs well and feels genuinely inhabited — neither a museum nor a tourist trap.",
+        ],
+      },
+      {
+        heading: "Spice farms: choose carefully",
+        body: [
+          "The organised spice-farm tours near Ponda have become performances. The best visits are at smaller working farms that focus on agroforestry: cardamom, vanilla, peppercorns, and nutmeg growing together under a canopy, with a Konkani lunch and a guide who can explain how the plantation economy shaped Goa's interior.",
+          "Ask your accommodation to recommend a farm they trust rather than booking through a hotel desk. The difference between a genuine agricultural visit and a staged show is significant.",
+        ],
+      },
+      {
+        heading: "Interior roads worth taking",
+        body: [
+          "The best Goa roads are not on the coast. The route from Ponda through Quepem down to Palolem passes temples, laterite quarries, and small towns that look nothing like beach Goa. The south coast road between Betul and Agonda, through old fishing villages, is one of the most rewarding rides in coastal India.",
+          "Hire a two-wheeler and treat the route as loose. You are not hitting viewpoints; you are reading the landscape at a pace that makes it legible.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Do I need to book Old Goa churches in advance?",
+        answer:
+          "No. The Basilica of Bom Jesus and Sé Cathedral are free to enter and open daily. Arrive before 9 a.m. to avoid organised tour groups.",
+      },
+      {
+        question: "Are spice farm tours worth visiting in Goa?",
+        answer:
+          "Only if you choose a smaller farm with a genuine agricultural focus. The large commercial ones feel staged — ask your accommodation for a personal recommendation.",
+      },
+      {
+        question: "What is the best base for exploring Goa's interior?",
+        answer:
+          "Panaji is ideal: central, walkable, and on the Mandovi River. From there you can reach Old Goa in 10 minutes and Ponda spice farms in 30 minutes by two-wheeler.",
+      },
+    ],
+  },
+  {
+    slug: "goa-coastal-road-trip-guide",
+    title: "Goa Road Trip: The Coastal Route, Old Goa and the Quiet Northern Beaches",
+    dek: "A practical two-day Goa route by two-wheeler — from the Latin Quarter to the northern beaches, with honest notes on traffic, parking and crowd timing.",
+    category: "road-trips",
+    destination: "goa",
+    region: "Goa, India",
+    publishedAt: "2026-06-04",
+    readingTime: "6 min read",
+    difficulty: "Easy",
+    terrain: "Coastal highway, village roads and ghat lanes",
+    bestVehicle: "Two-wheeler (scooter or motorcycle)",
+    bestSeason: "November to February",
+    image: "/images/sahyadri-monsoon-road.jpg",
+    imageAlt: "Coastal road curving through green tropical forest",
+    tags: ["Goa", "Road trips", "Coastal roads", "India", "Weekend travel"],
+    sections: [
+      {
+        heading: "Why two wheels work better than four",
+        body: [
+          "Goa's village roads are narrow, its beach parking is chaotic, and a two-wheeler lets you stop anywhere — outside a bakery, at a fishing harbour at dawn, on a causeway bridge with the estuary below. Most visitors hire a scooter from their accommodation. Check the brakes, tyres, and mirrors before you ride out.",
+          "A valid Indian driving licence covers a gearless scooter. For a gear motorcycle you need a licence that covers it. Wear a helmet: it is the law and the sensible choice on roads that mix local speed with tourist unfamiliarity.",
+        ],
+      },
+      {
+        heading: "Day one: Panaji and Old Goa",
+        body: [
+          "Start in Fontainhas before 9 a.m., then cross the Mandovi bridge to Old Goa. An hour at the Basilica and Sé Cathedral complex is enough for the context; the Archaeological Museum beside the old convent is undervisited and worth 30 minutes.",
+          "Ride back via the riverside road to Miramar beach for a walk, then continue south or north depending on where you are staying. The Panjim fish market at Caculo Island is best on a weekday morning.",
+        ],
+      },
+      {
+        heading: "Day two: north Goa beaches",
+        body: [
+          "Calangute and Baga are large and busy — fine for a look but not for peace. Anjuna and Vagator have more character; Morjim is quieter still, and Arambol at the far north has the longest stretch of beach with almost no development behind it.",
+          "The Wednesday Anjuna flea market and Saturday Arpora night market are both worth a half-day if your dates align. Time the Vagator cliffs for sunset rather than midday.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Is Goa safe for solo two-wheeler rides?",
+        answer:
+          "Yes, with standard care. Wear a helmet, avoid unlit village lanes after dark, and check your hire bike's brakes and tyres before you start. Carry your licence.",
+      },
+      {
+        question: "When is Goa least crowded?",
+        answer:
+          "Monsoon (June to September) has very few tourists and green, quiet roads. The Christmas–New Year fortnight is the most crowded and most expensive period of the year.",
+      },
+    ],
+  },
+  {
+    slug: "meghalaya-root-bridges-waterfalls-guide",
+    title: "Meghalaya's Living Root Bridges and Waterfalls: A First-Timer's Guide",
+    dek: "How to visit Cherrapunji's double-decker root bridge, Nohkalikai Falls, and Mawlynnong without getting lost — practical planning for Indian travellers.",
+    category: "india-travel",
+    destination: "meghalaya",
+    region: "Meghalaya, Northeast India",
+    publishedAt: "2026-06-04",
+    readingTime: "8 min read",
+    bestSeason: "October to May",
+    image: "/images/northeast-root-bridge.jpg",
+    imageAlt: "Double-decker living root bridge over a forest stream in Meghalaya",
+    tags: ["Meghalaya", "Root bridges", "Northeast India", "Cherrapunji", "Waterfalls"],
+    sections: [
+      {
+        heading: "The double-decker root bridge: what to expect",
+        body: [
+          "The most visited root bridge is the double-decker near Nongriat village, reached by descending roughly 3,500 steps from Tyrna village — about 40 minutes downhill, 60 to 90 minutes back up. There is no vehicle access. Go early: by 10 a.m. the trail has tour groups and the quiet is gone.",
+          "The bridge itself and the natural pool beneath it are best in the morning light. In the monsoon the waterfall below is enormous but the stone steps are very slippery — descend carefully and wear footwear with grip. A local guide is helpful but not mandatory.",
+        ],
+      },
+      {
+        heading: "Nohkalikai Falls and Mawsmai Cave",
+        body: [
+          "Nohkalikai is India's tallest plunge waterfall at 340 metres. The viewpoint is 2 km from Cherrapunji town; June to September brings it to full force. Mawsmai Cave nearby is a short walk-through cavern — good lighting, manageable narrow sections, and no technical equipment needed.",
+          "Both can be done as a half-day loop from Cherrapunji town with a hired vehicle. Allow a full day if you add the Dawkī river and the Nohwet viewpoints overlooking the Bangladesh plains.",
+        ],
+      },
+      {
+        heading: "Mawlynnong: Asia's cleanest village",
+        body: [
+          "Mawlynnong, 90 km east of Shillong, earns its reputation: clean lanes, bamboo dustbins at every turn, a tree-house viewing platform above the plains, and a village guesthouse that lets you see it before the day visitors arrive.",
+          "The Dawkī River, 10 km further south, has water so clear the boats appear to float on nothing. The border crossing here sees very little tourist traffic compared to Cherrapunji, and the drive down from Mawlynnong is one of the most scenic in Meghalaya.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Do I need an Inner Line Permit for Meghalaya?",
+        answer:
+          "No. Indian citizens do not need an Inner Line Permit for Meghalaya. Permits are required for Arunachal Pradesh and Manipur, so check if you extend your trip to neighbouring states.",
+      },
+      {
+        question: "How do I reach Cherrapunji from Shillong?",
+        answer:
+          "About 55 km (1.5 to 2 hours) by road. Hire a car from Shillong for flexibility, or take a shared taxi from the Police Bazar stand. There is no direct bus service.",
+      },
+      {
+        question: "Is Meghalaya worth visiting in the monsoon?",
+        answer:
+          "Yes, but with preparation. It is the wettest region in India — waterfalls are at full force and the green is extraordinary, but roads can flood and the root-bridge trail becomes very slippery. October to May is safer and logistically easier.",
+      },
+    ],
+  },
+  {
+    slug: "shillong-khasi-hills-first-timer-guide",
+    title: "Shillong and the Khasi Hills: A First-Timer's Route Guide",
+    dek: "What to do in Shillong beyond the tourist stops — the food scene, local music, Umiam Lake and how to use the city as a base for the rest of Meghalaya.",
+    category: "travel-guides",
+    destination: "meghalaya",
+    region: "Meghalaya, Northeast India",
+    publishedAt: "2026-06-04",
+    readingTime: "6 min read",
+    bestSeason: "October to May",
+    image: "/images/northeast-root-bridge.jpg",
+    imageAlt: "Mountain road winding through green Meghalaya hills",
+    tags: ["Meghalaya", "Shillong", "Northeast India", "Travel guides"],
+    sections: [
+      {
+        heading: "Shillong as a base",
+        body: [
+          "Shillong sits at 1,500 m on the Shillong Plateau and has a character distinct from most Indian hill towns: a long rock-music tradition, a Khasi food scene worth exploring, and a colonial-era core around Ward's Lake and Police Bazar. Most visitors transit through it too quickly.",
+          "Spend two nights. Walk Bara Bazar in the morning for local produce and bamboo crafts. Eat jadoh (red rice cooked in pork broth) and smoked pork at a local restaurant. In the evening, Shillong's live-music venues are genuine — the city has produced some of India's best rock musicians.",
+        ],
+      },
+      {
+        heading: "Umiam Lake and Elephant Falls",
+        body: [
+          "Umiam Lake, 17 km north of Shillong, is a large reservoir in a green bowl of hills — peaceful early in the morning before the tour buses arrive. Kayaks and rowing boats are available for hire. The drive along the NH6 with the lake below is one of the better approaches into the city.",
+          "Elephant Falls, 3 km from the centre, is a three-tier waterfall on a short forest walk — accessible enough to combine with a morning Shillong walk without losing the whole day.",
+        ],
+      },
+      {
+        heading: "Day trips from Shillong",
+        body: [
+          "Cherrapunji is 55 km (a day trip), Mawlynnong is 80 km (a long day trip or overnight), and the Dawkī river is 95 km (3 hours). A hired car from Police Bazar gives the most flexibility for these distances.",
+          "If you plan the Nongriat root-bridge overnight, arrange with the village homestay in advance — there are only a few rooms and the path down is too steep and slippery to attempt in the dark without a guide.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Is Shillong cold? What should I pack?",
+        answer:
+          "It sits at 1,500 m, so it is cool year-round. December to February temperatures drop to 5–10°C at night. Carry a light fleece or jacket even in summer. Rain gear is useful most of the year.",
+      },
+      {
+        question: "What food should I try in Shillong?",
+        answer:
+          "Jadoh (red rice with pork), doh-khlieh (pork salad with onion), tungrymbai (fermented soybean stew), and smoked pork with akhuni. Start with jadoh from a market stall — it is the everyday staple and it is excellent.",
+      },
+    ],
+  },
+  {
+    slug: "nepal-guide-indian-travellers",
+    title: "Nepal for Indian Travellers: No Passport, Pokhara and the Poon Hill Trek",
+    dek: "Indian citizens need only a valid ID card to enter Nepal — here is how to plan Kathmandu, Pokhara and the Poon Hill trek in 7 to 10 days.",
+    category: "international-travel",
+    destination: "nepal",
+    region: "Nepal",
+    publishedAt: "2026-06-04",
+    readingTime: "9 min read",
+    bestSeason: "October to November",
+    image: "/images/manali-trekking.jpg",
+    imageAlt: "Himalayan peaks above a valley trail with rhododendron forest",
+    tags: ["Nepal", "International travel", "Trekking", "Poon Hill", "Kathmandu"],
+    sections: [
+      {
+        heading: "What Indian travellers need to know before they go",
+        body: [
+          "Indian citizens can enter Nepal with a valid Aadhaar card, passport, or voter ID. No visa is required, no fee, and the border process is quick. Indian rupees in denominations up to ₹100 are accepted widely; carry Nepalese rupees for smaller purchases and out-of-city travel.",
+          "The easiest entry is by air to Tribhuvan International Airport, Kathmandu. Direct flights run from Delhi, Mumbai, Kolkata, and Bengaluru, typically 1.5 to 2 hours. Buses from Gorakhpur and Sunauli are slower but viable for travellers coming from North India overland.",
+        ],
+      },
+      {
+        heading: "Kathmandu: what is worth your time",
+        body: [
+          "Pashupatinath at dawn, before tour groups arrive, is one of the most affecting religious experiences in South Asia — cremations on the ghats of the Bagmati River, sadhus in the courtyards, and a presence that most Indian temple towns have lost. Go with a local guide who can explain what you are seeing.",
+          "Boudhanath stupa (a living Tibetan Buddhist settlement) and Swayambhunath (the Monkey Temple above the valley) are both worth a morning. Bhaktapur Durbar Square, 13 km east, is the best-preserved medieval city in Nepal — arrive before 10 a.m.",
+        ],
+      },
+      {
+        heading: "Pokhara and the Poon Hill trek",
+        body: [
+          "Pokhara is 200 km west of Kathmandu (7-hour tourist bus or 25-minute domestic flight). It sits on Phewa Lake with the Annapurna range directly overhead. The reflections at dawn on the lake are exact, and the town itself is relaxed and well set-up for trekkers.",
+          "The Poon Hill trek (the Ghorepani loop) is 3 to 4 days, requires moderate fitness, has guesthouses at every camp, and tops out at 3,210 m for a 360° Himalayan panorama. A TIMS card and ACAP permit are required — buy them in Pokhara before the trailhead at Nayapul.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Can Indian citizens travel to Nepal without a passport?",
+        answer:
+          "Yes. A valid Aadhaar card, voter ID, or passport all work at the border. There is no visa requirement and no fee for Indian citizens.",
+      },
+      {
+        question: "Is the Poon Hill trek suitable for beginners?",
+        answer:
+          "Yes, with average fitness. The trail has guesthouses (tea houses) at every camp, the altitude tops at 3,210 m, and a local guide is helpful but not mandatory. Spend one day acclimatising in Pokhara first.",
+      },
+      {
+        question: "What is the best time to visit Nepal?",
+        answer:
+          "October to November for clear skies and mountain views. March to April for rhododendrons in bloom. Avoid June to September (monsoon, leeches on the trail) and December to January (cold, some high passes snowed in).",
+      },
+    ],
+  },
+  {
+    slug: "kathmandu-valley-3-days-guide",
+    title: "Kathmandu Valley in 3 Days: Temples, Durbar Squares and the Road to Nagarkot",
+    dek: "How to use 72 hours in the Kathmandu Valley well — Pashupatinath, Boudhanath, Bhaktapur and the mountain sunrise at Nagarkot.",
+    category: "travel-guides",
+    destination: "nepal",
+    region: "Kathmandu Valley, Nepal",
+    publishedAt: "2026-06-04",
+    readingTime: "6 min read",
+    bestSeason: "October to November",
+    image: "/images/manali-trekking.jpg",
+    imageAlt: "Himalayan snow peaks above a valley at dawn",
+    tags: ["Nepal", "Kathmandu", "Travel guides", "Temples", "International travel"],
+    sections: [
+      {
+        heading: "Day one: the spiritual circuit",
+        body: [
+          "Begin at Pashupatinath by 6 a.m. for the dawn aarti and the cremation ghats before the tour groups arrive. An hour here with a guide who can explain the ritual context is more valuable than a full day at any museum. The Deupatan neighbourhood surrounding the temple complex is worth a slow walk after.",
+          "Boudhanath stupa, 5 km north-east, is the largest in Nepal and a living Tibetan settlement. Circumambulate clockwise, stop at a rooftop café above the stupa, and return for the evening puja if you can time it — the butter lamps and chanting at dusk are one of Kathmandu's best moments.",
+        ],
+      },
+      {
+        heading: "Day two: Bhaktapur and Patan",
+        body: [
+          "Bhaktapur Durbar Square is the best-preserved medieval city in the valley. The 55-Window Palace, the Nyatapola temple, and the pottery square are all within a 20-minute walk. Arrive before 10 a.m. and the square is quiet. The entry fee is charged at the city gates.",
+          "Patan, 5 km south of Kathmandu, has a more residential feel: the Durbar Square is dense with temples and the old streets are lined with artisan workshops making woodwork, metalwork, and thangka paintings. The Patan Museum inside the old palace is one of the best in Nepal.",
+        ],
+      },
+      {
+        heading: "Day three: Nagarkot sunrise",
+        body: [
+          "Nagarkot, 32 km east of Kathmandu at 2,100 m, is the most accessible sunrise viewpoint for the full Himalayan panorama. Check in the evening before, stay overnight, and walk to the viewing tower by 5 a.m. In a clear October or November morning you can see from Everest and Kangchenjunga to the full Annapurna–Manaslu range.",
+          "Cloud builds from the valleys by 8 a.m., so the early start is not optional. The drive back to Kathmandu winds down through terraced fields and makes a good final morning in the valley.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Is Kathmandu safe for solo travellers?",
+        answer:
+          "Yes. The standard city cautions apply — watch your valuables in the Durbar Squares and around the stupas where there are crowds. The tourist areas are well-patrolled.",
+      },
+      {
+        question: "Do I need a guide for Kathmandu?",
+        answer:
+          "Not required, but a half-day guide for Pashupatinath makes a significant difference — the ritual context is complex and easy to misread without explanation. Most guesthouses in Thamel can arrange one.",
+      },
+    ],
+  },
+  {
+    slug: "kashmir-summer-guide-dal-lake-gulmarg",
+    title: "Kashmir in Summer: Dal Lake, Gulmarg Meadows and the Drive to Sonamarg",
+    dek: "How to plan a Kashmir summer trip — houseboat logistics, the Gulmarg gondola and the road to Sonamarg's glaciers — with honest notes on crowds and permit areas.",
+    category: "india-travel",
+    destination: "kashmir",
+    region: "Jammu & Kashmir, India",
+    publishedAt: "2026-06-04",
+    readingTime: "8 min read",
+    bestSeason: "April to June",
+    image: "/images/manali-trekking.jpg",
+    imageAlt: "Snow-capped Himalayan peaks above a green mountain meadow",
+    tags: ["Kashmir", "Dal Lake", "Gulmarg", "India", "Himalayan travel"],
+    sections: [
+      {
+        heading: "Dal Lake and the houseboat question",
+        body: [
+          "Staying on a Dal Lake houseboat is the standard Kashmir experience and a genuinely varied one. Quality differs enormously between boats — book through a recommended guesthouse or a trusted agent rather than accepting an unsolicited offer at the airport or bus stand. A mid-range boat with an attached bathroom and honest owner is better than a luxury boat booked through an intermediary.",
+          "A shikara ride at dawn, when the floating gardens are active and the mountains are reflected in the still water, is worth the early alarm. The evening light on the lake from the Hazratbal side is equally strong. Budget an overnight on the lake for at least one night, and resist the push to pack the day with organised activities.",
+        ],
+      },
+      {
+        heading: "Gulmarg: meadow and gondola",
+        body: [
+          "Gulmarg is 56 km from Srinagar (about 1.5 hours by hired car). The gondola runs in two stages: to the Kongdori plateau (2,600 m) and then to Afarwat peak (3,980 m). The upper stage is crowded in July and August; in June the wildflower meadow is at its best and the crowds are lighter.",
+          "For most summer visitors the lower gondola stage gives the best views without requiring high-altitude fitness. In winter, the upper slopes are used for skiing — one of the few accessible ski areas in India.",
+        ],
+      },
+      {
+        heading: "The road to Sonamarg",
+        body: [
+          "Sonamarg (3,000 m), 87 km northeast of Srinagar, sits at the edge of the Himalayan snowline and is the trailhead for the Thajiwas Glacier walk. The drive from Srinagar through the Sindh Valley — the river running alongside the road most of the way — is one of Kashmir's best drives.",
+          "Horses and ponies take visitors across the glacier in summer. It is commercial and unhurried rather than a serious trekking experience, but the landscape is dramatic and the scale of the valley makes the effort worth it.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Is it safe to travel to Kashmir as a tourist?",
+        answer:
+          "Srinagar, Gulmarg, Pahalgam, and Sonamarg are established tourist circuits with full infrastructure for visitors. Check current travel advisories and register with local authorities for any border-adjacent permit areas before you go.",
+      },
+      {
+        question: "What is the best time for Kashmir?",
+        answer:
+          "April to June for tulips, wildflowers, and pleasant temperatures. December to February for snow at Gulmarg and Pahalgam. July to August is peak tourist season — crowded and expensive, but green.",
+      },
+      {
+        question: "Do Dal Lake houseboats have proper bathrooms?",
+        answer:
+          "Most established houseboats have attached bathrooms with hot water. Confirm amenities directly when booking — quality varies significantly between budget and mid-range boats.",
+      },
+    ],
+  },
+  {
+    slug: "kashmir-valley-drive-srinagar-pahalgam",
+    title: "Driving Kashmir: The Route from Srinagar to Pahalgam Through the Valley",
+    dek: "A day-long drive through the Kashmir Valley — saffron fields at Pampore, the Awantipora ruins, Anantnag and the Lidder River valley into Pahalgam.",
+    category: "road-trips",
+    destination: "kashmir",
+    region: "Jammu & Kashmir, India",
+    publishedAt: "2026-06-04",
+    readingTime: "6 min read",
+    difficulty: "Easy",
+    terrain: "National highway and valley roads",
+    bestVehicle: "Car with local driver recommended",
+    bestSeason: "April to June",
+    image: "/images/manali-trekking.jpg",
+    imageAlt: "Mountain road winding through a Himalayan valley",
+    tags: ["Kashmir", "Road trips", "Pahalgam", "India", "Valley drives"],
+    sections: [
+      {
+        heading: "The Srinagar to Pahalgam route",
+        body: [
+          "Pahalgam is 96 km southeast of Srinagar on the NH44 — about 2.5 to 3 hours by car through Pampore, Awantipora, and Anantnag. Leave Srinagar by 8 a.m. to reach Pahalgam before midday and have the afternoon for the Lidder valley and the Betaab Valley gorge.",
+          "A local driver who knows the valley adds knowledge of the saffron farms, the temple ruins, and the roadside dhabas that make the drive more than a transit. The road is comfortable but benefit from someone who knows where to stop.",
+        ],
+      },
+      {
+        heading: "Pampore: the saffron fields",
+        body: [
+          "Pampore, 13 km from Srinagar, is the saffron capital of India. In October and early November the purple flowers cover the fields at dawn in a colour that photographs cannot fully represent. A 20-minute stop at a working saffron farm — to understand the labour behind the world's most expensive spice — is worth it on any drive.",
+          "Outside harvest season the fields are green and unremarkable, but a saffron cooperative in Pampore town will sell genuine Kashmiri saffron directly. The price is higher than bazaar saffron but the quality is verifiable.",
+        ],
+      },
+      {
+        heading: "Awantipora and the valley south",
+        body: [
+          "The Awantipora temple ruins, 28 km from Srinagar, are a 10th-century Shahi Hindu temple complex beside the highway — undercrowded, photogenic at morning light, and a useful stop for understanding the pre-Islamic history of the Kashmir Valley before the major Islamic architectural period that followed.",
+          "Anantnag has good local food and a small market worth 15 minutes before the final stretch to Pahalgam. The Lidder River accompanies the road the last 28 km — the valley narrows and the scale changes.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Do I need a local driver for the Srinagar to Pahalgam route?",
+        answer:
+          "Not strictly required — the NH44 is a well-maintained national highway. But a local driver adds knowledge of the saffron farms, temple stops, and best food halts that make the route more than a transit.",
+      },
+      {
+        question: "What is Pahalgam like in summer?",
+        answer:
+          "Green, cool, and lively in April to June. The meadows are flowering, the Lidder River runs fast with snowmelt, and the horse rides to Baisaran are fully open. July to August is the Amarnath yatra season — the town is busy and accommodation fills fast.",
       },
     ],
   },

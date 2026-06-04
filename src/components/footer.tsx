@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { categories, site } from "@/lib/content";
 import { Logo } from "./logo";
+import { SocialLinks } from "./social-links";
 
 export function Footer() {
   return (
@@ -20,6 +21,7 @@ export function Footer() {
               {site.email}
             </a>
           </p>
+          <SocialLinks variant="light" className="mt-5" />
         </div>
         <div>
           <h2 className="text-sm font-semibold uppercase text-brass">
@@ -31,6 +33,7 @@ export function Footer() {
             <Link href="/destinations">Destinations</Link>
             <Link href="/videos">Videos</Link>
             <Link href="/resources">Resources</Link>
+            <Link href="/saved">Saved</Link>
             <Link href="/collaborate">Collaborate</Link>
             <Link href="/privacy">Privacy</Link>
           </div>

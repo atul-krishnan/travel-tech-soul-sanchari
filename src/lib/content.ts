@@ -7,6 +7,36 @@ export const site = {
   email: "hello@soulsanchari.com",
 };
 
+export type SocialLink = {
+  platform: string;
+  label: string;
+  handle: string;
+  // A real https URL renders as a live link AND is added to the Organization
+  // `sameAs` schema for SEO. To add more platforms later (e.g. Pinterest, which
+  // drives strong travel traffic), append an entry with a real url.
+  url: string;
+};
+
+export const socials: SocialLink[] = [
+  {
+    platform: "instagram",
+    label: "Instagram",
+    handle: "@soul.sanchari",
+    url: "https://instagram.com/soul.sanchari",
+  },
+  {
+    platform: "youtube",
+    label: "YouTube",
+    handle: "@thetravelcodebyatul",
+    url: "https://youtube.com/@thetravelcodebyatul",
+  },
+];
+
+// Only profiles with a real URL belong in structured data / "sameAs".
+export const socialProfileUrls = socials
+  .map((social) => social.url)
+  .filter((url) => url.startsWith("http"));
+
 export type CategorySlug =
   | "india-travel"
   | "international-travel"
@@ -14,6 +44,11 @@ export type CategorySlug =
   | "road-trips"
   | "travel-guides"
   | "videos";
+
+export type Faq = {
+  question: string;
+  answer: string;
+};
 
 export type Article = {
   slug: string;
@@ -27,6 +62,7 @@ export type Article = {
   difficulty?: string;
   terrain?: string;
   bestVehicle?: string;
+  bestSeason?: string;
   leadMagnet?: string;
   route?: {
     title: string;
@@ -42,6 +78,27 @@ export type Article = {
     heading: string;
     body: string[];
   }[];
+  // Optional FAQ block. Rendered on the article and emitted as FAQPage
+  // structured data, which can surface as rich results in Google search.
+  faqs?: Faq[];
+};
+
+export type Destination = {
+  slug: string;
+  title: string;
+  eyebrow: string;
+  description: string;
+  image: string;
+  imageAlt: string;
+  highlights: string[];
+  // Optional planning fields. When present they render as a structured
+  // "plan your trip" panel on the destination hub (best time, how to reach,
+  // getting around, rough budget, and a short sample itinerary).
+  bestTime?: string;
+  howToReach?: string;
+  gettingAround?: string;
+  budget?: string;
+  itinerary?: { day: string; detail: string }[];
 };
 
 export const founderProfile = {
@@ -118,7 +175,7 @@ export const categories: {
   },
 ];
 
-export const destinations = [
+export const destinations: Destination[] = [
   {
     slug: "mahabaleshwar",
     title: "Mahabaleshwar",
@@ -129,6 +186,18 @@ export const destinations = [
       "/images/sahyadri-monsoon-road.jpg",
     imageAlt: "Wet winding ghat road through misty Sahyadri hills",
     highlights: ["Monsoon viewpoints", "Panchgani detours", "Slow hill drives"],
+    bestTime:
+      "October to June for clear viewpoints; July to September for full monsoon atmosphere (expect fog and rain).",
+    howToReach:
+      "About 120 km from Pune (3 hours) and 250 km from Mumbai (5–6 hours) by road. Nearest railhead is Wathar; nearest airport is Pune.",
+    gettingAround:
+      "A private car or two-wheeler is most flexible for the scattered viewpoints. Local taxis run fixed-point sightseeing circuits.",
+    budget:
+      "A relaxed weekend for two runs roughly ₹8,000–15,000 including a mid-range stay, fuel, and food.",
+    itinerary: [
+      { day: "Day 1", detail: "Arrive, walk Venna Lake, explore the old market for strawberries and chikki, easy sunset point." },
+      { day: "Day 2", detail: "Early start for Arthur Seat and Kate's Point, a Panchgani detour, then a slow drive back." },
+    ],
   },
   {
     slug: "maharashtra",
@@ -151,6 +220,19 @@ export const destinations = [
       "https://images.unsplash.com/photo-1477587458883-47145ed94245?auto=format&fit=crop&w=1400&q=80",
     imageAlt: "Historic Indian palace architecture",
     highlights: ["Forts", "Crafts", "Desert routes"],
+    bestTime:
+      "October to March, when desert days are warm and nights are cool. Avoid April to June, when temperatures cross 45°C.",
+    howToReach:
+      "Jaipur, Udaipur, and Jodhpur all have airports and major railheads. The classic loop is Jaipur–Jodhpur–Udaipur by road or rail.",
+    gettingAround:
+      "Trains connect the big cities comfortably; a hired car with a driver is the easiest way to reach forts, stepwells, and craft towns.",
+    budget:
+      "A week across two or three cities runs roughly ₹25,000–50,000 per person on a mid-range budget, more if you stay in heritage palaces.",
+    itinerary: [
+      { day: "Days 1–2", detail: "Jaipur: Amer Fort, the old city bazaars, Panna Meena ka Kund and Chand Baori stepwells nearby." },
+      { day: "Days 3–4", detail: "Jodhpur: Mehrangarh Fort, the blue city lanes, and a desert sunset." },
+      { day: "Days 5–6", detail: "Udaipur: lakes, the City Palace, and slow evenings by the water." },
+    ],
   },
   {
     slug: "first-international-trips",
@@ -184,6 +266,19 @@ export const destinations = [
       "/images/manali-trekking.jpg",
     imageAlt: "Hikers on a Manali trail with pine forest and snow-capped Himalayan peaks",
     highlights: ["Beginner treks", "High passes", "Acclimatisation"],
+    bestTime:
+      "Late May to June and September to mid-October for trekking; December to February for snow. The monsoon brings landslide risk.",
+    howToReach:
+      "Roughly 540 km from Delhi (12–14 hours) by overnight Volvo bus. Nearest airport is Bhuntar (Kullu), about 50 km away.",
+    gettingAround:
+      "Local buses and shared cabs reach most trailheads; a rented two-wheeler works for short hops in the valley.",
+    budget:
+      "A 4–5 day budget trip from Delhi can run ₹10,000–18,000 per person including bus, basic stays, food, and a guided day trek.",
+    itinerary: [
+      { day: "Day 1", detail: "Arrive and acclimatise: old Manali, Hadimba temple, slow walks, plenty of water." },
+      { day: "Day 2", detail: "Warm-up trek to Jogini Falls or the Lamadugh meadow." },
+      { day: "Days 3–4", detail: "A guided Beas Kund trek, or a longer Hampta Pass / Bhrigu Lake route for the fit." },
+    ],
   },
   {
     slug: "northeast-india",
@@ -195,6 +290,99 @@ export const destinations = [
       "/images/northeast-root-bridge.jpg",
     imageAlt: "Living root bridge over a stream in a misty Meghalaya forest",
     highlights: ["Living root bridges", "Permits and planning", "Slow valleys"],
+  },
+  // NOTE: The destinations below reuse existing photography as placeholders.
+  // Swap `image`/`imageAlt` for original shots before publishing.
+  {
+    slug: "spiti",
+    title: "Spiti Valley",
+    eyebrow: "High Himalayan cold desert",
+    description:
+      "Monasteries above 4,000 m, river crossings, fossil villages, and one of India's most demanding and rewarding mountain road trips.",
+    image: "/images/manali-trekking.jpg",
+    imageAlt: "Snow-capped Himalayan peaks above a high mountain trail",
+    highlights: ["Key Monastery", "High passes", "Acclimatisation"],
+    bestTime:
+      "Mid-June to September for the full Manali–Spiti circuit; the Shimla side stays open longer. Winter is for the truly prepared only.",
+    howToReach:
+      "Two routes: the gentler Shimla–Kinnaur road (better for acclimatising) or the higher, rougher Manali–Rohtang–Kunzum road.",
+    gettingAround:
+      "Self-drive SUV or motorcycle for flexibility; HRTC buses and shared cabs connect the main villages slowly.",
+    budget:
+      "An 8–10 day circuit runs roughly ₹25,000–45,000 per person including fuel, stays, and food, shared between a small group.",
+    itinerary: [
+      { day: "Days 1–2", detail: "Shimla to Kalpa via Kinnaur, climbing gently to help acclimatisation." },
+      { day: "Days 3–5", detail: "Nako, Tabo and Dhankar monasteries, then Kaza as a base." },
+      { day: "Days 6–8", detail: "Key Monastery, Kibber, Chicham bridge, Langza fossils, then exit over Kunzum to Manali." },
+    ],
+  },
+  {
+    slug: "ladakh",
+    title: "Ladakh",
+    eyebrow: "High passes and cold desert",
+    description:
+      "The big one for Indian riders and road-trippers: 5,000 m passes, turquoise lakes, Buddhist monasteries, and serious altitude.",
+    image: "/images/motorcycle-monsoon-ghats.jpg",
+    imageAlt: "Touring motorcycle parked on a high mountain road",
+    highlights: ["Pangong Tso", "High passes", "Acclimatisation"],
+    bestTime:
+      "Mid-June to September, when the Srinagar and Manali highways are both open and lake roads are clear.",
+    howToReach:
+      "Fly into Leh for an easy arrival (but acclimatise hard), or ride/drive the Srinagar–Leh or Manali–Leh highways over several days.",
+    gettingAround:
+      "Hired SUV with a local driver, self-driven car, or motorcycle. Permits are needed for Nubra, Pangong, and border areas.",
+    budget:
+      "A 7–9 day trip runs roughly ₹30,000–60,000 per person depending on whether you fly in or ride, plus bike rental if applicable.",
+    itinerary: [
+      { day: "Days 1–2", detail: "Leh: rest and acclimatise fully. Short walks only, lots of water, no rushing to altitude." },
+      { day: "Days 3–4", detail: "Nubra Valley over Khardung La, with a night at Hunder." },
+      { day: "Days 5–6", detail: "Pangong Tso via Shyok or Chang La, then back toward Leh." },
+    ],
+  },
+  {
+    slug: "thailand",
+    title: "Thailand",
+    eyebrow: "An easy first trip abroad",
+    description:
+      "Temples, street food, islands, and friendly logistics — one of the smoothest first international trips for Indian travellers.",
+    image: "/images/first-international-planning.jpg",
+    imageAlt: "Passport, currency and planning tools for a first international trip",
+    highlights: ["Visa on arrival", "Street food", "Island routes"],
+    bestTime:
+      "November to February for cool, dry weather. March to May is hot; June to October is the green, rainy, cheaper season.",
+    howToReach:
+      "Direct flights to Bangkok and Phuket from most major Indian cities, often 4–4.5 hours. Visa-on-arrival / e-visa options exist for Indians (always confirm current rules).",
+    gettingAround:
+      "Cheap and reliable: BTS and MRT in Bangkok, domestic flights and trains for distance, ferries between islands.",
+    budget:
+      "A week runs roughly ₹50,000–90,000 per person including flights, mid-range stays, food, and local transport.",
+    itinerary: [
+      { day: "Days 1–3", detail: "Bangkok: Grand Palace, temples, markets, street food, a day trip to Ayutthaya." },
+      { day: "Days 4–7", detail: "Fly south for islands (Krabi or Phuket) or north to Chiang Mai for culture and hills." },
+    ],
+  },
+  {
+    slug: "vietnam",
+    title: "Vietnam",
+    eyebrow: "Value-rich Southeast Asia",
+    description:
+      "Old towns, limestone bays, coffee culture, and long scenic routes — a high-value, culturally rich trip that still feels familiar to Indian palates.",
+    image: "/images/travel-planning-desk.jpg",
+    imageAlt: "Notebook, map and phone arranged for trip planning",
+    highlights: ["E-visa", "Ha Long Bay", "Coffee culture"],
+    bestTime:
+      "Vietnam is long, so seasons vary: March to April and September to November are the safest country-wide windows.",
+    howToReach:
+      "One-stop and some direct flights to Hanoi and Ho Chi Minh City from India. An e-visa is available for Indian travellers (confirm current rules).",
+    gettingAround:
+      "Domestic flights for the long north–south distance, plus trains, sleeper buses, and Grab in the cities.",
+    budget:
+      "A week runs roughly ₹45,000–80,000 per person — Vietnam is one of the better-value first trips abroad.",
+    itinerary: [
+      { day: "Days 1–3", detail: "Hanoi and a Ha Long or Lan Ha Bay overnight cruise." },
+      { day: "Days 4–5", detail: "Fly central to Hoi An: lantern-lit old town, tailors, and beaches." },
+      { day: "Days 6–7", detail: "Ho Chi Minh City and the Mekong Delta, or Da Nang for the coast." },
+    ],
   },
 ];
 
@@ -675,6 +863,396 @@ export const articles: Article[] = [
       },
     ],
   },
+  {
+    slug: "spiti-valley-road-trip-guide",
+    title: "Spiti Valley Road Trip: A Slow, Safe Guide to the Cold Desert",
+    dek: "How to plan the Spiti circuit with the right direction, real acclimatisation, and honest notes on roads, fuel, and altitude.",
+    category: "road-trips",
+    destination: "spiti",
+    region: "Himachal Pradesh, India",
+    publishedAt: "2026-06-04",
+    readingTime: "10 min read",
+    difficulty: "Hard",
+    terrain: "High passes, river crossings, rough unpaved sections above 4,000 m",
+    bestVehicle: "High-clearance SUV or a well-prepped motorcycle",
+    bestSeason: "Mid-June to September",
+    leadMagnet: "Himalayan high-altitude packing list",
+    route: {
+      title: "Spiti circuit orientation map",
+      embedUrl:
+        "https://www.google.com/maps?q=Shimla%20Kalpa%20Tabo%20Kaza%20Key%20Monastery%20Kunzum%20Manali&output=embed",
+      stops: ["Shimla", "Kalpa (Kinnaur)", "Tabo", "Kaza", "Key Monastery", "Kunzum La"],
+      warnings: [
+        "Climb via Shimla side first to acclimatise",
+        "Carry spare fuel: long gaps between pumps after Kaza",
+        "Afternoon river crossings run higher — cross early",
+      ],
+    },
+    image: "/images/manali-trekking.jpg",
+    imageAlt: "Snow-capped Himalayan peaks above a high mountain trail",
+    tags: ["Spiti Valley", "Road trips", "Himachal", "High altitude", "Motorcycle travel"],
+    sections: [
+      {
+        heading: "Direction matters more than you think",
+        body: [
+          "Spiti can be driven from the Shimla side or the Manali side, and the direction you choose is really a decision about altitude. Entering through Shimla and Kinnaur means you gain height gradually over several days, which gives your body time to adjust. Coming straight over the Manali–Rohtang–Kunzum road throws you above 4,000 m fast and is a common reason people fall ill on day two.",
+          "For a first Spiti trip, the gentle answer is almost always: go up the Kinnaur side, come down the Manali side. You see more, you climb slower, and you finish on the dramatic high passes rather than starting cold and sick.",
+        ],
+      },
+      {
+        heading: "Acclimatisation is the whole trip, not a delay",
+        body: [
+          "Altitude sickness does not care how fit you are. The fix is boring and it works: climb slowly, sleep low when you can, drink far more water than feels normal, skip alcohol, and never ignore a headache that keeps building. If symptoms worsen at rest, the only real treatment is to descend.",
+          "Build a rest day into Kalpa or Kaza rather than treating it as wasted time. The monasteries, the fossil village at Langza, and the Chicham bridge are worth slow days anyway.",
+        ],
+      },
+      {
+        heading: "Roads, fuel, and the honest risks",
+        body: [
+          "Spiti's roads range from smooth tarmac to broken track, with water crossings that swell through the afternoon as glaciers melt. Cross them early in the day, watch for falling rock on the Kinnaur stretch, and never push to reach a town after dark.",
+          "Fuel is the other planning point: the stretch between Kaza and the next reliable pump is long, so top up at every opportunity and carry a little extra. A good Spiti story is one where you turned back from something rather than one where you got lucky.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Is Spiti Valley safe for a first-time high-altitude road trip?",
+        answer:
+          "Yes, if you acclimatise properly and respect the conditions. Enter via the Shimla–Kinnaur side to gain altitude gradually, build in rest days, carry medication for altitude sickness, and avoid driving after dark. Most problems come from rushing to height, not from the roads themselves.",
+      },
+      {
+        question: "What is the best time to visit Spiti Valley?",
+        answer:
+          "Mid-June to September is the window when the full Manali–Spiti circuit is open and the high passes are clear. The Shimla side stays accessible for longer on either end of the season. Winter Spiti is possible but only for very experienced, well-equipped travellers.",
+      },
+      {
+        question: "How many days do you need for the Spiti circuit?",
+        answer:
+          "Plan 8 to 10 days for the full loop with proper acclimatisation. You can do a shorter Shimla-side-only trip in about 6 days, but rushing the circuit in less time is the main cause of altitude illness.",
+      },
+      {
+        question: "Car or motorcycle for Spiti?",
+        answer:
+          "Both work. A high-clearance SUV is more forgiving for families and luggage; a well-prepared motorcycle is more immersive for experienced riders. Either way, carry spare fuel, basic spares, and tow/recovery awareness for the rough sections.",
+      },
+    ],
+  },
+  {
+    slug: "ladakh-road-trip-first-timers",
+    title: "Ladakh for First-Timers: How to Plan It Without Getting Sick",
+    dek: "Fly in or ride in? How to acclimatise, what permits you need, and a realistic first Ladakh route for Indian travellers.",
+    category: "road-trips",
+    destination: "ladakh",
+    region: "Ladakh, India",
+    publishedAt: "2026-06-04",
+    readingTime: "9 min read",
+    difficulty: "Moderate to hard",
+    terrain: "High passes above 5,000 m, cold desert, long remote stretches",
+    bestVehicle: "Hired SUV, self-drive car, or rented motorcycle",
+    bestSeason: "Mid-June to September",
+    leadMagnet: "Ladakh permits and acclimatisation checklist",
+    route: {
+      title: "Ladakh first-trip orientation map",
+      embedUrl:
+        "https://www.google.com/maps?q=Leh%20Khardung%20La%20Nubra%20Pangong%20Tso%20Chang%20La&output=embed",
+      stops: ["Leh (acclimatise)", "Khardung La", "Nubra Valley", "Pangong Tso", "Chang La"],
+      warnings: [
+        "Spend two full days in Leh before going higher",
+        "Carry permits for Nubra, Pangong and border areas",
+        "Mobile signal is patchy — only postpaid Indian SIMs work",
+      ],
+    },
+    image: "/images/motorcycle-monsoon-ghats.jpg",
+    imageAlt: "Touring motorcycle parked on a high mountain road",
+    tags: ["Ladakh", "Road trips", "Motorcycle travel", "High altitude", "Pangong"],
+    sections: [
+      {
+        heading: "Fly in or ride in?",
+        body: [
+          "Flying into Leh is the fastest way to start, but it drops you at 3,500 m with no gradual climb, so you must rest hard for the first two days. Riding or driving in over the Manali–Leh or Srinagar–Leh highways takes longer but lets your body adjust along the way, and the journey itself is half the trip.",
+          "For most first-timers short on leave, the realistic plan is to fly in and then genuinely rest in Leh before going anywhere high. The mistake is landing and driving straight to Khardung La on day one.",
+        ],
+      },
+      {
+        heading: "Permits and paperwork",
+        body: [
+          "Indian travellers need Inner Line Permits for Nubra Valley, Pangong Tso, and several border areas. These are quick to arrange online or through a Leh travel agent, but you must carry printed copies and your ID — checkpoints will turn you back without them.",
+          "Note that only postpaid Indian SIM cards work in Ladakh, and signal disappears for long stretches. Tell someone your route, download offline maps, and do not rely on your phone for navigation or emergencies.",
+        ],
+      },
+      {
+        heading: "A realistic first route",
+        body: [
+          "A grounded first Ladakh week looks like this: two days resting and acclimatising in Leh with short local sightseeing, then Nubra Valley over Khardung La with a night at Hunder, then Pangong Tso, then back toward Leh. That is enough to see the icons without a punishing daily schedule.",
+          "Resist the urge to add Tso Moriri, Hanle, and Zanskar to the same trip. Ladakh rewards fewer places done slowly far more than a checklist driven at altitude on tired legs.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Can a beginner do a Ladakh road trip?",
+        answer:
+          "Yes. Plenty of first-timers do Ladakh every season. The key is acclimatisation, not riding skill: rest two full days in Leh before going higher, hydrate, and ascend gradually. If you are nervous about riding, hire an SUV with a local driver and enjoy the same route.",
+      },
+      {
+        question: "Do Indian travellers need permits for Ladakh?",
+        answer:
+          "Yes. You need Inner Line Permits for Nubra Valley, Pangong Tso, and border areas. They can be arranged online or through a Leh agent within a day. Always carry printed copies and a government ID, as you will be checked at multiple points.",
+      },
+      {
+        question: "What is the best time to visit Ladakh?",
+        answer:
+          "Mid-June to September, when both the Srinagar–Leh and Manali–Leh highways are open and the roads to Pangong and Nubra are clear. May and early October are shoulder months with more weather risk.",
+      },
+      {
+        question: "How do you avoid altitude sickness in Ladakh?",
+        answer:
+          "Rest for the first two days at Leh's altitude before going higher, drink plenty of water, avoid alcohol and heavy exertion early on, and ascend gradually. Consult a doctor about preventive medication, and descend immediately if symptoms get worse at rest.",
+      },
+    ],
+  },
+  {
+    slug: "thailand-first-trip-indian-travellers",
+    title: "Thailand for Indian Travellers: A Smooth First Trip Abroad",
+    dek: "Visas, budgets in rupees, vegetarian food, and a simple first-trip route — why Thailand is the easiest place to start travelling abroad.",
+    category: "international-travel",
+    destination: "thailand",
+    region: "Thailand",
+    publishedAt: "2026-06-04",
+    readingTime: "9 min read",
+    difficulty: "Easy",
+    terrain: "Cities, temples, islands and easy public transport",
+    bestVehicle: "Trains, ferries, domestic flights and metered taxis",
+    bestSeason: "November to February",
+    leadMagnet: "First International Trip Document Checklist",
+    image: "/images/first-international-planning.jpg",
+    imageAlt: "Passport, currency and planning tools for a first international trip",
+    tags: ["Thailand", "International travel", "Indian travellers", "First trip", "Southeast Asia"],
+    sections: [
+      {
+        heading: "Why Thailand is the easy first step",
+        body: [
+          "Thailand reduces almost every kind of first-trip friction. Flights from Indian metros are short and frequent, entry for Indian passport holders has historically been simple (always confirm the current visa rule before you book), the tourist infrastructure is excellent, and English signage is everywhere a first-timer needs it.",
+          "It is also forgiving on food. Vegetarians and people easing into new cuisines will find Indian restaurants in every tourist area, plus plenty of recognisable vegetable, rice, and noodle dishes alongside the street food.",
+        ],
+      },
+      {
+        heading: "Money, budget, and staying safe",
+        body: [
+          "Carry a mix of a forex card and some cash in Thai baht, and use ATMs sparingly because of per-withdrawal fees. A week for one person on a mid-range budget typically lands between ₹50,000 and ₹90,000 including flights, stays, food, and local transport — less if you travel in the cheaper green season.",
+          "Thailand is broadly safe for tourists, including solo travellers, but the usual rules apply: agree taxi fares or insist on the meter, be wary of 'the temple is closed, come to this shop' scams, and keep your documents and a backup of them separate from your cash.",
+        ],
+      },
+      {
+        heading: "A simple first-trip route",
+        body: [
+          "A clean first week is three days in Bangkok — the Grand Palace, the temples, the markets, a day trip to the old capital at Ayutthaya — and then a flight south to Krabi or Phuket for islands, or north to Chiang Mai for cooler hills, culture, and food.",
+          "Resist trying to do beaches and the north in one short trip. Pick one direction, travel it slowly, and leave the rest as a reason to come back.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Is Thailand a good first international trip for Indians?",
+        answer:
+          "Yes — it is one of the most popular first trips abroad for Indian travellers because flights are short and frequent, entry is straightforward, the country is affordable, English works in tourist areas, and Indian and vegetarian food is easy to find.",
+      },
+      {
+        question: "How much does a Thailand trip cost from India?",
+        answer:
+          "A week for one person on a mid-range budget usually costs about ₹50,000–90,000 including return flights, mid-range stays, food, and local transport. The rainy June–October season is noticeably cheaper than the November–February peak.",
+      },
+      {
+        question: "Is vegetarian food easy to find in Thailand?",
+        answer:
+          "Yes, especially in tourist areas, which have Indian restaurants and many vegetable, rice, and noodle options. Learn the phrase for 'no fish sauce' or carry a written note, since some dishes use it by default.",
+      },
+      {
+        question: "When is the best time to visit Thailand?",
+        answer:
+          "November to February is the cool, dry, and most comfortable season. March to May is hot, and June to October is the green, rainy season, which is cheaper and still very doable with some flexibility.",
+      },
+    ],
+  },
+  {
+    slug: "vietnam-guide-indian-travellers",
+    title: "Vietnam for Indian Travellers: High Value, Big Variety",
+    dek: "A practical Vietnam guide for Indians — e-visa, north-to-south planning, realistic budgets, and how to handle the distances.",
+    category: "international-travel",
+    destination: "vietnam",
+    region: "Vietnam",
+    publishedAt: "2026-06-04",
+    readingTime: "8 min read",
+    difficulty: "Easy to moderate",
+    terrain: "Cities, coast, limestone bays and long north–south distances",
+    bestVehicle: "Domestic flights, trains, sleeper buses and ride-hailing",
+    bestSeason: "March–April and September–November",
+    leadMagnet: "First International Trip Document Checklist",
+    image: "/images/travel-planning-desk.jpg",
+    imageAlt: "Notebook, map and phone arranged for trip planning",
+    tags: ["Vietnam", "International travel", "Indian travellers", "Southeast Asia", "Budget travel"],
+    sections: [
+      {
+        heading: "Why Vietnam punches above its budget",
+        body: [
+          "Vietnam delivers an unusual amount of variety for the money: the limestone bays of the north, the lantern-lit old town of Hoi An, French-Vietnamese coffee culture, and a long coastline of beaches and food. For Indian travellers, an e-visa is available (confirm the current process before booking), and costs stay low compared with most of Asia.",
+          "It also tends to feel familiar at the table. Rice, noodles, herbs, and plenty of vegetable dishes make it easier than people expect, and larger towns have Indian restaurants for when you want something from home.",
+        ],
+      },
+      {
+        heading: "Plan around the distance",
+        body: [
+          "The single biggest planning mistake is underestimating how long Vietnam is. Hanoi in the north and Ho Chi Minh City in the south are over 1,100 km apart, so trying to 'do the whole country' in a week means living on overnight buses. Use cheap domestic flights to cover the big jumps and travel slowly within a region.",
+          "Seasons also vary by region because the country spans so much latitude. March to April and September to November are the safest country-wide windows; otherwise check the specific area you are visiting.",
+        ],
+      },
+      {
+        heading: "A realistic week",
+        body: [
+          "A satisfying first week: Hanoi and an overnight cruise on Ha Long or the quieter Lan Ha Bay, then a flight to Da Nang for Hoi An's old town, tailors, and beaches. If you have more time, add Ho Chi Minh City and a Mekong Delta day at the end.",
+          "Book the Ha Long cruise and any sleeper trains ahead in peak season, carry small cash for street food and Grab rides, and budget roughly ₹45,000–80,000 per person for the week including flights.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Do Indian travellers need a visa for Vietnam?",
+        answer:
+          "Yes. Vietnam offers an e-visa that Indian passport holders can apply for online before travelling. Processing usually takes a few working days. Always confirm the current requirement and fee on the official portal before booking flights.",
+      },
+      {
+        question: "How much does a Vietnam trip cost from India?",
+        answer:
+          "Vietnam is excellent value: a week typically costs about ₹45,000–80,000 per person including flights, mid-range stays, food, and local transport. Eating at street stalls and using domestic flights or sleeper buses keeps costs down.",
+      },
+      {
+        question: "Is one week enough for Vietnam?",
+        answer:
+          "One week is enough for one region done well — for example the north (Hanoi and Ha Long Bay) plus central Vietnam (Hoi An). Trying to cover the whole north–south length in a week means too much time in transit. Use domestic flights for the big jumps.",
+      },
+    ],
+  },
+  {
+    slug: "rajasthan-stepwells-baori-guide",
+    title: "Reading Rajasthan's Stepwells: A Traveller's Guide to Baoris",
+    dek: "How to look at a baori beyond the photo stop — the engineering, the history, and where to see Rajasthan's finest stepwells.",
+    category: "culture-history",
+    destination: "rajasthan",
+    region: "Rajasthan, India",
+    publishedAt: "2026-06-04",
+    readingTime: "8 min read",
+    difficulty: "Easy",
+    terrain: "Historic town sites with steep, often unrailed steps",
+    bestVehicle: "Car or hired cab between towns, then on foot",
+    bestSeason: "October to March",
+    leadMagnet: "Rajasthan heritage etiquette guide",
+    image:
+      "https://images.unsplash.com/photo-1477587458883-47145ed94245?auto=format&fit=crop&w=1400&q=80",
+    imageAlt: "Historic Rajasthan stone architecture",
+    tags: ["Rajasthan", "Stepwells", "Baori", "Culture", "Heritage travel", "Architecture"],
+    sections: [
+      {
+        heading: "A stepwell is engineering before it is a backdrop",
+        body: [
+          "A baori is not built for the view. It is a water-harvesting system designed for a desert, reaching down through tiers of steps to a water table that rose and fell with the seasons. The geometry that makes stepwells so photogenic — those repeating, criss-crossing flights of stairs — exists so people could always reach the water, however high or low it stood.",
+          "Once you see a baori as a solution to thirst rather than a film set, the whole structure reads differently: the shaded galleries where people rested, the temples and niches built into the walls, and the cool air that still pools at the bottom on the hottest day.",
+        ],
+      },
+      {
+        heading: "Where to see Rajasthan's finest",
+        body: [
+          "Chand Baori at Abhaneri, near Jaipur, is the icon — thirteen storeys and some 3,500 steps in a near-perfect inverted pyramid. Panna Meena ka Kund, right by Amer in Jaipur, is smaller, easier to reach, and just as striking. Bundi, further south, is a whole town of stepwells, with the ornate Raniji ki Baori at its heart.",
+          "Many sit a short detour off the standard Jaipur–Jodhpur–Udaipur loop, which means you can fold two or three into a Rajasthan trip without rerouting it.",
+        ],
+      },
+      {
+        heading: "How to visit with care",
+        body: [
+          "Stepwells are old, and many steps are steep, uneven, and unrailed. Wear proper shoes, watch children closely, and do not climb onto closed sections for a photograph — both for your safety and the structure's preservation.",
+          "Several baoris are still tied to local ritual and memory, so treat them as heritage rather than props: no littering, no carving, and step back to let worshippers or locals through. The best souvenir is having understood what you were looking at.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "What is a baori or stepwell?",
+        answer:
+          "A baori (stepwell) is a traditional water-harvesting structure, common in Rajasthan and Gujarat, that uses descending tiers of steps to reach groundwater far below the surface. They stored water through dry seasons and also served as cool community gathering places.",
+      },
+      {
+        question: "Which are the best stepwells to visit in Rajasthan?",
+        answer:
+          "Chand Baori at Abhaneri near Jaipur is the most famous, with around 3,500 steps. Panna Meena ka Kund beside Amer Fort is easy to reach, and Bundi has several ornate baoris including Raniji ki Baori. Many lie just off the Jaipur–Jodhpur–Udaipur route.",
+      },
+      {
+        question: "When is the best time to visit Rajasthan's stepwells?",
+        answer:
+          "October to March, when Rajasthan's weather is comfortable. Stepwells are open-air and the descents can be hot and tiring, so the cooler months make a visit far more pleasant.",
+      },
+    ],
+  },
+  {
+    slug: "first-international-trip-planning-india",
+    title: "Your First Trip Abroad from India: Passport, Visa and Money",
+    dek: "A plain-language checklist for first-time Indian travellers — getting a passport, understanding visas, and handling foreign money without stress.",
+    category: "travel-guides",
+    region: "India and abroad",
+    publishedAt: "2026-06-04",
+    readingTime: "7 min read",
+    difficulty: "Easy",
+    terrain: "Documents, airports and first-arrival logistics",
+    bestVehicle: "Not applicable",
+    bestSeason: "Year-round planning",
+    leadMagnet: "First International Trip Document Checklist",
+    image: "/images/first-international-planning.jpg",
+    imageAlt: "Indian passport, currency and planning tools laid out for a first international trip",
+    tags: ["First international trip", "Passport", "Visa", "Travel guides", "Indian travellers"],
+    sections: [
+      {
+        heading: "Start with the passport, early",
+        body: [
+          "Everything begins with a passport, and it is the one step you cannot rush at the end. Apply through the official Passport Seva portal, book an appointment at your nearest centre, and carry clean proof of identity and address. Allow several weeks, and remember that many countries require your passport to be valid for at least six months beyond your travel dates.",
+          "If you already have a passport, check that expiry date now rather than a week before flying. Renewing in a hurry is stressful and sometimes impossible in time.",
+        ],
+      },
+      {
+        heading: "Understand the visa before you book",
+        body: [
+          "Visa rules decide where a first trip is easy. Some countries offer visa-on-arrival or e-visas for Indian passport holders, others need an application weeks in advance, and the rules change, so always check the official source for your destination before you commit to flights.",
+          "For an easy start, look at destinations with simple e-visa or visa-on-arrival processes and short flights. Apply early, keep digital and printed copies of every approval, and never book non-refundable flights before you are confident the visa will come through.",
+        ],
+      },
+      {
+        heading: "Money, documents, and arrival",
+        body: [
+          "Carry money in more than one form: a forex card for most spending, a little local currency in cash for your first day, and a backup card kept separately. Tell your bank you are travelling so cards are not blocked, and note that airport exchange counters usually offer the worst rates.",
+          "Before you fly, take photos of your passport, visa, tickets, and insurance, and email them to yourself. Buy travel insurance — it is cheap and occasionally essential. And plan your very first arrival in detail: how you will reach your stay, a working way to get online, and enough local cash to get moving. A calm first few hours sets the tone for the whole trip.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "How do I get a passport in India for my first trip?",
+        answer:
+          "Apply online through the official Passport Seva portal, book an appointment at your nearest Passport Seva Kendra, and bring valid proof of identity and address. Apply several weeks ahead, and make sure your passport will be valid for at least six months beyond your travel dates.",
+      },
+      {
+        question: "Which countries are easiest for a first trip from India?",
+        answer:
+          "Destinations with simple e-visa or visa-on-arrival processes and short flights are the easiest first trips — Thailand, Vietnam, Sri Lanka, Singapore, and the UAE are popular choices. Always confirm the current visa rule for your passport before booking.",
+      },
+      {
+        question: "What is the best way to carry money abroad?",
+        answer:
+          "Carry a mix: a forex card for most spending, some local currency in cash for your first day, and a backup card stored separately. Inform your bank that you are travelling, and avoid exchanging large amounts at airport counters, which usually have poor rates.",
+      },
+      {
+        question: "Do I need travel insurance for my first international trip?",
+        answer:
+          "Yes. Travel insurance is inexpensive and covers medical emergencies, trip cancellations, and lost documents or baggage. Some countries also require proof of insurance for entry, so buy it before you travel and carry a copy.",
+      },
+    ],
+  },
 ];
 
 export const resources = [
@@ -728,4 +1306,125 @@ export function getDestination(slug: string) {
 
 export function getArticlesByDestination(slug: string) {
   return articles.filter((article) => article.destination === slug);
+}
+
+export type SearchResult = {
+  type: "article" | "destination" | "category";
+  title: string;
+  description: string;
+  href: string;
+};
+
+// Lightweight client-and-server-safe content search over articles,
+// destinations, and categories. Every term in the query must match somewhere;
+// results are ranked by where the terms appear (title matches outrank body).
+export function searchContent(query: string): SearchResult[] {
+  const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  if (terms.length === 0) return [];
+
+  function score(fields: { text: string; weight: number }[]): number {
+    let total = 0;
+    for (const term of terms) {
+      let best = 0;
+      for (const field of fields) {
+        if (field.text.toLowerCase().includes(term)) {
+          best = Math.max(best, field.weight);
+        }
+      }
+      // Require every term to match at least one field.
+      if (best === 0) return 0;
+      total += best;
+    }
+    return total;
+  }
+
+  const scored: (SearchResult & { score: number })[] = [];
+
+  for (const article of articles) {
+    const s = score([
+      { text: article.title, weight: 5 },
+      { text: article.dek, weight: 3 },
+      { text: article.tags.join(" "), weight: 3 },
+      { text: article.region, weight: 2 },
+      { text: article.category, weight: 1 },
+      { text: article.sections.map((section) => section.heading).join(" "), weight: 1 },
+    ]);
+    if (s > 0) {
+      scored.push({
+        score: s,
+        type: "article",
+        title: article.title,
+        description: article.dek,
+        href: `/blog/${article.slug}`,
+      });
+    }
+  }
+
+  for (const destination of destinations) {
+    const s = score([
+      { text: destination.title, weight: 5 },
+      { text: destination.eyebrow, weight: 3 },
+      { text: destination.description, weight: 3 },
+      { text: destination.highlights.join(" "), weight: 2 },
+    ]);
+    if (s > 0) {
+      scored.push({
+        score: s,
+        type: "destination",
+        title: destination.title,
+        description: destination.description,
+        href: `/destinations/${destination.slug}`,
+      });
+    }
+  }
+
+  for (const category of categories) {
+    const s = score([
+      { text: category.title, weight: 5 },
+      { text: category.navTitle, weight: 3 },
+      { text: category.description, weight: 2 },
+    ]);
+    if (s > 0) {
+      scored.push({
+        score: s,
+        type: "category",
+        title: category.title,
+        description: category.description,
+        href: category.href,
+      });
+    }
+  }
+
+  return scored
+    .sort((a, b) => b.score - a.score)
+    .map((entry): SearchResult => ({
+      type: entry.type,
+      title: entry.title,
+      description: entry.description,
+      href: entry.href,
+    }));
+}
+
+// Related articles ranked by shared tags, then category and destination.
+// Used for internal linking on article pages (better for readers and SEO than
+// a plain same-category list).
+export function getRelatedArticles(slug: string, limit = 3): Article[] {
+  const current = articles.find((article) => article.slug === slug);
+  if (!current) return [];
+
+  const currentTags = new Set(current.tags);
+
+  return articles
+    .filter((article) => article.slug !== slug)
+    .map((article) => {
+      const tagOverlap = article.tags.filter((tag) => currentTags.has(tag)).length;
+      const sameCategory = article.category === current.category ? 1 : 0;
+      const sameDestination =
+        current.destination && article.destination === current.destination ? 1 : 0;
+      return { article, score: tagOverlap * 2 + sameCategory + sameDestination };
+    })
+    .filter((entry) => entry.score > 0)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, limit)
+    .map((entry) => entry.article);
 }

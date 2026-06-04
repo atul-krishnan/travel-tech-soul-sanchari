@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHero } from "@/components/page-hero";
+import { SocialLinks } from "@/components/social-links";
 import { founderProfile } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -59,6 +60,10 @@ export default function AboutPage() {
             <p className="mt-6 text-base leading-8 text-ivory/72">
               {founderProfile.philosophy}
             </p>
+            <div className="mt-7">
+              <p className="text-xs font-bold uppercase text-brass">Follow the journeys</p>
+              <SocialLinks variant="light" className="mt-3" />
+            </div>
           </div>
           <div className="grid gap-6">
             {founderProfile.bio.map((paragraph) => (

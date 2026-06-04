@@ -9,6 +9,7 @@ vi.mock("next/navigation", () => ({
 
 vi.mock("next/image", () => ({
   default: ({ src, alt }: { src: string; alt: string }) => (
+    // eslint-disable-next-line @next/next/no-img-element -- test mock for next/image
     <img src={src} alt={alt} />
   ),
 }));
@@ -81,7 +82,8 @@ describe("generateMetadata (blog)", () => {
     const meta = await generateMetadata({
       params: Promise.resolve({ slug: article.slug }),
     });
-    expect(meta.openGraph?.type).toBe("article");
+    const og = meta.openGraph as { type?: string };
+    expect(og?.type).toBe("article");
   });
 
   it("includes twitter card metadata", async () => {
@@ -89,7 +91,8 @@ describe("generateMetadata (blog)", () => {
     const meta = await generateMetadata({
       params: Promise.resolve({ slug: article.slug }),
     });
-    expect(meta.twitter?.card).toBe("summary_large_image");
-    expect(meta.twitter?.title).toBe(article.title);
+    const twitter = meta.twitter as { card?: string; title?: string };
+    expect(twitter?.card).toBe("summary_large_image");
+    expect(twitter?.title).toBe(article.title);
   });
 });

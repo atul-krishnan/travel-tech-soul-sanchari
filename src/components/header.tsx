@@ -31,7 +31,7 @@ export function Header() {
           Collaborate
         </Link>
       </div>
-      <nav className="flex gap-4 overflow-x-auto border-t border-black/5 px-5 py-3 text-sm font-medium text-ink/70 lg:hidden">
+      <nav className="no-scrollbar flex gap-4 overflow-x-auto border-t border-black/5 px-5 py-3 text-sm font-medium text-ink/70 lg:hidden">
         {primaryNav.map((item) => (
           <Link key={item.href} className="shrink-0" href={item.href}>
             {item.label}
@@ -44,4 +44,3 @@ export function Header() {
     </header>
   );
 }
-

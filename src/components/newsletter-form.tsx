@@ -9,12 +9,24 @@ type NewsletterFormProps = {
 // silently collect addresses with nowhere to send them.
 export function NewsletterForm({ compact = false }: NewsletterFormProps) {
   return (
-    <div className={compact ? "rounded-lg bg-forest p-6 text-ivory" : "rounded-lg bg-forest p-8 text-ivory shadow-sm"}>
+    <div
+      className={
+        compact
+          ? "rounded-lg border border-brass/25 bg-forest p-6 text-ivory shadow-sm"
+          : "rounded-lg border border-brass/25 bg-forest p-8 text-ivory shadow-sm md:p-10"
+      }
+    >
       <p className="text-xs font-bold uppercase text-brass">The Sanchari Letter</p>
-      <h2 className={compact ? "mt-2 font-serif text-3xl" : "mt-3 font-serif text-5xl leading-none"}>
+      <h2
+        className={
+          compact
+            ? "mt-2 max-w-2xl font-serif text-3xl leading-tight text-ivory"
+            : "mt-3 max-w-4xl font-serif text-4xl leading-tight text-ivory md:text-5xl"
+        }
+      >
         Roads, culture notes and seasonal guides — coming soon.
       </h2>
-      <p className="mt-4 text-sm leading-7 text-ivory/72">
+      <p className={compact ? "mt-4 max-w-2xl text-sm leading-7 text-ivory/76" : "mt-5 max-w-3xl text-base leading-8 text-ivory/76"}>
         We are getting the newsletter ready. Soon you will be able to sign up for
         slow travel notes, route guides, and seasonal advice for Indian
         travellers. In the meantime, explore the stories and save the ones you

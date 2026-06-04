@@ -34,7 +34,7 @@ img {
   max-width: 100%;
 }
 
-.prose-ss h2 {
+.prose-ss > section:not(.not-prose) h2 {
   margin-top: 2.5rem;
   font-family: var(--font-serif);
   font-size: clamp(2rem, 5vw, 3rem);
@@ -42,14 +42,23 @@ img {
   color: #22170f;
 }
 
-.prose-ss p {
+.prose-ss > p,
+.prose-ss > section:not(.not-prose) p {
   margin-top: 1rem;
   font-size: 1.075rem;
   line-height: 1.9;
   color: rgb(34 23 15 / 0.74);
 }
 
-.prose-ss a {
+.prose-ss > section:not(.not-prose) a {
   color: #a7472a;
   font-weight: 700;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }

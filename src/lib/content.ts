@@ -384,6 +384,143 @@ export const destinations: Destination[] = [
       { day: "Days 6–7", detail: "Ho Chi Minh City and the Mekong Delta, or Da Nang for the coast." },
     ],
   },
+  {
+    slug: "sri-lanka",
+    title: "Sri Lanka",
+    eyebrow: "Close, green and familiar",
+    description:
+      "Tea hills, ancient cities, train rides, and a south coast of beaches — a short hop from India with familiar food and an easy pace.",
+    image: "/images/kerala-backwaters.jpg",
+    imageAlt: "Tropical green coastline with palms and calm water",
+    highlights: ["ETA online", "Hill-country train", "Beaches and ruins"],
+    bestTime:
+      "December to March for the west and south coasts and hill country; April to September suits the east coast.",
+    howToReach:
+      "Short direct flights to Colombo from many Indian cities (often under 1.5 hours from the south). An online ETA is required for Indian travellers — confirm the current process.",
+    gettingAround:
+      "The scenic Kandy–Ella hill train is a highlight; otherwise hired cars with drivers and tuk-tuks make getting around easy.",
+    budget:
+      "A week runs roughly ₹40,000–70,000 per person including flights, mid-range stays, food, and transport.",
+    itinerary: [
+      { day: "Days 1–2", detail: "Colombo and the cultural triangle: Sigiriya and Dambulla." },
+      { day: "Days 3–4", detail: "Kandy, then the famous hill train to Ella through the tea country." },
+      { day: "Days 5–7", detail: "South coast: Galle fort, beaches, and whale watching off Mirissa." },
+    ],
+  },
+  {
+    slug: "singapore",
+    title: "Singapore",
+    eyebrow: "An easy, polished first trip",
+    description:
+      "Clean, safe, and effortless to navigate — gardens, hawker food, Little India, and a city that works perfectly for nervous first-timers.",
+    image: "/images/first-international-planning.jpg",
+    imageAlt: "Passport, currency and planning tools for a first international trip",
+    highlights: ["Easy transit", "Hawker food", "Family friendly"],
+    bestTime:
+      "Year-round, though February to April is slightly drier. Expect warm, humid weather and short tropical showers any time.",
+    howToReach:
+      "Frequent direct flights to Changi from across India (around 4–5.5 hours). Indian travellers need a visa in advance — confirm the current e-visa process.",
+    gettingAround:
+      "The MRT metro is cheap, fast, and reaches almost everywhere. Buy an EZ-Link or tourist pass on arrival.",
+    budget:
+      "Singapore is pricier than its neighbours: budget roughly ₹70,000–1,20,000 per person for a week, less if you eat at hawker centres.",
+    itinerary: [
+      { day: "Day 1", detail: "Gardens by the Bay, Marina Bay, and the evening light show." },
+      { day: "Day 2", detail: "Little India, Chinatown, and Kampong Glam for food and culture." },
+      { day: "Day 3", detail: "Sentosa, the zoo, or a day trip — easy add-ons for families." },
+    ],
+  },
+  {
+    slug: "dubai",
+    title: "Dubai",
+    eyebrow: "Short hop, big variety",
+    description:
+      "Desert and skyline, souks and malls, easy Indian food everywhere — a quick, well-connected first trip that suits families and first-timers.",
+    image: "/images/first-international-planning.jpg",
+    imageAlt: "Passport, currency and planning tools for a first international trip",
+    highlights: ["Visa on arrival options", "Desert safari", "Family friendly"],
+    bestTime:
+      "November to March for pleasant weather. Avoid June to August, when summer heat is extreme.",
+    howToReach:
+      "Very frequent direct flights from most Indian cities (around 3–3.5 hours). Indian passport holders have straightforward visa options — confirm the current rule.",
+    gettingAround:
+      "The Metro covers the main sights; taxis and ride-hailing are cheap and plentiful for everything else.",
+    budget:
+      "A 4–5 day trip runs roughly ₹50,000–1,00,000 per person depending on hotels and activities.",
+    itinerary: [
+      { day: "Day 1", detail: "Old Dubai: the creek, gold and spice souks, and an abra boat ride." },
+      { day: "Day 2", detail: "Burj Khalifa, Dubai Mall, and the fountain show." },
+      { day: "Days 3–4", detail: "A desert safari, the beaches, and a day trip to Abu Dhabi." },
+    ],
+  },
+  {
+    slug: "bali",
+    title: "Bali",
+    eyebrow: "Temples, rice fields and surf",
+    description:
+      "Rice terraces, temple culture, volcano sunrises, and beach towns — a famously easy and value-rich introduction to long-haul travel.",
+    image: "/images/kerala-backwaters.jpg",
+    imageAlt: "Tropical green landscape with palms",
+    highlights: ["Visa on arrival", "Rice terraces", "Beach towns"],
+    bestTime:
+      "April to October is the dry season and the best time to visit. November to March is wetter but greener and quieter.",
+    howToReach:
+      "One-stop flights to Denpasar from most Indian cities. Indonesia offers visa-on-arrival for Indian travellers — confirm the current fee and process.",
+    gettingAround:
+      "Hire a private driver for day trips; scooters are popular but only for confident riders with the right licence and insurance.",
+    budget:
+      "A week runs roughly ₹55,000–95,000 per person including flights, stays, food, and a driver for sightseeing.",
+    itinerary: [
+      { day: "Days 1–2", detail: "Ubud: rice terraces, temples, art markets, and the monkey forest." },
+      { day: "Days 3–4", detail: "A Mount Batur sunrise hike and the waterfalls of the centre." },
+      { day: "Days 5–7", detail: "Beach time in Seminyak, Uluwatu, or the Nusa islands." },
+    ],
+  },
+  {
+    slug: "uttarakhand",
+    title: "Uttarakhand",
+    eyebrow: "Himalayan valleys and pilgrim roads",
+    description:
+      "Flower valleys, glacial sources, pilgrim towns, and forested foothills — a Himalayan state for treks, road trips, and slow mountain time.",
+    image: "/images/manali-trekking.jpg",
+    imageAlt: "Snow-capped Himalayan peaks above a mountain trail",
+    highlights: ["Valley of Flowers", "Char Dham roads", "Forest foothills"],
+    bestTime:
+      "July to early September for the Valley of Flowers in bloom; April to June and October for clear trekking and road trips.",
+    howToReach:
+      "Dehradun has the nearest airport and railhead; the hills are then several hours of mountain driving away. Rishikesh and Haridwar are the usual gateways.",
+    gettingAround:
+      "Shared jeeps and buses connect hill towns; a hired car or self-drive gives the most flexibility on the winding roads.",
+    budget:
+      "A week of hill travel runs roughly ₹15,000–30,000 per person depending on treks, permits, and stays.",
+    itinerary: [
+      { day: "Days 1–2", detail: "Rishikesh, then drive to Joshimath or Govindghat, gaining height gently." },
+      { day: "Days 3–4", detail: "Trek to Ghangaria and the Valley of Flowers in bloom." },
+      { day: "Days 5–6", detail: "Auli's meadows or a return via Devprayag and the river confluences." },
+    ],
+  },
+  {
+    slug: "coorg",
+    title: "Coorg",
+    eyebrow: "Coffee hills of the Western Ghats",
+    description:
+      "Misty coffee estates, spice plantations, forest streams, and easy ghat drives — Karnataka's green hill country, made for slow weekends.",
+    image: "/images/sahyadri-monsoon-road.jpg",
+    imageAlt: "Green Western Ghats road winding through forest and mist",
+    highlights: ["Coffee estates", "Monsoon greenery", "Easy ghat drives"],
+    bestTime:
+      "October to March for clear, cool weather; June to September for full monsoon green (and heavier rain).",
+    howToReach:
+      "About 250 km from Bengaluru (5–6 hours) and 135 km from Mysuru. Nearest airports are Mysuru and Mangaluru; the railhead is Mysuru.",
+    gettingAround:
+      "A car or two-wheeler is best for the scattered estates and viewpoints. Local taxis run fixed sightseeing routes.",
+    budget:
+      "A relaxed weekend for two runs roughly ₹10,000–20,000 including a homestay, fuel, and food.",
+    itinerary: [
+      { day: "Day 1", detail: "Madikeri: Raja's Seat sunset, Abbey Falls, and a coffee-estate homestay." },
+      { day: "Day 2", detail: "Dubare elephant camp, the Cauvery at Nisargadhama, and a spice-plantation walk." },
+    ],
+  },
 ];
 
 export const articles: Article[] = [
@@ -1250,6 +1387,391 @@ export const articles: Article[] = [
         question: "Do I need travel insurance for my first international trip?",
         answer:
           "Yes. Travel insurance is inexpensive and covers medical emergencies, trip cancellations, and lost documents or baggage. Some countries also require proof of insurance for entry, so buy it before you travel and carry a copy.",
+      },
+    ],
+  },
+  {
+    slug: "sri-lanka-guide-indian-travellers",
+    title: "Sri Lanka for Indian Travellers: Close, Green and Easy",
+    dek: "A short hop with familiar food and an easy pace — how to plan Sri Lanka's hills, ruins, and southern beaches in one relaxed week.",
+    category: "international-travel",
+    destination: "sri-lanka",
+    region: "Sri Lanka",
+    publishedAt: "2026-06-04",
+    readingTime: "8 min read",
+    difficulty: "Easy",
+    terrain: "Cities, hill-country rail, ancient sites and beaches",
+    bestVehicle: "Trains, hired cars with drivers, and tuk-tuks",
+    bestSeason: "December to March",
+    leadMagnet: "First International Trip Document Checklist",
+    image: "/images/kerala-backwaters.jpg",
+    imageAlt: "Tropical green coastline with palms and calm water",
+    tags: ["Sri Lanka", "International travel", "Indian travellers", "First trip", "Beaches"],
+    sections: [
+      {
+        heading: "Why it feels familiar",
+        body: [
+          "Sri Lanka is one of the gentlest first trips abroad for Indians. It is a short flight, the food is recognisable, rice and curry is everywhere, and the rhythm of daily life feels close to home while still offering plenty that is new. An online ETA is required before you travel, so apply in advance and confirm the current process.",
+          "What you get in return is an unusual amount of variety in a small country: ancient cities, misty tea hills, a famously scenic train, and a warm southern coastline — all reachable within a week without long travel days.",
+        ],
+      },
+      {
+        heading: "The route most people love",
+        body: [
+          "A satisfying loop runs from Colombo up to the cultural triangle — Sigiriya's rock fortress and the Dambulla cave temples — then to Kandy and onward on the hill train to Ella, one of the most beautiful rail journeys in Asia. Finish on the south coast around Galle and Mirissa for beaches, the old Dutch fort, and seasonal whale watching.",
+          "Book the Kandy–Ella train seats ahead in peak season, and do not over-schedule: Sri Lanka rewards a slower pace and a little time spent doing nothing on a verandah in the tea country.",
+        ],
+      },
+      {
+        heading: "Practical notes",
+        body: [
+          "Hire a car with a driver for the longer transfers — it is affordable and saves you navigating unfamiliar roads — and use tuk-tuks for short hops. Carry some cash for smaller towns, and agree tuk-tuk fares or use a metered app before you set off.",
+          "Seasons flip across the island: the west and south coasts and hill country are best from December to March, while the east coast shines from April to September. Plan your beach time around the right coast for your dates.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Do Indian travellers need a visa for Sri Lanka?",
+        answer:
+          "Indian travellers need an online ETA (Electronic Travel Authorization) before arriving. It is quick to apply for online; always confirm the current fee and process on the official portal before booking.",
+      },
+      {
+        question: "How many days do you need for Sri Lanka?",
+        answer:
+          "A week is ideal for a first trip — enough for the cultural triangle, the hill country and the famous train, and a few days on the south coast. Ten days lets you slow down further.",
+      },
+      {
+        question: "Is Sri Lanka cheap for Indian travellers?",
+        answer:
+          "It is good value. A week typically costs about ₹40,000–70,000 per person including flights, mid-range stays, food, and transport, with short flight times keeping airfare reasonable.",
+      },
+      {
+        question: "What is the best time to visit Sri Lanka?",
+        answer:
+          "December to March is best for the west and south coasts and the hill country. The east coast is better from April to September. Pick your dates around the coast you most want to visit.",
+      },
+    ],
+  },
+  {
+    slug: "singapore-first-trip-indian-travellers",
+    title: "Singapore for First-Timers: An Easy, Polished First Trip",
+    dek: "Clean, safe, and effortless to navigate — how to plan a smooth first trip to Singapore from India, including budgets and family ideas.",
+    category: "international-travel",
+    destination: "singapore",
+    region: "Singapore",
+    publishedAt: "2026-06-04",
+    readingTime: "7 min read",
+    difficulty: "Easy",
+    terrain: "A compact, walkable city with excellent public transport",
+    bestVehicle: "The MRT metro, buses and taxis",
+    bestSeason: "Year-round",
+    leadMagnet: "First International Trip Document Checklist",
+    image: "/images/first-international-planning.jpg",
+    imageAlt: "Passport, currency and planning tools for a first international trip",
+    tags: ["Singapore", "International travel", "Indian travellers", "First trip", "Family travel"],
+    sections: [
+      {
+        heading: "The most stress-free first trip",
+        body: [
+          "If a first trip abroad feels intimidating, Singapore removes almost every worry. It is famously clean and safe, English is an official language, the metro reaches everywhere, and Little India means a familiar meal is never far away. Indian travellers need a visa in advance, so apply early and confirm the current e-visa process.",
+          "It is compact enough to see properly in three or four days, which makes it a great standalone trip or an easy add-on to a longer Southeast Asia plan.",
+        ],
+      },
+      {
+        heading: "What to do in three days",
+        body: [
+          "Start with Gardens by the Bay and the Marina Bay waterfront, timed for the evening light show. Spend a day in the old quarters — Little India, Chinatown, and Kampong Glam — for food, temples, and street art. Keep a third day flexible for Sentosa, the excellent zoo and night safari, or a museum if it rains.",
+          "Eat at hawker centres rather than restaurants: the food is superb, cheap, and the most enjoyable way to eat your way through the city.",
+        ],
+      },
+      {
+        heading: "Budget honestly",
+        body: [
+          "Singapore is the priciest of the easy first-trip destinations, mostly because of hotels. Budget roughly ₹70,000 to ₹1,20,000 per person for a week, and bring it down by staying in well-located budget hotels and eating at hawker centres.",
+          "Buy a tourist transport pass or an EZ-Link card on arrival, carry a light umbrella for the daily tropical showers, and you are set — there is very little that can go wrong here.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Do Indian travellers need a visa for Singapore?",
+        answer:
+          "Yes. Indian passport holders need a visa arranged in advance, usually as an e-visa through an authorised agent. Confirm the current process and required documents before you book.",
+      },
+      {
+        question: "How many days are enough for Singapore?",
+        answer:
+          "Three to four days is enough to see the city properly. It also works well as a short add-on to a longer trip through Malaysia or the rest of Southeast Asia.",
+      },
+      {
+        question: "Is Singapore good for a family trip?",
+        answer:
+          "Very. It is safe, clean, and easy to get around, with family draws like Sentosa, the zoo and night safari, Gardens by the Bay, and Universal Studios all within easy reach.",
+      },
+    ],
+  },
+  {
+    slug: "dubai-first-trip-indian-travellers",
+    title: "Dubai for First-Timers: A Short Hop with Big Variety",
+    dek: "Desert and skyline, souks and malls, and Indian food everywhere — how to plan a quick, easy first trip to Dubai from India.",
+    category: "international-travel",
+    destination: "dubai",
+    region: "United Arab Emirates",
+    publishedAt: "2026-06-04",
+    readingTime: "7 min read",
+    difficulty: "Easy",
+    terrain: "Modern city, desert and coast",
+    bestVehicle: "The Metro, taxis and ride-hailing",
+    bestSeason: "November to March",
+    leadMagnet: "First International Trip Document Checklist",
+    image: "/images/first-international-planning.jpg",
+    imageAlt: "Passport, currency and planning tools for a first international trip",
+    tags: ["Dubai", "UAE", "International travel", "Indian travellers", "Family travel"],
+    sections: [
+      {
+        heading: "Why Dubai works as a first trip",
+        body: [
+          "Dubai is barely three hours from much of India, extremely well connected, and built for visitors. There is a large Indian community, Indian food is everywhere, and the mix of old souks and modern skyline gives a satisfying amount of variety in a short trip. Indian passport holders have straightforward visa options — confirm the current rule before booking.",
+          "It suits families and nervous first-timers especially well: everything is organised, safe, and easy to book, from desert safaris to theme parks.",
+        ],
+      },
+      {
+        heading: "Old and new in a few days",
+        body: [
+          "Balance the glossy side with the older city. Spend a morning around Dubai Creek with the gold and spice souks and a short abra boat ride, then a day on the icons — the Burj Khalifa, Dubai Mall, and the fountain show. Add a desert safari for dunes and a sunset, and a beach afternoon at Jumeirah.",
+          "If you have an extra day, Abu Dhabi — the Sheikh Zayed Grand Mosque and the Louvre — is an easy add-on by road.",
+        ],
+      },
+      {
+        heading: "Timing and budget",
+        body: [
+          "Go between November and March; the summer months from June to August bring extreme heat that limits what you can do outdoors. A four-to-five-day trip runs roughly ₹50,000 to ₹1,00,000 per person depending on your hotel and how many paid attractions you add.",
+          "Use the Metro for the main sights and ride-hailing for the rest, dress modestly at religious sites, and book big-ticket attractions online in advance to skip queues.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Do Indian travellers need a visa for Dubai?",
+        answer:
+          "Yes, but the options are straightforward for Indian passport holders, including tourist visas arranged through airlines, hotels, or agents, and visa-on-arrival eligibility for those holding certain US, UK, or Schengen visas. Confirm the current rules before booking.",
+      },
+      {
+        question: "What is the best time to visit Dubai?",
+        answer:
+          "November to March, when the weather is pleasant for outdoor sightseeing and desert safaris. Avoid June to August, when summer temperatures are extreme.",
+      },
+      {
+        question: "How many days do you need in Dubai?",
+        answer:
+          "Four to five days is enough for the main city sights, a desert safari, some beach time, and an optional day trip to Abu Dhabi.",
+      },
+    ],
+  },
+  {
+    slug: "bali-guide-indian-travellers",
+    title: "Bali for Indian Travellers: Temples, Rice Fields and Surf",
+    dek: "A value-rich introduction to long-haul travel — how to plan Bali's culture, volcanoes, and beaches without trying to do it all.",
+    category: "international-travel",
+    destination: "bali",
+    region: "Bali, Indonesia",
+    publishedAt: "2026-06-04",
+    readingTime: "8 min read",
+    difficulty: "Easy to moderate",
+    terrain: "Rice terraces, temples, volcanoes and beach towns",
+    bestVehicle: "Private driver for day trips; scooter for confident riders",
+    bestSeason: "April to October",
+    leadMagnet: "First International Trip Document Checklist",
+    image: "/images/kerala-backwaters.jpg",
+    imageAlt: "Tropical green landscape with palms",
+    tags: ["Bali", "Indonesia", "International travel", "Indian travellers", "Beaches"],
+    sections: [
+      {
+        heading: "Set up the trip right",
+        body: [
+          "Bali is a famously easy and good-value introduction to long-haul travel. Indonesia offers visa-on-arrival for Indian travellers, the island is set up for tourism, and your money goes a long way on stays, food, and drivers. Confirm the current visa-on-arrival fee and process before you fly.",
+          "The single best planning decision is to split your time between the cultural centre around Ubud and a beach base in the south, rather than trying to see every corner of the island in a week.",
+        ],
+      },
+      {
+        heading: "Culture, volcano, beaches",
+        body: [
+          "Base yourself in Ubud first for rice terraces, temples, art markets, and the surrounding waterfalls, with a pre-dawn Mount Batur hike for a volcano sunrise. Then move south to Seminyak, Uluwatu, or across to the Nusa islands for beaches, surf, and clifftop sunsets.",
+          "Hire a private driver for day trips — it is inexpensive and far less stressful than navigating yourself. Scooters are everywhere, but only ride one if you are genuinely confident and have the right licence and insurance, as traffic and crashes are a real risk.",
+        ],
+      },
+      {
+        heading: "Season and respect",
+        body: [
+          "The dry season from April to October is the best time to visit; the wetter months from November to March are greener and quieter but bring more rain. Either way, the island is warm and humid year-round.",
+          "Bali's temples are living places of worship: wear a sarong where required, dress modestly, and follow local etiquette at ceremonies. Spend at local warungs and family-run stays to keep your money in the community.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Do Indian travellers need a visa for Bali?",
+        answer:
+          "Indian travellers can get a visa-on-arrival in Bali (Indonesia), payable on landing, or apply for an e-VOA in advance. Always confirm the current fee and conditions on the official portal before travelling.",
+      },
+      {
+        question: "How many days do you need in Bali?",
+        answer:
+          "A week is a good first trip: three to four days around Ubud for culture and volcanoes, and three to four days at the beaches in the south or on the Nusa islands.",
+      },
+      {
+        question: "Is Bali expensive for Indian travellers?",
+        answer:
+          "Bali is good value. A week runs roughly ₹55,000–95,000 per person including flights, stays, food, and a driver for sightseeing, with plenty of room to spend less.",
+      },
+      {
+        question: "Is it safe to ride a scooter in Bali?",
+        answer:
+          "Only if you are an experienced rider with the correct licence and insurance. Traffic is heavy and accidents involving tourists are common. For most visitors, hiring a private driver for day trips is safer and still affordable.",
+      },
+    ],
+  },
+  {
+    slug: "uttarakhand-valley-of-flowers-road-trip",
+    title: "Uttarakhand Road Trip: Valley of Flowers and the Pilgrim Roads",
+    dek: "How to plan a Himalayan trip to the Valley of Flowers — when it blooms, how the trek works, and the road route through Garhwal.",
+    category: "road-trips",
+    destination: "uttarakhand",
+    region: "Uttarakhand, India",
+    publishedAt: "2026-06-04",
+    readingTime: "9 min read",
+    difficulty: "Moderate",
+    terrain: "Mountain highways, pilgrim towns and a high-altitude trek",
+    bestVehicle: "Self-drive or hired car to Govindghat, then on foot",
+    bestSeason: "July to early September",
+    leadMagnet: "Himalayan trek packing list",
+    route: {
+      title: "Valley of Flowers route orientation map",
+      embedUrl:
+        "https://www.google.com/maps?q=Rishikesh%20Devprayag%20Joshimath%20Govindghat%20Ghangaria%20Valley%20of%20Flowers&output=embed",
+      stops: ["Rishikesh", "Devprayag", "Joshimath", "Govindghat", "Ghangaria"],
+      warnings: [
+        "The valley only blooms in the monsoon — landslide risk is real",
+        "No stays inside the valley; base at Ghangaria",
+        "Acclimatise at Joshimath before the trek",
+      ],
+    },
+    image: "/images/manali-trekking.jpg",
+    imageAlt: "Snow-capped Himalayan peaks above a mountain trail",
+    tags: ["Uttarakhand", "Valley of Flowers", "Road trips", "Trekking", "Himalayas", "Garhwal"],
+    sections: [
+      {
+        heading: "The bloom dictates the timing",
+        body: [
+          "The Valley of Flowers is unusual because the very thing that makes it special — a high meadow carpeted in wildflowers — only happens during the monsoon, roughly mid-July to early September. That is also landslide season in Garhwal, so the trip is a trade-off you plan around rather than avoid: travel with buffer days, check road conditions, and never push through bad weather.",
+          "If you want clear mountain roads instead of flowers, the same region is beautiful in April–June and October, but the valley itself will not be in bloom.",
+        ],
+      },
+      {
+        heading: "The road and the trek",
+        body: [
+          "The drive runs from Rishikesh up through Devprayag and the river confluences to Joshimath, climbing steadily through classic Garhwal pilgrim country. Give yourself a night to acclimatise at Joshimath before driving the short distance to Govindghat, where the road ends and the trek begins.",
+          "From Govindghat you walk up to Ghangaria, the base village, and day-trek into the Valley of Flowers from there. There are no stays inside the valley itself, so Ghangaria is where you sleep. The nearby Hemkund Sahib, a high glacial lake and gurudwara, is a steeper add-on for those who are fit and acclimatised.",
+        ],
+      },
+      {
+        heading: "Plan it safely",
+        body: [
+          "This is a permit-controlled national park with fixed entry timings and no overnight stays inside, so plan to enter early and return to Ghangaria the same day. Carry proper rain gear, quick-dry layers, and footwear with grip — the monsoon trail is wet and slippery.",
+          "Build in spare days for weather and roadblocks, keep your itinerary flexible, and treat any sign of altitude sickness seriously by descending rather than pushing on. A good Himalayan trip is measured by the margins you leave, not the schedule you keep.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "When does the Valley of Flowers bloom?",
+        answer:
+          "The valley is in bloom during the monsoon, roughly mid-July to early September, with peak flowers usually in August. Outside this window the meadow is green but not flowering, and the park is closed in winter.",
+      },
+      {
+        question: "How hard is the Valley of Flowers trek?",
+        answer:
+          "It is a moderate trek. You walk from Govindghat to the base village of Ghangaria (around 9–10 km), then day-trek into the valley. Reasonable fitness and acclimatisation at Joshimath beforehand make it very doable for most travellers.",
+      },
+      {
+        question: "Do you need a permit for the Valley of Flowers?",
+        answer:
+          "Yes. It is a national park with a paid entry permit, fixed timings, and no overnight stays or camping inside. You enter for the day from Ghangaria and return the same evening.",
+      },
+      {
+        question: "Where do you stay near the Valley of Flowers?",
+        answer:
+          "At Ghangaria, the small base village, which has basic guesthouses. There is no accommodation inside the valley itself, so all visits are day trips from Ghangaria.",
+      },
+    ],
+  },
+  {
+    slug: "coorg-weekend-road-trip-guide",
+    title: "A Coorg Weekend Road Trip: Coffee Hills and Ghat Drives",
+    dek: "A relaxed two-day Coorg route from Bengaluru — coffee estates, waterfalls, and the green Western Ghats, with honest monsoon notes.",
+    category: "road-trips",
+    destination: "coorg",
+    region: "Karnataka, India",
+    publishedAt: "2026-06-04",
+    readingTime: "6 min read",
+    difficulty: "Easy",
+    terrain: "Highways, coffee-estate lanes and gentle ghat roads",
+    bestVehicle: "Car or a comfortable touring motorcycle",
+    bestSeason: "October to March",
+    leadMagnet: "Weekend Road-Trip Budget Sheet",
+    route: {
+      title: "Coorg weekend route orientation map",
+      embedUrl:
+        "https://www.google.com/maps?q=Bengaluru%20Madikeri%20Abbey%20Falls%20Dubare%20Coorg%20Karnataka&output=embed",
+      stops: ["Bengaluru", "Madikeri", "Abbey Falls", "Dubare", "Nisargadhama"],
+      warnings: [
+        "Estate lanes get slippery in monsoon",
+        "Leeches are common on wet plantation walks",
+        "Fuel up in Madikeri before remote estate stays",
+      ],
+    },
+    image: "/images/sahyadri-monsoon-road.jpg",
+    imageAlt: "Green Western Ghats road winding through forest and mist",
+    tags: ["Coorg", "Road trips", "Karnataka", "Western Ghats", "Weekend travel", "Coffee"],
+    sections: [
+      {
+        heading: "An easy weekend from Bengaluru",
+        body: [
+          "Coorg is the classic green weekend from Bengaluru — about five to six hours of comfortable driving into Karnataka's coffee hills. It is gentle, scenic, and forgiving for first-time road-trippers: good roads, plenty of estate homestays, and no serious altitude or rough terrain to worry about.",
+          "The trick to enjoying it is to slow down. Coorg is not a checklist of viewpoints; it is mist over coffee rows, a slow plantation walk, and long meals of Kodava food. Pick a homestay you like and let the weekend unfold around it.",
+        ],
+      },
+      {
+        heading: "A simple two-day route",
+        body: [
+          "Day one works best as a Madikeri day: Raja's Seat for the sunset, Abbey Falls, the Omkareshwara temple, and a coffee-estate homestay to settle into. On day two, head out to the Dubare elephant camp on the Cauvery, the river island of Nisargadhama, and a guided spice-and-coffee plantation walk before the drive home.",
+          "Add Talacauvery, the source of the Cauvery, or the Tibetan settlement and golden temple at Bylakuppe if you have a longer weekend and want a third anchor.",
+        ],
+      },
+      {
+        heading: "Monsoon notes",
+        body: [
+          "Coorg in the monsoon (June to September) is at its most beautiful and its most demanding: estate lanes turn slippery, plantation walks come with leeches, and rain can settle in for hours. It is worth it for the green, but pack rain gear, anti-leech socks, and footwear with grip, and drive the wet ghat sections gently.",
+          "For easy, clear conditions, October to March is the comfortable window — cool, green, and ideal for a relaxed first road trip.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "How far is Coorg from Bengaluru by road?",
+        answer:
+          "Madikeri, the main town in Coorg, is about 250 km from Bengaluru — roughly five to six hours of comfortable driving on good roads, making it an ideal weekend trip.",
+      },
+      {
+        question: "What is the best time to visit Coorg?",
+        answer:
+          "October to March for cool, clear weather and easy driving. June to September brings lush monsoon greenery but heavier rain, slippery estate lanes, and leeches on plantation walks.",
+      },
+      {
+        question: "Is Coorg good for a first road trip?",
+        answer:
+          "Yes. The roads are good, the distances are short, the terrain is gentle, and there are plenty of estate homestays. It is one of the easiest and most rewarding weekend road trips in South India.",
       },
     ],
   },

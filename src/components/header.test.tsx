@@ -59,4 +59,15 @@ describe("Header", () => {
     const links = screen.getAllByRole("link", { name: "Collaborate" });
     expect(links.some((l) => l.getAttribute("href") === "/collaborate")).toBe(true);
   });
+
+  it("groups categories under a Stories dropdown", () => {
+    render(<Header />);
+    expect(screen.getByRole("button", { name: /Stories/ })).toBeInTheDocument();
+  });
+
+  it("has a Resources link", () => {
+    render(<Header />);
+    const links = screen.getAllByRole("link", { name: "Resources" });
+    expect(links.some((l) => l.getAttribute("href") === "/resources")).toBe(true);
+  });
 });

@@ -1,10 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArticleCard } from "@/components/article-card";
+import { BookmarkButton } from "@/components/bookmark-button";
 import { DestinationCard } from "@/components/destination-card";
 import { NewsletterForm } from "@/components/newsletter-form";
 import { SectionHeading } from "@/components/section-heading";
-import { articles, categories, destinations, founderProfile, site, upcomingArticleClusters } from "@/lib/content";
+import { articles, categories, destinations, founderProfile, getCategory, site, upcomingArticleClusters } from "@/lib/content";
 
 const featuredArticles = articles.filter((article) => article.featured);
 const latestArticles = articles.filter((article) => !article.featured).slice(-3);
@@ -74,9 +75,52 @@ export default function Home() {
           href="/start-here"
           action="See where to start"
         />
-        <div className="mt-10 grid gap-6 lg:grid-cols-[1.25fr_0.75fr]">
-          <ArticleCard article={featuredArticles[0]} large />
-          <div className="grid gap-6">
+        <div className="mt-8 grid gap-6 lg:grid-cols-[1.3fr_0.7fr]">
+          {/* Lead feature: the image fills the full column height with the
+              headline overlaid, so it stays level with the two supporting
+              cards instead of leaving empty space beneath a short card. */}
+          <article className="group relative flex min-h-[26rem] flex-col justify-end overflow-hidden rounded-lg border border-black/10 shadow-sm lg:min-h-0">
+            <Image
+              src={featuredArticles[0].image}
+              alt={featuredArticles[0].imageAlt}
+              fill
+              sizes="(min-width: 1024px) 58vw, 100vw"
+              className="object-cover transition duration-700 group-hover:scale-105"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-ink/92 via-ink/45 to-ink/5" />
+            <div className="absolute right-3 top-3 z-10">
+              <BookmarkButton
+                item={{
+                  id: `article:${featuredArticles[0].slug}`,
+                  title: featuredArticles[0].title,
+                  href: `/blog/${featuredArticles[0].slug}`,
+                  type: "article",
+                }}
+              />
+            </div>
+            <div className="relative p-6 md:p-8">
+              <div className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase text-brass">
+                <span>{getCategory(featuredArticles[0].category)?.title}</span>
+                <span className="text-ivory/40">/</span>
+                <span>{featuredArticles[0].readingTime}</span>
+              </div>
+              <h3 className="mt-3 max-w-xl font-serif text-3xl leading-tight text-ivory md:text-4xl">
+                <Link
+                  href={`/blog/${featuredArticles[0].slug}`}
+                  className="after:absolute after:inset-0"
+                >
+                  {featuredArticles[0].title}
+                </Link>
+              </h3>
+              <p className="mt-3 max-w-lg text-sm leading-7 text-ivory/82">
+                {featuredArticles[0].dek}
+              </p>
+              <span className="mt-4 inline-flex text-sm font-semibold text-ivory">
+                Read the story →
+              </span>
+            </div>
+          </article>
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-1">
             {featuredArticles.slice(1).map((article) => (
               <ArticleCard key={article.slug} article={article} />
             ))}

@@ -18,14 +18,14 @@ afterEach(() => {
 });
 
 describe("Logo", () => {
-  it("renders Soul Sanchari text", () => {
+  it("renders SoulSanchari text", () => {
     render(<Logo />);
-    expect(screen.getByText("Soul Sanchari")).toBeInTheDocument();
+    expect(screen.getByText("SoulSanchari")).toBeInTheDocument();
   });
 
   it("renders the tagline", () => {
     render(<Logo />);
-    expect(screen.getByText("Roads. Cultures. Stories.")).toBeInTheDocument();
+    expect(screen.getByText("Journeys That Stay With You")).toBeInTheDocument();
   });
 
   it("the link points to /", () => {
@@ -36,11 +36,11 @@ describe("Logo", () => {
 
   it("renders with inverted prop without errors", () => {
     render(<Logo inverted />);
-    expect(screen.getByText("Soul Sanchari")).toBeInTheDocument();
+    expect(screen.getByText("SoulSanchari")).toBeInTheDocument();
   });
 
   it("renders without inverted prop (default)", () => {
     render(<Logo />);
-    expect(screen.getByText("Soul Sanchari")).toBeInTheDocument();
+    expect(screen.getByText("SoulSanchari")).toBeInTheDocument();
   });
 });

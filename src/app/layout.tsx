@@ -45,10 +45,11 @@ export const metadata: Metadata = {
   ],
   icons: {
     icon: [
+      { url: "/soul-sanchari-mark.png", type: "image/png" },
       { url: "/favicon.svg", type: "image/svg+xml" },
       { url: "/favicon.ico" },
     ],
-    apple: "/soul-sanchari-mark.svg",
+    apple: "/soul-sanchari-mark.png",
   },
   alternates: {
     canonical: "/",
@@ -82,7 +83,7 @@ const organizationJsonLd = {
   url: site.domain,
   description: site.description,
   email: site.email,
-  logo: `${site.domain}/soul-sanchari-mark.svg`,
+  logo: `${site.domain}/soul-sanchari-logo.png`,
   // Links the brand to its verified social profiles for search engines.
   ...(socialProfileUrls.length ? { sameAs: socialProfileUrls } : {}),
 };

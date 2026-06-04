@@ -9,6 +9,16 @@ type ArticleCardProps = {
   large?: boolean;
 };
 
+function formatDate(value: string) {
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return value;
+  return date.toLocaleDateString("en-IN", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  });
+}
+
 export function ArticleCard({ article, large = false }: ArticleCardProps) {
   const category = getCategory(article.category);
 
@@ -54,13 +64,24 @@ export function ArticleCard({ article, large = false }: ArticleCardProps) {
             {article.title}
           </h3>
           <p className="mt-3 text-sm leading-7 text-ink/65">{article.dek}</p>
-          {article.terrain || article.bestVehicle ? (
-            <div className="mt-4 grid gap-2 text-xs font-semibold text-forest">
-              {article.terrain ? <span>Terrain: {article.terrain}</span> : null}
-              {article.bestVehicle ? <span>Best vehicle: {article.bestVehicle}</span> : null}
+          {article.bestSeason || article.terrain || article.bestVehicle ? (
+            <div className="mt-4 flex flex-wrap gap-2">
+              {article.bestSeason ? (
+                <span className="rounded-full bg-mist px-3 py-1 text-xs font-semibold text-forest">
+                  Best: {article.bestSeason}
+                </span>
+              ) : null}
+              {article.terrain ? (
+                <span className="rounded-full bg-mist px-3 py-1 text-xs font-semibold text-forest">
+                  {article.terrain}
+                </span>
+              ) : null}
             </div>
           ) : null}
-          <p className="mt-5 text-sm font-semibold text-forest">Read the story</p>
+          <div className="mt-4 flex items-center justify-between gap-2 text-xs text-ink/45">
+            <time dateTime={article.publishedAt}>{formatDate(article.publishedAt)}</time>
+            <span className="font-semibold text-forest">Read the story</span>
+          </div>
         </Link>
       </div>
     </article>

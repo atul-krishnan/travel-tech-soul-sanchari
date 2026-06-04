@@ -5,13 +5,18 @@ import { notFound } from "next/navigation";
 import { ArticlePlan } from "@/components/article-plan";
 import { ArticleCard } from "@/components/article-card";
 import { BookmarkButton } from "@/components/bookmark-button";
+import { Breadcrumbs } from "@/components/breadcrumbs";
 import { ContentIndex, contentAnchor } from "@/components/content-index";
+import { FaqSection } from "@/components/faq";
 import { NewsletterForm } from "@/components/newsletter-form";
+import { ReadingControls } from "@/components/reading-controls";
 import { RouteMap } from "@/components/route-map";
+import { ShareButtons } from "@/components/share-buttons";
 import {
   articles,
   getArticlePlanningSnapshot,
   getCategory,
+  getRelatedArticles,
   getResourceGuideByTitle,
   site,
 } from "@/lib/content";
@@ -56,9 +61,7 @@ export default async function BlogArticlePage({ params }: Props) {
   if (!article) notFound();
 
   const category = getCategory(article.category);
-  const related = articles
-    .filter((item) => item.slug !== article.slug && item.category === article.category)
-    .slice(0, 3);
+  const related = getRelatedArticles(article.slug, 3);
   const plan = getArticlePlanningSnapshot(article.slug);
   const companionResource = getResourceGuideByTitle(article.leadMagnet);
   const contentHeadings = [
@@ -91,6 +94,15 @@ export default async function BlogArticlePage({ params }: Props) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
+      <div className="mx-auto max-w-7xl px-5 pt-6 lg:px-8">
+        <Breadcrumbs
+          items={[
+            { name: "Home", href: "/" },
+            { name: category?.title ?? "Stories", href: category?.href ?? "/start-here" },
+            { name: article.title, href: `/blog/${article.slug}` },
+          ]}
+        />
+      </div>
       <article>
         <header className="bg-forest text-ivory">
           <div className="mx-auto grid max-w-7xl gap-10 px-5 py-12 lg:grid-cols-[0.9fr_1.1fr] lg:px-8">
@@ -148,6 +160,8 @@ export default async function BlogArticlePage({ params }: Props) {
                   type: "article",
                 }}
               />
+              <ShareButtons path={`/blog/${article.slug}`} title={article.title} />
+              <ReadingControls />
             </div>
             <details className="not-prose mb-8 rounded-lg border border-black/10 bg-white p-5 shadow-sm lg:hidden">
               <summary className="cursor-pointer text-sm font-bold text-forest">
@@ -178,6 +192,7 @@ export default async function BlogArticlePage({ params }: Props) {
               </section>
             ))}
             {article.route ? <RouteMap route={article.route} /> : null}
+            {article.faqs?.length ? <FaqSection faqs={article.faqs} /> : null}
             <section id="newsletter" className="not-prose mt-10">
               <NewsletterForm
                 source={`article-${article.slug}`}

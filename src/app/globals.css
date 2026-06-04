@@ -34,6 +34,12 @@ img {
   max-width: 100%;
 }
 
+/* Offset in-page anchor jumps so headings aren't hidden behind the
+   sticky header (used by the article guide index and FAQ links). */
+html {
+  scroll-padding-top: 5rem;
+}
+
 .prose-ss > section:not(.not-prose) h2 {
   margin-top: 2.5rem;
   font-family: var(--font-serif);
@@ -45,7 +51,8 @@ img {
 .prose-ss > p,
 .prose-ss > section:not(.not-prose) p {
   margin-top: 1rem;
-  font-size: 1.075rem;
+  /* --reading-scale is set by the article ReadingControls (text-size A−/A+). */
+  font-size: calc(1.075rem * var(--reading-scale, 1));
   line-height: 1.9;
   color: rgb(34 23 15 / 0.74);
 }

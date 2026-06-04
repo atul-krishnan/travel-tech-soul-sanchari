@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Inter } from "next/font/google";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
-import { site } from "@/lib/content";
+import { site, socialProfileUrls } from "@/lib/content";
 import "./globals.css";
 
 const inter = Inter({
@@ -83,6 +83,8 @@ const organizationJsonLd = {
   description: site.description,
   email: site.email,
   logo: `${site.domain}/soul-sanchari-mark.svg`,
+  // Links the brand to its verified social profiles for search engines.
+  ...(socialProfileUrls.length ? { sameAs: socialProfileUrls } : {}),
 };
 
 const websiteJsonLd = {

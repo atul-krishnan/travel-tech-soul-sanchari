@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHero } from "@/components/page-hero";
+import { SocialLinks } from "@/components/social-links";
 import { site } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -64,6 +65,10 @@ export default function CollaboratePage() {
           <p className="mt-5 leading-8 text-ink/65">
             Email: <Link className="font-bold text-rust" href={`mailto:${site.email}`}>{site.email}</Link>
           </p>
+          <div className="mt-6">
+            <p className="text-xs font-bold uppercase text-rust">See the work</p>
+            <SocialLinks variant="dark" className="mt-3" />
+          </div>
         </div>
         <div className="grid gap-4 md:grid-cols-2">
           {offers.map((offer) => (

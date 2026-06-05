@@ -60,7 +60,7 @@ describe("sitemap", () => {
   });
 
   it("total entry count matches static + articles + destinations + resources + categories", () => {
-    const staticCount = 8;
+    const staticCount = 9;
     const expected =
       staticCount +
       articles.length +

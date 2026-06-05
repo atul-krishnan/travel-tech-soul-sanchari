@@ -9,6 +9,7 @@ import { SearchBox } from "./search-box";
 const mainNav = [
   { href: "/start-here", label: "Start Here" },
   { href: "/destinations", label: "Destinations" },
+  { href: "/airplane-mode", label: "Airplane Mode" },
 ];
 
 const storiesItems = categories.map((category) => ({

@@ -48,6 +48,12 @@ describe("Header", () => {
     expect(links.some((l) => l.getAttribute("href") === "/start-here")).toBe(true);
   });
 
+  it("has an Airplane Mode link to /airplane-mode", () => {
+    render(<Header />);
+    const links = screen.getAllByRole("link", { name: "Airplane Mode" });
+    expect(links.some((l) => l.getAttribute("href") === "/airplane-mode")).toBe(true);
+  });
+
   it("has a Saved link", () => {
     render(<Header />);
     const links = screen.getAllByRole("link", { name: "Saved" });

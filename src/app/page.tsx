@@ -129,6 +129,39 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Airplane Mode teaser — a slim band that hands off to the dedicated
+          digital-detox retreat page rather than telling the whole story here. */}
+      <section className="mx-auto max-w-7xl px-5 py-8 lg:px-8">
+        <Link
+          href="/airplane-mode"
+          className="group relative flex flex-col gap-6 overflow-hidden rounded-lg bg-ink p-7 text-ivory shadow-sm transition hover:shadow-lg md:flex-row md:items-center md:gap-8 md:p-9"
+        >
+          <Image
+            src="/images/manali-trekking.jpg"
+            alt=""
+            fill
+            sizes="100vw"
+            className="object-cover opacity-25 transition duration-700 group-hover:scale-105"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/90 to-ink/55" />
+          <div className="relative md:flex-1">
+            <p className="text-xs font-bold uppercase text-brass">
+              New · Digital detox retreats
+            </p>
+            <h2 className="mt-3 max-w-2xl font-serif text-4xl leading-tight md:text-5xl">
+              Put your life in Airplane Mode.
+            </h2>
+            <p className="mt-3 max-w-xl text-base leading-7 text-ivory/78">
+              Short Soul Sanchari Unplugged retreats — your phone for 20 minutes a
+              day, the rest for nature, movement and real conversation.
+            </p>
+          </div>
+          <span className="relative inline-flex shrink-0 items-center justify-center rounded-full bg-brass px-6 py-3 text-sm font-bold text-ink transition group-hover:bg-ivory">
+            Explore Airplane Mode →
+          </span>
+        </Link>
+      </section>
+
       <section className="mx-auto grid max-w-7xl gap-8 px-5 py-10 lg:grid-cols-[0.85fr_1.15fr] lg:px-8">
         <div className="rounded-lg border border-black/10 bg-white p-7 shadow-sm">
           <p className="text-xs font-bold uppercase text-rust">Founder profile</p>

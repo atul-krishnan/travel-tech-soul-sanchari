@@ -7,6 +7,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/about",
     "/start-here",
     "/destinations",
+    "/airplane-mode",
     "/resources",
     "/collaborate",
     "/saved",

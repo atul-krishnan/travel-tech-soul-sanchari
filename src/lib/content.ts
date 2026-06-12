@@ -4,7 +4,12 @@ export const site = {
   tagline: "Travel deeper into roads, cultures and stories.",
   description:
     "A cinematic Indian travel media brand for cultural travel, road trips, monsoon journeys, heritage stories, and first international trips for Indian travellers.",
-  email: "hello@soulsanchari.com",
+  email: "soulsanchari@gmail.com",
+  whatsapp: {
+    number: "917994156854",
+    label: "+91 79941 56854",
+    href: "https://wa.me/917994156854?text=Hi%20Soul%20Sanchari%2C%20I%27d%20like%20to%20connect.",
+  },
 };
 
 export type SocialLink = {

@@ -21,6 +21,17 @@ export function Footer() {
               {site.email}
             </a>
           </p>
+          <p className="mt-3 text-sm text-ivory/65">
+            WhatsApp:{" "}
+            <a
+              href={site.whatsapp.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-brass underline-offset-2 hover:underline"
+            >
+              {site.whatsapp.label}
+            </a>
+          </p>
           <SocialLinks variant="light" className="mt-5" />
         </div>
         <div>

@@ -65,6 +65,17 @@ export default function CollaboratePage() {
           <p className="mt-5 leading-8 text-ink/65">
             Email: <Link className="font-bold text-rust" href={`mailto:${site.email}`}>{site.email}</Link>
           </p>
+          <p className="mt-2 leading-8 text-ink/65">
+            WhatsApp:{" "}
+            <a
+              className="font-bold text-rust"
+              href={site.whatsapp.href}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {site.whatsapp.label}
+            </a>
+          </p>
           <div className="mt-6">
             <p className="text-xs font-bold uppercase text-rust">See the work</p>
             <SocialLinks variant="dark" className="mt-3" />
@@ -137,6 +148,14 @@ export default function CollaboratePage() {
             >
               Email collaboration brief
             </Link>
+            <a
+              href={site.whatsapp.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="ml-0 mt-3 inline-flex rounded-full border border-forest/25 px-5 py-3 text-sm font-bold text-forest transition hover:border-rust hover:text-rust sm:ml-3"
+            >
+              WhatsApp Soul Sanchari
+            </a>
           </div>
         </div>
       </section>

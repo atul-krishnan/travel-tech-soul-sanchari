@@ -2,7 +2,8 @@
 
 ## Before DNS Goes Live
 
-- Replace `hello@soulsanchari.com` if a different email is preferred.
+- Configure MX records before using `hello@soulsanchari.com`; until then, public contact links use `soulsanchari@gmail.com`.
+- Keep the business WhatsApp link pointed to `+91 79941 56854` unless the number changes.
 - Replace remote placeholder photos with owned or licensed images where possible.
 - Connect the Sanchari Letter form to a real newsletter provider.
 - Replace route-map placeholders with custom My Maps or Mapbox embeds.

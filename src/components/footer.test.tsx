@@ -25,8 +25,18 @@ afterEach(() => {
 describe("Footer", () => {
   it("renders the site email link", () => {
     render(<Footer />);
-    const emailLink = screen.getByRole("link", { name: "hello@soulsanchari.com" });
-    expect(emailLink).toHaveAttribute("href", "mailto:hello@soulsanchari.com");
+    const emailLink = screen.getByRole("link", { name: "soulsanchari@gmail.com" });
+    expect(emailLink).toHaveAttribute("href", "mailto:soulsanchari@gmail.com");
+  });
+
+  it("renders the business WhatsApp link", () => {
+    render(<Footer />);
+    const whatsappLink = screen.getByRole("link", { name: "+91 79941 56854" });
+    expect(whatsappLink).toHaveAttribute(
+      "href",
+      "https://wa.me/917994156854?text=Hi%20Soul%20Sanchari%2C%20I%27d%20like%20to%20connect."
+    );
+    expect(whatsappLink).toHaveAttribute("target", "_blank");
   });
 
   it("has a link to /about", () => {

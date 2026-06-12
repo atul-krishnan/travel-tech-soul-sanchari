@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { FaqSection } from "@/components/faq";
 import { WaitlistForm } from "@/components/waitlist-form";
-import type { Faq } from "@/lib/content";
+import { site, type Faq } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Airplane Mode — Digital Detox Retreats",
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 };
 
 const whatsappHref =
-  "https://wa.me/917994156854?text=Hi%20Soul%20Sanchari%2C%20I%27d%20like%20to%20know%20more%20about%20the%20Airplane%20Mode%20digital%20detox%20retreats.%20Please%20share%20dates%20and%20pricing.";
+  `https://wa.me/${site.whatsapp.number}?text=Hi%20Soul%20Sanchari%2C%20I%27d%20like%20to%20know%20more%20about%20the%20Airplane%20Mode%20digital%20detox%20retreats.%20Please%20share%20dates%20and%20pricing.`;
 
 // The "sound familiar?" vignettes — written to be felt, not just read. These
 // name the small, ordinary moments people recognise rather than reciting

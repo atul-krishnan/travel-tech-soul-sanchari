@@ -915,9 +915,332 @@ export const articles: Article[] = [
     ],
   },
   {
+    slug: "video-western-ghats-monsoon-ride",
+    title: "Western Ghats Monsoon Ride: What the Video Does Not Show",
+    dek: "A companion guide to the rain-soaked ride: fog, wet braking, camera choices, safe turn-back points, and how to plan the same route without copying the risk.",
+    category: "videos",
+    destination: "maharashtra",
+    region: "Western Ghats, Maharashtra",
+    publishedAt: "2026-06-12",
+    readingTime: "7 min read",
+    difficulty: "Moderate",
+    terrain: "Wet ghats, fog, waterfalls, village roads and slippery shoulders",
+    bestVehicle: "Rain-ready motorcycle or a patient self-drive car",
+    bestSeason: "July to September for atmosphere; October for easier roads",
+    leadMagnet: "Monsoon Road Trip Packing Checklist",
+    route: {
+      title: "Western Ghats monsoon ride companion route",
+      embedUrl:
+        "https://www.google.com/maps?q=Mumbai%20Pune%20Tamhini%20Ghat%20Malshej%20Ghat%20Mahabaleshwar&output=embed",
+      stops: ["Mumbai or Pune start", "Tamhini Ghat", "Malshej Ghat", "Mahabaleshwar", "Safe return window"],
+      warnings: [
+        "Fog can erase lane visibility within minutes",
+        "Waterfalls and moss make shoulders unsafe for parking",
+        "Plan a turn-back point before the weather changes",
+      ],
+    },
+    image: "/images/videos/western-ghats-monsoon-video.png",
+    imageAlt: "Travel video camera mounted on a motorcycle beside a misty Western Ghats monsoon road",
+    tags: ["Video", "Monsoon", "Western Ghats", "Motorcycle travel", "Road safety"],
+    sections: [
+      {
+        heading: "Who should watch this ride",
+        body: [
+          "This video is for viewers who love the drama of monsoon roads but want the truth behind the cinematic frame. The mist, waterfalls, wet tarmac, and low clouds look beautiful on camera because the route is constantly changing; the same change is what makes the ride tiring.",
+          "Watch it for atmosphere first. Then use this page to decide whether you should ride, drive, postpone, or choose a shorter loop with better exits.",
+        ],
+      },
+      {
+        heading: "What the camera hides",
+        body: [
+          "A camera makes rain look soft. On the road, rain means longer braking distances, cold fingers, fogged visors, waterlogged gloves, and groups that slowly stop talking because everyone is tired. Those small details decide whether the day stays enjoyable.",
+          "The ride also has invisible work: wiping lenses, checking battery pouches, finding safe pull-offs, protecting microphones, and deciding not to shoot when the shoulder is too narrow. The best shot is never worth blocking traffic on a blind bend.",
+        ],
+      },
+      {
+        heading: "How to plan the same feeling safely",
+        body: [
+          "Do not copy the full route unless the weather, rider fitness, and vehicle condition support it. Choose one ghat section, leave early, finish before dark, and mark two places where you can turn back without feeling like the day failed.",
+          "Pack dry layers, waterproof phone storage, a clean visor plan, and warm food stops. If the video makes you want the ride, let this guide make you honest about the margins.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Is this Western Ghats monsoon route beginner friendly?",
+        answer:
+          "Not on a motorcycle in active rain. Beginners should drive with an experienced driver or choose a short, familiar ghat section in lighter weather. The risk is not speed; it is fog, braking distance, fatigue, and slippery edges.",
+      },
+      {
+        question: "What should I notice while watching the video?",
+        answer:
+          "Look for visibility, road shoulders, water flow across the road, rider spacing, and where the group stops. Those details are more useful for planning than the most dramatic waterfall shots.",
+      },
+      {
+        question: "Can families use this video to plan a car trip?",
+        answer:
+          "Yes, but keep the route shorter, avoid night ghats, and build in food and restroom stops. A car makes the weather more comfortable, but fog and landslide delays still need conservative timing.",
+      },
+    ],
+  },
+  {
+    slug: "video-kannur-theyyam-night",
+    title: "A Night at Theyyam in Kannur: How to Watch Without Intruding",
+    dek: "A video companion for cultural travellers: what happens through the night, when to put the camera down, and how to attend Theyyam with respect.",
+    category: "videos",
+    destination: "kerala",
+    region: "Kannur and Kasaragod, Kerala",
+    publishedAt: "2026-06-12",
+    readingTime: "8 min read",
+    difficulty: "Easy",
+    terrain: "Shrine courtyards, village roads, late-night waiting and dawn rituals",
+    bestVehicle: "Car or two-wheeler with a local host",
+    bestSeason: "October to April, depending on shrine calendars",
+    leadMagnet: "Kerala temple etiquette guide",
+    image: "/images/videos/kannur-theyyam-video-night.png",
+    imageAlt: "Camera filming a Theyyam ritual from a respectful distance in a North Kerala shrine courtyard",
+    tags: ["Video", "Theyyam", "Kerala", "Cultural travel", "Responsible filming"],
+    sections: [
+      {
+        heading: "Why this video needs context",
+        body: [
+          "Theyyam is visually overwhelming: fire, drums, face paint, towering headgear, and a performer moving through the courtyard with an intensity that pulls every camera upward. But the point of the night is not performance for visitors. It is a ritual in which local families, devotees, and shrine communities meet a deity or ancestral presence.",
+          "That is why this companion article matters. It helps a viewer understand where to stand, when to film, when to lower the phone, and how to let the ritual remain larger than the video.",
+        ],
+      },
+      {
+        heading: "The rhythm of the night",
+        body: [
+          "A Theyyam night is mostly waiting until suddenly it is not. Drummers gather, lamps are lit, relatives move through the courtyard, children fall asleep, and then the performer appears transformed. The most powerful moments may happen before dawn, long after casual visitors have left.",
+          "The video compresses that rhythm into minutes. If you attend in person, bring patience, modest clothing, water, and a willingness to leave your schedule open the next morning.",
+        ],
+      },
+      {
+        heading: "Filming etiquette for creators and travellers",
+        body: [
+          "Ask before filming close, avoid flash, never step in front of devotees, and do not chase the performer for a dramatic angle. If a local host indicates a moment is private, stop recording without debate.",
+          "The stronger video is not always the closest video. Wide frames that show space, sound, waiting, and community often tell the truth better than a tight portrait taken at the wrong time.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Can visitors attend Theyyam in Kannur?",
+        answer:
+          "Often yes, but it depends on the shrine, date, and local context. Go through a local host or homestay that knows which Theyyam events welcome visitors and what behaviour is expected.",
+      },
+      {
+        question: "Is it okay to photograph or film Theyyam?",
+        answer:
+          "Sometimes, but always ask and follow local cues. Avoid flash, keep distance, and stop filming during private or sensitive ritual moments. The priority is respect, not content capture.",
+      },
+      {
+        question: "What should I wear to a Theyyam event?",
+        answer:
+          "Dress modestly and comfortably for a long night in a shrine courtyard. Avoid loud behaviour, intrusive posing, and clothing that treats the ritual as a costume backdrop.",
+      },
+    ],
+  },
+  {
+    slug: "video-ladakh-first-days-acclimatisation",
+    title: "Ladakh Day One: The Most Important Part of the Video Is Rest",
+    dek: "A companion article for the first Ladakh episode: why the quiet acclimatisation day matters more than Khardung La, Pangong, or any drone shot.",
+    category: "videos",
+    destination: "ladakh",
+    region: "Leh, Ladakh",
+    publishedAt: "2026-06-12",
+    readingTime: "7 min read",
+    difficulty: "Moderate",
+    terrain: "High-altitude town, short walks, cold desert light and thin air",
+    bestVehicle: "Walk locally on day one; use a taxi only for short Leh visits",
+    bestSeason: "June to September for the classic road season",
+    leadMagnet: "Ladakh permits and acclimatisation checklist",
+    route: {
+      title: "Leh first-day acclimatisation map",
+      embedUrl:
+        "https://www.google.com/maps?q=Leh%20Market%20Shanti%20Stupa%20Leh%20Palace%20Ladakh&output=embed",
+      stops: ["Leh airport", "Stay and rest", "Leh Market", "Shanti Stupa", "Leh Palace"],
+      warnings: [
+        "Do not drive to high passes on arrival day",
+        "Headache that worsens at rest is a warning sign",
+        "Hydration, sleep, and slow walking matter more than sightseeing",
+      ],
+    },
+    image: "/images/videos/ladakh-acclimatisation-video.png",
+    imageAlt: "Camera, notebook and water bottle on a Leh terrace for a Ladakh acclimatisation filming day",
+    tags: ["Video", "Ladakh", "Acclimatisation", "High altitude", "Road trips"],
+    sections: [
+      {
+        heading: "Why day one looks quiet",
+        body: [
+          "The first Ladakh video may not be the loudest episode, and that is exactly the point. The most important travel decision in Leh is what you do not do on arrival day: no Khardung La, no rushed Pangong departure, no proving fitness at altitude.",
+          "A good first day is boring in the best way. Check in, drink water, eat lightly, walk slowly if you feel fine, and let the body understand where it has landed.",
+        ],
+      },
+      {
+        heading: "What to watch for in the episode",
+        body: [
+          "Notice the pace: short walks, long pauses, simple food, and landmarks that are close to town. Shanti Stupa and Leh Palace are not just sightseeing options; they are gentle tests of how your body responds to stairs and thin air.",
+          "Also notice the light. Ladakh makes even a rest day visually rich: prayer flags, mud-brick lanes, dry mountains behind market streets, and a sky that changes fast. You do not need to chase distance to make the day memorable.",
+        ],
+      },
+      {
+        heading: "How to use this before your own trip",
+        body: [
+          "Build two nights in Leh before Nubra or Pangong. Keep the first day free, keep the second day local, and move higher only if sleep, appetite, and energy feel normal. Consult a doctor before using altitude medication.",
+          "The video should make rest feel like part of the journey, not a delay. In Ladakh, patience is not a soft travel style; it is the safety plan.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Can I visit Khardung La on the day I land in Leh?",
+        answer:
+          "You should not. Landing in Leh already places you at high altitude. Spend the first day resting and keep the second day light before crossing higher passes.",
+      },
+      {
+        question: "What is a good first-day plan in Leh?",
+        answer:
+          "Rest at your stay, drink water, eat lightly, and take only a short local walk if you feel well. Leh Market, Shanti Stupa, and Leh Palace can wait until your body feels settled.",
+      },
+      {
+        question: "What altitude symptoms should I take seriously?",
+        answer:
+          "A worsening headache, nausea, dizziness, breathlessness at rest, confusion, or loss of coordination should be treated seriously. Stop ascending and seek medical help; descent is the real fix when symptoms worsen.",
+      },
+    ],
+  },
+  {
+    slug: "video-first-international-thailand-confidence",
+    title: "First International Trip Video: Thailand Without the Airport Panic",
+    dek: "A companion guide for Indian first-timers: how to read the Thailand episode for airport steps, money choices, food comfort, transport, and day-one confidence.",
+    category: "videos",
+    destination: "thailand",
+    region: "Bangkok and Southern Thailand",
+    publishedAt: "2026-06-12",
+    readingTime: "7 min read",
+    difficulty: "Easy",
+    terrain: "Airports, city streets, temples, markets, ferries and beach transfers",
+    bestVehicle: "Flights, airport rail, ferries, ride-hailing and walking",
+    bestSeason: "November to February for cooler, drier weather",
+    leadMagnet: "First International Trip Document Checklist",
+    image: "/images/videos/thailand-first-trip-video.png",
+    imageAlt: "First international trip filming kit with passport, camera, cash and Bangkok temple lights",
+    tags: ["Video", "Thailand", "First international trip", "Indian travellers", "Travel confidence"],
+    sections: [
+      {
+        heading: "Who this video is really for",
+        body: [
+          "This episode is for the person who wants to travel abroad but feels the pressure of the first airport, first immigration counter, first foreign currency payment, and first meal in a country where the signs look different. Thailand works because it makes those firsts manageable.",
+          "The article turns the video into a calm sequence: documents, arrival, money, transport, food, and the first evening. That is the part most first-timers need before the beaches and temples feel exciting.",
+        ],
+      },
+      {
+        heading: "What to notice while watching",
+        body: [
+          "Watch the airport moments carefully: where documents are kept, how bags are handled, when local cash appears, and how the first ride from the airport is chosen. Those are not boring logistics; they are what make the first day feel controlled.",
+          "Then notice food and comfort. Indian restaurants, vegetarian options, convenience stores, familiar rice dishes, and easy transport are the reasons Thailand works so well as a first international trip.",
+        ],
+      },
+      {
+        heading: "The day-one confidence plan",
+        body: [
+          "Before you fly, confirm the current visa or entry rule from official sources, keep passport and approval documents offline, arrange a clear airport-to-stay route, and carry enough local currency for the first few hours.",
+          "Do not schedule an ambitious first day. Check in, eat, walk a small area, learn one transport route, and sleep. The trip opens up once the first evening goes smoothly.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Is Thailand good for a first international trip from India?",
+        answer:
+          "Yes. It has short flights from India, strong tourist infrastructure, familiar food options, easy local transport, and enough variety for a short trip without overwhelming a first-timer.",
+      },
+      {
+        question: "What should first-time travellers watch for in the video?",
+        answer:
+          "Focus on the arrival sequence: documents, money, transport, SIM or internet access, and first meal. These steps decide how calm your first foreign day feels.",
+      },
+      {
+        question: "Should I plan beaches on the first day?",
+        answer:
+          "Not unless your flight lands directly near the beach and timing is easy. For most first-timers, a gentle arrival day in Bangkok or near the airport is better than rushing into a transfer while tired.",
+      },
+    ],
+  },
+  {
+    slug: "video-goa-beyond-beaches-heritage-day",
+    title: "Goa Beyond Beaches: The Heritage Day Behind the Video",
+    dek: "A companion article for the quieter Goa episode: Fontainhas lanes, Old Goa churches, spice farms, river roads, and why the best scenes happen away from the beach strip.",
+    category: "videos",
+    destination: "goa",
+    region: "Goa, India",
+    publishedAt: "2026-06-12",
+    readingTime: "6 min read",
+    difficulty: "Easy",
+    terrain: "Old city lanes, church complexes, river roads, markets and spice-farm interiors",
+    bestVehicle: "Two-wheeler for confident riders; taxi or car for families",
+    bestSeason: "November to February for clear days; monsoon for quieter green interiors",
+    leadMagnet: "Weekend Road-Trip Budget Sheet",
+    route: {
+      title: "Goa heritage video day route",
+      embedUrl:
+        "https://www.google.com/maps?q=Fontainhas%20Panaji%20Old%20Goa%20Ponda%20Spice%20Plantation%20Goa&output=embed",
+      stops: ["Fontainhas", "Panaji market", "Old Goa churches", "Ponda spice farms", "Mandovi riverside"],
+      warnings: [
+        "Old Goa is best before tour buses arrive",
+        "Some spice-farm experiences are staged; choose carefully",
+        "Village roads are narrow and need slow riding",
+      ],
+    },
+    image: "/images/videos/goa-heritage-video-day.png",
+    imageAlt: "Video camera and notebook on a scooter in a quiet Goan heritage lane",
+    tags: ["Video", "Goa", "Heritage travel", "Old Goa", "Cultural travel"],
+    sections: [
+      {
+        heading: "Why this Goa video is quieter",
+        body: [
+          "The beach version of Goa is easy to film: waves, shacks, sunsets, scooters. This episode looks for the slower Goa behind that image: tiled houses in Fontainhas, church bells in Old Goa, spice farms near Ponda, and river roads where the state feels lived in rather than performed.",
+          "It is made for travellers who have already seen the beach strip or who want their first Goa trip to include more than nightlife and sand.",
+        ],
+      },
+      {
+        heading: "The best sequence to follow",
+        body: [
+          "Start before 8 a.m. in Fontainhas, when the lanes are quiet and residents are beginning the day. Move to Old Goa before the tour buses arrive, then continue inland toward Ponda if you want a spice-farm lunch or a slower village-road ride.",
+          "The video works because the day has contrast: painted houses, massive churches, working markets, green interiors, and the Mandovi river as a thread between them.",
+        ],
+      },
+      {
+        heading: "How to travel it respectfully",
+        body: [
+          "Fontainhas is not a set. People live in those houses, so keep voices low, do not block doors, and avoid posing on private steps. Churches are active religious spaces, not just architecture; dress and behave accordingly.",
+          "If you visit a spice farm, choose one that explains cultivation and local food rather than only staging a performance. The best Goa content leaves money and attention with people who keep the place alive.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Can I do this Goa heritage route in one day?",
+        answer:
+          "Yes. Fontainhas, Old Goa, and a Ponda-side spice farm can fit into one full day if you start early. Families may prefer a taxi or car; confident riders can use a scooter or motorcycle.",
+      },
+      {
+        question: "Is Fontainhas only for photography?",
+        answer:
+          "No. It is a living neighbourhood with Portuguese-era houses, small chapels, galleries, bakeries, and residents. Photograph respectfully and spend time walking rather than treating it as a backdrop.",
+      },
+      {
+        question: "When should I visit Old Goa churches?",
+        answer:
+          "Early morning, ideally before 9 a.m., when the light is softer and tour buses have not filled the complex. Dress modestly and keep phones away during prayer.",
+      },
+    ],
+  },
+  {
     slug: "video-story-template-road-trip",
-    title: "Turning a Road Trip Video into a Plan You Can Actually Follow",
-    dek: "Why every Soul Sanchari video comes with a companion page of maps, stops, gear notes, and honest lessons from the road.",
+    title: "From Travel Video to Route Plan: How to Use a Soul Sanchari Episode",
+    dek: "How a cinematic episode becomes a practical guide with maps, stops, gear notes, timestamps, and the honest lessons that do not fit inside the edit.",
     category: "videos",
     destination: "maharashtra",
     region: "India",
@@ -927,9 +1250,8 @@ export const articles: Article[] = [
     terrain: "Creator workflow",
     bestVehicle: "Camera, notes app and route archive",
     leadMagnet: "Travel Creator Field Notes Template",
-    image:
-      "https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=1600&q=80",
-    imageAlt: "Camera setup for travel video work",
+    image: "/images/videos/video-route-plan-workflow.png",
+    imageAlt: "Travel video editing desk with route notes, maps, camera batteries and a blurred video timeline",
     tags: ["Video", "YouTube", "Road trip", "Creator workflow"],
     sections: [
       {
@@ -2428,6 +2750,76 @@ export const articlePlanningSnapshots: Record<string, ArticlePlanningSnapshot> =
       "Watch once for the story.",
       "Use timestamps and stops to build your route.",
       "Read the skipped or difficult parts before copying the trip.",
+    ],
+  },
+  "video-western-ghats-monsoon-ride": {
+    bestFor: "Viewers inspired by rain-road visuals who need safety, timing, and route realism before riding.",
+    avoidIf: "You are a new rider, your rain gear is untested, or you need guaranteed clear views.",
+    idealDuration: "One focused ghat day or a 2-day loop with conservative return timing.",
+    bestSeason: "July to September for full monsoon mood; October for easier riding and clearer stops.",
+    budget: "INR 2,500-10,000 per person depending on fuel split, stay, food, and gear gaps.",
+    transport: "Rain-ready motorcycle for experienced riders; self-drive car for families or mixed groups.",
+    decision: "Watch for inspiration, then plan by visibility, exit points, and fatigue rather than distance.",
+    nextSteps: [
+      "Choose one ghat section instead of stacking several.",
+      "Mark turn-back points before starting.",
+      "Pack dry layers, anti-fog prep, and waterproof storage.",
+    ],
+  },
+  "video-kannur-theyyam-night": {
+    bestFor: "Cultural travellers and creators who want to witness Theyyam without treating it like a staged show.",
+    avoidIf: "You need fixed timings, front-row control, flash photography, or guaranteed filming access.",
+    idealDuration: "2-3 nights in Kannur or Kasaragod to allow shrine-calendar and late-night uncertainty.",
+    bestSeason: "October to April, but the exact date depends on each shrine calendar.",
+    budget: "INR 6,000-20,000 per person for homestay, local host, food, and night transfers.",
+    transport: "Car or two-wheeler arranged through a local host who knows the shrine location.",
+    decision: "The stronger experience comes from patience and respectful distance, not close-up footage.",
+    nextSteps: [
+      "Ask a local host which events welcome visitors.",
+      "Wear modest clothing and avoid flash.",
+      "Keep the next morning light because the ritual can run late.",
+    ],
+  },
+  "video-ladakh-first-days-acclimatisation": {
+    bestFor: "First-time Ladakh travellers who need permission to slow down before high passes.",
+    avoidIf: "You plan to land in Leh and immediately drive to Khardung La, Nubra, or Pangong.",
+    idealDuration: "Two nights in Leh before going higher; longer if symptoms appear.",
+    bestSeason: "June to September for the classic Ladakh road-trip season.",
+    budget: "INR 3,000-10,000 per person for the local rest phase before the larger route begins.",
+    transport: "Walk locally and use short taxi rides only; save long drives for after acclimatisation.",
+    decision: "A quiet first episode is the safety story: rest is the itinerary.",
+    nextSteps: [
+      "Keep arrival day free of commitments.",
+      "Use local walks as a body check, not a sightseeing race.",
+      "Move higher only after sleep, appetite, and energy feel normal.",
+    ],
+  },
+  "video-first-international-thailand-confidence": {
+    bestFor: "Indian travellers using a video to understand the first foreign airport, money, food, and transport day.",
+    avoidIf: "You want only beach inspiration and are not ready to check documents or entry rules.",
+    idealDuration: "Use it 2-4 weeks before travel, then rewatch the arrival steps before flying.",
+    bestSeason: "November to February for easiest weather; shoulder months for lower prices.",
+    budget: "INR 50,000-90,000 per person for a practical first week, depending on flights and stays.",
+    transport: "Flights, airport rail or taxi, ride-hailing, ferries, and simple walking routes.",
+    decision: "The trip becomes easy when day one is calm: documents, cash, internet, transport, food, sleep.",
+    nextSteps: [
+      "Confirm current entry rules from official sources.",
+      "Save all documents offline and printed.",
+      "Plan the first airport-to-stay transfer before booking activities.",
+    ],
+  },
+  "video-goa-beyond-beaches-heritage-day": {
+    bestFor: "Travellers who want a Goa video with neighbourhoods, churches, markets, and interiors instead of only beaches.",
+    avoidIf: "You only want nightlife or resort time and do not plan to start early.",
+    idealDuration: "One full day from early morning to late afternoon; add another day for slow interiors.",
+    bestSeason: "November to February for comfort; monsoon for green, quieter roads with rain buffers.",
+    budget: "INR 2,000-8,000 per person for local transport, meals, entry, guide, and spice-farm visit.",
+    transport: "Two-wheeler for confident riders; taxi or car is better for families and non-riders.",
+    decision: "Goa becomes richer when the route follows lived heritage before the beach sunset.",
+    nextSteps: [
+      "Reach Fontainhas before the lanes get busy.",
+      "Visit Old Goa before tour buses arrive.",
+      "Choose spice-farm visits through local recommendations.",
     ],
   },
   "theyyam-ritual-art-north-kerala": {

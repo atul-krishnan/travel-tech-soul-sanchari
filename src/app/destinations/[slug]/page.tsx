@@ -114,7 +114,7 @@ export default async function DestinationPage({ params }: Props) {
             ))}
           </div>
         ) : (
-          <p className="mt-5 max-w-2xl leading-8 text-ink/65">
+          <p className="mt-5 max-w-2xl leading-8 text-ink/75">
             This destination hub is ready for future field notes, photo essays, and route guides.
           </p>
         )}

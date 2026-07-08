@@ -62,10 +62,10 @@ export default function CollaboratePage() {
           <h2 className="mt-3 font-serif text-5xl leading-none text-ink">
             Clear formats for brands and destinations.
           </h2>
-          <p className="mt-5 leading-8 text-ink/65">
+          <p className="mt-5 leading-8 text-ink/75">
             Email: <Link className="font-bold text-rust" href={`mailto:${site.email}`}>{site.email}</Link>
           </p>
-          <p className="mt-2 leading-8 text-ink/65">
+          <p className="mt-2 leading-8 text-ink/75">
             WhatsApp:{" "}
             <a
               className="font-bold text-rust"
@@ -85,7 +85,7 @@ export default function CollaboratePage() {
           {offers.map((offer) => (
             <div key={offer} className="rounded-lg border border-black/10 bg-white p-6 shadow-sm">
               <h3 className="font-serif text-2xl text-ink">{offer}</h3>
-              <p className="mt-3 text-sm leading-7 text-ink/65">
+              <p className="mt-3 text-sm leading-7 text-ink/75">
                 Best for cinematic storytelling, useful search content, social distribution,
                 and long-lived destination pages.
               </p>
@@ -119,9 +119,9 @@ export default function CollaboratePage() {
             <article key={item.title} className="rounded-lg border border-black/10 bg-white p-6 shadow-sm">
               <h3 className="font-serif text-3xl leading-tight text-ink">{item.title}</h3>
               <p className="mt-4 text-sm font-bold uppercase text-rust">Best fit</p>
-              <p className="mt-2 text-sm leading-7 text-ink/66">{item.fit}</p>
+              <p className="mt-2 text-sm leading-7 text-ink/75">{item.fit}</p>
               <p className="mt-4 text-sm font-bold uppercase text-rust">Includes</p>
-              <p className="mt-2 text-sm leading-7 text-ink/66">{item.includes}</p>
+              <p className="mt-2 text-sm leading-7 text-ink/75">{item.includes}</p>
             </article>
           ))}
         </div>

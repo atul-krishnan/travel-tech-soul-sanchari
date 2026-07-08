@@ -63,7 +63,7 @@ export function ArticleCard({ article, large = false }: ArticleCardProps) {
           <h3 className="mt-3 font-serif text-2xl leading-tight text-ink">
             {article.title}
           </h3>
-          <p className="mt-3 text-sm leading-7 text-ink/65">{article.dek}</p>
+          <p className="mt-3 text-sm leading-7 text-ink/75">{article.dek}</p>
           {article.bestSeason || article.terrain || article.bestVehicle ? (
             <div className="mt-4 flex flex-wrap gap-2">
               {article.bestSeason ? (

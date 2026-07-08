@@ -38,14 +38,14 @@ export default async function SearchPage({ searchParams }: Props) {
 
       {query ? (
         <div className="mt-10">
-          <p className="text-sm text-ink/60">
+          <p className="text-sm text-ink/75">
             {results.length === 0
               ? `No results for “${query}”.`
               : `${results.length} result${results.length === 1 ? "" : "s"} for “${query}”.`}
           </p>
 
           {results.length === 0 ? (
-            <p className="mt-4 text-sm leading-7 text-ink/65">
+            <p className="mt-4 text-sm leading-7 text-ink/75">
               Try a place (like “Ladakh” or “Kerala”), a kind of trip (“road trip”,
               “monsoon”, “first international”), or browse the{" "}
               <Link href="/start-here" className="font-bold text-rust">
@@ -67,7 +67,7 @@ export default async function SearchPage({ searchParams }: Props) {
                     <h2 className="mt-2 font-serif text-2xl leading-tight text-ink">
                       {result.title}
                     </h2>
-                    <p className="mt-2 text-sm leading-7 text-ink/65">
+                    <p className="mt-2 text-sm leading-7 text-ink/75">
                       {result.description}
                     </p>
                   </Link>
@@ -77,7 +77,7 @@ export default async function SearchPage({ searchParams }: Props) {
           )}
         </div>
       ) : (
-        <p className="mt-8 text-sm leading-7 text-ink/65">
+        <p className="mt-8 text-sm leading-7 text-ink/75">
           Search across every article, destination hub, and guide. Try “Spiti”,
           “Thailand”, “stepwells”, or “motorcycle monsoon”.
         </p>

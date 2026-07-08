@@ -5,7 +5,7 @@ import { BookmarkButton } from "@/components/bookmark-button";
 import { DestinationCard } from "@/components/destination-card";
 import { NewsletterForm } from "@/components/newsletter-form";
 import { SectionHeading } from "@/components/section-heading";
-import { articles, categories, destinations, founderProfile, getCategory, site, upcomingArticleClusters } from "@/lib/content";
+import { articles, categories, destinations, founderProfile, getCategory, resourceGuides, site } from "@/lib/content";
 
 const featuredArticles = articles.filter((article) => article.featured);
 const latestArticles = articles.filter((article) => !article.featured).slice(-3);
@@ -64,7 +64,7 @@ export default function Home() {
           ].map(([title, text]) => (
             <div key={title} className="border-l border-rust/40 pl-5">
               <h2 className="font-serif text-3xl text-ink">{title}</h2>
-              <p className="mt-2 text-sm leading-7 text-ink/65">{text}</p>
+              <p className="mt-2 text-sm leading-7 text-ink/75">{text}</p>
             </div>
           ))}
         </div>
@@ -171,7 +171,7 @@ export default function Home() {
             {founderProfile.name}
           </h2>
           <p className="mt-2 text-sm font-bold text-forest">{founderProfile.role}</p>
-          <p className="mt-5 text-sm leading-7 text-ink/68">{founderProfile.philosophy}</p>
+          <p className="mt-5 text-sm leading-7 text-ink/75">{founderProfile.philosophy}</p>
           <Link
             href="/about"
             className="mt-5 inline-flex text-sm font-bold text-rust"
@@ -216,7 +216,7 @@ export default function Home() {
               className="rounded-lg border border-black/10 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
             >
               <h3 className="font-serif text-2xl text-ink">{category.title}</h3>
-              <p className="mt-3 text-sm leading-7 text-ink/65">{category.description}</p>
+              <p className="mt-3 text-sm leading-7 text-ink/75">{category.description}</p>
             </Link>
           ))}
         </div>
@@ -255,23 +255,37 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Real, usable tools beat a "coming soon" roadmap on the homepage —
+          these link straight into the resource guides that double as the
+          site's lead magnets. */}
       <section className="mx-auto max-w-7xl px-5 py-16 lg:px-8">
         <SectionHeading
-          eyebrow="Coming soon"
-          title="Stories we are working on next."
-          text="A look at what is on the way — cultural deep-dives, monsoon routes, first international trips, and practical road guidance."
+          eyebrow="Free travel resources"
+          title="Checklists and planning tools we actually use."
+          text="Field-tested companions to the stories — packing lists, document checklists, budget sheets, and etiquette notes, free to use before any trip."
+          href="/resources"
+          action="Browse all resources"
         />
         <div className="mt-8 grid gap-5 md:grid-cols-3">
-          {upcomingArticleClusters.map((cluster) => (
-            <div key={cluster.title} className="rounded-lg border border-black/10 bg-white p-6 shadow-sm">
-              <h3 className="font-serif text-3xl text-ink">{cluster.title}</h3>
-              <ul className="mt-4 grid gap-3 text-sm leading-7 text-ink/66">
-                {cluster.ideas.map((idea) => (
-                  <li key={idea}>- {idea}</li>
-                ))}
-              </ul>
-            </div>
-          ))}
+          {resourceGuides
+            .filter((resource) => resource.status === "ready")
+            .slice(0, 3)
+            .map((resource) => (
+              <Link
+                key={resource.slug}
+                href={`/resources/${resource.slug}`}
+                className="group rounded-lg border border-black/10 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
+              >
+                <p className="text-xs font-bold uppercase text-rust">{resource.category}</p>
+                <h3 className="mt-3 font-serif text-3xl leading-tight text-ink">
+                  {resource.title}
+                </h3>
+                <p className="mt-3 text-sm leading-7 text-ink/75">{resource.deck}</p>
+                <span className="mt-4 inline-flex text-sm font-semibold text-rust">
+                  Open the guide →
+                </span>
+              </Link>
+            ))}
         </div>
       </section>
 
@@ -283,7 +297,7 @@ export default function Home() {
           <h2 className="mt-3 max-w-4xl font-serif text-4xl leading-tight text-ink md:text-6xl">
             Premium travel stories for tourism boards, stays, brands and cultural journeys.
           </h2>
-          <p className="mt-5 max-w-2xl text-base leading-8 text-ink/68">
+          <p className="mt-5 max-w-2xl text-base leading-8 text-ink/75">
             We partner on sponsored travel stories, hotel and homestay features,
             destination campaigns, field-tested gear reviews, and YouTube and blog
             packages — always with cultural respect and practical value.

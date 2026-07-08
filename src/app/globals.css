@@ -69,3 +69,20 @@ html {
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
+/* Respect the OS-level reduced-motion preference: card lifts, image zooms
+   and smooth anchor scrolling all become instant. Transforms themselves are
+   left alone so layout-positioning transforms keep working. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+
+  html {
+    scroll-behavior: auto !important;
+  }
+}

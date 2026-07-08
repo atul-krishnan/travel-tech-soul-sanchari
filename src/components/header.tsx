@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { categories } from "@/lib/content";
 import { Logo } from "./logo";
+import { NavLink } from "./nav-link";
 import { NavMenu } from "./nav-menu";
 import { SearchBox } from "./search-box";
 
@@ -25,14 +26,12 @@ export function Header() {
         <Logo />
         <nav className="hidden items-center gap-6 text-sm font-medium text-ink/75 lg:flex">
           {mainNav.map((item) => (
-            <Link key={item.href} className="transition hover:text-rust" href={item.href}>
+            <NavLink key={item.href} href={item.href}>
               {item.label}
-            </Link>
+            </NavLink>
           ))}
           <NavMenu label="Stories" items={storiesItems} />
-          <Link className="transition hover:text-rust" href="/resources">
-            Resources
-          </Link>
+          <NavLink href="/resources">Resources</NavLink>
         </nav>
         <div className="hidden items-center gap-3 lg:flex">
           <SearchBox className="w-48" />
@@ -64,24 +63,24 @@ export function Header() {
       </div>
       <nav className="no-scrollbar flex gap-4 overflow-x-auto border-t border-black/5 px-5 py-3 text-sm font-medium text-ink/70 lg:hidden">
         {mainNav.map((item) => (
-          <Link key={item.href} className="shrink-0" href={item.href}>
+          <NavLink key={item.href} className="shrink-0" href={item.href}>
             {item.label}
-          </Link>
+          </NavLink>
         ))}
         {categories.map((category) => (
-          <Link key={category.slug} className="shrink-0" href={category.href}>
+          <NavLink key={category.slug} className="shrink-0" href={category.href}>
             {category.navTitle}
-          </Link>
+          </NavLink>
         ))}
-        <Link className="shrink-0" href="/resources">
+        <NavLink className="shrink-0" href="/resources">
           Resources
-        </Link>
-        <Link className="shrink-0" href="/saved">
+        </NavLink>
+        <NavLink className="shrink-0" href="/saved">
           Saved
-        </Link>
-        <Link className="shrink-0 text-rust" href="/collaborate">
+        </NavLink>
+        <NavLink className="shrink-0 text-rust" href="/collaborate">
           Collaborate
-        </Link>
+        </NavLink>
       </nav>
     </header>
   );

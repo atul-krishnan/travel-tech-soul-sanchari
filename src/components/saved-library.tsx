@@ -57,7 +57,7 @@ export function SavedLibrary() {
           ))}
         </div>
       ) : (
-        <p className="mt-4 text-sm leading-7 text-ink/65">
+        <p className="mt-4 text-sm leading-7 text-ink/75">
           Save articles and guides as you plan. They are kept privately in this
           browser — no account needed.
         </p>

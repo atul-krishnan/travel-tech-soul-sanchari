@@ -222,7 +222,7 @@ export default function AirplaneModePage() {
               className="rounded-lg border border-black/10 bg-white p-6 shadow-sm"
             >
               <h3 className="font-serif text-2xl leading-tight text-ink">{s.title}</h3>
-              <p className="mt-3 text-sm leading-7 text-ink/68">{s.text}</p>
+              <p className="mt-3 text-sm leading-7 text-ink/75">{s.text}</p>
             </div>
           ))}
         </div>
@@ -303,7 +303,7 @@ export default function AirplaneModePage() {
                   </span>
                 ))}
               </div>
-              <p className="mt-6 border-t border-black/10 pt-4 text-sm leading-7 text-ink/60">
+              <p className="mt-6 border-t border-black/10 pt-4 text-sm leading-7 text-ink/75">
                 {f.note}
               </p>
             </div>
@@ -344,7 +344,7 @@ export default function AirplaneModePage() {
           {personas.map((p) => (
             <div key={p.age} className="rounded-lg border-l-2 border-brass bg-white p-6 shadow-sm">
               <p className="font-serif text-3xl text-ink">{p.age}</p>
-              <p className="mt-3 text-sm leading-7 text-ink/68">{p.voice}</p>
+              <p className="mt-3 text-sm leading-7 text-ink/75">{p.voice}</p>
             </div>
           ))}
         </div>

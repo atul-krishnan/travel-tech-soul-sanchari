@@ -57,7 +57,7 @@ export default async function ResourceGuidePage({ params }: Props) {
             <h2 className="mt-2 font-serif text-3xl leading-tight text-ink">
               {resource.bestFor}
             </h2>
-            <p className="mt-4 text-sm leading-7 text-ink/68">{resource.timeToUse}</p>
+            <p className="mt-4 text-sm leading-7 text-ink/75">{resource.timeToUse}</p>
             <div className="mt-5">
               <BookmarkButton
                 item={{
@@ -90,15 +90,15 @@ export default async function ResourceGuidePage({ params }: Props) {
             <dl className="mt-4 grid gap-4 text-sm">
               <div>
                 <dt className="font-bold text-forest">Status</dt>
-                <dd className="mt-1 text-ink/68">{resource.status === "ready" ? "Ready to use" : "Draft"}</dd>
+                <dd className="mt-1 text-ink/75">{resource.status === "ready" ? "Ready to use" : "Draft"}</dd>
               </div>
               <div>
                 <dt className="font-bold text-forest">Updated</dt>
-                <dd className="mt-1 text-ink/68">{resource.updatedAt}</dd>
+                <dd className="mt-1 text-ink/75">{resource.updatedAt}</dd>
               </div>
               <div>
                 <dt className="font-bold text-forest">Category</dt>
-                <dd className="mt-1 text-ink/68">{resource.category}</dd>
+                <dd className="mt-1 text-ink/75">{resource.category}</dd>
               </div>
             </dl>
             <Link

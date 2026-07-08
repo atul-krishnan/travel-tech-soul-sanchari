@@ -20,7 +20,7 @@ export function SectionHeading({ eyebrow, title, text, href, action }: SectionHe
         <h2 className="mt-2 font-serif text-3xl leading-tight text-ink md:text-5xl">
           {title}
         </h2>
-        {text ? <p className="mt-4 text-base leading-8 text-ink/68">{text}</p> : null}
+        {text ? <p className="mt-4 text-base leading-8 text-ink/75">{text}</p> : null}
       </div>
       {href && action ? (
         <Link

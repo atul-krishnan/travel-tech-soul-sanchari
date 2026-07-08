@@ -17,7 +17,7 @@ export default function SavedPage() {
       <h1 className="mt-2 font-serif text-5xl leading-none text-ink">
         Saved for later
       </h1>
-      <p className="mt-5 max-w-2xl text-base leading-8 text-ink/65">
+      <p className="mt-5 max-w-2xl text-base leading-8 text-ink/75">
         Anything you save with the “Save” button on an article or guide appears
         here. It is stored privately in this browser only — no account needed, so
         it stays on this device.
@@ -25,7 +25,7 @@ export default function SavedPage() {
       <div className="mt-8">
         <SavedLibrary />
       </div>
-      <p className="mt-8 text-sm text-ink/60">
+      <p className="mt-8 text-sm text-ink/75">
         Looking for something to add?{" "}
         <Link href="/start-here" className="font-bold text-rust">
           Start exploring

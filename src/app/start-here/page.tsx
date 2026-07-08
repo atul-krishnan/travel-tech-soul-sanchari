@@ -81,7 +81,7 @@ export default function StartHerePage() {
               >
                 <p className="text-xs font-bold uppercase text-rust">{path.source}</p>
                 <h2 className="mt-3 font-serif text-3xl leading-tight text-ink">{path.title}</h2>
-                <p className="mt-3 text-sm leading-7 text-ink/65">{path.problem}</p>
+                <p className="mt-3 text-sm leading-7 text-ink/75">{path.problem}</p>
                 <p className="mt-5 text-sm font-bold text-forest">{path.action}</p>
               </Link>
             ))}
@@ -98,7 +98,7 @@ export default function StartHerePage() {
                 Explore
               </p>
               <h2 className="mt-2 font-serif text-3xl text-ink">{category.title}</h2>
-              <p className="mt-3 text-sm leading-7 text-ink/65">{category.description}</p>
+              <p className="mt-3 text-sm leading-7 text-ink/75">{category.description}</p>
             </Link>
           ))}
         </div>

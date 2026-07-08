@@ -34,7 +34,7 @@ export function DestinationCard({ destination }: DestinationCardProps) {
         <Link href={`/destinations/${destination.slug}`}>
           <h3 className="mt-2 font-serif text-2xl text-ink">{destination.title}</h3>
         </Link>
-        <p className="mt-3 text-sm leading-7 text-ink/65">{destination.description}</p>
+        <p className="mt-3 text-sm leading-7 text-ink/75">{destination.description}</p>
         <div className="mt-4 flex flex-wrap gap-2">
           {destination.highlights.map((highlight) => (
             <Link

@@ -657,7 +657,8 @@ export const articles: Article[] = [
     destination: "mahabaleshwar",
     region: "Maharashtra, India",
     publishedAt: "2026-06-03",
-    readingTime: "8 min read",
+    updatedAt: "2026-07-08",
+    readingTime: "11 min read",
     difficulty: "Easy to moderate",
     terrain: "Wet ghats, fog and market lanes",
     bestVehicle: "Car or motorcycle with rain-ready tyres",
@@ -679,20 +680,50 @@ export const articles: Article[] = [
         heading: "Why monsoon changes the place",
         body: [
           "Mahabaleshwar is not at its most convenient in the rain, but it is at its most atmospheric. The viewpoints disappear and return, the forest edges grow louder, and the road itself becomes part of the story.",
+          "Between June and September the plateau gets some of the heaviest rainfall in Maharashtra, and the town changes character completely. The summer crowds thin out, hotel prices soften, and the famous viewpoints spend long stretches inside cloud. What you get in exchange is a working hill station at its greenest: waterfalls that only exist in these months, moss on every wall, and the smell of wet forest that no October visit can reproduce.",
+          "This is why the monsoon trip needs a different mindset. In peak season you can run a checklist — six viewpoints, boating, market, home. In the rain, the fog decides your itinerary, not you. Travellers who accept that come back describing the best trip of their year; travellers who fight it come back with photographs of grey walls of mist and a sense of having been cheated.",
           "Plan the trip around slower movement: one major viewpoint window, one market walk, one warm meal, and one short detour toward Panchgani or Tapola rather than a packed route map.",
+        ],
+      },
+      {
+        heading: "How to reach, and when the drive is the point",
+        body: [
+          "Mahabaleshwar sits about 120 km from Pune — roughly three hours through Wai or Panchgani — and about 250 km from Mumbai, which takes five to six hours in monsoon traffic. The nearest railhead is Wathar and the nearest airport is Pune, but this is overwhelmingly a road trip destination, and in the rains the drive itself is half the reason to go.",
+          "From Pune, the climb after Wai is the highlight: the ghat switches back through farmland that turns emerald in July, with waterfalls appearing at the roadside as you gain height. From Mumbai, leave early — before seven — so the expressway and the Poladpur–Ambenali ghat sections happen in daylight and before weekend traffic stacks up.",
+          "Whichever side you come from, fuel up before the final ghat, keep the washer fluid topped, and treat the last hour as slow scenic driving rather than a stretch to push through. Fog on these roads can drop visibility to a car length within minutes, and the correct response is always speed reduction, not fog lamps and hope.",
         ],
       },
       {
         heading: "A simple two-day route",
         body: [
           "Day one works best as an arrival day: Lingmala waterfall if visibility is kind, Venna Lake for an easy walk, then the old market for corn, chikki, strawberries, and rain gear you forgot to pack.",
+          "Venna Lake in the rain is a different experience from the pedal-boat postcard of summer — quieter, wrapped in mist at the edges, with roasted corn sellers doing their best business of the year. Give the old market more time than feels necessary. The lanes behind the main strip hold the older shops: strawberry and mulberry products from the surrounding farms, chikki made in the same families for generations, and leather chappals that outlast anything from a mall.",
           "On day two, begin early for Arthur Seat or Kate's Point, keep Panchgani as a flexible detour, and leave enough buffer for fog, traffic, and wet ghat driving.",
+          "The early start matters more in monsoon than any other season: the clearest windows tend to come between dawn and mid-morning, before the day's cloud builds. If Arthur Seat is open, you get the Sahyadris' most dramatic drop with the valley smoking below you. If it is shut inside fog, Kate's Point and the Needle Hole rock sit lower and clear more often. Panchgani's Table Land works as the fallback — a flat laterite plateau that is atmospheric even in light rain.",
+        ],
+      },
+      {
+        heading: "When the fog closes in",
+        body: [
+          "Every monsoon trip here includes at least one stretch where visibility simply ends. This is not the failure case; it is part of the format. The town has a wet-weather repertoire if you stop treating viewpoints as the only currency.",
+          "The Tapola road south of town is the best fog drive in the region — a narrow forest road toward the Shivsagar backwaters where the mist between the trees is the attraction rather than the obstruction. Old Mahabaleshwar's Panchganga temple, where five rivers are said to rise, is centuries older than the British hill station and sits quietly in the rain with none of the viewpoint crowds.",
+          "And there is the simplest option: a long lunch. Strawberry-and-cream at a farm stall, vada pav from a market cart, or a full Maharashtrian thali while the rain works on the roof. Shopkeepers here have watched fifty monsoons and will tell you which viewpoint might open by afternoon more accurately than any app.",
+        ],
+      },
+      {
+        heading: "What a monsoon weekend costs",
+        body: [
+          "A relaxed weekend for two runs roughly ₹8,000–15,000 including a mid-range stay, fuel, and food — and monsoon is the cheap end of that range. Hotels that hold firm in May negotiate in July, and walk-in rates midweek can drop well below the booking sites.",
+          "Budget the fuel honestly: the Pune round trip is about 250 km and the Mumbai round trip about 500 km, plus ghat driving's heavier consumption. Food is where the trip earns its money — market snacks and farm stalls cost little, and even the better hotel dining rooms are modest by city standards.",
+          "The one thing not to economise on is the vehicle. If your tyres are near the end of their life or your wipers streak, fix that before the trip, not after the first emergency stop in fog.",
         ],
       },
       {
         heading: "Is Mahabaleshwar safe in monsoon?",
         body: [
           "Use tyres and brakes you trust, avoid late-night ghat driving, carry a dry bag for electronics, and do not chase waterfall edges for photographs.",
+          "The specific risks are worth naming. Fog is the big one — it closes viewpoints fast and turns familiar ghat corners blind, which is why the driving day should end before dark. Wet laterite and moss make viewpoint railings and waterfall approaches genuinely slippery, and most monsoon accidents here are falls at the edges, not crashes on the road. Landslide-related delays happen on the approach ghats in heavy spells; check road status before leaving and keep a half-day of slack in the plan.",
+          "None of this argues against the trip. It argues for the monsoon shape of it: early starts, daylight driving, flexible bookings, and a willingness to swap the itinerary for the weather in front of you.",
           "The best monsoon travel in the Sahyadris rewards patience. If visibility closes, switch from viewpoint hunting to food, forests, and stories from local shopkeepers.",
         ],
       },
@@ -883,7 +914,8 @@ export const articles: Article[] = [
     destination: "first-international-trips",
     region: "Asia and beyond",
     publishedAt: "2026-06-03",
-    readingTime: "8 min read",
+    updatedAt: "2026-07-08",
+    readingTime: "12 min read",
     difficulty: "Easy to moderate",
     terrain: "Airports, cities and first-arrival logistics",
     bestVehicle: "Public transport, taxis and short guided transfers",
@@ -898,14 +930,42 @@ export const articles: Article[] = [
         heading: "Choose ease before distance",
         body: [
           "A first international trip should reduce friction: simpler visas, familiar food options, reliable transport, direct flights where possible, and enough cultural difference to feel expansive.",
+          "This sounds obvious until you watch people plan the opposite trip. The first time abroad carries a long list of small unknowns — immigration counters, currency, SIM cards, unfamiliar transport apps, food you cannot read the name of — and every one of them costs a little confidence. A destination that removes half of those unknowns leaves you with attention to spare for the reason you travelled: the place itself.",
           "Thailand, Vietnam, Singapore, Dubai, Sri Lanka, Bali, and parts of Europe can all work, but the right choice depends on budget, travel style, documents, and appetite for uncertainty.",
+          "There is no prize for difficulty on trip one. The traveller who starts with Bangkok and comes home confident books the harder trip next year. The traveller who starts with a four-country Europe sprint often comes home exhausted and waits three years to try again.",
+        ],
+      },
+      {
+        heading: "The shortlist, compared honestly",
+        body: [
+          "Nepal is the softest possible start: Indian citizens need only an Aadhaar card or voter ID — no passport, no visa fee — and a week of Kathmandu and Pokhara runs roughly ₹35,000–60,000 per person. It is a real international trip with a fraction of the paperwork, and Himalayan views no city break can match.",
+          "Thailand and Sri Lanka are the classic first flights. Thailand offers visa-on-arrival or e-visa options for Indians, four-to-five-hour direct flights from most metros, and a week at roughly ₹50,000–90,000 per person. Sri Lanka is closer still — under two hours from southern India — with an online ETA and a week at ₹40,000–70,000, plus food that feels half-familiar from the first meal.",
+          "Vietnam is the value pick: an e-visa, one-stop or direct flights to Hanoi and Ho Chi Minh City, and a rich week at ₹45,000–80,000. Bali runs ₹55,000–95,000 with visa-on-arrival and suits travellers who want the long-haul feeling without long-haul logistics.",
+          "Dubai and Singapore trade spontaneity for polish. Both are short direct flights with immaculate transport and easy Indian food; Dubai's 4–5 day trips run ₹50,000–1,00,000 and Singapore's week runs ₹70,000–1,20,000. Singapore needs a visa arranged in advance, so it rewards planners over improvisers. Always confirm the current visa rule for any of these before booking — processes change without much notice.",
         ],
       },
       {
         heading: "What Indian travellers should compare",
         body: [
           "Compare visa process, flight cost, local transport, vegetarian food access, weather, currency volatility, travel insurance, and how much local planning can be done from India.",
-          "Future guides should include sample budgets in INR, visa notes, cultural etiquette, and a first-day plan to reduce arrival anxiety.",
+          "Two of these matter more than people expect. Local transport determines how the whole trip feels: Bangkok's BTS, Singapore's MRT, and Grab across Southeast Asia mean you are never stranded, while destinations that depend on negotiated taxis add a small tax of stress to every movement. And vegetarian food access is worth researching specifically, not assuming — Thailand and Vietnam are manageable with a few learned phrases, while Dubai and Singapore are effortless.",
+          "Weather is the quiet trip-killer. A November week in Thailand and a June week in Thailand are different products at the same price. Check the season honestly against your dates before falling for a flight deal.",
+        ],
+      },
+      {
+        heading: "Documents and money, in order",
+        body: [
+          "Start with the passport: it needs at least six months of validity beyond your travel dates, and if you do not have one yet, apply before booking anything — normal processing takes weeks, not days. Then the visa or e-visa for your destination, printed and saved offline, along with return tickets and hotel confirmations, which most immigration counters ask first-time travellers to show.",
+          "Travel insurance is not optional padding. A basic policy costs a few hundred rupees a day and turns a hospital visit abroad from a financial emergency into an inconvenience. Buy it when you buy the flights.",
+          "For money, carry a spread: a forex card or international-enabled debit card as the main source, a modest amount of destination currency exchanged in India for the first day, and one backup card kept separately from the wallet. Tell your bank you are travelling so the first foreign transaction does not trigger a freeze.",
+        ],
+      },
+      {
+        heading: "A first-day plan beats a perfect itinerary",
+        body: [
+          "Arrival anxiety is the sharpest part of a first trip, and it dissolves if the first six hours are decided in advance. Before you fly, know exactly three things: how you will get a SIM or eSIM working at the airport, how you will reach the hotel (airport rail, a prepaid counter, or a ride-hailing pickup point — named, not 'we'll figure it out'), and where your first meal is coming from.",
+          "Keep day one deliberately light: check in, eat, walk one neighbourhood, sleep early. The itinerary proper starts on day two, when the country has stopped feeling like an exam.",
+          "Plan the first day tightly and the rest loosely. That single asymmetry — certainty at the start, flexibility after — is the difference between a first trip that builds a traveller and one that merely gets survived.",
         ],
       },
     ],

@@ -43,7 +43,7 @@ export default function ResourcesPage() {
                 {resource.category} / {resource.status === "ready" ? "Ready" : "Draft"}
               </p>
               <h2 className="mt-3 font-serif text-3xl leading-tight text-ink">{resource.title}</h2>
-              <p className="mt-3 text-sm leading-7 text-ink/65">
+              <p className="mt-3 text-sm leading-7 text-ink/75">
                 {resource.deck}
               </p>
               <Link

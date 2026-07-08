@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHero } from "@/components/page-hero";
 import { SocialLinks } from "@/components/social-links";
-import { founderProfile } from "@/lib/content";
+import { founderProfile, site, socialProfileUrls } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "About",
@@ -11,9 +11,29 @@ export const metadata: Metadata = {
   alternates: { canonical: "/about" },
 };
 
+// Person structured data for the founder. Articles credit him as author, so
+// this gives search engines a canonical page to resolve that author against.
+const founderJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: founderProfile.name,
+  url: `${site.domain}/about`,
+  jobTitle: founderProfile.role,
+  worksFor: {
+    "@type": "Organization",
+    name: site.name,
+    url: site.domain,
+  },
+  ...(socialProfileUrls.length ? { sameAs: socialProfileUrls } : {}),
+};
+
 export default function AboutPage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(founderJsonLd) }}
+      />
       <PageHero
         eyebrow="About the brand"
         title="A travel journal for roads, cultures and stories that stay."

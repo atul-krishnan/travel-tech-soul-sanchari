@@ -63,6 +63,9 @@ export type Article = {
   destination?: string;
   region: string;
   publishedAt: string;
+  // Set when an article is substantially revised; feeds dateModified in the
+  // Article structured data and lastModified in the sitemap.
+  updatedAt?: string;
   readingTime: string;
   difficulty?: string;
   terrain?: string;
@@ -249,9 +252,8 @@ export const destinations: Destination[] = [
     eyebrow: "Desert cities and living heritage",
     description:
       "Palaces, forts, stepwells, desert roads, craft towns, and the etiquette of travelling through royal and rural histories.",
-    image:
-      "https://images.unsplash.com/photo-1477587458883-47145ed94245?auto=format&fit=crop&w=1400&q=80",
-    imageAlt: "Historic Indian palace architecture",
+    image: "/images/rajasthan-stepwell.jpg",
+    imageAlt: "Symmetric stone steps descending into a historic Rajasthan stepwell",
     highlights: ["Forts", "Crafts", "Desert routes"],
     bestTime:
       "October to March, when desert days are warm and nights are cool. Avoid April to June, when temperatures cross 45°C.",
@@ -695,6 +697,23 @@ export const articles: Article[] = [
         ],
       },
     ],
+    faqs: [
+      {
+        question: "How many days are enough for Mahabaleshwar in monsoon?",
+        answer:
+          "Two days work well: an easy arrival day around Venna Lake and the old market, then an early start for Arthur Seat or Kate's Point with Panchgani as a flexible detour. Build in buffer time — fog and wet ghat traffic slow everything down.",
+      },
+      {
+        question: "Is Mahabaleshwar worth visiting during the rains?",
+        answer:
+          "Yes, if you go for atmosphere rather than a viewpoint checklist. Viewpoints disappear and return with the fog, waterfalls run full, and the market and forest roads are at their most alive. Go in October to June instead if you want guaranteed clear views.",
+      },
+      {
+        question: "What should I pack for a monsoon trip to Mahabaleshwar?",
+        answer:
+          "A proper rain shell, footwear with grip, a dry bag for electronics, and a vehicle with tyres and brakes you trust. Skip umbrellas at the windy viewpoints — they are useless in ghat weather.",
+      },
+    ],
   },
   {
     slug: "maharashtra-road-trips-for-weekends",
@@ -737,6 +756,23 @@ export const articles: Article[] = [
         ],
       },
     ],
+    faqs: [
+      {
+        question: "Which Maharashtra road trip is best for a first long weekend?",
+        answer:
+          "Mumbai to Mahabaleshwar is the gentlest start: good roads, plenty of food stops, and an easy two-day rhythm. Pune to Bhandardara suits drivers who want lakes, forts, and quieter night skies with less tourist traffic.",
+      },
+      {
+        question: "Are the Western Ghats safe to drive during monsoon?",
+        answer:
+          "Yes, with conservative planning: check ghat and landslide advisories before leaving, drive only in daylight, use tyres and brakes you trust, and keep the itinerary loose enough to wait out heavy bursts of rain or fog.",
+      },
+      {
+        question: "Do I need to book stays in advance for these routes?",
+        answer:
+          "For long weekends, yes — hill stations and Konkan beach towns fill up fast on Friday nights. Book the first night at minimum, and keep the second flexible if you want room to follow the weather.",
+      },
+    ],
   },
   {
     slug: "indian-forts-cultural-travel-guide",
@@ -769,6 +805,23 @@ export const articles: Article[] = [
           "Who controlled this route? Where did water come from? What stories are official, and what stories survive in local memory? Which parts are restored, and which parts are still vulnerable?",
           "A Soul Sanchari fort article should end with practical respect: no littering, no loud music, no carving names, no risky edges, and no treating living shrines as photo props.",
         ],
+      },
+    ],
+    faqs: [
+      {
+        question: "What should you look at in an Indian fort besides the view?",
+        answer:
+          "Read the fort as a system: where water was stored, how the gates turn to slow attackers, what the bastions could see, and how temples, granaries, and settlements relate to defence. Those details explain why the fort exists at all.",
+      },
+      {
+        question: "What is good etiquette when visiting Indian forts?",
+        answer:
+          "No littering, no loud music, no carving names, no climbing over risky edges, and no treating living shrines inside fort walls as photo props. Many forts are still active places of worship and local memory.",
+      },
+      {
+        question: "Do I need a guide to appreciate a fort visit?",
+        answer:
+          "Not always, but a good local guide adds the stories that plaques leave out — who controlled the route, where the water came from, and what local memory preserves that official histories skip. Budget an hour for one at any major fort.",
       },
     ],
   },
@@ -804,6 +857,23 @@ export const articles: Article[] = [
         ],
       },
     ],
+    faqs: [
+      {
+        question: "What does tokenism look like in travel writing?",
+        answer:
+          "Treating rituals, dress, and people as exotic backdrops instead of living systems — a photo of a performer with no name, a festival reduced to colours, a cuisine reduced to a thali shot. The test is whether the piece helps a reader understand and behave better.",
+      },
+      {
+        question: "How can travellers photograph culture respectfully?",
+        answer:
+          "Ask before photographing people, put the camera down during moments of worship unless invited, and learn what the ritual means before publishing it. If a place asks for no photography, that is the answer.",
+      },
+      {
+        question: "How do I support local economies while travelling?",
+        answer:
+          "Spend where the money stays: local guides, family-run food, artisan purchases at fair prices, and homestays over chains where possible. Context helps here too — knowing what a craft takes to make changes what you are willing to pay for it.",
+      },
+    ],
   },
   {
     slug: "first-international-trips-for-indian-travellers",
@@ -837,6 +907,23 @@ export const articles: Article[] = [
           "Compare visa process, flight cost, local transport, vegetarian food access, weather, currency volatility, travel insurance, and how much local planning can be done from India.",
           "Future guides should include sample budgets in INR, visa notes, cultural etiquette, and a first-day plan to reduce arrival anxiety.",
         ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Which country is easiest for a first international trip from India?",
+        answer:
+          "Thailand and Sri Lanka are the classic starters: short direct flights, simple visa processes for Indians, familiar food options, and forgiving logistics. Nepal is even simpler — Indian citizens need only Aadhaar or voter ID, no passport.",
+      },
+      {
+        question: "What documents do Indians need for a first international trip?",
+        answer:
+          "A passport with at least six months validity, the destination's visa or e-visa approval, return tickets, hotel confirmations, travel insurance, and proof of funds. Keep printed and digital copies of everything — immigration counters ask.",
+      },
+      {
+        question: "How much should I budget for a first trip abroad?",
+        answer:
+          "Roughly ₹40,000–90,000 per person for a week in Southeast Asia or Sri Lanka including flights, mid-range stays, food, and local transport. Singapore and Dubai run higher; Nepal runs lower. Add a 10–15% buffer for currency swings and surprises.",
       },
     ],
   },
@@ -880,6 +967,23 @@ export const articles: Article[] = [
         ],
       },
     ],
+    faqs: [
+      {
+        question: "What monsoon riding gear matters most?",
+        answer:
+          "Waterproof gloves, a pinlock or anti-fog visor plan, dry base layers, reflective details, and a dry bag for electronics. Grip and visibility beat outright waterproofing — being dry but unable to see or brake is not a win.",
+      },
+      {
+        question: "When should you cancel or turn back on a monsoon ride?",
+        answer:
+          "When fog removes lane visibility, when water crosses the road fast, or when the group goes cold and silent. Decide your turn-back points before the ride starts — the itinerary is never more important than the ride home.",
+      },
+      {
+        question: "Are new riders okay in the Western Ghats during monsoon?",
+        answer:
+          "Active rain in the ghats is not the place to learn. New riders should build wet-weather experience on short, familiar roads first, or join an experienced group that plans conservative distances with safe exit points.",
+      },
+    ],
   },
   {
     slug: "travel-guide-template-indian-destinations",
@@ -913,6 +1017,23 @@ export const articles: Article[] = [
         ],
       },
     ],
+    faqs: [
+      {
+        question: "How do I start researching a destination I know nothing about?",
+        answer:
+          "Answer the same ten questions every time: why go, when to go, how to reach, what to do, where to stay, what to eat, what it costs, the local context, the safety notes, and a rough day-by-day plan. The checklist stays constant; only the answers change.",
+      },
+      {
+        question: "What derails Indian trips most often?",
+        answer:
+          "Unrealistic budgets, misjudged seasons, and assumptions about local transport. Pin down costs in rupees, check whether your chosen month helps or hurts the destination, and confirm how you will actually move around before booking anything.",
+      },
+      {
+        question: "How far ahead should I plan a trip in India?",
+        answer:
+          "Trains and popular hill stations need 4–8 weeks of lead time in peak season; flights are best 3–6 weeks out. Permits for places like Northeast India or high-altitude routes need longer. Last-minute works only for road trips with flexible stays.",
+      },
+    ],
   },
   {
     slug: "video-western-ghats-monsoon-ride",
@@ -939,7 +1060,7 @@ export const articles: Article[] = [
         "Plan a turn-back point before the weather changes",
       ],
     },
-    image: "/images/videos/western-ghats-monsoon-video.png",
+    image: "/images/videos/western-ghats-monsoon-video.jpg",
     imageAlt: "Travel video camera mounted on a motorcycle beside a misty Western Ghats monsoon road",
     tags: ["Video", "Monsoon", "Western Ghats", "Motorcycle travel", "Road safety"],
     sections: [
@@ -997,7 +1118,7 @@ export const articles: Article[] = [
     bestVehicle: "Car or two-wheeler with a local host",
     bestSeason: "October to April, depending on shrine calendars",
     leadMagnet: "Kerala temple etiquette guide",
-    image: "/images/videos/kannur-theyyam-video-night.png",
+    image: "/images/videos/kannur-theyyam-video-night.jpg",
     imageAlt: "Camera filming a Theyyam ritual from a respectful distance in a North Kerala shrine courtyard",
     tags: ["Video", "Theyyam", "Kerala", "Cultural travel", "Responsible filming"],
     sections: [
@@ -1066,7 +1187,7 @@ export const articles: Article[] = [
         "Hydration, sleep, and slow walking matter more than sightseeing",
       ],
     },
-    image: "/images/videos/ladakh-acclimatisation-video.png",
+    image: "/images/videos/ladakh-acclimatisation-video.jpg",
     imageAlt: "Camera, notebook and water bottle on a Leh terrace for a Ladakh acclimatisation filming day",
     tags: ["Video", "Ladakh", "Acclimatisation", "High altitude", "Road trips"],
     sections: [
@@ -1124,7 +1245,7 @@ export const articles: Article[] = [
     bestVehicle: "Flights, airport rail, ferries, ride-hailing and walking",
     bestSeason: "November to February for cooler, drier weather",
     leadMagnet: "First International Trip Document Checklist",
-    image: "/images/videos/thailand-first-trip-video.png",
+    image: "/images/videos/thailand-first-trip-video.jpg",
     imageAlt: "First international trip filming kit with passport, camera, cash and Bangkok temple lights",
     tags: ["Video", "Thailand", "First international trip", "Indian travellers", "Travel confidence"],
     sections: [
@@ -1193,7 +1314,7 @@ export const articles: Article[] = [
         "Village roads are narrow and need slow riding",
       ],
     },
-    image: "/images/videos/goa-heritage-video-day.png",
+    image: "/images/videos/goa-heritage-video-day.jpg",
     imageAlt: "Video camera and notebook on a scooter in a quiet Goan heritage lane",
     tags: ["Video", "Goa", "Heritage travel", "Old Goa", "Cultural travel"],
     sections: [
@@ -1250,7 +1371,7 @@ export const articles: Article[] = [
     terrain: "Creator workflow",
     bestVehicle: "Camera, notes app and route archive",
     leadMagnet: "Travel Creator Field Notes Template",
-    image: "/images/videos/video-route-plan-workflow.png",
+    image: "/images/videos/video-route-plan-workflow.jpg",
     imageAlt: "Travel video editing desk with route notes, maps, camera batteries and a blurred video timeline",
     tags: ["Video", "YouTube", "Road trip", "Creator workflow"],
     sections: [

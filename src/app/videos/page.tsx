@@ -15,7 +15,7 @@ export default function VideosPage() {
       eyebrow="Videos"
       title="Video stories that become useful travel articles."
       text="Companion posts for route diaries, YouTube chapters, behind-the-scenes notes, gear lists, and deeper destination context."
-      image="/images/videos/video-route-plan-workflow.png"
+      image="/images/videos/video-route-plan-workflow.jpg"
       articles={getArticlesByCategory("videos")}
     />
   );

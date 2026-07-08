@@ -59,8 +59,13 @@ describe("sitemap", () => {
     entries.forEach((e) => expect(e.url).toMatch(domainPrefix));
   });
 
+  it("excludes noindexed utility pages", () => {
+    expect(entries.find((e) => e.url === `${site.domain}/saved`)).toBeUndefined();
+    expect(entries.find((e) => e.url === `${site.domain}/search`)).toBeUndefined();
+  });
+
   it("total entry count matches static + articles + destinations + resources + categories", () => {
-    const staticCount = 9;
+    const staticCount = 8;
     const expected =
       staticCount +
       articles.length +

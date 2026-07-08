@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Fragment } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -14,6 +15,7 @@ import { RouteMap } from "@/components/route-map";
 import { ShareButtons } from "@/components/share-buttons";
 import {
   articles,
+  founderProfile,
   getArticlePlanningSnapshot,
   getCategory,
   getRelatedArticles,
@@ -77,13 +79,19 @@ export default async function BlogArticlePage({ params }: Props) {
     description: article.dek,
     image: article.image,
     datePublished: article.publishedAt,
+    dateModified: article.updatedAt ?? article.publishedAt,
     author: {
-      "@type": "Organization",
-      name: site.name,
+      "@type": "Person",
+      name: founderProfile.name,
+      url: `${site.domain}/about`,
     },
     publisher: {
       "@type": "Organization",
       name: site.name,
+      logo: {
+        "@type": "ImageObject",
+        url: `${site.domain}/soul-sanchari-logo.png`,
+      },
     },
     mainEntityOfPage: `${site.domain}/blog/${article.slug}`,
   };
@@ -184,13 +192,41 @@ export default async function BlogArticlePage({ params }: Props) {
                 <ArticlePlan plan={plan} resource={companionResource} />
               </section>
             ) : null}
-            {article.sections.map((section) => (
-              <section key={section.heading} id={contentAnchor(section.heading)}>
-                <h2>{section.heading}</h2>
-                {section.body.map((paragraph) => (
-                  <p key={paragraph}>{paragraph}</p>
-                ))}
-              </section>
+            {article.sections.map((section, index) => (
+              <Fragment key={section.heading}>
+                <section id={contentAnchor(section.heading)}>
+                  <h2>{section.heading}</h2>
+                  {section.body.map((paragraph) => (
+                    <p key={paragraph}>{paragraph}</p>
+                  ))}
+                </section>
+                {/* Surface the companion resource early in the read, where
+                    engagement is highest, instead of only at the end. */}
+                {index === 0 && companionResource ? (
+                  <aside className="not-prose my-10 rounded-lg border border-brass/40 bg-clay/50 p-6">
+                    <p className="text-xs font-bold uppercase text-rust">
+                      Free companion resource
+                    </p>
+                    <p className="mt-2 font-serif text-2xl leading-tight text-ink">
+                      {companionResource.title}
+                    </p>
+                    <p className="mt-2 text-sm leading-7 text-ink/75">
+                      {companionResource.deck}
+                    </p>
+                    <div className="mt-4 flex flex-wrap items-center gap-4">
+                      <Link
+                        href={`/resources/${companionResource.slug}`}
+                        className="rounded-full bg-forest px-5 py-2.5 text-sm font-bold text-ivory transition hover:bg-rust"
+                      >
+                        Open the guide
+                      </Link>
+                      <a href="#newsletter" className="text-sm font-semibold text-rust">
+                        Or get it by email
+                      </a>
+                    </div>
+                  </aside>
+                ) : null}
+              </Fragment>
             ))}
             {article.route ? <RouteMap route={article.route} /> : null}
             {article.faqs?.length ? <FaqSection faqs={article.faqs} /> : null}

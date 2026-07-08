@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Inter } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { site, socialProfileUrls } from "@/lib/content";
@@ -55,6 +57,9 @@ export const metadata: Metadata = {
   },
   alternates: {
     canonical: "/",
+    types: {
+      "application/rss+xml": [{ url: "/feed.xml", title: `${site.name} stories` }],
+    },
   },
   openGraph: {
     type: "website",
@@ -64,7 +69,7 @@ export const metadata: Metadata = {
     description: site.description,
     images: [
       {
-        url: "/images/sahyadri-monsoon-road.jpg",
+        url: "/images/og-default.jpg",
         width: 1200,
         height: 630,
         alt: "Wet Sahyadri ghat road through misty hills",
@@ -128,6 +133,8 @@ export default function RootLayout({
         <Header />
         <main id="main-content">{children}</main>
         <Footer />
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );

@@ -51,8 +51,8 @@ export default function CollaboratePage() {
         eyebrow="Contact / Collaborate"
         title="Partner on travel stories with depth and practical value."
         text="Soul Sanchari is built for premium, trustworthy travel content across India, culture, road trips, monsoon journeys, and first international travel."
-        image="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=1600&q=80"
-        imageAlt="Camera used for travel storytelling"
+        image="/images/travel-planning-desk.jpg"
+        imageAlt="Notebook, map, compass and phone arranged for travel story planning"
       />
       <section className="mx-auto grid max-w-7xl gap-10 px-5 py-16 lg:grid-cols-[0.8fr_1.2fr] lg:px-8">
         <div>

@@ -11,10 +11,12 @@ const isDev = process.env.NODE_ENV === "development";
 const contentSecurityPolicy = [
   "default-src 'self'",
   // React's development mode uses eval() for debugging features, so `unsafe-eval`
-  // is required locally. It is never added in production builds.
-  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
+  // is required locally. Vercel Analytics/Speed Insights load a debug script
+  // from va.vercel-scripts.com in dev; in production they are served
+  // same-origin from /_vercel/, so neither needs a production allowance.
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval' https://va.vercel-scripts.com" : ""}`,
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob: https://images.unsplash.com",
+  "img-src 'self' data: blob:",
   "font-src 'self' data:",
   "frame-src https://www.google.com https://maps.google.com",
   "connect-src 'self'",
@@ -44,14 +46,6 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   turbopack: {
     root: process.cwd(),
-  },
-  images: {
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "images.unsplash.com",
-      },
-    ],
   },
   async headers() {
     return [

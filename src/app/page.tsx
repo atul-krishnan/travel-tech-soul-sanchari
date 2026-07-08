@@ -26,15 +26,17 @@ export default function Home() {
         <div className="absolute inset-0 bg-gradient-to-r from-forest via-forest/75 to-transparent" />
         <div className="relative mx-auto flex min-h-[82vh] max-w-7xl flex-col justify-center px-5 py-20 lg:px-8">
           <p className="text-xs font-bold uppercase text-brass">
-            Indian travel, culture and roads
+            {site.name} · Indian travel, culture and roads
           </p>
-          <h1 className="mt-5 max-w-5xl font-serif text-6xl leading-[0.9] md:text-8xl">
-            {site.name}
+          {/* The H1 carries the value proposition, not the brand name — the
+              logo in the header already says who we are. */}
+          <h1 className="mt-5 max-w-4xl font-serif text-5xl leading-none md:text-7xl">
+            Travel deeper into India&apos;s roads, cultures and stories.
           </h1>
           <p className="mt-6 max-w-2xl text-xl leading-9 text-ivory/84">
-            {site.tagline} A content-first travel brand for monsoon journeys,
-            Indian cultural history, road trips, motorcycle routes, and first
-            international adventures from India.
+            A cinematic travel brand for monsoon journeys, Indian cultural
+            history, road trips, motorcycle routes, and first international
+            adventures from India.
           </p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
             <Link

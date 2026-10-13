@@ -18,6 +18,7 @@ vi.mock("./search-box", () => ({
 
 vi.mock("next/navigation", () => ({
   useRouter: () => ({ push: vi.fn() }),
+  usePathname: () => "/",
 }));
 
 afterEach(() => {

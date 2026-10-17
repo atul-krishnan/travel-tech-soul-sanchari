@@ -6,6 +6,7 @@ import vercel from "@astrojs/vercel";
 import { legacyRedirects } from "./src/lib/redirects.mjs";
 
 const SITE = process.env.SITE_URL ?? "https://www.soulsanchari.com";
+/** @param {string} file */
 const font = (file) => `./src/assets/fonts/${file}.woff2`;
 
 export default defineConfig({
@@ -21,6 +22,8 @@ export default defineConfig({
     }),
   ],
   redirects: legacyRedirects,
+  // Inline CSS (about 20 KB per page) so first paint does not wait on extra requests.
+  build: { inlineStylesheets: "always" },
   fonts: [
     {
       provider: fontProviders.local(),

@@ -10,7 +10,7 @@ import { compact, int, millions, pct } from "./format";
 
 const sourced = {
   source: z.string().min(1),
-  url: z.string().url(),
+  url: z.url(),
   retrieved: z.string().min(1),
   todo: z.string().optional(),
   note: z.string().optional(),
@@ -27,7 +27,7 @@ export const keralaTourismSchema = z.object({
 
 export const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"] as const;
 export type Month = (typeof MONTHS)[number];
-const monthRecord = <T extends z.ZodTypeAny>(t: T) => z.object(Object.fromEntries(MONTHS.map((m) => [m, t])) as Record<Month, T>);
+const monthRecord = <T extends z.ZodType>(t: T) => z.object(Object.fromEntries(MONTHS.map((m) => [m, t])) as Record<Month, T>);
 
 export const rainfallSchema = z.object({
   ...sourced,

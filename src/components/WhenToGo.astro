@@ -1,0 +1,146 @@
+---
+// "When to go" planning grid as a real table: each cell carries its rating
+// in text for screen readers and is colour-coded for sighted readers.
+import { getDestinations, destinationUrl } from "@/lib/content";
+import { whenToGo, sources } from "@/lib/data";
+import { words } from "@/lib/words";
+
+const destinations = await getDestinations();
+const rows = Object.entries(whenToGo.rows).map(([key, ratings]) => {
+  const d = destinations.find((x) => x.data.season === key || x.id === key);
+  return { key, name: d?.data.name ?? key, href: d ? destinationUrl(d) : undefined, ratings };
+});
+const monthsLong = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+const scale = whenToGo.scale;
+---
+
+<figure class="card wtg" aria-labelledby="wtg-title">
+  <h3 id="wtg-title" class="wtg-title">Best months by destination</h3>
+  <p class="wtg-sub">A planning grid for {words(rows.length)} destinations.</p>
+  <ul class="legend" aria-label="Legend">
+    <li><span class="key r-best" aria-hidden="true"></span>{scale.best}</li>
+    <li><span class="key r-fine" aria-hidden="true"></span>{scale.fine}</li>
+    <li><span class="key r-hard" aria-hidden="true"></span>{scale.hard}</li>
+  </ul>
+  <div class="scroll" tabindex="0" role="region" aria-label="Best months by destination, scrollable">
+    <table>
+      <caption class="visually-hidden">Best months to visit each destination: {scale.best}, {scale.fine.toLowerCase()}, or {scale.hard.toLowerCase()}</caption>
+      <thead>
+        <tr>
+          <th scope="col"><span class="visually-hidden">Destination</span></th>
+          {whenToGo.months.map((m, i) => <th scope="col"><abbr title={monthsLong[i]}>{m}</abbr></th>)}
+        </tr>
+      </thead>
+      <tbody>
+        {
+          rows.map((r) => (
+            <tr>
+              <th scope="row">{r.href ? <a href={r.href}>{r.name}</a> : r.name}</th>
+              {r.ratings.map((rating) => (
+                <td class={`r-${rating}`}>
+                  <span class="visually-hidden">{scale[rating]}</span>
+                </td>
+              ))}
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+  <figcaption class="note">{whenToGo.note}</figcaption>
+  {sources.whenToGo.todo && <Fragment set:html={`<!-- TODO(content): ${sources.whenToGo.todo} -->`} />}
+</figure>
+
+<style>
+  .wtg {
+    margin: 0;
+    padding: 24px 20px;
+  }
+  @media (min-width: 640px) {
+    .wtg {
+      padding: 32px;
+    }
+  }
+  .wtg-title {
+    font-weight: 600;
+    font-size: clamp(1.375rem, 1.2rem + 0.8vw, 1.75rem);
+  }
+  .wtg-sub {
+    margin-top: 6px;
+    font-size: 0.8125rem;
+    color: var(--ink-soft);
+  }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 18px;
+    margin: 10px 0 12px;
+    padding: 0;
+    list-style: none;
+    font-size: 0.75rem;
+    color: var(--ink-soft);
+  }
+  .legend li {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .key {
+    width: 11px;
+    height: 11px;
+    border-radius: 2px;
+  }
+  .scroll {
+    position: relative;
+    overflow-x: auto;
+  }
+  table {
+    width: 100%;
+    min-width: 640px;
+    border-collapse: separate;
+    border-spacing: 3px;
+    font-size: 0.8125rem;
+  }
+  thead th {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    color: var(--ink-soft);
+    text-align: center;
+    padding-bottom: 4px;
+  }
+  abbr {
+    text-decoration: none;
+  }
+  tbody th {
+    text-align: left;
+    font-weight: 500;
+    padding-right: 12px;
+    white-space: nowrap;
+    width: 22%;
+  }
+  tbody th a {
+    text-decoration: none;
+  }
+  tbody th a:hover {
+    text-decoration: underline;
+  }
+  td {
+    height: 26px;
+    border-radius: 3px;
+  }
+  .r-best {
+    background: #1b8d68;
+  }
+  .r-fine {
+    background: #bfe3d2;
+  }
+  .r-hard {
+    background: #efe4d6;
+    box-shadow: inset 0 0 0 1px #e2d4c1;
+  }
+  .note {
+    margin-top: 12px;
+    font-size: 0.6875rem;
+    color: var(--ink-muted);
+  }
+</style>

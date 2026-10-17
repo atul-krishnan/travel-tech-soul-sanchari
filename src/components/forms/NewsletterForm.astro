@@ -16,7 +16,9 @@ const { showInterests = true, idPrefix = "nl", labelledby } = Astro.props;
   name="newsletter"
   tone="dark"
   labelledby={labelledby}
-  privacy="We use your email only to send the Sanchari Letter on the topics you pick, and we ask you to confirm first."
+  privacy={showInterests
+    ? "We use your email only to send the Sanchari Letter on the topics you pick, and we ask you to confirm first."
+    : "We use your email only to send the Sanchari Letter, and we ask you to confirm first."}
 >
   {
     showInterests && (

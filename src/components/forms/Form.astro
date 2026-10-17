@@ -146,9 +146,19 @@ const { name, privacy, tone = "light", class: cls, labelledby } = Astro.props;
     const started = form.querySelector<HTMLInputElement>(`input[name="${STARTED}"]`);
     if (started) started.value = String(Date.now());
 
+    // Clear a field's error as soon as it becomes valid, while the reader is
+    // still in it. (Re-validating on blur would shift the layout under the
+    // pointer just as they click the next control.)
+    const clearIfValid = (e: Event) => {
+      const t = e.target as HTMLInputElement;
+      if (!t.name || !form.querySelector(`[name="${CSS.escape(t.name)}"][aria-invalid="true"]`)) return;
+      const ok = t.type === "radio" || t.type === "checkbox" ? t.checked || !t.required : t.checkValidity();
+      if (ok) setError(form, t.name, "");
+    };
+    form.addEventListener("input", clearIfValid);
     form.addEventListener("change", (e) => {
       const t = e.target as HTMLInputElement;
-      if (t.name && t.getAttribute("aria-invalid") === "true") validate(form);
+      if (t.type === "radio" || t.type === "checkbox" || t.tagName === "SELECT") clearIfValid(e);
     });
 
     form.addEventListener("submit", async (e) => {

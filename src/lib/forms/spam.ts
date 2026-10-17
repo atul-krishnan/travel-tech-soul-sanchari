@@ -16,7 +16,9 @@ export function isBot(honeypot: unknown, startedAt: unknown, now = Date.now()): 
 type Bucket = { count: number; resetAt: number };
 const store = new Map<string, Bucket>();
 
-export const RATE_LIMIT = { max: 5, windowMs: 10 * 60 * 1000 };
+// FORMS_RATE_LIMIT raises the cap for end-to-end tests, where every request
+// comes from one address.
+export const RATE_LIMIT = { max: Number(process.env.FORMS_RATE_LIMIT) || 5, windowMs: 10 * 60 * 1000 };
 
 /** Hash the IP so no raw address is held, even in memory. */
 export const clientKey = (ip: string, form: string, salt = process.env.RATE_LIMIT_SALT ?? "soul-sanchari") =>

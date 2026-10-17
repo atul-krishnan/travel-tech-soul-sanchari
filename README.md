@@ -1,126 +1,121 @@
 # Soul Sanchari
 
-Soul Sanchari is a V1 travel-content website for Indian travel, cultural history, road trips, motorcycle and monsoon journeys, and international travel for Indian travellers.
+Stories on India's roads, cultures and seasons, and the places beyond, for people who love stories.
+Editorial only. Run by Nirveya Ventures LLP.
 
-Core idea: **Travel deeper into roads, cultures and stories.**
-
-## Tech Stack
-
-- Next.js App Router
-- TypeScript
-- Tailwind CSS v4
-- Local typed content files
-- Vercel-ready routing, metadata, sitemap, and robots.txt
-
-## Run Locally
+Built with [Astro](https://astro.build) 7, MDX content collections and plain CSS. Pages are static; only the
+form endpoint (`/api/forms/*`) runs on the server (Vercel functions). No third-party scripts, no tracking.
 
 ```bash
 npm install
-npm run dev
+npm run dev            # http://localhost:4321 (forms in test mode)
+npm run build          # production build; fails while placeholders remain
+npm run build:preview  # same build, placeholder report only
+npm run lint && npm run check && npm test
+npm run test:e2e       # Playwright: axe, all nine forms, keyboard, redirects (both 1280 and 390 px)
+npm run screenshots    # full-page screenshots into test-results/screenshots
 ```
 
-Open `http://localhost:3000`.
+Node 22.22 or newer.
 
-## Build
+## Publish a story
 
-```bash
-npm run build
-npm run start
+Add **one file** to `src/content/stories/`. The file name becomes the URL: `my-story.mdx` is served at
+`/blog/my-story`. It then appears on Stories, in its section filter, on its destination pages, in the
+sitemap and in the RSS feed.
+
+```mdx
+---
+title: "Hampi after the rains"
+dek: "One sentence that tells the reader what they get."
+section: india            # india | international | culture | road-trips | videos | data-stories
+destinations: [rajasthan] # file names from src/content/destinations (optional)
+published: 2026-11-02     # leave out until it goes live (the page shows [Date])
+readTime: 8
+hero:
+  image: "../../assets/images/your-photo.jpg"   # put the photo in src/assets/images
+  alt: "Describe what is in the photo"
+  caption: "Village, place and what is happening."
+  credit: "Photographer name"
+sponsored: false          # true shows a clear "Sponsored" label and note
+tags: ["Hampi", "Monsoon"]
+sources:                  # shown under the story
+  - title: "Publisher, Report name"
+    url: "https://example.org/report.pdf"
+corrections:              # dated corrections log, shown on the page
+  - date: 2026-11-05
+    note: "Corrected the opening hours of the museum."
+---
+
+Body text in Markdown. Use `##` for section headings.
+
+<PullQuote>A line worth pulling out.</PullQuote>
 ```
 
-## Content Model
+Optional fields: `shortTitle`, `kind` (`field-guide` or `data-story` for those layouts), `label` (eyebrow,
+e.g. "Kerala · Field guide"), `updated`, `glance` (At a glance sidebar), `faqs`, `opener`, `next`, `draft: true`.
+The build rejects a story with a missing required field, so mistakes show up before anything is published.
 
-Primary content lives in `src/lib/content.ts`.
+Components you can use in a story body: `PullQuote`, `StatRow` + `StatTile`, `MethodBox`, and the charts
+`DistrictVisits`, `VisitsIndex`, `SeasonRainfall`.
 
-Use it to update:
+Destinations live in `src/content/destinations/*.md`, resources in `src/content/resources/*.md`.
 
-- Brand metadata and domain
-- Navigation categories
-- Destination pages
-- Article cards and article pages
-- Resources
+## Numbers and charts
 
-## Add a New Article
+Every figure on the site comes from a file in `src/data/` that carries `source`, `url` and `retrieved`.
+Derived figures (shares, the 2019 = 100 index, "about 42 times", rainfall shares) are computed at build
+time in `src/lib/data.ts`; never type them into copy. In MDX, import them:
 
-1. Open `src/lib/content.ts`.
-2. Add a new object to the `articles` array.
-3. Use a unique `slug`.
-4. Choose an existing category slug:
-   - `india-travel`
-   - `international-travel`
-   - `culture-history`
-   - `road-trips`
-   - `travel-guides`
-   - `videos`
-5. Add `destination` if the article should appear on a destination page.
-6. Add the body under `sections`.
+```mdx
+import { keralaText as k } from "@/lib/data";
 
-The article will automatically appear at `/blog/article-slug`, in category pages, in sitemap generation, and on destination pages if connected.
+Kannur and Kasaragod took {k.northDomesticShare} of domestic visits.
+```
 
-## Add a Destination
+`tests/unit/data.test.ts` checks that district figures add up to the Kerala totals and that every derived
+figure matches the boards. A data file with a `todo` field (still to be replaced or confirmed) blocks the
+production build.
 
-1. Open `src/lib/content.ts`.
-2. Add a destination object to `destinations`.
-3. Use a unique `slug`.
-4. Add the same slug to any related article under `destination`.
+Charts (`src/components/charts/`) are static inline SVG: one axis, accent plus muted greys, the validated
+series pair `#1b8d68` / `#c2512b`, marks 24 px or thinner with a 4 px rounded data end, hover and
+keyboard tooltips (focus the chart, then use the arrow keys), `role="img"` with a full-sentence label,
+"View as table" and a source line. A narrow layout takes over below 520 px so labels stay readable at 340 px.
 
-The destination page will automatically appear at `/destinations/destination-slug`.
+## Forms
 
-## Update Website Copy
+All nine forms post to `/api/forms/<name>` and also work without JavaScript. Each one has inline errors,
+success and failure states, a privacy line, a honeypot, a minimum fill time and a per-IP rate limit.
+Nothing personal is ever put in a URL.
 
-- Homepage: `src/app/page.tsx`
-- About: `src/app/about/page.tsx`
-- Start Here: `src/app/start-here/page.tsx`
-- Contact / Collaborate: `src/app/collaborate/page.tsx`
-- Footer: `src/components/footer.tsx`
-- Header navigation: `src/components/header.tsx`
+| Form | Goes to |
+|---|---|
+| Sanchari Letter, Season calendar | MailerLite, as an *unconfirmed* subscriber (double opt-in), tagged by group |
+| Resource gate | Resend emails the file to the reader; MailerLite only if they tick the box |
+| Kavu date | Email to the editor, subject `[Held for review]`; never published automatically |
+| Corrections | Email to the editor, tagged with the story URL |
+| Contact, resource request, suggest a place, collaboration | Email to the editor |
 
-## SEO
+**Test mode is the default.** Unless `FORMS_MODE=live`, MailerLite is not called and editor mail goes to
+Resend's test inbox (`delivered@resend.dev`), or is only logged when no Resend key is set. See `.env.example`.
 
-Included in V1:
+## Placeholders
 
-- Clean URLs
-- Per-page metadata
-- Open Graph metadata
-- Article JSON-LD
-- Sitemap at `/sitemap.xml`
-- Robots at `/robots.txt`
-- Internal links across articles, categories, destinations, resources, and collaboration
-- Mobile-first layouts
-- Next.js image optimization for remote travel imagery
-- Article route maps through embeddable map URLs
-- Save/bookmark controls using local browser storage
-- Newsletter capture components for the Sanchari Letter
-- Article metadata for difficulty, terrain, best vehicle, and lead magnets
+Unresolved content is marked `TODO(content)` in code; the `<Todo>` component carries the marker into the
+page as an HTML comment. `scripts/check-placeholders.mjs` runs after every build and lists every
+`TODO(content)` and every `[bracketed placeholder]` in rendered pages, plus `todo` fields in `src/data`.
+Production builds (and any local `npm run build`) fail while anything is listed; Vercel preview builds and CI
+only report.
 
-## Deploy on Vercel
+## URLs
 
-1. Push this repository to GitHub.
-2. In Vercel, create a new project from the repo.
-3. Framework preset should be `Next.js`.
-4. Build command: `npm run build`.
-5. Output directory: leave default.
-6. Add the custom domain `soulsanchari.com`.
-7. Add the recommended Vercel DNS records for the apex domain and `www`.
-8. After DNS verifies, set `soulsanchari.com` as the primary domain.
+Story URLs (`/blog/:slug`), destination and resource URLs are unchanged from the previous site. Retired
+pages redirect with 301s (`src/lib/redirects.mjs`): the old section pages go to the matching Stories
+filter, `/travel-guides`, `/search` and `/start-here` go to `/stories`, `/airplane-mode` goes to `/`.
+`/feed.xml` still serves the feed (also at `/rss.xml`).
 
-## Improve After Launch
+## Deployment
 
-- Replace placeholder remote imagery with owned photography.
-- Add newsletter capture once the first lead magnet is ready.
-- Replace the V1 local newsletter form with a real provider integration.
-- Replace generic map embeds with custom Google My Maps or Mapbox route maps.
-- Add YouTube embeds to video articles.
-- Publish 2-4 high-quality articles per month.
-- Build downloadable PDF guides for top destinations.
-- Add affiliate links only after publishing trustworthy gear and stay recommendations.
-- Add analytics after launch, such as Vercel Analytics or Plausible.
-- Create a lightweight editorial calendar.
-
-## V1 Feature Notes
-
-The newsletter and saved-guide features are intentionally lightweight:
-
-- Newsletter submissions currently store a local confirmation in the browser. Connect a provider such as Beehiiv, Buttondown, ConvertKit, Mailchimp, or a Vercel API route before launch.
-- Saved articles and resources use `localStorage`, so users do not need accounts in V1.
-- Route maps use embeddable map URLs inside article data. Replace each `route.embedUrl` in `src/lib/content.ts` with a custom My Maps or Mapbox embed when those route assets are ready.
+Vercel, framework preset Astro, build command `npm run build`. Set the environment variables from
+`.env.example`. `vercel.json` sets security headers and a strict Content-Security-Policy (no third-party
+origins). Analytics: none yet.

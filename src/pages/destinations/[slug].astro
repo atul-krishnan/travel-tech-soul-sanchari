@@ -1,0 +1,260 @@
+---
+import { render } from "astro:content";
+import Base from "@/layouts/Base.astro";
+import Img from "@/components/Img.astro";
+import Todo from "@/components/ui/Todo.astro";
+import Breadcrumbs from "@/components/Breadcrumbs.astro";
+import StoryCard from "@/components/cards/StoryCard.astro";
+import KeralaHub from "@/components/hub/KeralaHub.astro";
+import NewsletterBand from "@/components/sections/NewsletterBand.astro";
+import { byId, destinationUrl, getDestinations, getStories, regionLabel, storiesFor, type Destination } from "@/lib/content";
+import { whenToGo } from "@/lib/data";
+import { heroPreload } from "@/lib/images";
+
+export async function getStaticPaths() {
+  const destinations = await getDestinations();
+  return destinations.map((destination) => ({ params: { slug: destination.id }, props: { destination } }));
+}
+
+interface Props {
+  destination: Destination;
+}
+const { destination } = Astro.props;
+const d = destination.data;
+const stories = await getStories();
+const related = storiesFor(stories, destination.id);
+const { Content } = await render(destination);
+const isKerala = destination.id === "kerala";
+const crumbs = [
+  { name: "Home", href: "/" },
+  { name: "Destinations", href: "/destinations" },
+  { name: d.name, href: destinationUrl(destination) },
+];
+
+const hubHero = isKerala ? byId(stories, "how-to-watch-a-theyyam-with-respect").data.hero : undefined;
+const heroImg = hubHero?.image ?? d.hero.image;
+const heroAlt = hubHero?.alt ?? d.hero.alt;
+const heroSizes = isKerala ? "(min-width: 900px) 560px, 100vw" : "(min-width: 900px) 580px, 100vw";
+const preload = await heroPreload(heroImg, heroSizes);
+
+const season = d.season ? whenToGo.rows[d.season] : undefined;
+const facts = [
+  ["Best time", d.bestTime],
+  ["How to reach", d.howToReach],
+  ["Getting around", d.gettingAround],
+  ["Rough budget", d.budget],
+].filter((f): f is [string, string] => Boolean(f[1]));
+const description = isKerala
+  ? "Theyyam season, field guides, the data behind Kerala's visitor numbers and a public season calendar for North Malabar."
+  : d.summary;
+---
+
+<Base
+  title={isKerala ? "Kerala and Theyyam" : d.name}
+  description={description}
+  breadcrumbs={crumbs}
+  preloadImage={preload}
+  ogImage={preload.href}
+>
+  {
+    isKerala ? (
+      <KeralaHub destination={destination} stories={stories} heroImage={heroImg} heroAlt={heroAlt} />
+    ) : (
+      <>
+        <section class="container hero">
+          <div class="hero-text">
+            <Breadcrumbs items={crumbs.slice(1)} />
+            <p class="eyebrow">{regionLabel(destination)}</p>
+            <h1 class="h-page">{d.name}</h1>
+            <p class="tagline">{d.tagline}</p>
+            <p class="lede">{d.summary}</p>
+          </div>
+          <figure class="hero-media">
+            <Img src={heroImg} alt={heroAlt} sizes={heroSizes} priority />
+            {d.hero.credit ? <figcaption>Photo: {d.hero.credit}</figcaption> : <Todo note={`Photo credit for destination ${destination.id}`} />}
+          </figure>
+        </section>
+
+        {(season || facts.length > 0) && (
+          <section class="container section plan" aria-labelledby="plan-heading">
+            <h2 id="plan-heading" class="h-section">Plan your trip</h2>
+            {season && (
+              <div class="season">
+                <h3 class="eyebrow">When to go</h3>
+                <ol class="months" aria-label={`Best months for ${d.name}`}>
+                  {season.map((r, i) => (
+                    <li>
+                      <span class="m">{whenToGo.months[i]}</span>
+                      <span class={`cell r-${r}`} aria-hidden="true" />
+                      <span class="visually-hidden">: {whenToGo.scale[r]}</span>
+                    </li>
+                  ))}
+                </ol>
+                <p class="small muted">
+                  Dark green: {whenToGo.scale.best.toLowerCase()}. Light: {whenToGo.scale.fine.toLowerCase()}. Sand: {whenToGo.scale.hard.toLowerCase()}. Editorial judgement, not measured data.
+                </p>
+              </div>
+            )}
+            {facts.length > 0 && (
+              <dl class="facts">
+                {facts.map(([k, v]) => (
+                  <div>
+                    <dt>{k}</dt>
+                    <dd>{v}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+            <div class="prose">
+              <Content />
+            </div>
+          </section>
+        )}
+
+        <section class="band-sand" aria-labelledby="dest-stories">
+          <div class="container section">
+            <h2 id="dest-stories" class="h-section heading">Stories from {d.name}</h2>
+            {related.length ? (
+              <div class="grid">
+                {related.map((s) => (
+                  <StoryCard story={s} />
+                ))}
+              </div>
+            ) : (
+              <p>
+                We have not written about {d.name} yet. <a href="/destinations#suggest-heading">Tell us what deserves a story</a>.
+              </p>
+            )}
+          </div>
+        </section>
+        <NewsletterBand />
+      </>
+    )
+  }
+</Base>
+
+<style>
+  .hero {
+    display: grid;
+    gap: 32px;
+    padding-top: 40px;
+    padding-bottom: 56px;
+  }
+  @media (min-width: 900px) {
+    .hero {
+      grid-template-columns: 1fr 1fr;
+      gap: 56px;
+      align-items: center;
+    }
+  }
+  .hero-text {
+    display: grid;
+    gap: 14px;
+  }
+  .tagline {
+    font-family: var(--display);
+    font-size: 1.375rem;
+    color: var(--ink-soft);
+  }
+  .hero-media {
+    margin: 0;
+  }
+  .hero-media :global(img) {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: var(--r-image);
+  }
+  figcaption {
+    margin-top: 8px;
+    font-size: 0.75rem;
+    color: var(--ink-soft);
+  }
+  .plan {
+    display: grid;
+    gap: 28px;
+    border-top: 1px solid var(--line-soft);
+  }
+  .season {
+    display: grid;
+    gap: 10px;
+  }
+  .months {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 3px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    max-width: 720px;
+  }
+  .months li {
+    display: grid;
+    gap: 4px;
+    text-align: center;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    color: var(--ink-soft);
+  }
+  .cell {
+    display: block;
+    height: 32px;
+    border-radius: 3px;
+  }
+  .r-best {
+    background: #1b8d68;
+  }
+  .r-fine {
+    background: #bfe3d2;
+  }
+  .r-hard {
+    background: #efe4d6;
+  }
+  .facts {
+    display: grid;
+    gap: 16px 32px;
+    margin: 0;
+  }
+  @media (min-width: 640px) {
+    .facts {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .facts div {
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+  }
+  dt {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent-text);
+  }
+  dd {
+    margin: 6px 0 0;
+    color: var(--ink-soft);
+  }
+  .prose {
+    max-width: 700px;
+  }
+  .prose :global(h2) {
+    font-size: 1.75rem;
+    margin: 0 0 12px;
+  }
+  .prose :global(ul) {
+    padding-left: 1.2em;
+  }
+  .heading {
+    margin-bottom: 28px;
+  }
+  .grid {
+    display: grid;
+    gap: 32px 24px;
+  }
+  @media (min-width: 640px) {
+    .grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>

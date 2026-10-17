@@ -1,0 +1,19 @@
+---
+// Landing page for forms submitted without JavaScript. The URL carries only
+// the form name and outcome, never what the reader typed.
+import TextPage from "@/layouts/TextPage.astro";
+---
+
+<TextPage title="Thank you" description="Your form has been received." noindex>
+  <p data-msg="sent">Thank you. We have received it.</p>
+  <p data-msg="error" hidden>Sorry, that did not send. Please go back and try again in a moment.</p>
+  <p><a href="/">Back to the home page</a> or <a href="/stories">read a story</a>.</p>
+</TextPage>
+
+<script>
+  const status = new URLSearchParams(location.search).get("status");
+  if (status === "error") {
+    document.querySelector<HTMLElement>('[data-msg="sent"]')!.hidden = true;
+    document.querySelector<HTMLElement>('[data-msg="error"]')!.hidden = false;
+  }
+</script>

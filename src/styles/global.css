@@ -16,6 +16,9 @@
   --green-deep: #0f2a23;
   --gold: #c69b54;
   --terracotta: #a7472a;
+  /* Terracotta for text. On sand surfaces the token colour falls below 4.5:1,
+     so text there uses a darker shade of the same hue. */
+  --accent-text: var(--terracotta);
   --white: #ffffff;
   --line: #d9cbb8;
   --line-soft: #e7dccd;
@@ -161,6 +164,10 @@ textarea {
 .band-sand {
   background: var(--sand);
 }
+.band-sand,
+.on-sand {
+  --accent-text: #8a361d;
+}
 .band-sage {
   background: var(--sage);
 }
@@ -191,7 +198,7 @@ textarea {
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--terracotta);
+  color: var(--accent-text);
   line-height: 1.4;
 }
 .on-dark .eyebrow,
@@ -234,7 +241,7 @@ textarea {
 
 .accent-italic {
   font-style: italic;
-  color: var(--terracotta);
+  color: var(--accent-text);
 }
 
 .small {
@@ -311,7 +318,7 @@ textarea {
   min-height: var(--target);
   font-size: 0.875rem;
   font-weight: 600;
-  color: var(--terracotta);
+  color: var(--accent-text);
   text-decoration: none;
 }
 .link-arrow:hover {

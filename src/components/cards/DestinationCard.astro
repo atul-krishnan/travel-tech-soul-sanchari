@@ -8,14 +8,16 @@ interface Props {
   shape?: "tall" | "wide";
   headingLevel?: 2 | 3;
   sizes?: string;
+  /** Load eagerly (cards in the first visible row). */
+  priority?: boolean;
 }
-const { destination, showRegion = true, shape = "tall", headingLevel = 3, sizes } = Astro.props;
+const { destination, showRegion = true, shape = "tall", headingLevel = 3, sizes, priority = false } = Astro.props;
 const H = `h${headingLevel}` as "h2" | "h3";
 const d = destination.data;
 ---
 
 <article class:list={["dest-card", `s-${shape}`]} data-region={d.region}>
-  <Img src={d.hero.image} alt={d.hero.alt} sizes={sizes ?? "(min-width: 1100px) 300px, (min-width: 640px) 45vw, 100vw"} widths={[360, 640, 960]} />
+  <Img src={d.hero.image} alt={d.hero.alt} sizes={sizes ?? "(min-width: 1100px) 300px, (min-width: 640px) 45vw, 100vw"} widths={[360, 640, 960]} priority={priority} />
   <div class="shade" aria-hidden="true"></div>
   <div class="body">
     {showRegion && <p class="eyebrow">{regionLabel(destination)}</p>}

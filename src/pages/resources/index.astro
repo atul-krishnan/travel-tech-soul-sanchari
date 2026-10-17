@@ -1,0 +1,297 @@
+---
+import Base from "@/layouts/Base.astro";
+import Todo from "@/components/ui/Todo.astro";
+import ResourceGateForm from "@/components/forms/ResourceGateForm.astro";
+import ResourceRequestForm from "@/components/forms/ResourceRequestForm.astro";
+import NewsletterBand from "@/components/sections/NewsletterBand.astro";
+import { getResources, resourceUrl } from "@/lib/content";
+
+const resources = await getResources();
+const featured = resources.find((r) => r.data.featured) ?? resources[0];
+const TYPE = { checklist: "Checklist", sheet: "Sheet", guide: "Guide" } as const;
+const FILTERS = { all: "All", checklist: "Checklists", sheet: "Sheets", guide: "Guides" } as const;
+---
+
+<Base
+  title="Resources"
+  description="Checklists and planning tools we actually use: printable, honest and tested on real trips."
+  breadcrumbs={[
+    { name: "Home", href: "/" },
+    { name: "Resources", href: "/resources" },
+  ]}
+>
+  <section class="container intro">
+    <p class="eyebrow">Resources</p>
+    <h1 class="h-page">Checklists and planning tools we actually use.</h1>
+    <p class="dek">Printable, honest and tested on real trips. Free with your email.</p>
+    <div class="filters" role="group" aria-label="Filter by type">
+      {
+        Object.entries(FILTERS).map(([key, label]) => (
+          <button type="button" class="pill" data-type={key} aria-pressed={key === "all" ? "true" : "false"}>
+            {label}
+          </button>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="container featured-wrap" aria-labelledby="featured-res">
+    <div class="featured card">
+      <div class="preview">
+        <p class="eyebrow">Featured · {TYPE[featured.data.type]} · {featured.data.format}</p>
+        <h2 id="featured-res" class="featured-title">{featured.data.title}</h2>
+        {
+          featured.data.preview.length > 0 && (
+            <>
+              <p class="small preview-label">Preview of the {TYPE[featured.data.type].toLowerCase()}</p>
+              <ul class="ticks">
+                {featured.data.preview.map((item, i) => (
+                  <li class:list={{ done: i < 2 }}>
+                    <span class="box" aria-hidden="true">
+                      {i < 2 && (
+                        <svg viewBox="0 0 16 16" width="12" height="12">
+                          <path d="m3 8.5 3 3 7-7" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                      )}
+                    </span>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </>
+          )
+        }
+      </div>
+      <div class="gate on-dark">
+        <h3 class="gate-title">Get the full {TYPE[featured.data.type].toLowerCase()} by email.</h3>
+        <ResourceGateForm resource={featured.id} noun={TYPE[featured.data.type].toLowerCase()} idPrefix="feat" />
+        {!featured.data.file && <Todo note={`Downloadable file for ${featured.id}`} />}
+      </div>
+    </div>
+  </section>
+
+  <section class="band-sage" aria-labelledby="all-res">
+    <div class="container section">
+      <div class="section-head">
+        <h2 id="all-res" class="h-section">All resources</h2>
+        <p class="small count" aria-live="polite">Showing {resources.length}</p>
+      </div>
+      <ul class="grid" id="res-grid">
+        {
+          resources.map((r) => (
+            <li class="res" data-type={r.data.type}>
+              <div class="res-top">
+                <p class="eyebrow">{TYPE[r.data.type]}</p>
+                <p class="format">{r.data.format}</p>
+              </div>
+              <h3>
+                <a href={resourceUrl(r)}>{r.data.title}</a>
+              </h3>
+              <p class="desc">{r.data.description}</p>
+              <p class="cta" aria-hidden="true">{r.data.gated ? "Get it free →" : "Read it →"}</p>
+              {r.data.gated && !r.data.file && <Todo note={`Downloadable file for ${r.id}`} />}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="request-heading">
+    <div class="container section split">
+      <div class="split-intro">
+        <p class="eyebrow">Request a resource</p>
+        <h2 id="request-heading" class="h-section">Need a checklist we haven't made?</h2>
+        <p>Tell us what you are planning. If enough readers ask, it goes on the list.</p>
+      </div>
+      <ResourceRequestForm />
+    </div>
+  </section>
+
+  <NewsletterBand showInterests={false} />
+</Base>
+
+<style>
+  .intro {
+    display: grid;
+    gap: 16px;
+    padding-top: 48px;
+    padding-bottom: 40px;
+  }
+  .intro .h-page {
+    max-width: 12em;
+  }
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .featured-wrap {
+    padding-bottom: 64px;
+  }
+  .featured {
+    display: grid;
+    overflow: hidden;
+  }
+  @media (min-width: 900px) {
+    .featured {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .preview {
+    display: grid;
+    gap: 12px;
+    align-content: start;
+    padding: 28px 24px;
+  }
+  @media (min-width: 640px) {
+    .preview {
+      padding: 36px 40px;
+    }
+  }
+  .featured-title {
+    font-size: clamp(1.875rem, 1.6rem + 1vw, 2.5rem);
+  }
+  .preview-label {
+    color: var(--ink-soft);
+  }
+  .ticks {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .ticks li {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line-soft);
+    font-size: 0.9375rem;
+  }
+  .box {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 20px;
+    height: 20px;
+    border: 1.5px solid #8a7d70;
+    border-radius: 3px;
+  }
+  .done .box {
+    background: var(--series-1);
+    border-color: var(--series-1);
+  }
+  .gate {
+    display: grid;
+    gap: 16px;
+    align-content: center;
+    padding: 28px 24px;
+    background: var(--green);
+    color: var(--white);
+  }
+  @media (min-width: 640px) {
+    .gate {
+      padding: 40px;
+    }
+  }
+  .gate-title {
+    font-size: clamp(1.625rem, 1.4rem + 0.8vw, 2rem);
+    color: var(--white);
+  }
+  .count {
+    color: var(--ink-soft);
+  }
+  .grid {
+    display: grid;
+    gap: 16px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  @media (min-width: 640px) {
+    .grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (min-width: 1000px) {
+    .grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  .grid > [hidden] {
+    display: none;
+  }
+  .res {
+    position: relative;
+    display: grid;
+    grid-template-rows: auto auto 1fr auto;
+    gap: 8px;
+    padding: 24px;
+    border-radius: var(--r-card);
+    background: var(--white);
+  }
+  .res-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .res .eyebrow {
+    font-size: 0.625rem;
+  }
+  .format {
+    font-size: 0.75rem;
+    color: var(--ink-soft);
+  }
+  .res h3 {
+    font-size: 1.625rem;
+    line-height: 1.12;
+  }
+  .res a {
+    text-decoration: none;
+  }
+  .res a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+  .res a:focus-visible {
+    box-shadow: none;
+  }
+  .res:has(a:focus-visible) {
+    box-shadow: var(--focus);
+  }
+  .res:hover h3 {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .desc {
+    font-size: 0.875rem;
+    color: var(--ink-soft);
+  }
+  .cta {
+    margin-top: 16px;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--accent-text);
+  }
+</style>
+
+<script>
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>("button[data-type]")];
+  const items = [...document.querySelectorAll<HTMLLIElement>("#res-grid > li")];
+  const count = document.querySelector<HTMLElement>(".count")!;
+  buttons.forEach((b) =>
+    b.addEventListener("click", () => {
+      const type = b.dataset.type;
+      let n = 0;
+      items.forEach((li) => {
+        const show = type === "all" || li.dataset.type === type;
+        li.hidden = !show;
+        if (show) n++;
+      });
+      count.textContent = `Showing ${n}`;
+      buttons.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    }),
+  );
+</script>

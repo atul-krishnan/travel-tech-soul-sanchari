@@ -56,7 +56,7 @@ const searchText = (s: (typeof stories)[number]) =>
   </section>
 
   <section class="container featured-wrap" data-featured-block aria-labelledby="featured-title">
-    <article class="featured">
+    <article class="featured on-sand">
       <div class="featured-media">
         <Img src={featured.data.hero.image} alt={featured.data.hero.alt} sizes="(min-width: 900px) 600px, 100vw" priority />
       </div>
@@ -134,6 +134,10 @@ const searchText = (s: (typeof stories)[number]) =>
   .intro .h-page {
     max-width: 13em;
   }
+  .intro > *,
+  .tools > * {
+    min-width: 0;
+  }
   .tools {
     display: flex;
     flex-wrap: wrap;
@@ -181,6 +185,9 @@ const searchText = (s: (typeof stories)[number]) =>
     }
     .search {
       max-width: none;
+    }
+    .filters {
+      flex: 1 1 100%;
     }
   }
 
@@ -343,7 +350,7 @@ const searchText = (s: (typeof stories)[number]) =>
     const q = search.value.trim().toLowerCase();
     const terms = q.split(/\s+/).filter(Boolean);
     const plain = section === "all" && terms.length === 0;
-    featured.hidden = !plain;
+    if (featured.hidden !== !plain) featured.hidden = !plain;
 
     const order = sort.value;
     const sorted = [...items].sort((a, b) => {
@@ -351,15 +358,19 @@ const searchText = (s: (typeof stories)[number]) =>
       if (order === "shortest") return Number(a.dataset.read) - Number(b.dataset.read) || Number(a.dataset.order) - Number(b.dataset.order);
       return Number(a.dataset.order) - Number(b.dataset.order);
     });
-    grid.append(...sorted);
+    if (sorted.some((li, i) => grid.children[i] !== li)) grid.append(...sorted);
 
     const matches = sorted.filter((li) => {
       if (plain && li.hasAttribute("data-featured")) return false;
       if (section !== "all" && li.dataset.section !== section) return false;
       return terms.every((t) => (li.dataset.search ?? "").includes(t));
     });
-    sorted.forEach((li) => (li.hidden = true));
-    matches.slice(0, limit).forEach((li) => (li.hidden = false));
+    const show = new Set(matches.slice(0, limit));
+    // Only touch cards whose state changes, so visible cards are not repainted.
+    sorted.forEach((li) => {
+      const hide = !show.has(li);
+      if (li.hidden !== hide) li.hidden = hide;
+    });
 
     const shown = Math.min(limit, matches.length);
     count.textContent = matches.length === 0 ? "No stories found" : `Showing ${shown} of ${matches.length} stories`;

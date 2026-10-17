@@ -1,5 +1,7 @@
 // One-off migration from the previous Next.js content file to Astro content
-// collections. Run with: node --experimental-strip-types scripts/migrate/migrate.mts
+// collections (already run; kept as a record). To run it again:
+//   git show 44fec7f:src/lib/content.ts > scripts/migrate/legacy-content.ts
+//   node --experimental-strip-types scripts/migrate/migrate.mts
 // It only writes files that do not exist yet, so hand edits are never lost.
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";

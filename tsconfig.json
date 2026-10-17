@@ -1,7 +1,7 @@
 {
   "extends": "astro/tsconfigs/strict",
   "include": [".astro/types.d.ts", "**/*"],
-  "exclude": ["dist", "node_modules", ".vercel", "scripts/migrate/legacy-content.ts"],
+  "exclude": ["dist", "node_modules", ".vercel", "scripts/migrate"],
   "compilerOptions": {
     "baseUrl": ".",
     "paths": { "@/*": ["src/*"] }

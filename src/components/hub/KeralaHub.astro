@@ -1,0 +1,377 @@
+---
+// Flagship Kerala and Theyyam hub (Kerala board). Theyyam wording lives here,
+// never in site-wide chrome.
+import type { ImageMetadata } from "astro";
+import Img from "@/components/Img.astro";
+import Todo from "@/components/ui/Todo.astro";
+import Breadcrumbs from "@/components/Breadcrumbs.astro";
+import StatTile from "@/components/StatTile.astro";
+import StoryCard from "@/components/cards/StoryCard.astro";
+import SeasonRainfall from "@/components/charts/SeasonRainfall.astro";
+import DistrictVisits from "@/components/charts/DistrictVisits.astro";
+import SeasonCalendarForm from "@/components/forms/SeasonCalendarForm.astro";
+import KavuForm from "@/components/forms/KavuForm.astro";
+import { byId, storyUrl, type Destination, type Story } from "@/lib/content";
+import { kerala, keralaText, rainText, theyyamSeason } from "@/lib/data";
+
+interface Props {
+  destination: Destination;
+  stories: Story[];
+  heroImage: ImageMetadata;
+  heroAlt: string;
+}
+const { stories, heroImage, heroAlt } = Astro.props;
+
+const fieldGuide = byId(stories, "how-to-watch-a-theyyam-with-respect");
+const dataStory = byId(stories, "kerala-visitors-few-go-north");
+const primer = byId(stories, "theyyam-ritual-art-north-kerala");
+const keralaStories = [fieldGuide, dataStory, byId(stories, "kerala-temples-slow-travel-guide")];
+
+const reads = [
+  { n: "01", title: "What is Theyyam?", text: "A ritual in which a performer is believed to embody a deity.", href: storyUrl(primer) },
+  { n: "02", title: "The season", text: "Where and when it happens, and how to read the calendar.", href: "#season" },
+  { n: "03", title: "Who performs", text: "Families who carry a hereditary duty, and how to honour it.", href: storyUrl(primer) },
+  { n: "04", title: "How to be a good guest", text: "Quiet, covered, unhurried: a short code for visitors.", href: storyUrl(fieldGuide) },
+];
+---
+
+<section class="container hero">
+  <div class="hero-text">
+    <Breadcrumbs items={[{ name: "Destinations", href: "/destinations" }, { name: "Kerala", href: "/destinations/kerala" }]} />
+    <p class="eyebrow">Flagship · Kerala and Theyyam</p>
+    <h1 class="h-page">Kerala, in the season of the <em class="accent-italic">gods.</em></h1>
+    <p class="lede">
+      Theyyam is a living sacred practice of North Malabar, carried by particular families and watched by whole villages.
+      Start here, then follow Kerala outward.
+    </p>
+    <div class="actions">
+      <a class="btn btn-accent" href={storyUrl(fieldGuide)}>Read the field guide</a>
+      <a class="btn btn-outline" href="#calendar">Get the season calendar</a>
+    </div>
+  </div>
+  <figure class="hero-media">
+    <Img src={heroImage} alt={heroAlt} sizes="(min-width: 900px) 560px, 100vw" priority />
+    <figcaption>A Theyyam performer in North Malabar. Photographed with permission.</figcaption>
+    <Todo note="Confirm the Kerala hub photo was taken with permission, and add the photographer credit." />
+  </figure>
+</section>
+
+<section class="season" id="season" aria-labelledby="season-heading">
+  <div class="container section">
+    <div class="season-grid">
+      <div class="split-intro">
+        <p class="eyebrow">The season</p>
+        <h2 id="season-heading" class="h-section">Late October to the end of May, on the dry side of the monsoon.</h2>
+        <p>
+          The season opens on the tenth of Thulam and runs to about mid-Edavam, with performances busiest from {theyyamSeason.busiest}.
+          Outside it there is little to see, which is when this journal does its slow work.
+        </p>
+        <p>Kannur's rainfall shows why the calendar sits where it does.</p>
+      </div>
+      <SeasonRainfall id="hub-rainfall" />
+    </div>
+    <div class="stats3">
+      <StatTile value={rainText.monsoonShare} label="of Kannur's yearly rain falls from June to September" detail={rainText.monsoonDetail} />
+      <StatTile value={rainText.dryShare} label="falls from December to March, the heart of the season" detail={rainText.dryDetail} />
+      <StatTile value={theyyamSeason.forms_recorded} label="Theyyam forms are recorded across North Malabar" detail={`Source: ${theyyamSeason.source.split(",")[0]}`} />
+    </div>
+  </div>
+</section>
+
+<section class="band-white" aria-labelledby="numbers-heading">
+  <div class="container section numbers-grid">
+    <DistrictVisits id="hub-districts" />
+    <div class="numbers-text">
+      <p class="eyebrow">Kerala in numbers</p>
+      <h2 id="numbers-heading" class="h-section">The visitors go south. The rituals are north.</h2>
+      <p class="lede">
+        Kerala logged {keralaText.domesticTotalMillions} domestic and {keralaText.foreignTotal} foreign tourist visits in {kerala.year}.
+        Kannur and Kasaragod, where most Theyyam happens, took a small slice of both.
+      </p>
+      <StatTile value={keralaText.northDomesticShare} label="of domestic visits" detail={keralaText.northDomesticOfTotal} />
+      <StatTile value={keralaText.northForeignShare} label="of foreign visits" detail={keralaText.northForeignOfTotal} />
+      <div><a class="btn btn-primary" href={storyUrl(dataStory)}>Read the data story</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="band-sand" aria-labelledby="reads-heading">
+  <div class="container section">
+    <h2 id="reads-heading" class="h-section reads-heading">Four short reads on Theyyam</h2>
+    <ol class="reads">
+      {
+        reads.map((r) => (
+          <li>
+            <span class="read-n" aria-hidden="true">{r.n}</span>
+            <h3><a href={r.href}>{r.title}</a></h3>
+            <p>{r.text}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<section aria-labelledby="kerala-stories">
+  <div class="container section">
+    <div class="section-head">
+      <h2 id="kerala-stories" class="h-section">Stories from Kerala</h2>
+      <a class="link-arrow" href="/stories?section=culture">All stories →</a>
+    </div>
+    <div class="story-grid">
+      {keralaStories.map((s) => <StoryCard story={s} />)}
+    </div>
+  </div>
+</section>
+
+<section class="band-green on-dark" id="calendar" aria-labelledby="calendar-heading">
+  <div class="container section split calendar">
+    <div class="split-intro">
+      <p class="eyebrow">The season calendar</p>
+      <h2 id="calendar-heading" class="h-section">A public Theyyam calendar, opening this season.</h2>
+      <p>
+        Dates, villages and which performances welcome visitors, gathered in one place and built with temple committees
+        and families. Leave your email and we will write when it opens.
+      </p>
+    </div>
+    <SeasonCalendarForm />
+  </div>
+</section>
+
+<section aria-labelledby="kavu-heading">
+  <div class="container section split">
+    <div class="split-intro">
+      <p class="eyebrow">For temple committees and families</p>
+      <h2 id="kavu-heading" class="h-section">Run a kavu, or know a date? Add it.</h2>
+      <p>
+        The calendar is only as good as the people who share it. Every entry is checked with the committee before it
+        appears, and nothing is listed without their consent.
+      </p>
+    </div>
+    <KavuForm />
+  </div>
+</section>
+
+<section class="band-sand" aria-labelledby="promise-heading">
+  <div class="container section promise">
+    <div>
+      <p class="eyebrow">Our promise</p>
+      <h2 id="promise-heading" class="h-section">How we write about a living ritual.</h2>
+    </div>
+    <ul class="promise-list">
+      <li>
+        <h3>Consent first</h3>
+        <p>Performers, families and temple committees are asked before they are photographed or quoted.</p>
+      </li>
+      <li>
+        <h3>Credit and share</h3>
+        <p>Contributors are named, and where money is involved we say where it goes.</p>
+      </li>
+      <li>
+        <h3>No staging</h3>
+        <p>We describe rituals as they happen, never as a show arranged for a camera.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<style>
+  .hero {
+    display: grid;
+    gap: 32px;
+    padding-top: 40px;
+    padding-bottom: 56px;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  @media (min-width: 900px) {
+    .hero {
+      grid-template-columns: 1fr 1fr;
+      gap: 56px;
+      align-items: center;
+      padding-bottom: 72px;
+    }
+  }
+  .hero-text {
+    display: grid;
+    gap: 18px;
+  }
+  .hero-text .lede {
+    max-width: 30rem;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .hero-media {
+    position: relative;
+    margin: 0;
+  }
+  .hero-media :global(img) {
+    width: 100%;
+    aspect-ratio: 16 / 17;
+    object-fit: cover;
+    border-radius: var(--r-image);
+  }
+  .hero-media figcaption {
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    padding: 8px 12px;
+    background: rgb(255 255 255 / 0.95);
+    border-radius: 4px;
+    font-size: 0.75rem;
+  }
+
+  .season-grid {
+    display: grid;
+    gap: 32px;
+  }
+  @media (min-width: 900px) {
+    .season-grid {
+      grid-template-columns: 0.75fr 1.3fr;
+      gap: 56px;
+      align-items: start;
+    }
+  }
+  .stats3 {
+    display: grid;
+    gap: 28px;
+    margin-top: 48px;
+  }
+  @media (min-width: 640px) {
+    .stats3 {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+  }
+
+  .numbers-grid {
+    display: grid;
+    gap: 40px;
+  }
+  @media (min-width: 900px) {
+    .numbers-grid {
+      grid-template-columns: 1.4fr 1fr;
+      gap: 56px;
+      align-items: start;
+    }
+  }
+  .numbers-text {
+    display: grid;
+    gap: 20px;
+    align-content: start;
+  }
+
+  .reads-heading {
+    margin-bottom: 28px;
+  }
+  .reads {
+    display: grid;
+    gap: 28px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  @media (min-width: 640px) {
+    .reads {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (min-width: 1000px) {
+    .reads {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+  .reads li {
+    position: relative;
+    display: grid;
+    gap: 6px;
+    padding-top: 16px;
+    border-top: 2px solid var(--ink);
+  }
+  .read-n {
+    font-family: var(--display);
+    font-size: 1.75rem;
+    font-weight: 600;
+    color: var(--accent-text);
+    line-height: 1.2;
+  }
+  .reads h3 {
+    font-size: 1.5rem;
+  }
+  .reads a {
+    text-decoration: none;
+  }
+  .reads a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+  .reads a:focus-visible {
+    box-shadow: none;
+  }
+  .reads li:has(a:focus-visible) {
+    box-shadow: var(--focus);
+  }
+  .reads li:hover h3 {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .reads p {
+    font-size: 0.875rem;
+    color: var(--ink-soft);
+  }
+
+  .story-grid {
+    display: grid;
+    gap: 32px 24px;
+  }
+  @media (min-width: 640px) {
+    .story-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  @media (min-width: 900px) {
+    .calendar {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .promise {
+    display: grid;
+    gap: 32px;
+  }
+  @media (min-width: 900px) {
+    .promise {
+      grid-template-columns: 0.9fr 1.6fr;
+      gap: 48px;
+    }
+  }
+  .promise-list {
+    display: grid;
+    gap: 24px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  @media (min-width: 640px) {
+    .promise-list {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  .promise-list li {
+    padding-top: 16px;
+    border-top: 2px solid var(--terracotta);
+  }
+  .promise-list h3 {
+    font-size: 1.5rem;
+    margin-bottom: 8px;
+  }
+  .promise-list p {
+    font-size: 0.875rem;
+    color: var(--ink-soft);
+  }
+</style>

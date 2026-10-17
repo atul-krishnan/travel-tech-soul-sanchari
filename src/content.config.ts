@@ -52,7 +52,7 @@ const stories = defineCollection({
       sponsor: z.string().optional(),
       featured: z.boolean().default(false),
       tags: z.array(z.string()).default([]),
-      sources: z.array(z.object({ title: z.string(), url: z.string().url() })).default([]),
+      sources: z.array(z.object({ title: z.string(), url: z.url() })).default([]),
       corrections: z.array(z.object({ date: z.coerce.date(), note: z.string() })).default([]),
       faqs: z.array(z.object({ question: z.string(), answer: z.string() })).default([]),
       /** At-a-glance facts for the sidebar of field guides */

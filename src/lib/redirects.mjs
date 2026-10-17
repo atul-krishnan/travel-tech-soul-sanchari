@@ -12,7 +12,7 @@ export const legacySections = {
   "/videos": "videos",
 };
 
-/** Old /categories/:slug aliases (already redirected by the old site) */
+/** Old /categories/:slug aliases (already redirected by the old site) @type {Record<string, string | null>} */
 const legacyCategorySlugs = {
   "india-travel": "india",
   "international-travel": "international",
@@ -22,9 +22,12 @@ const legacyCategorySlugs = {
   "travel-guides": null,
 };
 
+/** @param {string} destination @returns {{ status: 301, destination: string }} */
 const permanent = (destination) => ({ status: 301, destination });
+/** @param {string | null} section */
 const stories = (section) => (section ? `/stories?section=${section}` : "/stories");
 
+/** @type {Record<string, { status: 301, destination: string }>} */
 export const legacyRedirects = {
   ...Object.fromEntries(
     Object.entries(legacySections).map(([from, section]) => [from, permanent(stories(section))]),
@@ -41,6 +44,8 @@ export const legacyRedirects = {
   "/search": permanent("/stories"),
   // Retired: "Start here" is not part of the new navigation.
   "/start-here": permanent("/stories"),
+  // The sitemap moved to Astro's index file.
+  "/sitemap.xml": permanent("/sitemap-index.xml"),
   // Retired: out of scope for an editorial-only publication.
   "/airplane-mode": permanent("/"),
 };

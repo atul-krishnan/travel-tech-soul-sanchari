@@ -1,0 +1,233 @@
+---
+import Base from "@/layouts/Base.astro";
+import Todo from "@/components/ui/Todo.astro";
+import ContactForm from "@/components/forms/ContactForm.astro";
+import CorrectionForm from "@/components/forms/CorrectionForm.astro";
+import { storyUrl } from "@/lib/content";
+import { site } from "@/lib/site";
+
+const standards = [
+  { n: "01", title: "We go, and we say so", text: "We tell you when we have visited, when we were hosted and when a story comes from a reader." },
+  { n: "02", title: "Consent and credit", text: "People are asked before they are photographed or quoted, and contributors are named." },
+  { n: "03", title: "Numbers with sources", text: "When we use data we link it, show the table and say what it cannot tell us.", link: { label: "See an example.", href: storyUrl("kerala-visitors-few-go-north") } },
+  { n: "04", title: "We correct in public", text: "Mistakes are fixed on the page with a dated note. Tell us if we got it wrong." },
+];
+---
+
+<Base
+  title="About"
+  description="Soul Sanchari is an independent travel publication on India's roads, cultures and seasons, and the places beyond. Our editorial standards, the editor, and how to reach us."
+  breadcrumbs={[
+    { name: "Home", href: "/" },
+    { name: "About", href: "/about" },
+  ]}
+  jsonLd={[
+    {
+      "@context": "https://schema.org",
+      "@type": "AboutPage",
+      name: "About Soul Sanchari",
+      publisher: { "@type": "Organization", name: site.name, parentOrganization: { "@type": "Organization", name: site.publisher } },
+    },
+  ]}
+>
+  <section class="container hero">
+    <div class="hero-text">
+      <p class="eyebrow">About Soul Sanchari</p>
+      <h1 class="h-page">Travel that slows you down enough to notice.</h1>
+      <p class="dek">
+        Soul Sanchari is an independent travel publication on India's roads, cultures and seasons, and the places beyond.
+        It is written for people who love stories.
+      </p>
+      <p class="lede">
+        We believe roads, weather, food, architecture, language and memory shape a place more than any checklist of sights.
+        So we go slowly, listen first and say where our information comes from.
+      </p>
+    </div>
+    <div class="portrait" role="img" aria-label="Portrait of Atul Krishnan, founder and editor, to be added">
+      <span class="portrait-label">Portrait of Atul Krishnan, founder and editor [add photo]</span>
+    </div>
+  </section>
+
+  <section class="band-sand" id="standards" aria-labelledby="standards-heading">
+    <div class="container section">
+      <p class="eyebrow">Editorial standards</p>
+      <h2 id="standards-heading" class="h-section standards-heading">How we work.</h2>
+      <ol class="standards">
+        {
+          standards.map((s) => (
+            <li>
+              <span class="n" aria-hidden="true">{s.n}</span>
+              <h3>{s.title}</h3>
+              <p>
+                {s.text}
+                {s.link && (
+                  <>
+                    {" "}
+                    <a href={s.link.href}>{s.link.label}</a>
+                  </>
+                )}
+              </p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section aria-labelledby="editor-heading">
+    <div class="container section editor">
+      <div>
+        <p class="eyebrow">The editor</p>
+        <h2 id="editor-heading" class="editor-name">Atul Krishnan</h2>
+        <p class="small muted">Founder and editor</p>
+      </div>
+      <div class="bio">
+        <Todo note="Editor bio in Atul's own voice." />
+        <p>[Two or three paragraphs in Atul's own voice: why Soul Sanchari exists, what changed his way of travelling and what he wants readers to take from it.]</p>
+        <p>[A short line on the stories he is working on this season.]</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band-sage" aria-label="Contact and corrections">
+    <div class="container section reach">
+      <div class="card reach-card" id="contact">
+        <p class="eyebrow">Contact</p>
+        <h2 id="contact-heading" class="reach-title">Write to the editor.</h2>
+        <ContactForm />
+      </div>
+      <div class="card reach-card" id="corrections">
+        <p class="eyebrow">Corrections</p>
+        <h2 id="corrections-heading" class="reach-title">Found a mistake?</h2>
+        <CorrectionForm labelledby="corrections-heading" />
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero {
+    display: grid;
+    gap: 32px;
+    padding-top: 48px;
+    padding-bottom: 64px;
+  }
+  @media (min-width: 900px) {
+    .hero {
+      grid-template-columns: 1.5fr 1fr;
+      gap: 56px;
+      align-items: center;
+    }
+  }
+  .hero-text {
+    display: grid;
+    gap: 18px;
+  }
+  .hero-text .lede {
+    max-width: 32rem;
+    font-size: 0.9375rem;
+  }
+  .portrait {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    max-height: 520px;
+    border-radius: var(--r-image);
+    background: linear-gradient(180deg, #b39468 0%, #5b4128 100%);
+  }
+  .portrait-label {
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    padding: 6px 10px;
+    background: rgb(23 32 26 / 0.85);
+    color: var(--white);
+    font-size: 0.75rem;
+  }
+  .standards-heading {
+    margin: 8px 0 32px;
+  }
+  .standards {
+    display: grid;
+    gap: 28px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  @media (min-width: 640px) {
+    .standards {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (min-width: 1000px) {
+    .standards {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+  .standards li {
+    display: grid;
+    gap: 6px;
+    align-content: start;
+    padding-top: 16px;
+    border-top: 2px solid var(--terracotta);
+  }
+  .n {
+    font-family: var(--display);
+    font-size: 1.75rem;
+    font-weight: 600;
+    color: var(--accent-text);
+  }
+  .standards h3 {
+    font-size: 1.5rem;
+  }
+  .standards p {
+    font-size: 0.875rem;
+    color: var(--ink-soft);
+  }
+  .standards a {
+    color: var(--accent-text);
+  }
+  .editor {
+    display: grid;
+    gap: 24px;
+  }
+  @media (min-width: 900px) {
+    .editor {
+      grid-template-columns: 1fr 1.4fr;
+      gap: 56px;
+    }
+  }
+  .editor-name {
+    font-size: clamp(2.5rem, 2rem + 2vw, 3.25rem);
+    margin: 8px 0 6px;
+  }
+  .bio {
+    display: grid;
+    gap: 14px;
+    color: var(--ink-soft);
+  }
+  .reach {
+    display: grid;
+    gap: 20px;
+  }
+  @media (min-width: 900px) {
+    .reach {
+      grid-template-columns: 1.1fr 0.9fr;
+      align-items: start;
+    }
+  }
+  .reach-card {
+    display: grid;
+    gap: 10px;
+    padding: 24px 20px;
+  }
+  @media (min-width: 640px) {
+    .reach-card {
+      padding: 28px;
+    }
+  }
+  .reach-title {
+    font-size: clamp(1.75rem, 1.5rem + 0.8vw, 2.125rem);
+    margin-bottom: 8px;
+  }
+</style>

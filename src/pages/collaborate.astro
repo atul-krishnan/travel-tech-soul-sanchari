@@ -1,0 +1,158 @@
+---
+import Base from "@/layouts/Base.astro";
+import CollaborationForm from "@/components/forms/CollaborationForm.astro";
+import { site } from "@/lib/site";
+
+const formats = [
+  { title: "Sponsored story", text: "A long-form story on a place, season or experience, reported on location.", points: ["Written and photographed by our team", "Clearly labelled as sponsored", "Shared in the Sanchari Letter"] },
+  { title: "Stay or experience feature", text: "A visit to a homestay, guide service or local experience, told honestly.", points: ["We visit before we write", "Practical details and who benefits", "Photo set for your own use"] },
+  { title: "Destination campaign", text: "A multi-story series for a tourism board or region, with data where it helps.", points: ["Story series plus data piece", "Resources for travellers", "Reporting on the ground"] },
+];
+const terms = [
+  { title: "Always labelled", text: "Paid work is marked as such, on the page and in the letter." },
+  { title: "Editor has the final say", text: "Partners can correct facts, not shape opinions." },
+  { title: "No paid rankings", text: "Nobody buys a place on a list." },
+  { title: "We go in person", text: "If we have not been, we do not write as though we have." },
+];
+---
+
+<Base
+  title="Collaborate"
+  description="Sponsored stories, stay features and destination campaigns for tourism boards, homestays and brands. Clearly labelled, carefully written."
+  breadcrumbs={[
+    { name: "Home", href: "/" },
+    { name: "Collaborate", href: "/collaborate" },
+  ]}
+>
+  <section class="container intro">
+    <p class="eyebrow">Collaborate</p>
+    <h1 class="h-page">Work with Soul Sanchari.</h1>
+    <p class="dek">
+      Sponsored stories, stay features and destination campaigns for tourism boards, homestays and brands. Clearly labelled,
+      carefully written.
+    </p>
+  </section>
+
+  <section class="container formats-wrap" aria-label="Formats">
+    <ul class="formats">
+      {
+        formats.map((f) => (
+          <li class="card format">
+            <h2 class="format-title">{f.title}</h2>
+            <p class="format-text">{f.text}</p>
+            <ul class="points">
+              {f.points.map((p) => (
+                <li>{p}</li>
+              ))}
+            </ul>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="band-green on-dark" aria-labelledby="terms-heading">
+    <div class="container section">
+      <h2 id="terms-heading" class="visually-hidden">Our terms</h2>
+      <ul class="terms">
+        {
+          terms.map((t) => (
+            <li>
+              <h3>{t.title}</h3>
+              <p>{t.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="band-sand" aria-labelledby="enquiry-heading">
+    <div class="container section split">
+      <div class="split-intro">
+        <p class="eyebrow">Start a conversation</p>
+        <h2 id="enquiry-heading" class="h-section">Tell us what you have in mind.</h2>
+        <p>We reply personally, usually within a few working days, and we will tell you honestly if we are not the right fit.</p>
+        <p class="small">Collaborations are contracted with {site.publisher}, which runs Soul Sanchari.</p>
+      </div>
+      <CollaborationForm />
+    </div>
+  </section>
+</Base>
+
+<style>
+  .intro {
+    display: grid;
+    gap: 16px;
+    padding-top: 48px;
+    padding-bottom: 40px;
+  }
+  .intro .dek {
+    max-width: 44rem;
+  }
+  .formats-wrap {
+    padding-bottom: 64px;
+  }
+  .formats {
+    display: grid;
+    gap: 16px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  @media (min-width: 900px) {
+    .formats {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+  }
+  .format {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    gap: 12px;
+    padding: 28px 24px;
+  }
+  .format-title {
+    font-size: 1.75rem;
+  }
+  .format-text {
+    font-size: 0.875rem;
+    color: var(--ink-soft);
+  }
+  .points {
+    list-style: none;
+    margin: 12px 0 0;
+    padding: 0;
+    font-size: 0.8125rem;
+  }
+  .points li {
+    padding: 10px 0;
+    border-top: 1px solid var(--line-soft);
+  }
+  .terms {
+    display: grid;
+    gap: 28px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  @media (min-width: 640px) {
+    .terms {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (min-width: 1000px) {
+    .terms {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+  .terms h3 {
+    font-size: 1.625rem;
+    color: var(--white);
+    margin-bottom: 6px;
+  }
+  .terms p {
+    font-size: 0.875rem;
+    color: var(--on-dark-soft);
+  }
+</style>

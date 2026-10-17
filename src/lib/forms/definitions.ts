@@ -60,7 +60,7 @@ export const COLLAB_TIMING = {
 const keys = <T extends Record<string, string>>(o: T) => Object.keys(o) as [keyof T & string, ...(keyof T & string)[]];
 const text = (max: number, msg = "Please fill this in.") => z.string().trim().min(1, msg).max(max, `Please keep this under ${max} characters.`);
 const optionalText = (max: number) => z.string().trim().max(max, `Please keep this under ${max} characters.`).optional().default("");
-const email = z.string().trim().min(1, "Please enter your email address.").email("Please enter a valid email address, like you@example.com.").max(254);
+const email = z.string().trim().min(1, "Please enter your email address.").max(254).pipe(z.email("Please enter a valid email address, like you@example.com."));
 const optionalEmail = z.union([z.literal(""), email]).optional().default("");
 const yes = (msg: string) => z.union([z.literal("on"), z.literal("true"), z.literal(true)], { error: msg });
 const checkbox = z.union([z.literal("on"), z.literal("true"), z.literal(true)]).optional().transform((v) => Boolean(v));
@@ -158,7 +158,7 @@ export const forms = {
       name: text(120, "Please tell us your name."),
       organisation: text(160, "Please tell us your organisation."),
       email,
-      website: z.union([z.literal(""), z.string().trim().url("Please enter a full web address, starting with https://")]).optional().default(""),
+      website: z.union([z.literal(""), z.string().trim().pipe(z.url({ protocol: /^https?$/, error: "Please enter a full web address, starting with https://" }))]).optional().default(""),
       interest: choice(COLLAB_INTERESTS, "Please choose what you are interested in."),
       place: optionalText(200),
       timing: choice(COLLAB_TIMING, "Please choose a timing.").optional(),

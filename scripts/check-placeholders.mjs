@@ -21,7 +21,7 @@ const root = fileURLToPath(new URL("..", import.meta.url));
 export function findPlaceholders(html) {
   const hits = [];
   for (const m of html.matchAll(/TODO\(content\)[^\n<>]{0,160}/g)) {
-    hits.push(m[0].replace(/\s*-->$/, "").trim());
+    hits.push(m[0].replace(/\s*-+$/, "").trim());
   }
   const text = html
     .replace(/<!--[\s\S]*?-->/g, " ")
@@ -31,9 +31,9 @@ export function findPlaceholders(html) {
     .replace(/&amp;/g, "&")
     .replace(/&#x27;|&#39;/g, "'")
     .replace(/\s+/g, " ");
-  // A placeholder is a bracketed phrase starting with a capital letter, e.g.
-  // [Date], [Caption: ...], [Two or three paragraphs ...], [add photo].
-  for (const m of text.matchAll(/\[(?:[A-Z][^\]]{1,240}|add [^\]]{1,80})\]/g)) {
+  // A placeholder is a bracketed phrase that starts with a letter, e.g.
+  // [Date], [Caption: ...], [add photo], [privacy contact email].
+  for (const m of text.matchAll(/\[[A-Za-z][^\]]{2,240}\]/g)) {
     hits.push(m[0]);
   }
   return hits;
@@ -73,42 +73,42 @@ async function main() {
     process.env.PLACEHOLDER_CHECK ??
     (vercelEnv && vercelEnv !== "production" ? "warn" : "strict");
 
-  const outDirs = [join(root, "dist"), join(root, ".vercel/output/static")];
+  // The Vercel adapter writes static pages to .vercel/output/static; a plain
+  // static build writes to dist.
+  const candidates = [join(root, ".vercel/output/static"), join(root, "dist/client"), join(root, "dist")];
+  let outDir = null;
+  for (const dir of candidates) if (await stat(dir).catch(() => null)) { outDir = dir; break; }
+
+  /** placeholder text -> pages it appears on */
   const report = new Map();
+  const add = (hit, where) => report.set(hit, [...(report.get(hit) ?? []), where]);
   let scanned = 0;
-  for (const dir of outDirs) {
-    if (!(await stat(dir).catch(() => null))) continue;
-    for await (const file of walkFiles(dir)) {
+  if (outDir) {
+    for await (const file of walkFiles(outDir)) {
       if (!file.endsWith(".html")) continue;
       scanned++;
-      const hits = findPlaceholders(await readFile(file, "utf8"));
-      if (hits.length) report.set(relative(root, file), [...new Set(hits)]);
+      const page = "/" + relative(outDir, file).replace(/(^|\/)index\.html$/, "").replace(/\.html$/, "");
+      for (const hit of new Set(findPlaceholders(await readFile(file, "utf8")))) add(hit, page);
     }
   }
-
-  const dataDir = join(root, "src/data");
-  for await (const file of walkFiles(dataDir)) {
+  for await (const file of walkFiles(join(root, "src/data"))) {
     if (!file.endsWith(".json")) continue;
-    const hits = findDataTodos(JSON.parse(await readFile(file, "utf8")), relative(root, file));
-    if (hits.length) report.set(relative(root, file), hits);
+    for (const hit of findDataTodos(JSON.parse(await readFile(file, "utf8")), relative(root, file))) add(hit, "data");
   }
 
   if (scanned === 0) {
     console.error("check-placeholders: no built HTML found. Run `astro build` first.");
     process.exit(1);
   }
-
-  const total = [...report.values()].reduce((n, h) => n + h.length, 0);
-  if (total === 0) {
+  if (report.size === 0) {
     console.log(`check-placeholders: ${scanned} pages clean.`);
     return;
   }
 
-  console.log(`\ncheck-placeholders: ${total} unresolved placeholder(s) in ${report.size} file(s):`);
-  for (const [file, hits] of report) {
-    console.log(`  ${file}`);
-    for (const h of hits.slice(0, 12)) console.log(`    - ${h}`);
-    if (hits.length > 12) console.log(`    … and ${hits.length - 12} more`);
+  console.log(`\ncheck-placeholders: ${report.size} unresolved placeholder(s) across ${scanned} pages:`);
+  for (const [hit, pages] of [...report].sort((a, b) => b[1].length - a[1].length)) {
+    const where = pages[0] === "data" ? "" : pages.length > 3 ? `  (${pages.length} pages)` : `  (${pages.join(", ")})`;
+    console.log(`  - ${hit}${where}`);
   }
 
   if (mode === "strict") {

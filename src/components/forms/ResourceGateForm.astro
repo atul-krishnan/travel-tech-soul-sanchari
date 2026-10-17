@@ -5,14 +5,16 @@ import EmailRow from "./EmailRow.astro";
 
 interface Props {
   resource: string;
+  /** "checklist", "sheet" or "guide", used on the button */
+  noun?: string;
   idPrefix?: string;
 }
-const { resource, idPrefix = "rg" } = Astro.props;
+const { resource, noun = "file", idPrefix = "rg" } = Astro.props;
 ---
 
 <Form name="resource-gate" tone="dark" privacy="We use your email to send this file once. The Letter is only added if you tick the box.">
   <input type="hidden" name="resource" value={resource} />
-  <EmailRow button="Send me the checklist" idPrefix={idPrefix} />
+  <EmailRow button={`Send me the ${noun}`} idPrefix={idPrefix} />
   <Check name="letter" tone="dark" idPrefix={idPrefix}>Also send me the Sanchari Letter</Check>
   <p class="note">One email with the file. Unsubscribe in one click.</p>
 </Form>

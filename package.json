@@ -9,11 +9,13 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build && node scripts/check-placeholders.mjs",
-    "preview": "astro preview",
+    "build:preview": "astro build && PLACEHOLDER_CHECK=warn node scripts/check-placeholders.mjs",
     "check": "astro check",
+    "check:placeholders": "node scripts/check-placeholders.mjs",
     "lint": "eslint .",
     "test": "vitest run",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "screenshots": "SCREENSHOTS=1 playwright test tests/e2e/screenshots.spec.ts"
   },
   "dependencies": {
     "@astrojs/mdx": "^8.1.0",
@@ -34,5 +36,8 @@
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.71.2",
     "vitest": "^5.0.5"
+  },
+  "overrides": {
+    "playwright-core": "1.56.1"
   }
 }

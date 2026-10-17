@@ -1,0 +1,20 @@
+---
+name: "Mahabaleshwar"
+region: west
+tagline: "Monsoon viewpoints · Panchgani detours · Slow hill drives"
+summary: "Viewpoints wrapped in cloud, old market lanes, strawberry farms, forest roads, and wet-season drives across the Sahyadris."
+hero:
+  image: "../../assets/images/sahyadri-monsoon-road.jpg"
+  alt: "Wet winding ghat road through misty Sahyadri hills"
+  # TODO(content): add photographer credit
+bestTime: "October to June for clear viewpoints; July to September for full monsoon atmosphere (expect fog and rain)."
+howToReach: "About 120 km from Pune (3 hours) and 250 km from Mumbai (5–6 hours) by road. Nearest railhead is Wathar; nearest airport is Pune."
+gettingAround: "A private car or two-wheeler is most flexible for the scattered viewpoints. Local taxis run fixed-point sightseeing circuits."
+budget: "A relaxed weekend for two runs roughly ₹8,000–15,000 including a mid-range stay, fuel, and food."
+highlights: ["Monsoon viewpoints", "Panchgani detours", "Slow hill drives"]
+---
+
+## A short itinerary
+
+- **Day 1:** Arrive, walk Venna Lake, explore the old market for strawberries and chikki, easy sunset point.
+- **Day 2:** Early start for Arthur Seat and Kate's Point, a Panchgani detour, then a slow drive back.

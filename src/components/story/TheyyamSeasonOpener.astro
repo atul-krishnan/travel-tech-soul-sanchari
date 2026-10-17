@@ -1,0 +1,48 @@
+---
+// Data opener for Theyyam field guides: the season in numbers before the body.
+import StatTile from "@/components/StatTile.astro";
+import SeasonRainfall from "@/components/charts/SeasonRainfall.astro";
+import { rainText, theyyamSeason } from "@/lib/data";
+---
+
+<section class="opener" aria-labelledby="opener-heading">
+  <div class="intro">
+    <p class="eyebrow">Before you plan · The numbers first</p>
+    <h2 id="opener-heading" class="h-section">When to go: the season follows the dry months.</h2>
+    <p class="lede">
+      Most of Kannur's rain arrives between June and September. Theyyam gathers in the dry months after it, which is
+      also when roads, shrines and sacred groves are easiest to reach.
+    </p>
+    <div class="stats">
+      <StatTile value={rainText.dryShare} label="of yearly rain falls from December to March" detail={rainText.dryOfTotal} />
+      <StatTile value={theyyamSeason.forms_recorded} label="Theyyam forms recorded in North Malabar" detail={`Source: ${theyyamSeason.source.split(",")[0]}`} />
+    </div>
+  </div>
+  <SeasonRainfall id="opener-rainfall" headingLevel={3} />
+</section>
+
+<style>
+  .opener {
+    display: grid;
+    gap: 32px;
+  }
+  @media (min-width: 900px) {
+    .opener {
+      grid-template-columns: 0.75fr 1.3fr;
+      gap: 48px;
+      align-items: start;
+    }
+  }
+  .intro {
+    display: grid;
+    gap: 16px;
+  }
+  .stats {
+    display: grid;
+    gap: 24px;
+    margin-top: 8px;
+  }
+  .stats :global(.stat:last-child) {
+    padding-bottom: 0;
+  }
+</style>

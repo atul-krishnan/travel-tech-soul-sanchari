@@ -1,0 +1,23 @@
+---
+name: "Nepal"
+region: international
+tagline: "Trails, valleys and towns"
+summary: "No passport required for Indian citizens — just Aadhaar or voter ID. Nepal combines Himalayan trekking, UNESCO-listed temple squares, and lakeside towns at budgets that work well for Indian travellers."
+hero:
+  image: "../../assets/images/nepal-himalayan-temple-view.jpg"
+  alt: "Nepal temple rooftops and prayer flags overlooking a Himalayan valley"
+  # TODO(content): add photographer credit
+season: nepal
+order: 12
+bestTime: "October and November for the clearest skies and the best mountain views. March to May is also reliable. Monsoon (June to September) is green but clouds hide the Himalayas."
+howToReach: "Direct flights to Kathmandu (KTM) from Delhi, Mumbai, Kolkata, and Bengaluru. Indian citizens need only a valid Aadhaar card or voter ID — no passport, no visa fee."
+gettingAround: "Kathmandu taxis and ride-hailing apps cover the valley. Tourist buses run Kathmandu–Pokhara (around 7 hours). Domestic flights to Pokhara or Lukla are available for time-pressed travellers."
+budget: "A 7-day trip runs roughly ₹35,000–60,000 per person including flights, mid-range stays, food, and local transport. Indian rupees up to ₹100 denominations are accepted in Nepal."
+highlights: ["No passport needed", "Pokhara lakeside", "Poon Hill trek"]
+---
+
+## A short itinerary
+
+- **Days 1–2:** Kathmandu: Pashupatinath at dawn, Boudhanath stupa, and Bhaktapur Durbar Square.
+- **Days 3–4:** Bus or fly to Pokhara: Phewa Lake, the World Peace Pagoda, and the Annapurna skyline at dawn.
+- **Days 5–7:** Poon Hill trek from Nayapul — 3 to 4 days of moderate walking through Ghorepani for a sunrise view of Dhaulagiri and the Annapurnas.

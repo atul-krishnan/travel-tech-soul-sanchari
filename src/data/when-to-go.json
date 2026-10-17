@@ -1,0 +1,22 @@
+{
+  "source": "Soul Sanchari editorial judgement (planning grid from the approved Destinations board)",
+  "url": "https://www.soulsanchari.com/destinations",
+  "retrieved": "2026-10-17",
+  "todo": "Editor to confirm each row before it goes live.",
+  "note": "Ratings are editorial judgement, not measured data. Vietnam varies by region, so it gets its own grid.",
+  "scale": { "best": "Best", "fine": "Fine, with trade-offs", "hard": "Hard: monsoon, heat, snow or closures" },
+  "months": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+  "rows": {
+    "kerala":    ["best", "best", "best", "fine", "fine", "hard", "hard", "fine", "fine", "fine", "best", "best"],
+    "coorg":     ["best", "best", "fine", "fine", "fine", "fine", "fine", "fine", "fine", "best", "best", "best"],
+    "goa":       ["best", "best", "fine", "fine", "hard", "hard", "hard", "hard", "fine", "fine", "best", "best"],
+    "rajasthan": ["best", "best", "fine", "hard", "hard", "hard", "hard", "hard", "fine", "best", "best", "best"],
+    "kashmir":   ["fine", "fine", "fine", "best", "best", "best", "best", "best", "best", "best", "fine", "fine"],
+    "spiti":     ["hard", "hard", "hard", "fine", "fine", "best", "best", "best", "best", "fine", "hard", "hard"],
+    "ladakh":    ["hard", "hard", "hard", "hard", "fine", "best", "best", "best", "best", "fine", "hard", "hard"],
+    "meghalaya": ["fine", "fine", "best", "best", "fine", "hard", "hard", "hard", "fine", "best", "best", "fine"],
+    "nepal":     ["fine", "fine", "best", "best", "fine", "hard", "hard", "hard", "fine", "best", "best", "fine"],
+    "thailand":  ["best", "best", "fine", "fine", "hard", "hard", "hard", "hard", "hard", "fine", "best", "best"],
+    "bali":      ["hard", "hard", "fine", "best", "best", "best", "best", "best", "best", "best", "fine", "hard"]
+  }
+}

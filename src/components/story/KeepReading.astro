@@ -1,0 +1,36 @@
+---
+import StoryCard from "@/components/cards/StoryCard.astro";
+import type { Story } from "@/lib/content";
+interface Props {
+  stories: Story[];
+}
+const { stories } = Astro.props;
+---
+
+{
+  stories.length > 0 && (
+    <section class="band-sand" aria-labelledby="keep-reading">
+      <div class="container section">
+        <h2 id="keep-reading" class="h-section heading">Keep reading</h2>
+        <div class="grid">
+          {stories.map((s) => <StoryCard story={s} />)}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .heading {
+    margin-bottom: 28px;
+  }
+  .grid {
+    display: grid;
+    gap: 32px 24px;
+  }
+  @media (min-width: 640px) {
+    .grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>

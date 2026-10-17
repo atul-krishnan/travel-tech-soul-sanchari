@@ -1,0 +1,16 @@
+---
+import Form from "./Form.astro";
+import Field from "./Field.astro";
+import { SUGGEST_REGIONS } from "@/lib/forms/definitions";
+const opts = Object.entries(SUGGEST_REGIONS).map(([value, label]) => ({ value, label }));
+---
+
+<Form name="suggest-place" class="card form-card" privacy="Your email is optional and only used to reply.">
+  <div class="grid-2">
+    <Field name="place" label="Place or topic" required placeholder="e.g. Hampi, Majuli, Hornbill Festival" idPrefix="sp" requiredMessage="Please name the place or topic." />
+    <Field name="region" label="Region" as="select" options={opts} idPrefix="sp" />
+  </div>
+  <Field name="why" label="Why does it deserve a story?" as="textarea" placeholder="What makes it worth the time?" idPrefix="sp" />
+  <Field name="email" label="Email (optional)" type="email" autocomplete="email" placeholder="you@example.com" hint="Only if you want a reply." idPrefix="sp" />
+  <div><button type="submit" class="btn btn-primary">Send suggestion</button></div>
+</Form>

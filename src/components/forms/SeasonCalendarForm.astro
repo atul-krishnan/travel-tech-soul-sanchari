@@ -1,0 +1,16 @@
+---
+import Form from "./Form.astro";
+import Field from "./Field.astro";
+import Choices from "./Choices.astro";
+import Check from "./Check.astro";
+import { VISIT_WINDOWS } from "@/lib/forms/definitions";
+---
+
+<Form name="season-calendar" tone="dark" privacy="We use your email only to write about the Theyyam calendar in season, after you confirm.">
+  <Field name="email" label="Email address" type="email" required autocomplete="email" placeholder="you@example.com" shape="pill" tone="dark" idPrefix="sc" requiredMessage="Please enter your email address." />
+  <Choices name="window" legend="I'm hoping to visit" options={VISIT_WINDOWS} required requiredMessage="Please choose when you hope to visit." tone="dark" idPrefix="sc" />
+  <Check name="consent" required requiredMessage="Please tick the box so we can write to you." tone="dark" idPrefix="sc">
+    Send me one letter a month in season. No spam, no sharing.
+  </Check>
+  <div><button type="submit" class="btn btn-gold">Notify me</button></div>
+</Form>

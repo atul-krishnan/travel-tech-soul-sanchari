@@ -1,0 +1,121 @@
+---
+import Img from "@/components/Img.astro";
+import { storyEyebrow, storyUrl, type Story } from "@/lib/content";
+
+interface Props {
+  story: Story;
+  variant?: "default" | "row" | "lead";
+  showDek?: boolean;
+  headingLevel?: 2 | 3;
+  sizes?: string;
+}
+const { story, variant = "default", showDek = false, headingLevel = 3, sizes } = Astro.props;
+const H = `h${headingLevel}` as "h2" | "h3";
+const d = story.data;
+const defaultSizes = {
+  default: "(min-width: 1100px) 380px, (min-width: 640px) 45vw, 100vw",
+  row: "160px",
+  lead: "(min-width: 1100px) 600px, 100vw",
+}[variant];
+---
+
+<article class:list={["story-card", `v-${variant}`]} data-section={d.section}>
+  <div class="media">
+    <Img src={d.hero.image} alt={d.hero.alt} sizes={sizes ?? defaultSizes} widths={variant === "row" ? [240, 360] : undefined} />
+  </div>
+  <div class="body">
+    <p class="eyebrow">
+      {storyEyebrow(story, { long: variant === "lead" })}
+      {d.sponsored && <span class="sponsored"> · Sponsored</span>}
+    </p>
+    <H class="title"><a href={storyUrl(story)}>{d.title}</a></H>
+    {(showDek || variant === "lead") && <p class="dek-sm">{d.dek}</p>}
+  </div>
+</article>
+
+<style>
+  .story-card {
+    position: relative;
+    display: grid;
+    gap: 14px;
+    align-content: start;
+  }
+  .media {
+    overflow: hidden;
+    border-radius: var(--r-image);
+    background: var(--sand);
+  }
+  .media :global(img) {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+  }
+  .story-card:hover .media :global(img) {
+    transform: scale(1.02);
+  }
+  .body {
+    display: grid;
+    gap: 8px;
+  }
+  .eyebrow {
+    font-size: 0.6875rem;
+  }
+  .title {
+    font-size: clamp(1.375rem, 1.25rem + 0.5vw, 1.625rem);
+    line-height: 1.15;
+  }
+  .title a {
+    text-decoration: none;
+  }
+  /* Whole card is clickable via the title link. */
+  .title a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+  .title a:focus-visible {
+    box-shadow: none;
+  }
+  .story-card:has(.title a:focus-visible) {
+    box-shadow: var(--focus);
+    border-radius: var(--r-image);
+  }
+  .story-card:hover .title a {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+  }
+  .dek-sm {
+    font-size: 0.875rem;
+    color: var(--ink-soft);
+  }
+  .sponsored {
+    color: var(--ink);
+  }
+
+  .v-row {
+    grid-template-columns: 96px 1fr;
+    gap: 14px;
+    align-items: center;
+  }
+  @media (min-width: 640px) {
+    .v-row {
+      grid-template-columns: 150px 1fr;
+      gap: 20px;
+    }
+  }
+  .v-row .media :global(img) {
+    aspect-ratio: 6 / 5;
+  }
+  .v-row .title {
+    font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+  }
+  .v-lead .media :global(img) {
+    aspect-ratio: 4 / 2.4;
+  }
+  .v-lead .title {
+    font-size: clamp(1.625rem, 1.3rem + 1.2vw, 2.125rem);
+  }
+</style>

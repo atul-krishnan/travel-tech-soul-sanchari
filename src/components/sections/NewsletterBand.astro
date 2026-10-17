@@ -1,0 +1,30 @@
+---
+import NewsletterForm from "@/components/forms/NewsletterForm.astro";
+interface Props {
+  showInterests?: boolean;
+}
+const { showInterests = true } = Astro.props;
+---
+
+<section class="band-green on-dark newsletter" aria-labelledby="letter-heading">
+  <div class="container section split">
+    <div class="split-intro">
+      <p class="eyebrow">The Sanchari Letter</p>
+      <h2 id="letter-heading" class="h-section">Roads, culture notes and seasonal guides, in your inbox.</h2>
+      <p>A few times a season, from across India and beyond. Unsubscribe in one click.</p>
+    </div>
+    <NewsletterForm showInterests={showInterests} idPrefix="band" labelledby="letter-heading" />
+  </div>
+</section>
+
+<style>
+  .newsletter .section {
+    padding-block: 56px;
+  }
+  @media (min-width: 900px) {
+    .newsletter .split {
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+    }
+  }
+</style>

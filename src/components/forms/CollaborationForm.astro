@@ -1,0 +1,27 @@
+---
+import Form from "./Form.astro";
+import Field from "./Field.astro";
+import Choices from "./Choices.astro";
+import Check from "./Check.astro";
+import { COLLAB_INTERESTS, COLLAB_TIMING } from "@/lib/forms/definitions";
+const timing = Object.entries(COLLAB_TIMING).map(([value, label]) => ({ value, label }));
+---
+
+<Form name="collaboration" class="card form-card" privacy="We use these details only to reply to your enquiry.">
+  <div class="grid-2">
+    <Field name="name" label="Your name" required autocomplete="name" idPrefix="co" requiredMessage="Please tell us your name." />
+    <Field name="organisation" label="Organisation" required autocomplete="organization" idPrefix="co" requiredMessage="Please tell us your organisation." />
+    <Field name="email" label="Work email" type="email" required autocomplete="email" placeholder="you@organisation.com" idPrefix="co" requiredMessage="Please enter your work email." />
+    <Field name="website" label="Website" type="url" autocomplete="url" placeholder="https://" idPrefix="co" />
+  </div>
+  <Choices name="interest" legend="What are you interested in?" options={COLLAB_INTERESTS} required requiredMessage="Please choose what you are interested in." idPrefix="co" />
+  <div class="grid-2">
+    <Field name="place" label="Place or region" placeholder="e.g. North Malabar, Spiti, Goa" idPrefix="co" />
+    <Field name="timing" label="Timing" as="select" options={timing} idPrefix="co" />
+  </div>
+  <Field name="message" label="Tell us about the story or the place" as="textarea" required rows={5} placeholder="What makes it worth telling, and what you hope for" idPrefix="co" requiredMessage="Please tell us about the story or the place." />
+  <Check name="consent" required requiredMessage="Please confirm you understand how paid work is handled." idPrefix="co">
+    I understand that paid work is always labelled and that the editor has the final say.
+  </Check>
+  <div><button type="submit" class="btn btn-primary">Send enquiry</button></div>
+</Form>

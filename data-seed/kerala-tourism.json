@@ -1,0 +1,100 @@
+{
+  "source": "Kerala Tourism, Tourist Statistics 2024",
+  "url": "https://www.keralatourism.org/tourismstatistics/tourists_statistics_202420250926131606.pdf",
+  "retrieved": "2026-10-18",
+  "note": "Counts are tourist VISITS, not individual people. Calendar years. District sums match the Kerala totals.",
+  "district_2024": {
+    "Ernakulam": {
+      "domestic": 4329536,
+      "foreign": 268614
+    },
+    "Thiruvananthapuram": {
+      "domestic": 3921054,
+      "foreign": 171095
+    },
+    "Idukki": {
+      "domestic": 3830186,
+      "foreign": 136883
+    },
+    "Thrissur": {
+      "domestic": 2775175,
+      "foreign": 18700
+    },
+    "Kozhikode": {
+      "domestic": 1334089,
+      "foreign": 14224
+    },
+    "Wayanad": {
+      "domestic": 1288135,
+      "foreign": 3955
+    },
+    "Kannur": {
+      "domestic": 857686,
+      "foreign": 2649
+    },
+    "Malappuram": {
+      "domestic": 823026,
+      "foreign": 11449
+    },
+    "Alappuzha": {
+      "domestic": 705993,
+      "foreign": 46470
+    },
+    "Palakkad": {
+      "domestic": 613025,
+      "foreign": 1459
+    },
+    "Kottayam": {
+      "domestic": 609752,
+      "foreign": 49318
+    },
+    "Kollam": {
+      "domestic": 488167,
+      "foreign": 9048
+    },
+    "Pathanamthitta": {
+      "domestic": 386300,
+      "foreign": 735
+    },
+    "Kasaragod": {
+      "domestic": 284865,
+      "foreign": 3775
+    }
+  },
+  "totals_2024": {
+    "domestic": 22246989,
+    "foreign": 738374
+  },
+  "trend": [
+    {
+      "year": 2019,
+      "domestic": 18384233,
+      "foreign": 1189771
+    },
+    {
+      "year": 2020,
+      "domestic": 4988972,
+      "foreign": 340755
+    },
+    {
+      "year": 2021,
+      "domestic": 7537617,
+      "foreign": 60487
+    },
+    {
+      "year": 2022,
+      "domestic": 18867414,
+      "foreign": 345549
+    },
+    {
+      "year": 2023,
+      "domestic": 21871641,
+      "foreign": 649057
+    },
+    {
+      "year": 2024,
+      "domestic": 22246989,
+      "foreign": 738374
+    }
+  ]
+}

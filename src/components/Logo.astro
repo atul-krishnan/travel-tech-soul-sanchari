@@ -1,0 +1,73 @@
+---
+import Todo from "./ui/Todo.astro";
+
+interface Props {
+  tone?: "dark" | "light";
+  showMark?: boolean;
+}
+const { tone = "dark", showMark = true } = Astro.props;
+---
+
+<span class:list={["logo", `logo-${tone}`]}>
+  {
+    showMark && (
+      <>
+        <Todo note="Replace the drawn logo roundel with the supplied SVG." />
+        <svg class="mark" viewBox="0 0 40 40" width="40" height="40" aria-hidden="true" focusable="false">
+          <circle cx="20" cy="20" r="20" fill="#173f35" />
+          <circle cx="25.5" cy="15" r="3.6" fill="#c69b54" />
+          <path d="M5 29 14 18.5l5 5.5 4.5-4 11.5 9z" fill="#f7f1e8" />
+          <path d="M5 29h30" stroke="#f7f1e8" stroke-width="1.4" stroke-linecap="round" />
+        </svg>
+      </>
+    )
+  }
+  <span class="words">
+    <span class="name">SoulSanchari</span>
+    <span class="tag">Journeys that stay with you</span>
+  </span>
+</span>
+
+<style>
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .mark {
+    flex: none;
+    width: 40px;
+    height: 40px;
+  }
+  .words {
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+  }
+  .name {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 1.5rem;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+  .tag {
+    margin-top: 3px;
+    font-size: 0.5625rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+  }
+  .logo-light .name {
+    color: var(--white);
+  }
+  .logo-light .tag {
+    color: var(--gold);
+  }
+  @media (max-width: 420px) {
+    .tag {
+      display: none;
+    }
+  }
+</style>

@@ -1,15 +1,9 @@
-import { defineConfig } from "vitest/config";
-import react from "@vitejs/plugin-react";
+/// <reference types="vitest/config" />
+import { getViteConfig } from "astro/config";
 
-export default defineConfig({
-  plugins: [react()],
+export default getViteConfig({
   test: {
-    environment: "jsdom",
-    setupFiles: ["./src/test/setup.ts"],
-  },
-  resolve: {
-    alias: {
-      "@": new URL("./src", import.meta.url).pathname,
-    },
+    include: ["tests/unit/**/*.test.ts"],
+    environment: "node",
   },
 });

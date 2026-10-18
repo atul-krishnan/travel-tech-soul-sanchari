@@ -1,7 +1,6 @@
 ---
 import Base from "@/layouts/Base.astro";
 import Img from "@/components/Img.astro";
-import Todo from "@/components/ui/Todo.astro";
 import portrait from "@/assets/images/atul-krishnan.jpg";
 import ContactForm from "@/components/forms/ContactForm.astro";
 import CorrectionForm from "@/components/forms/CorrectionForm.astro";
@@ -85,9 +84,21 @@ const standards = [
         <p class="small muted">Founder and editor</p>
       </div>
       <div class="bio">
-        <Todo note="Editor bio in Atul's own voice." />
-        <p>[Two or three paragraphs in Atul's own voice: why Soul Sanchari exists, what changed his way of travelling and what he wants readers to take from it.]</p>
-        <p>[A short line on the stories he is working on this season.]</p>
+        <p>
+          I started Soul Sanchari because most travel writing tells you what to tick off, and very little tells you how a
+          place actually works: when the rain comes, who keeps the shrine, what the road does after the ghat ends. I
+          wanted to write the slower version of that, and to say where every fact came from.
+        </p>
+        <p>
+          I come to travel from a background in data and connected technology, so I count things first and then go and
+          stand in the place to see what the numbers miss. The stories here pair the two: a field guide you can use on the
+          road and, where it helps, the data behind it, with sources and corrections in public.
+        </p>
+        <p>I would like readers to leave with fewer places on their list and a better reason for each one.</p>
+        <p class="season-line">
+          This season: the Theyyam field guide, a data story on why most of Kerala's visitors never reach the north,
+          monsoon notes from Mahabaleshwar and a summer road to Sonamarg.
+        </p>
       </div>
     </div>
   </section>
@@ -210,12 +221,24 @@ const standards = [
     gap: 14px;
     color: var(--ink-soft);
   }
+  .season-line {
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    font-size: 0.9375rem;
+    color: var(--ink-muted);
+  }
   .reach {
     display: grid;
     gap: 20px;
   }
   @media (min-width: 900px) {
-    .reach {
+    .season-line {
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    font-size: 0.9375rem;
+    color: var(--ink-muted);
+  }
+  .reach {
       grid-template-columns: 1.1fr 0.9fr;
       align-items: start;
     }

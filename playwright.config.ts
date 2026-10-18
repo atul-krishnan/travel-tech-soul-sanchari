@@ -19,6 +19,6 @@ export default defineConfig({
     url: `http://localhost:${PORT}`,
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,
-    env: { FORMS_MODE: "test", FORMS_RATE_LIMIT: "1000" },
+    env: { FORMS_MODE: "test", FORMS_RATE_LIMIT: "1000", PUBLIC_GA_MEASUREMENT_ID: "G-TEST1234" },
   },
 });

@@ -7,7 +7,7 @@ import { site } from "@/lib/site";
 ---
 
 <TextPage title="Privacy notice" eyebrow="Soul Sanchari" description="What personal data Soul Sanchari collects, why, who processes it, and how to exercise your rights.">
-  <Todo note="Privacy notice: legal review, contact email, grievance officer and retention periods." />
+  <Todo note="Privacy notice: legal review, grievance officer name and retention periods." />
   <p>
     Soul Sanchari is run by {site.publisher} ("we"). This notice explains what personal data we collect through this
     website, why, and what you can do about it. We collect only what each form needs, and only when you choose to send
@@ -42,13 +42,24 @@ import { site } from "@/lib/site";
     <li><strong>MailerLite</strong> stores newsletter and season-calendar subscribers.</li>
     <li><strong>Resend</strong> delivers form messages to the editor and sends files you request.</li>
     <li><strong>Vercel</strong> hosts the website and processes the request when you send a form.</li>
+    <li><strong>Google</strong> (Google Analytics) counts visits, only if you allow analytics.</li>
   </ul>
   <p>To limit spam we briefly keep a scrambled (hashed) form of your IP address in memory. It is not stored.</p>
 
-  <h2>Cookies and analytics</h2>
+  <h2 id="analytics">Cookies and analytics</h2>
   <p>
-    This site does not set tracking cookies and does not run analytics. If you save a story, the list is kept only in
-    your own browser and never sent to us.
+    We use Google Analytics to understand which stories people read and how they find us, but only if you choose
+    "Allow analytics" in the banner. Until then nothing is loaded from Google and no analytics cookies are set.
+  </p>
+  <p>
+    If you allow it, Google Analytics sets cookies (named <code>_ga</code>) and receives details such as the pages you
+    visit, roughly where you are, your device and browser, and how you arrived. Google may process this outside India.
+    We switch off Google's advertising features and signals, and we never send it anything you type into a form. We
+    record only that a form was sent, and which one.
+  </p>
+  <p>
+    You can change your mind at any time with "Cookie settings" at the bottom of every page; saying no removes the
+    analytics cookies. If you save a story, the list is kept only in your own browser and never sent to us.
   </p>
 
   <h2>How long we keep it</h2>
@@ -57,12 +68,12 @@ import { site } from "@/lib/site";
   <h2>Your rights</h2>
   <p>
     You can ask us to tell you what personal data we hold about you, to correct or complete it, or to erase it. You can
-    also nominate someone to exercise these rights for you. Write to us at [privacy contact email].
+    also nominate someone to exercise these rights for you. Write to us at <a href={`mailto:${site.email}`}>{site.email}</a>.
   </p>
 
   <h2>Grievances</h2>
   <p>
-    If you have a complaint about how we handle your data, contact [grievance officer name and email]. If you are not
+    If you have a complaint about how we handle your data, contact our grievance officer, [grievance officer name], at <a href={`mailto:${site.email}`}>{site.email}</a>. If you are not
     satisfied with our response, you may approach the Data Protection Board of India.
   </p>
 

@@ -183,6 +183,7 @@ const { name, privacy, tone = "light", class: cls, labelledby } = Astro.props;
         }
         if (res.ok && data.ok) {
           form.dataset.state = "sent";
+          document.dispatchEvent(new CustomEvent("ss:form-sent", { detail: { form: form.dataset.ssForm } }));
           status(form, true, data.message ?? "Thank you.");
         } else {
           status(form, false, data.message ?? "Sorry, that did not send. Please try again.");

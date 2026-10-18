@@ -12,20 +12,20 @@
 - [ ] Editor portrait (Home and About) and the About bio in Atul's own voice.
 - [ ] Downloadable files for the six gated resources (put them in `public/files/` and set `file:`), and copy for the three new resources (Theyyam etiquette card, acclimatisation planner, itinerary template).
 - [ ] Terms of use.
-- [ ] Privacy notice: legal review, privacy contact email, grievance officer, retention periods.
+- [ ] Privacy notice: legal review, grievance officer name, retention periods. (Contact email is contact@soulsanchari.com.)
 
 ## Data to replace or confirm
 
 - [ ] Kannur rainfall: replace climate-data.org modelled averages with IMD station normals (`src/data/kannur-rainfall.json`), then remove `todo`.
 - [ ] Theyyam season and the "450+ forms" figure: confirm with kavu committees and Kerala Tourism, record the retrieval date (`src/data/theyyam-season.json`), then remove `todo`. Consider a primary source rather than a tour operator.
 - [ ] When-to-go grid: confirm each row (`src/data/when-to-go.json`), then remove `todo`.
-- [ ] The seed files say `retrieved: 2026-10-18`; check that date.
 
 ## Accounts and settings (owner to do)
 
 - [ ] **Vercel**: import the repo (preset Astro), add `www.soulsanchari.com` and the apex, set environment variables from `.env.example`.
 - [ ] **MailerLite**: create the groups (letter, four interests, season calendar, resources), switch on *Double opt-in for API and integrations*, create an API token.
-- [ ] **Resend**: verify the sending domain, create an API key, set `MAIL_FROM` and `EDITOR_EMAIL`.
+- [ ] **Email**: set up the contact@soulsanchari.com mailbox (MX records) so replies arrive.
+- [ ] **Resend**: verify soulsanchari.com as a sending domain and create an API key. Form messages go to contact@soulsanchari.com and are sent from it.
 - [ ] Set `FORMS_MODE=live` only after a test run in preview.
-- [ ] Decide on analytics (none is installed).
+- [ ] **Google Analytics**: create a GA4 property for www.soulsanchari.com, turn off Google signals and ads personalisation, and set its measurement ID as `PUBLIC_GA_MEASUREMENT_ID` in Vercel.
 - [ ] After DNS: submit `https://www.soulsanchari.com/sitemap-index.xml` in Search Console.

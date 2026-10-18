@@ -1,5 +1,6 @@
 import { Resend } from "resend";
 import { isLive, RESEND_TEST_INBOX } from "./mode";
+import { site } from "@/lib/site";
 
 export interface Mail {
   to: "editor" | string;
@@ -20,7 +21,7 @@ export interface SendResult {
 export async function sendMail(mail: Mail): Promise<SendResult> {
   const key = process.env.RESEND_API_KEY;
   const live = isLive();
-  const editor = process.env.EDITOR_EMAIL;
+  const editor = process.env.EDITOR_EMAIL || site.email;
   const to = live ? (mail.to === "editor" ? editor : mail.to) : RESEND_TEST_INBOX;
   if (!to) return { ok: false, mode: "live", error: "EDITOR_EMAIL is not set" };
 
@@ -32,7 +33,7 @@ export async function sendMail(mail: Mail): Promise<SendResult> {
 
   const resend = new Resend(key);
   const { data, error } = await resend.emails.send({
-    from: process.env.MAIL_FROM ?? "Soul Sanchari <onboarding@resend.dev>",
+    from: process.env.MAIL_FROM || `Soul Sanchari <${site.email}>`,
     to,
     subject: live ? mail.subject : `[TEST] ${mail.subject}`,
     text: mail.text,

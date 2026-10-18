@@ -117,5 +117,21 @@ filter, `/travel-guides`, `/search` and `/start-here` go to `/stories`, `/airpla
 ## Deployment
 
 Vercel, framework preset Astro, build command `npm run build`. Set the environment variables from
-`.env.example`. `vercel.json` sets security headers and a strict Content-Security-Policy (no third-party
-origins). Analytics: none yet.
+`.env.example`. `vercel.json` sets security headers and a strict Content-Security-Policy; the only
+third-party origins allowed are Google Analytics'.
+
+Form messages go to contact@soulsanchari.com (override with `EDITOR_EMAIL`).
+
+## Analytics
+
+Google Analytics 4, switched on by setting `PUBLIC_GA_MEASUREMENT_ID` (e.g. `G-XXXXXXXXXX`) in Vercel. It is
+consent-gated: a small banner asks first, nothing is requested from Google until the reader chooses
+"Allow analytics", and "Cookie settings" in the footer lets them change their mind (which also removes the
+`_ga` cookies). Advertising features and Google signals are off. The only custom event is `form_submit` with
+the form's name, never its contents. `tests/e2e/analytics.spec.ts` checks all of this.
+
+## Lighthouse
+
+CI runs Lighthouse CI (`lighthouserc.cjs`, Google's open-source `@lhci/cli`) on the built site: mobile, three
+runs per template, failing below 90 for Performance, Accessibility or SEO. Reports are attached to the CI run.
+Locally: `npm run build:preview && npx @lhci/cli@0.15.1 autorun`.

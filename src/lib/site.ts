@@ -6,6 +6,8 @@ export const site = {
   description:
     "Stories on India's roads, cultures and seasons, and the places beyond, for people who love stories.",
   publisher: "Nirveya Ventures LLP",
+  /** Public contact address; also where form messages go by default. */
+  email: "contact@soulsanchari.com",
   editor: "Atul Krishnan",
   locale: "en_IN",
   defaultOgImage: "/images/og-default.jpg",

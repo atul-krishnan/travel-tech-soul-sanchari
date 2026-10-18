@@ -47,6 +47,7 @@ import { footerNav, site, socials } from "@/lib/site";
       <ul>
         <li><a href="/privacy">Privacy</a></li>
         <li><a href="/terms">Terms</a></li>
+        <li><button type="button" class="cookie-btn" data-open-consent hidden>Cookie settings</button></li>
       </ul>
     </div>
   </div>
@@ -124,6 +125,22 @@ import { footerNav, site, socials } from "@/lib/site";
   .bottom ul {
     display: flex;
     gap: 20px;
+  }
+  .cookie-btn {
+    min-height: var(--target);
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+  .cookie-btn:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .bottom li:has(> [hidden]) {
+    display: none;
   }
   .bottom a {
     display: inline-flex;

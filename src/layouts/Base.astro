@@ -2,6 +2,7 @@
 import { Font } from "astro:assets";
 import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
+import Analytics from "@/components/Analytics.astro";
 import { site } from "@/lib/site";
 import "@/styles/global.css";
 
@@ -115,6 +116,7 @@ if (breadcrumbs?.length) {
     </main>
     <slot name="before-footer" />
     <Footer />
+    <Analytics />
   </body>
 </html>
 

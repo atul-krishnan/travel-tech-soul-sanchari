@@ -101,8 +101,8 @@ describe("Theyyam season", () => {
     expect(theyyamSeason.also_cited?.[0].url).toContain("keralatourism.org");
   });
 
-  it("states the forms figure as 400+, not the old 450+ from a tour operator", () => {
-    expect(theyyamSeason.forms_performed).toBe("400+");
+  it("states the forms figure as about 400, as Kerala Tourism does, not the old 450+ from a tour operator", () => {
+    expect(theyyamSeason.forms_performed).toBe("About 400");
     expect(JSON.stringify(theyyamSeason)).not.toContain("450");
     expect(theyyamSeason.source).not.toMatch(/Tyndis/i); // the tour operator is no longer the cited source
   });

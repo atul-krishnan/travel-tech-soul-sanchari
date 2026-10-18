@@ -3,10 +3,10 @@ title: "Weekend road-trip budget sheet"
 type: sheet
 format: "Spreadsheet"
 description: "Fuel, tolls, stays and food in one place, split per person."
-# TODO(content): add the downloadable file under public/files and set `file`
+file: "/files/weekend-road-trip-budget-sheet.xlsx"
 gated: true
 order: 3
-updated: 2026-06-04
+updated: 2026-10-18
 relatedStories: [maharashtra-road-trips-for-weekends, mahabaleshwar-in-monsoon]
 ---
 

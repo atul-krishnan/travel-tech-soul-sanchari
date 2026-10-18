@@ -3,10 +3,10 @@ title: "First international trip document checklist"
 type: checklist
 format: "PDF"
 description: "Passport, visas, insurance and copies, in the order you need them."
-# TODO(content): add the downloadable file under public/files and set `file`
+file: "/files/first-international-trip-document-checklist.pdf"
 gated: true
 order: 2
-updated: 2026-06-04
+updated: 2026-10-18
 relatedStories: [first-international-trips-for-indian-travellers]
 ---
 

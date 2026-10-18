@@ -2,7 +2,7 @@
 // "When to go" planning grid as a real table: each cell carries its rating
 // in text for screen readers and is colour-coded for sighted readers.
 import { getDestinations, destinationUrl } from "@/lib/content";
-import { whenToGo, sources } from "@/lib/data";
+import { whenToGo } from "@/lib/data";
 import { words } from "@/lib/words";
 
 const destinations = await getDestinations();
@@ -48,7 +48,6 @@ const scale = whenToGo.scale;
     </table>
   </div>
   <figcaption class="note">{whenToGo.note}</figcaption>
-  {sources.whenToGo.todo && <Fragment set:html={`<!-- TODO(content): ${sources.whenToGo.todo} -->`} />}
 </figure>
 
 <style>

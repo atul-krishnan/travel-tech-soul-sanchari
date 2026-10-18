@@ -109,11 +109,11 @@ describe("Theyyam season", () => {
 });
 
 describe("Open data todos", () => {
-  it("only the when-to-go grid still waits on the editor", () => {
+  it("no data file waits on an editor any more", () => {
     const withTodo = readdirSync("src/data")
       .filter((f) => f.endsWith(".json"))
       .filter((f) => JSON.parse(readFileSync(`src/data/${f}`, "utf8")).todo);
-    expect(withTodo).toEqual(["when-to-go.json"]);
+    expect(withTodo).toEqual([]);
   });
 });
 
@@ -121,5 +121,17 @@ describe("When to go grid", () => {
   it("has twelve ratings per destination", () => {
     for (const [k, row] of Object.entries(whenToGo.rows)) expect(row, k).toHaveLength(12);
     expect(Object.keys(whenToGo.rows)).toHaveLength(11);
+  });
+
+  it("rates Coorg as hard from June to August, the heavy monsoon months", () => {
+    const i = (m: string) => whenToGo.months.indexOf(m as (typeof whenToGo.months)[number]);
+    for (const m of ["Jun", "Jul", "Aug"]) expect(whenToGo.rows.coorg[i(m)], m).toBe("hard");
+  });
+
+  it("is dated, sourced and says it is editorial judgement, not measured data", () => {
+    expect(whenToGo.retrieved).toBe("2026-10-18");
+    expect(whenToGo.source).toMatch(/editorial judgement/);
+    expect(whenToGo.note).toMatch(/not measured data/);
+    expect(whenToGo.note).not.toMatch(/Vietnam/); // there is no Vietnam grid on the site
   });
 });

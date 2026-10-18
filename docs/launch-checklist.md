@@ -5,14 +5,11 @@
 ## Content needed (waiting on Atul)
 
 - [ ] Replace the placeholder photos with real ones over time (drop the file in `src/assets/images` and point `hero.image` at it).
-- [ ] Downloadable files for the six gated resources (put them in `public/files/` and set `file:`), and copy for the three new resources (Theyyam etiquette card, acclimatisation planner, itinerary template).
-
-## Data to confirm
-
-- [ ] When-to-go grid (`src/data/when-to-go.json`): every row needs confirming against a source Atul trusts; then remove `todo`.
 
 ## Done
 
+- [x] All six resource files are in `public/files/` and wired up, with copy for the three new resources (Theyyam card, acclimatisation planner, itinerary template).
+- [x] The when-to-go grid is published as editorial judgement (18 October 2026).
 - [x] The Theyyam field guide is complete, and it and the Kerala data story are published (18 October 2026), with two new stories: Parassinikkadavu and the Hornbill Festival.
 - [x] About bio, Terms, and the Privacy retention, grievance and date details (18 October 2026).
 - [x] Theyyam season and forms figure now cite Kerala Tourism (retrieved 2026-10-18).

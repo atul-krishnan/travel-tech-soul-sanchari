@@ -3,7 +3,7 @@ title: "Monsoon packing checklist"
 type: checklist
 format: "PDF"
 description: "What stays dry, what dries fast, what to leave at home."
-# TODO(content): add the downloadable file under public/files and set `file`
+file: "/files/monsoon-packing-checklist.pdf"
 gated: true
 featured: true
 preview:
@@ -14,7 +14,7 @@ preview:
   - "Offline maps for the ghats"
   - "A light rain shell with a hood"
 order: 1
-updated: 2026-06-04
+updated: 2026-10-18
 relatedStories: [mahabaleshwar-in-monsoon, motorcycle-monsoon-travel-checklist]
 ---
 

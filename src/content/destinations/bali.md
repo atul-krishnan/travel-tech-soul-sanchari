@@ -6,7 +6,6 @@ summary: "Rice terraces, temple culture, volcano sunrises, and beach towns — a
 hero:
   image: "../../assets/images/bali-rice-temple.jpg"
   alt: "Balinese temple gate overlooking green rice terraces near Ubud"
-  # TODO(content): add photographer credit
 season: bali
 order: 11
 bestTime: "April to October is the dry season and the best time to visit. November to March is wetter but greener and quieter."

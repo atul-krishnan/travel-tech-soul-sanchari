@@ -6,7 +6,6 @@ summary: "No passport required for Indian citizens — just Aadhaar or voter ID.
 hero:
   image: "../../assets/images/nepal-himalayan-temple-view.jpg"
   alt: "Nepal temple rooftops and prayer flags overlooking a Himalayan valley"
-  # TODO(content): add photographer credit
 season: nepal
 order: 12
 bestTime: "October and November for the clearest skies and the best mountain views. March to May is also reliable. Monsoon (June to September) is green but clouds hide the Himalayas."

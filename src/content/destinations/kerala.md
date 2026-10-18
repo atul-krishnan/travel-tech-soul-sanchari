@@ -6,7 +6,6 @@ summary: "Temple towns, Theyyam season in the north, backwater routes, spice hil
 hero:
   image: "../../assets/images/kerala-backwaters.jpg"
   alt: "Kerala backwater canal with coconut palms and a small wooden boat"
-  # TODO(content): add photographer credit
 season: kerala
 order: 1
 highlights: ["Theyyam season", "Temple towns", "Backwaters"]

@@ -3,7 +3,6 @@
 // never in site-wide chrome.
 import type { ImageMetadata } from "astro";
 import Img from "@/components/Img.astro";
-import Todo from "@/components/ui/Todo.astro";
 import Breadcrumbs from "@/components/Breadcrumbs.astro";
 import StatTile from "@/components/StatTile.astro";
 import StoryCard from "@/components/cards/StoryCard.astro";
@@ -51,8 +50,6 @@ const reads = [
   </div>
   <figure class="hero-media">
     <Img src={heroImage} alt={heroAlt} sizes="(min-width: 900px) 560px, 100vw" priority />
-    <figcaption>A Theyyam performer in North Malabar. Photographed with permission.</figcaption>
-    <Todo note="Confirm the Kerala hub photo was taken with permission, and add the photographer credit." />
   </figure>
 </section>
 

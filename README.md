@@ -36,7 +36,7 @@ hero:
   image: "../../assets/images/your-photo.jpg"   # put the photo in src/assets/images
   alt: "Describe what is in the photo"
   caption: "Village, place and what is happening."
-  credit: "Photographer name"
+  credit: "Photographer name"   # optional; shown under the image only if you add it
 sponsored: false          # true shows a clear "Sponsored" label and note
 tags: ["Hampi", "Monsoon"]
 sources:                  # shown under the story

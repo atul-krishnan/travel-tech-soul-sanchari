@@ -6,7 +6,6 @@ summary: "Tea hills, ancient cities, train rides, and a south coast of beaches �
 hero:
   image: "../../assets/images/sri-lanka-hill-train.jpg"
   alt: "Blue train crossing Sri Lanka's misty tea country hills"
-  # TODO(content): add photographer credit
 bestTime: "December to March for the west and south coasts and hill country; April to September suits the east coast."
 howToReach: "Short direct flights to Colombo from many Indian cities (often under 1.5 hours from the south). An online ETA is required for Indian travellers — confirm the current process."
 gettingAround: "The scenic Kandy–Ella hill train is a highlight; otherwise hired cars with drivers and tuk-tuks make getting around easy."

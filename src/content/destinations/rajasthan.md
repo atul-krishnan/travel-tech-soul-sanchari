@@ -6,7 +6,6 @@ summary: "Palaces, forts, stepwells, desert roads, craft towns, and the etiquett
 hero:
   image: "../../assets/images/rajasthan-stepwell.jpg"
   alt: "Symmetric stone steps descending into a historic Rajasthan stepwell"
-  # TODO(content): add photographer credit
 season: rajasthan
 order: 3
 bestTime: "October to March, when desert days are warm and nights are cool. Avoid April to June, when temperatures cross 45°C."

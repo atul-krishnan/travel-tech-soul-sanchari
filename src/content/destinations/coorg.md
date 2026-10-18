@@ -6,7 +6,6 @@ summary: "Misty coffee estates, spice plantations, forest streams, and easy ghat
 hero:
   image: "../../assets/images/coorg-coffee-estate-road.jpg"
   alt: "Wet coffee estate road curving through misty Coorg plantations"
-  # TODO(content): add photographer credit
 season: coorg
 order: 9
 bestTime: "October to March for clear, cool weather; June to September for full monsoon green (and heavier rain)."

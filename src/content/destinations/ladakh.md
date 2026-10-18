@@ -6,7 +6,6 @@ summary: "The big one for Indian riders and road-trippers: 5,000 m passes, turqu
 hero:
   image: "../../assets/images/ladakh-high-pass-road.jpg"
   alt: "Ladakh high-pass road with prayer flags and cold desert mountains"
-  # TODO(content): add photographer credit
 season: ladakh
 order: 4
 bestTime: "Mid-June to September, when the Srinagar and Manali highways are both open and lake roads are clear."

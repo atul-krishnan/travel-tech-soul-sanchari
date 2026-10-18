@@ -6,7 +6,6 @@ summary: "Desert and skyline, souks and malls, easy Indian food everywhere — a
 hero:
   image: "../../assets/images/dubai-creek-souks.jpg"
   alt: "Dubai Creek at golden hour with souks, abra boats and skyline"
-  # TODO(content): add photographer credit
 bestTime: "November to March for pleasant weather. Avoid June to August, when summer heat is extreme."
 howToReach: "Very frequent direct flights from most Indian cities (around 3–3.5 hours). Indian passport holders have straightforward visa options — confirm the current rule."
 gettingAround: "The Metro covers the main sights; taxis and ride-hailing are cheap and plentiful for everything else."

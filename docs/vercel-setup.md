@@ -51,4 +51,4 @@ Redeploy after changing variables (**Deployments → … → Redeploy**).
 
 ## 5. Going live
 
-The production build fails on purpose while `TODO(content)` items remain (logo, photo credits, dates and the rest of `docs/launch-checklist.md`). The build log lists them. When the list is empty, the production deploy goes through.
+The production build fails on purpose while `TODO(content)` items remain (logo, dates and the rest of `docs/launch-checklist.md`). The build log lists them. When the list is empty, the production deploy goes through.

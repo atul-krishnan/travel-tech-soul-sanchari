@@ -1,6 +1,8 @@
 ---
 import Base from "@/layouts/Base.astro";
+import Img from "@/components/Img.astro";
 import Todo from "@/components/ui/Todo.astro";
+import portrait from "@/assets/images/atul-krishnan.jpg";
 import ContactForm from "@/components/forms/ContactForm.astro";
 import CorrectionForm from "@/components/forms/CorrectionForm.astro";
 import { storyUrl } from "@/lib/content";
@@ -43,9 +45,10 @@ const standards = [
         So we go slowly, listen first and say where our information comes from.
       </p>
     </div>
-    <div class="portrait" role="img" aria-label="Portrait of Atul Krishnan, founder and editor, to be added">
-      <span class="portrait-label">Portrait of Atul Krishnan, founder and editor [add photo]</span>
-    </div>
+    <figure class="portrait">
+      <Img src={portrait} alt="Atul Krishnan leaning on a green Jimny on a rocky mountain road" sizes="(min-width: 900px) 440px, 100vw" widths={[480, 720, 960, 1200]} priority />
+      <figcaption>Atul Krishnan, founder and editor</figcaption>
+    </figure>
   </section>
 
   <section class="band-sand" id="standards" aria-labelledby="standards-heading">
@@ -129,21 +132,21 @@ const standards = [
     font-size: 0.9375rem;
   }
   .portrait {
-    position: relative;
-    aspect-ratio: 4 / 5;
-    max-height: 520px;
-    border-radius: var(--r-image);
-    background: linear-gradient(180deg, #b39468 0%, #5b4128 100%);
+    margin: 0;
   }
-  .portrait-label {
-    position: absolute;
-    left: 12px;
-    right: 12px;
-    bottom: 12px;
-    padding: 6px 10px;
-    background: rgb(23 32 26 / 0.85);
-    color: var(--white);
+  .portrait :global(img) {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    max-height: 560px;
+    object-fit: cover;
+    object-position: 70% 55%;
+    border-radius: var(--r-image);
+    background: var(--sand);
+  }
+  .portrait figcaption {
+    margin-top: 8px;
     font-size: 0.75rem;
+    color: var(--ink-soft);
   }
   .standards-heading {
     margin: 8px 0 32px;

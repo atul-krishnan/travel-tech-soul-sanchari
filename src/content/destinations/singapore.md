@@ -6,7 +6,6 @@ summary: "Clean, safe, and effortless to navigate — gardens, hawker food, Litt
 hero:
   image: "../../assets/images/singapore-marina-bay.jpg"
   alt: "Singapore Marina Bay waterfront and Gardens by the Bay at blue hour"
-  # TODO(content): add photographer credit
 bestTime: "Year-round, though February to April is slightly drier. Expect warm, humid weather and short tropical showers any time."
 howToReach: "Frequent direct flights to Changi from across India (around 4–5.5 hours). Indian travellers need a visa in advance — confirm the current e-visa process."
 gettingAround: "The MRT metro is cheap, fast, and reaches almost everywhere. Buy an EZ-Link or tourist pass on arrival."

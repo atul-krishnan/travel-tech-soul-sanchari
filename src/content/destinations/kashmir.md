@@ -6,7 +6,6 @@ summary: "Dal Lake houseboats at dawn, the wide meadows of Gulmarg, the Lidder v
 hero:
   image: "../../assets/images/kashmir-dal-lake-summer.jpg"
   alt: "Dal Lake shikaras and houseboats below snow-capped Kashmir mountains"
-  # TODO(content): add photographer credit
 season: kashmir
 order: 5
 bestTime: "April to June for blooming meadows, mild temperatures, and clear mountain views. December to February for snow in Gulmarg and Pahalgam, but cold in Srinagar."

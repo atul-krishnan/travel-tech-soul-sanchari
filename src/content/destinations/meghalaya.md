@@ -6,7 +6,6 @@ summary: "One of the wettest places on earth, with living root bridges grown ove
 hero:
   image: "../../assets/images/northeast-root-bridge.jpg"
   alt: "Living root bridge over a stream in a misty Meghalaya forest"
-  # TODO(content): add photographer credit
 season: meghalaya
 order: 7
 bestTime: "October to May for manageable rain and clear views. The monsoon (June to September) brings the heaviest rainfall in the world to Cherrapunji — spectacular but wet."

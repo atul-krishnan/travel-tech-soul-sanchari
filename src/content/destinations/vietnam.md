@@ -6,7 +6,6 @@ summary: "Old towns, limestone bays, coffee culture, and long scenic routes — 
 hero:
   image: "../../assets/images/vietnam-lantern-riverside.jpg"
   alt: "Lantern-lit riverside street in Vietnam at dusk"
-  # TODO(content): add photographer credit
 order: 10
 bestTime: "Vietnam is long, so seasons vary: March to April and September to November are the safest country-wide windows."
 howToReach: "One-stop and some direct flights to Hanoi and Ho Chi Minh City from India. An e-visa is available for Indian travellers (confirm current rules)."

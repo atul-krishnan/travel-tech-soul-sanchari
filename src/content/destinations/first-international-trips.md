@@ -6,7 +6,6 @@ summary: "Practical first-abroad routes with visa clarity, comfort, culture, foo
 hero:
   image: "../../assets/images/first-international-planning.jpg"
   alt: "Indian passport, travel adapter, rupee notes and planning tools for a first international trip"
-  # TODO(content): add photographer credit
 highlights: ["Visa-friendly ideas", "Budget planning", "Culture notes"]
 ---
 

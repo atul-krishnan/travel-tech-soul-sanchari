@@ -6,7 +6,6 @@ summary: "Temples, street food, islands, and friendly logistics — one of the s
 hero:
   image: "../../assets/images/thailand-temple-market.jpg"
   alt: "Thai temple market scene with street food and warm evening light"
-  # TODO(content): add photographer credit
 season: thailand
 order: 8
 bestTime: "November to February for cool, dry weather. March to May is hot; June to October is the green, rainy, cheaper season."

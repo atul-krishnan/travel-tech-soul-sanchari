@@ -6,7 +6,6 @@ summary: "Viewpoints wrapped in cloud, old market lanes, strawberry farms, fores
 hero:
   image: "../../assets/images/sahyadri-monsoon-road.jpg"
   alt: "Wet winding ghat road through misty Sahyadri hills"
-  # TODO(content): add photographer credit
 bestTime: "October to June for clear viewpoints; July to September for full monsoon atmosphere (expect fog and rain)."
 howToReach: "About 120 km from Pune (3 hours) and 250 km from Mumbai (5–6 hours) by road. Nearest railhead is Wathar; nearest airport is Pune."
 gettingAround: "A private car or two-wheeler is most flexible for the scattered viewpoints. Local taxis run fixed-point sightseeing circuits."

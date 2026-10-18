@@ -12,6 +12,7 @@ import { kerala, keralaText, sources, theyyamSeason } from "@/lib/data";
 import { heroPreload } from "@/lib/images";
 import { site } from "@/lib/site";
 import type { ImageMetadata } from "astro";
+import portrait from "@/assets/images/atul-krishnan.jpg";
 
 const stories = await getStories();
 const destinations = await getDestinations();
@@ -70,7 +71,7 @@ const preload = await heroPreload(heroImage, heroSizes);
       <div class="hero-shade" aria-hidden="true"></div>
     </div>
     <div class="container hero-body">
-      <p class="badge"><span class="dot" aria-hidden="true"></span>Featured · In season<span class="badge-more">: Theyyam, from late October</span></p>
+      <p class="kicker">In season: Theyyam, from late October</p>
       <h1 id="hero-title" class="h-hero">Where the gods still come down to be <em>seen.</em></h1>
       <p class="hero-lede">
         Theyyam season opens in North Malabar this month. Start with our field guide, then read on across India: roads,
@@ -184,8 +185,8 @@ const preload = await heroPreload(heroImage, heroSizes);
   <section class="people" aria-label="The editor and the Sanchari Letter">
     <div class="container people-grid">
       <article class="card editor">
-        <div class="portrait" role="img" aria-label="Portrait of Atul Krishnan, to be added">
-          <span class="portrait-label">[Portrait of Atul]</span>
+        <div class="portrait">
+          <Img src={portrait} alt="Atul Krishnan leaning on a green Jimny on a rocky mountain road" sizes="(min-width: 640px) 320px, 130px" widths={[260, 520, 780]} />
         </div>
         <div class="editor-body">
           <p class="eyebrow">The editor</p>
@@ -269,29 +270,22 @@ const preload = await heroPreload(heroImage, heroSizes);
     display: grid;
     gap: 20px;
   }
-  .badge {
-    justify-self: start;
-    display: inline-flex;
+  /* A quiet editorial kicker rather than a pill badge. */
+  .kicker {
+    display: flex;
     align-items: center;
-    gap: 8px;
-    padding: 6px 14px;
-    border: 1px solid var(--gold);
-    border-radius: var(--r-pill);
-    font-size: 0.6875rem;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: #f3dfb8;
+    gap: 14px;
+    font-family: var(--display);
+    font-style: italic;
+    font-weight: 500;
+    font-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.4375rem);
+    color: #ecd3a0;
   }
-  @media (max-width: 520px) {
-    .badge-more {
-      display: none;
-    }
-  }
-  .dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
+  .kicker::before {
+    content: "";
+    flex: none;
+    width: 36px;
+    height: 1px;
     background: var(--gold);
   }
   h1 {
@@ -569,18 +563,16 @@ const preload = await heroPreload(heroImage, heroSizes);
   }
   .portrait {
     position: relative;
-    min-height: 140px;
-    background: linear-gradient(180deg, #b39468 0%, #5b4128 100%);
+    min-height: 160px;
+    background: var(--sand);
   }
-  .portrait-label {
+  .portrait :global(img) {
     position: absolute;
-    left: 8px;
-    right: 8px;
-    bottom: 8px;
-    padding: 4px 6px;
-    background: rgb(23 32 26 / 0.85);
-    color: var(--white);
-    font-size: 0.625rem;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 96% 60%;
   }
   .editor-body {
     display: grid;

@@ -132,11 +132,9 @@ const faqLd = d.faqs.length
               {d.hero.credit && <span class="credit"> Photo: {d.hero.credit}</span>}
             </figcaption>
           )}
-          {!d.hero.credit && <Todo note={`Photo credit for ${story.id}`} />}
         </figure>
       )
     }
-    {kind === "data-story" && !d.hero.credit && <Todo note={`Photo credit for ${story.id} (card and share image)`} />}
 
     {
       d.opener === "theyyam-season" && (

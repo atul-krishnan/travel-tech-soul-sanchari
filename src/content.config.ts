@@ -45,7 +45,7 @@ const stories = defineCollection({
         image: image(),
         alt: z.string().min(1),
         caption: z.string().optional(),
-        /** Photographer or source. Required before launch. */
+        /** Optional. Shown under the image only when set. */
         credit: z.string().optional(),
       }),
       sponsored: z.boolean().default(false),

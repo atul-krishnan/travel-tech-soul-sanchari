@@ -5,11 +5,10 @@
 ## Content needed
 
 - [ ] The real logo SVG (replaces the drawn roundel in `src/components/Logo.astro`).
-- [ ] Photo credits for every story and destination hero (`hero.credit` in each content file). Confirm each image's origin, and whether the Theyyam photograph was taken with permission (the Kerala hub caption says so).
-- [ ] Captions for hero images, including the Theyyam field guide ("[Caption: …]").
+- [ ] Replace the placeholder photos with real ones over time (drop the file in `src/assets/images` and point `hero.image` at it).
 - [ ] Publication dates for the two new stories (`published:` in `how-to-watch-a-theyyam-with-respect.mdx` and `kerala-visitors-few-go-north.mdx`).
 - [ ] The rest of the Theyyam field guide body, if the board did not show all of it.
-- [ ] Editor portrait (Home and About) and the About bio in Atul's own voice.
+- [ ] The About bio in Atul's own voice.
 - [ ] Downloadable files for the six gated resources (put them in `public/files/` and set `file:`), and copy for the three new resources (Theyyam etiquette card, acclimatisation planner, itinerary template).
 - [ ] Terms of use.
 - [ ] Privacy notice: legal review, grievance officer name, retention periods. (Contact email is contact@soulsanchari.com.)

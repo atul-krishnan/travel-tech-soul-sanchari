@@ -6,7 +6,6 @@ summary: "Portuguese churches, red-laterite villages, spice farms in the interio
 hero:
   image: "../../assets/images/goa-heritage-lanes.jpg"
   alt: "Colorful Portuguese-era houses and a white church on a quiet Goan heritage lane"
-  # TODO(content): add photographer credit
 season: goa
 order: 6
 bestTime: "November to February for dry, comfortable weather and a lively atmosphere. The monsoon (June to September) is lush, quiet, and cheap — many shacks close, but the green interior is at its best."

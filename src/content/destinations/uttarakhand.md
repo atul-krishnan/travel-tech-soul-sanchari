@@ -6,7 +6,6 @@ summary: "Flower valleys, glacial sources, pilgrim towns, and forested foothills
 hero:
   image: "../../assets/images/uttarakhand-valley-flowers.jpg"
   alt: "Misty Uttarakhand Himalayan valley trail lined with monsoon wildflowers"
-  # TODO(content): add photographer credit
 bestTime: "July to early September for the Valley of Flowers in bloom; April to June and October for clear trekking and road trips."
 howToReach: "Dehradun has the nearest airport and railhead; the hills are then several hours of mountain driving away. Rishikesh and Haridwar are the usual gateways."
 gettingAround: "Shared jeeps and buses connect hill towns; a hired car or self-drive gives the most flexibility on the winding roads."

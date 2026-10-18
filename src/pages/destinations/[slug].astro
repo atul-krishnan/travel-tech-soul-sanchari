@@ -2,7 +2,6 @@
 import { render } from "astro:content";
 import Base from "@/layouts/Base.astro";
 import Img from "@/components/Img.astro";
-import Todo from "@/components/ui/Todo.astro";
 import Breadcrumbs from "@/components/Breadcrumbs.astro";
 import StoryCard from "@/components/cards/StoryCard.astro";
 import KeralaHub from "@/components/hub/KeralaHub.astro";
@@ -71,7 +70,7 @@ const description = isKerala
           </div>
           <figure class="hero-media">
             <Img src={heroImg} alt={heroAlt} sizes={heroSizes} priority />
-            {d.hero.credit ? <figcaption>Photo: {d.hero.credit}</figcaption> : <Todo note={`Photo credit for destination ${destination.id}`} />}
+            {d.hero.credit && <figcaption>Photo: {d.hero.credit}</figcaption>}
           </figure>
         </section>
 

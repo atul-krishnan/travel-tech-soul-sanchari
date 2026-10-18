@@ -6,7 +6,6 @@ summary: "Monasteries above 4,000 m, river crossings, fossil villages, and one o
 hero:
   image: "../../assets/images/spiti-valley-road.jpg"
   alt: "High mountain road cutting through Spiti Valley's cold desert landscape"
-  # TODO(content): add photographer credit
 season: spiti
 order: 2
 bestTime: "Mid-June to September for the full Manali–Spiti circuit; the Shimla side stays open longer. Winter is for the truly prepared only."

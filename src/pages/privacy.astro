@@ -2,12 +2,10 @@
 // Draft privacy notice describing what this site actually does, structured
 // for India's Digital Personal Data Protection Act, 2023. Needs legal review.
 import TextPage from "@/layouts/TextPage.astro";
-import Todo from "@/components/ui/Todo.astro";
 import { site } from "@/lib/site";
 ---
 
 <TextPage title="Privacy notice" eyebrow="Soul Sanchari" description="What personal data Soul Sanchari collects, why, who processes it, and how to exercise your rights.">
-  <Todo note="Privacy notice: legal review, grievance officer name and retention periods." />
   <p>
     Soul Sanchari is run by {site.publisher} ("we"). This notice explains what personal data we collect through this
     website, why, and what you can do about it. We collect only what each form needs, and only when you choose to send
@@ -63,7 +61,25 @@ import { site } from "@/lib/site";
   </p>
 
   <h2>How long we keep it</h2>
-  <p>[Retention periods for messages, enquiries and subscriber data.]</p>
+  <ul>
+    <li>
+      <strong>Newsletter and season-calendar subscribers:</strong> until you unsubscribe. After that we keep only your email
+      address on a suppression list so we never write to you again by mistake. People who never confirm their email are
+      removed within 30 days.
+    </li>
+    <li><strong>Messages, corrections, suggestions and resource requests:</strong> for 12 months after our last reply, then deleted.</li>
+    <li><strong>Collaboration enquiries:</strong> for 24 months after our last message, then deleted.</li>
+    <li>
+      <strong>Kavu or committee dates:</strong> the contact details you give are deleted at the end of the Theyyam season (by
+      30 June). The confirmed date and shrine name may stay listed.
+    </li>
+    <li>
+      <strong>Resource downloads:</strong> we use your email only to send the file. Delivery records are held by our email
+      provider under its own policy.
+    </li>
+    <li><strong>Spam protection:</strong> a scrambled form of your IP address is held in memory for about ten minutes.</li>
+    <li><strong>Analytics, only if you allow it:</strong> kept for two months in Google Analytics, then deleted by Google's settings.</li>
+  </ul>
 
   <h2>Your rights</h2>
   <p>
@@ -73,9 +89,10 @@ import { site } from "@/lib/site";
 
   <h2>Grievances</h2>
   <p>
-    If you have a complaint about how we handle your data, contact our grievance officer, [grievance officer name], at <a href={`mailto:${site.email}`}>{site.email}</a>. If you are not
-    satisfied with our response, you may approach the Data Protection Board of India.
+    If you have a question or complaint about how we handle your data, write to Atul Krishnan, editor, at
+    <a href={`mailto:${site.email}`}>{site.email}</a>. We reply within 7 days and aim to resolve it within 30 days. If you
+    are not satisfied with our response, you may approach the Data Protection Board of India.
   </p>
 
-  <p class="small">Last updated: [Date]</p>
+  <p class="small">Last updated: 18 October 2026</p>
 </TextPage>

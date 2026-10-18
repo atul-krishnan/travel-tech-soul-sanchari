@@ -1,0 +1,169 @@
+---
+import Base from "@/layouts/Base.astro";
+import DestinationCard from "@/components/cards/DestinationCard.astro";
+import WhenToGo from "@/components/WhenToGo.astro";
+import SuggestPlaceForm from "@/components/forms/SuggestPlaceForm.astro";
+import { REGIONS } from "@/content.config";
+import { getDestinations } from "@/lib/content";
+import { capitalise, words } from "@/lib/words";
+
+const destinations = await getDestinations();
+const PAGE = 12;
+const title = `${capitalise(words(destinations.length))} places, explored for depth.`;
+---
+
+<Base
+  title="Destinations"
+  description="Pick a region, then a place. Every destination has a season, a short primer and the stories we have written about it."
+  breadcrumbs={[
+    { name: "Home", href: "/" },
+    { name: "Destinations", href: "/destinations" },
+  ]}
+>
+  <section class="container intro">
+    <p class="eyebrow">Destinations</p>
+    <h1 class="h-page">{title}</h1>
+    <p class="dek">Pick a region, then a place. Every destination has a season, a short primer and the stories we have written about it.</p>
+    <div class="filters" role="group" aria-label="Filter by region">
+      <button type="button" class="pill" data-region="all" aria-pressed="true">All</button>
+      {
+        Object.entries(REGIONS).map(([key, label]) => (
+          <button type="button" class="pill" data-region={key} aria-pressed="false">
+            {label}
+          </button>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="container" aria-labelledby="all-dest">
+    <h2 id="all-dest" class="visually-hidden">All destinations</h2>
+    <ul class="grid" id="dest-grid" data-page={PAGE}>
+      {
+        destinations.map((d, i) => (
+          <li data-region={d.data.region}>
+            <DestinationCard destination={d} priority={i < 2} />
+          </li>
+        ))
+      }
+    </ul>
+    <div class="more">
+      <p class="count small" aria-live="polite">Showing {destinations.length} destinations.</p>
+      <button type="button" class="btn btn-outline" data-show-all hidden>Show all destinations</button>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="wtg-heading">
+    <p class="eyebrow">Plan your timing</p>
+    <h2 id="wtg-heading" class="h-section wtg-heading">When to go, at a glance.</h2>
+    <WhenToGo />
+  </section>
+
+  <section class="band-sand" aria-labelledby="suggest-heading">
+    <div class="container section split">
+      <div class="split-intro">
+        <p class="eyebrow">Suggest a place</p>
+        <h2 id="suggest-heading" class="h-section">Where should we go next?</h2>
+        <p>Tell us about a place, a festival or a road you think deserves a slow, careful story. We read every note.</p>
+      </div>
+      <SuggestPlaceForm />
+    </div>
+  </section>
+</Base>
+
+<style>
+  .intro {
+    display: grid;
+    gap: 16px;
+    padding-top: 48px;
+    padding-bottom: 40px;
+  }
+  .intro .h-page {
+    max-width: 12em;
+  }
+  .intro .dek {
+    max-width: 40rem;
+  }
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  @media (min-width: 900px) {
+    .grid {
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+  }
+  @media (max-width: 420px) {
+    .grid :global(.tagline) {
+      display: none;
+    }
+    .grid :global(.body) {
+      padding: 12px;
+    }
+  }
+  .grid > [hidden] {
+    display: none;
+  }
+  .more {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    align-items: center;
+    margin-top: 20px;
+  }
+  .count {
+    color: var(--ink-soft);
+  }
+  .wtg-heading {
+    margin: 8px 0 24px;
+  }
+</style>
+
+<script>
+  const grid = document.querySelector<HTMLUListElement>("#dest-grid")!;
+  const items = [...grid.children] as HTMLLIElement[];
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>("button[data-region]")];
+  const count = document.querySelector<HTMLElement>(".count")!;
+  const showAll = document.querySelector<HTMLButtonElement>("[data-show-all]")!;
+  const page = Number(grid.dataset.page) || 12;
+  let region = "all";
+  let expanded = false;
+
+  function apply() {
+    const matches = items.filter((li) => region === "all" || li.dataset.region === region);
+    const limit = expanded || region !== "all" ? matches.length : page;
+    const show = new Set(matches.slice(0, limit));
+    // Only touch cards whose state changes, so visible cards are not repainted.
+    items.forEach((li) => {
+      const hide = !show.has(li);
+      if (li.hidden !== hide) li.hidden = hide;
+    });
+    count.textContent = `Showing ${Math.min(limit, matches.length)} of ${matches.length} destinations.`;
+    showAll.hidden = limit >= matches.length;
+    buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.region === region)));
+  }
+  buttons.forEach((b) =>
+    b.addEventListener("click", () => {
+      region = b.dataset.region ?? "all";
+      apply();
+    }),
+  );
+  showAll.addEventListener("click", () => {
+    const first = items.filter((li) => !li.hidden).length;
+    expanded = true;
+    apply();
+    items.filter((li) => !li.hidden)[first]?.querySelector("a")?.focus();
+  });
+  apply();
+</script>

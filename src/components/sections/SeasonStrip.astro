@@ -1,0 +1,47 @@
+---
+// Small season graphic for dark bands (Home): relative Theyyam activity by
+// month, June to May, derived from season status and busiest months. It is an
+// illustration of the calendar, not a measurement, so it has no axis.
+import { seasonIntensity, theyyamSeason } from "@/lib/data";
+
+interface Props {
+  labelled?: string[];
+}
+const { labelled } = Astro.props;
+const heights = { 1: 0.1, 2: 0.4, 3: 0.55, 4: 1 } as const;
+const W = 560;
+const H = 150;
+const band = W / seasonIntensity.length;
+const bw = band * 0.84;
+const label =
+  `Theyyam season calendar, June to May: no performances from June to September, the season starts in October, ` +
+  `runs through the dry months, is busiest from ${theyyamSeason.busiest} and ends in May.`;
+const show = (m: string, i: number) => (labelled ? labelled.includes(m) : true) || i === seasonIntensity.length - 1;
+---
+
+<svg viewBox={`0 0 ${W} ${H + 22}`} role="img" aria-label={label} class="season-strip">
+  {
+    seasonIntensity.map((m, i) => {
+      const h = Math.max(8, heights[m.level as 1 | 2 | 3 | 4] * H);
+      const fill = m.level === 1 ? "#4c6b62" : m.level === 2 ? "#8f7a48" : m.level === 3 ? "#b08e52" : "#c69b54";
+      return (
+        <>
+          <rect x={i * band + (band - bw) / 2} y={H - h} width={bw} height={h} rx="2" fill={fill} />
+          {show(m.month, i) && (
+            <text x={i * band + band / 2} y={H + 16} text-anchor="middle" font-size="10" font-weight="600" letter-spacing="0.06em" fill="#d5d9cf">
+              {m.month.toUpperCase()}
+            </text>
+          )}
+        </>
+      );
+    })
+  }
+</svg>
+
+<style>
+  .season-strip {
+    width: 100%;
+    height: auto;
+    font-family: var(--text);
+  }
+</style>

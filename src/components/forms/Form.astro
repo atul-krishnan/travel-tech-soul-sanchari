@@ -1,0 +1,201 @@
+---
+// Progressive-enhancement form shell. Works without JavaScript (POST then
+// redirect to /thanks); with JavaScript it validates inline and submits with
+// fetch. Every form gets a honeypot, a fill-time stamp and a privacy line.
+import { HONEYPOT, STARTED, type FormName } from "@/lib/forms/definitions";
+
+interface Props {
+  name: FormName;
+  /** What we collect and why, shown under the submit button. */
+  privacy: string;
+  tone?: "light" | "dark";
+  class?: string;
+  labelledby?: string;
+}
+const { name, privacy, tone = "light", class: cls, labelledby } = Astro.props;
+---
+
+<form
+  class:list={["ss-form", `tone-${tone}`, cls]}
+  action={`/api/forms/${name}`}
+  method="post"
+  novalidate
+  data-ss-form={name}
+  aria-labelledby={labelledby}
+>
+  <div class="fields">
+    <slot />
+  </div>
+  <div class="hp" aria-hidden="true">
+    <label>Leave this empty <input type="text" name={HONEYPOT} tabindex="-1" autocomplete="off" /></label>
+  </div>
+  <input type="hidden" name={STARTED} value="" />
+  <input type="hidden" name="page" value={Astro.url.pathname} />
+  <p class="form-status" role="status" tabindex="-1" hidden></p>
+  <p class="privacy">{privacy} <a href="/privacy">Privacy notice</a>.</p>
+</form>
+
+<style>
+  .ss-form {
+    display: grid;
+    gap: 16px;
+  }
+  .fields {
+    display: grid;
+    gap: 16px;
+  }
+  .hp {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .privacy {
+    font-size: 0.75rem;
+    line-height: 1.5;
+    color: var(--ink-muted);
+  }
+  .tone-dark .privacy {
+    color: var(--on-dark-soft);
+  }
+  .privacy a {
+    color: inherit;
+  }
+  .form-status {
+    padding: 12px 14px;
+    border-radius: var(--r-input);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    line-height: 1.45;
+  }
+  .form-status.is-ok {
+    background: #e3efe8;
+    color: #0f4a35;
+  }
+  .form-status.is-error {
+    background: #f8e3dc;
+    color: #7d2c15;
+  }
+  .ss-form[data-state="sent"] .fields {
+    display: none;
+  }
+</style>
+
+<script>
+  const STARTED = "_started";
+  const messageFor = (el: HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement) => {
+    const v = el.validity;
+    if (v.valueMissing) return el.dataset.required ?? "Please fill this in.";
+    if (v.typeMismatch && el.type === "email") return "Please enter a valid email address, like you@example.com.";
+    if (v.typeMismatch && el.type === "url") return "Please enter a full web address, starting with https://";
+    if (v.tooLong) return "That is a little too long.";
+    return el.validationMessage;
+  };
+
+  function errorEl(form: HTMLFormElement, name: string) {
+    return form.querySelector<HTMLElement>(`[data-error-for="${CSS.escape(name)}"]`);
+  }
+  function setError(form: HTMLFormElement, name: string, msg: string) {
+    const err = errorEl(form, name);
+    form.querySelectorAll<HTMLElement>(`[name="${CSS.escape(name)}"]`).forEach((c) => {
+      if (msg) c.setAttribute("aria-invalid", "true");
+      else c.removeAttribute("aria-invalid");
+    });
+    if (err) {
+      err.textContent = msg;
+      err.hidden = !msg;
+    }
+  }
+
+  function validate(form: HTMLFormElement) {
+    const controls = [...form.querySelectorAll<HTMLInputElement>("input, textarea, select")].filter(
+      (c) => c.name && c.type !== "hidden" && !c.closest(".hp"),
+    );
+    const seen = new Set<string>();
+    let first: HTMLElement | null = null;
+    for (const c of controls) {
+      if (seen.has(c.name)) continue;
+      seen.add(c.name);
+      const group = controls.filter((x) => x.name === c.name);
+      let msg = "";
+      if (c.type === "radio" || (c.type === "checkbox" && group.length > 1)) {
+        const required = group.some((x) => x.required || x.closest("[data-required-group]"));
+        if (required && !group.some((x) => x.checked)) {
+          msg = c.closest<HTMLElement>("fieldset")?.dataset.required ?? "Please choose one.";
+        }
+      } else if (!c.checkValidity()) {
+        msg = messageFor(c);
+      }
+      setError(form, c.name, msg);
+      if (msg && !first) first = c;
+    }
+    return first;
+  }
+
+  function status(form: HTMLFormElement, ok: boolean, text: string) {
+    const el = form.querySelector<HTMLElement>(".form-status")!;
+    el.textContent = text;
+    el.hidden = false;
+    el.className = `form-status ${ok ? "is-ok" : "is-error"}`;
+    el.setAttribute("role", ok ? "status" : "alert");
+    if (ok) el.focus();
+  }
+
+  for (const form of document.querySelectorAll<HTMLFormElement>("form[data-ss-form]")) {
+    const started = form.querySelector<HTMLInputElement>(`input[name="${STARTED}"]`);
+    if (started) started.value = String(Date.now());
+
+    // Clear a field's error as soon as it becomes valid, while the reader is
+    // still in it. (Re-validating on blur would shift the layout under the
+    // pointer just as they click the next control.)
+    const clearIfValid = (e: Event) => {
+      const t = e.target as HTMLInputElement;
+      if (!t.name || !form.querySelector(`[name="${CSS.escape(t.name)}"][aria-invalid="true"]`)) return;
+      const ok = t.type === "radio" || t.type === "checkbox" ? t.checked || !t.required : t.checkValidity();
+      if (ok) setError(form, t.name, "");
+    };
+    form.addEventListener("input", clearIfValid);
+    form.addEventListener("change", (e) => {
+      const t = e.target as HTMLInputElement;
+      if (t.type === "radio" || t.type === "checkbox" || t.tagName === "SELECT") clearIfValid(e);
+    });
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const invalid = validate(form);
+      if (invalid) {
+        invalid.focus();
+        return;
+      }
+      const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+      const label = button?.textContent ?? "";
+      if (button) {
+        button.disabled = true;
+        button.textContent = "Sending…";
+      }
+      try {
+        const res = await fetch(form.action, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } });
+        const data = (await res.json().catch(() => ({}))) as { ok?: boolean; message?: string; errors?: Record<string, string> };
+        if (data.errors) {
+          for (const [k, v] of Object.entries(data.errors)) setError(form, k, v);
+          form.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
+        }
+        if (res.ok && data.ok) {
+          form.dataset.state = "sent";
+          document.dispatchEvent(new CustomEvent("ss:form-sent", { detail: { form: form.dataset.ssForm } }));
+          status(form, true, data.message ?? "Thank you.");
+        } else {
+          status(form, false, data.message ?? "Sorry, that did not send. Please try again.");
+        }
+      } catch {
+        status(form, false, "Sorry, that did not send. Check your connection and try again.");
+      } finally {
+        if (button) {
+          button.disabled = false;
+          button.textContent = label;
+        }
+      }
+    });
+  }
+</script>

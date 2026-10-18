@@ -1,0 +1,217 @@
+---
+import Logo from "./Logo.astro";
+import { primaryNav } from "@/lib/site";
+
+interface Props {
+  /** Transparent header laid over the hero image (home page only). */
+  overlay?: boolean;
+}
+const { overlay = false } = Astro.props;
+const path = Astro.url.pathname;
+const isCurrent = (match: readonly string[]) => match.some((m) => path === m || path.startsWith(`${m}/`));
+---
+
+<header class:list={["site-header", { overlay, "on-dark": overlay }]}>
+  <div class="container bar">
+    <a href="/" class="home-link">
+      <Logo tone={overlay ? "light" : "dark"} />
+    </a>
+
+    <nav class="primary" aria-label="Main">
+      <ul>
+        {
+          primaryNav.map((item) => (
+            <li>
+              <a href={item.href} aria-current={isCurrent(item.match) ? "page" : undefined}>
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="actions">
+      <a class="icon-btn" href="/stories#search" aria-label="Search">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+          <circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"></circle>
+          <path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+        </svg>
+      </a>
+      <a class="icon-btn desktop-only" href="/saved" aria-label="Saved stories">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+          <path d="M6.5 3.5h11v17L12 16l-5.5 4.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path>
+        </svg>
+      </a>
+      <a class="btn collab desktop-only" href="/collaborate" aria-current={isCurrent(["/collaborate"]) ? "page" : undefined}>
+        Collaborate
+      </a>
+
+      <details class="menu mobile-only">
+        <summary class="icon-btn" aria-label="Menu">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+            <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+          </svg>
+        </summary>
+        <nav class="menu-panel" aria-label="Mobile">
+          <ul>
+            {
+              primaryNav.map((item) => (
+                <li>
+                  <a href={item.href} aria-current={isCurrent(item.match) ? "page" : undefined}>
+                    {item.label}
+                  </a>
+                </li>
+              ))
+            }
+            <li><a href="/saved">Saved stories</a></li>
+          </ul>
+          <a class="btn btn-primary" href="/collaborate">Collaborate</a>
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: relative;
+    z-index: 20;
+    border-bottom: 1px solid var(--line-soft);
+    background: var(--cream);
+  }
+  .site-header.overlay {
+    position: absolute;
+    inset: 0 0 auto 0;
+    background: linear-gradient(to bottom, rgb(15 42 35 / 0.55), rgb(15 42 35 / 0));
+    border-bottom: 0;
+    color: var(--white);
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    min-height: var(--header-h);
+  }
+  .home-link {
+    display: inline-flex;
+    min-height: var(--target);
+    align-items: center;
+    text-decoration: none;
+    margin-right: auto;
+  }
+  .primary ul {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .primary a,
+  .menu-panel ul a {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--target);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    text-decoration: none;
+  }
+  .primary a[aria-current="page"]::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 4px;
+    height: 2px;
+    background: var(--terracotta);
+  }
+  .overlay .primary a[aria-current="page"]::after {
+    background: var(--gold);
+  }
+  .actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .icon-btn {
+    display: inline-grid;
+    place-items: center;
+    width: var(--target);
+    height: var(--target);
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    list-style: none;
+  }
+  .icon-btn:hover {
+    border-color: currentColor;
+  }
+  .overlay .icon-btn {
+    border-color: rgb(255 255 255 / 0.7);
+  }
+  .collab {
+    margin-left: 4px;
+    background: var(--green);
+    color: var(--white);
+  }
+  .collab:hover {
+    background: var(--green-deep);
+  }
+  .overlay .collab {
+    background: var(--cream);
+    color: var(--ink);
+  }
+
+  .menu summary::-webkit-details-marker {
+    display: none;
+  }
+  .menu-panel {
+    position: absolute;
+    right: var(--gutter);
+    left: var(--gutter);
+    top: calc(var(--header-h) - 6px);
+    padding: 12px 20px 20px;
+    background: var(--white);
+    color: var(--ink);
+    border-radius: var(--r-card);
+    box-shadow: var(--shadow-card);
+  }
+  .menu-panel ul {
+    list-style: none;
+    margin: 0 0 12px;
+    padding: 0;
+  }
+  .menu-panel ul a {
+    width: 100%;
+    font-size: 1.0625rem;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .menu-panel ul a[aria-current="page"] {
+    color: var(--accent-text);
+  }
+  .menu-panel .btn {
+    width: 100%;
+  }
+
+  .mobile-only {
+    display: none;
+  }
+  @media (max-width: 899px) {
+    .primary,
+    .desktop-only {
+      display: none;
+    }
+    .mobile-only {
+      display: block;
+    }
+    .icon-btn {
+      border-color: transparent;
+    }
+    .overlay .icon-btn {
+      border-color: transparent;
+    }
+  }
+</style>

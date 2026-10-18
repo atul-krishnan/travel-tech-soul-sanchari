@@ -1,0 +1,412 @@
+---
+import Base from "@/layouts/Base.astro";
+import Img from "@/components/Img.astro";
+import StoryCard from "@/components/cards/StoryCard.astro";
+import StatTile from "@/components/StatTile.astro";
+import NewsletterBand from "@/components/sections/NewsletterBand.astro";
+import { SECTIONS } from "@/content.config";
+import { byId, getStories, storyEyebrow, storyUrl } from "@/lib/content";
+import { kerala, keralaText } from "@/lib/data";
+
+const stories = await getStories();
+const featured = byId(stories, "how-to-watch-a-theyyam-with-respect");
+const dataStory = byId(stories, "kerala-visitors-few-go-north");
+const PAGE = 12;
+
+const searchText = (s: (typeof stories)[number]) =>
+  [s.data.title, s.data.dek, s.data.label, SECTIONS[s.data.section], ...s.data.tags, ...s.data.destinations.map((d) => d.id)]
+    .filter(Boolean)
+    .join(" ")
+    .toLowerCase();
+---
+
+<Base
+  title="Stories"
+  description="Field notes, road guides and cultural reads from across India and beyond."
+  breadcrumbs={[
+    { name: "Home", href: "/" },
+    { name: "Stories", href: "/stories" },
+  ]}
+>
+  <section class="container intro">
+    <p class="eyebrow">Stories</p>
+    <h1 class="h-page">Stories for people who love stories.</h1>
+    <p class="dek">Field notes, road guides and cultural reads from across India and beyond.</p>
+
+    <div class="tools" role="search">
+      <div class="search">
+        <label for="search">Search stories</label>
+        <input id="search" type="search" placeholder="Try Spiti, monsoon, Theyyam" autocomplete="off" aria-controls="story-grid" />
+      </div>
+      <nav class="filters" aria-label="Sections">
+        <ul>
+          <li><a class="pill" href="/stories" data-filter="all" aria-current="true">All</a></li>
+          {
+            Object.entries(SECTIONS).map(([key, label]) => (
+              <li>
+                <a class="pill" href={`/stories?section=${key}`} data-filter={key}>
+                  {label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+    </div>
+  </section>
+
+  <section class="container featured-wrap" data-featured-block aria-labelledby="featured-title">
+    <article class="featured on-sand">
+      <div class="featured-media">
+        <Img src={featured.data.hero.image} alt={featured.data.hero.alt} sizes="(min-width: 900px) 600px, 100vw" priority />
+      </div>
+      <div class="featured-body">
+        <p class="eyebrow">Featured · {storyEyebrow(featured)}</p>
+        <h2 id="featured-title" class="featured-title"><a href={storyUrl(featured)}>{featured.data.title}</a></h2>
+        <p class="featured-dek">{featured.data.dek}</p>
+        <p class="link-arrow" aria-hidden="true">Read the guide →</p>
+      </div>
+    </article>
+  </section>
+
+  <section class="container latest" aria-labelledby="latest-heading">
+    <div class="section-head">
+      <h2 id="latest-heading" class="h-section">Latest stories</h2>
+      <div class="sort">
+        <label for="sort">Sort by</label>
+        <select id="sort" aria-controls="story-grid">
+          <option value="newest">Newest</option>
+          <option value="oldest">Oldest</option>
+          <option value="shortest">Shortest read</option>
+        </select>
+      </div>
+    </div>
+    <ul id="story-grid" class="grid" data-page={PAGE}>
+      {
+        stories.map((s, i) => (
+          <li
+            data-section={s.data.section}
+            data-search={searchText(s)}
+            data-order={i}
+            data-read={s.data.readTime}
+            data-featured={s.id === featured.id ? "" : undefined}
+          >
+            <StoryCard story={s} showDek={s.id === dataStory.id} />
+          </li>
+        ))
+      }
+    </ul>
+    <p class="empty" hidden>No stories match that yet. Try another word, or <a href="/stories">see all stories</a>.</p>
+    <div class="more">
+      <p class="count small" aria-live="polite">Showing {stories.length} stories</p>
+      <button type="button" class="btn btn-outline" data-load-more hidden>Load more stories</button>
+    </div>
+  </section>
+
+  <section class="band-green on-dark data" aria-labelledby="data-heading">
+    <div class="container section data-grid">
+      <div class="split-intro">
+        <p class="eyebrow">Data stories</p>
+        <h2 id="data-heading" class="h-section">Where the numbers tell the story.</h2>
+        <p>Visitor counts, rainfall, costs. We chart official figures, link every source and show the table behind each chart.</p>
+        <div><a class="btn btn-gold" href={storyUrl(dataStory)}>Start with Kerala</a></div>
+      </div>
+      <div class="stats">
+        <StatTile value={keralaText.northDomesticShare} label={`of Kerala's domestic visits went to Kannur and Kasaragod in ${kerala.year}`} detail={keralaText.northDomesticOfTotal} />
+        <StatTile value={keralaText.northForeignShare} label="of its foreign visits did" detail={keralaText.northForeignOfTotal} />
+        <div class="wide">
+          <StatTile value={keralaText.topForeignVsNorthTimes} label={`${kerala.topForeign.name}'s foreign visits compared with the two northern districts combined`} detail={keralaText.topForeignVsNorthDetail} />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <NewsletterBand />
+</Base>
+
+<style>
+  .intro {
+    display: grid;
+    gap: 16px;
+    padding-top: 48px;
+    padding-bottom: 32px;
+  }
+  .intro .h-page {
+    max-width: 13em;
+  }
+  .intro > *,
+  .tools > * {
+    min-width: 0;
+  }
+  .tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px 32px;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-top: 20px;
+  }
+  .search {
+    display: grid;
+    gap: 6px;
+    flex: 1 1 240px;
+    max-width: 320px;
+  }
+  .search label,
+  .sort label {
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+  .search input,
+  .sort select {
+    min-height: 48px;
+    padding: 0 14px;
+    border: 1px solid #b9ab98;
+    border-radius: var(--r-input);
+    background: var(--white);
+    font-size: 1rem;
+  }
+  .filters ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  @media (max-width: 640px) {
+    .filters ul {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-inline: calc(var(--gutter) * -1);
+      padding-inline: var(--gutter);
+      scrollbar-width: none;
+    }
+    .search {
+      max-width: none;
+    }
+    .filters {
+      flex: 1 1 100%;
+    }
+  }
+
+  .featured-wrap {
+    padding-bottom: 48px;
+  }
+  .featured {
+    position: relative;
+    display: grid;
+    overflow: hidden;
+    border-radius: var(--r-card);
+    background: var(--sand);
+  }
+  @media (min-width: 900px) {
+    .featured {
+      grid-template-columns: 1.1fr 1fr;
+    }
+  }
+  .featured-media :global(img) {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+  }
+  .featured-body {
+    display: grid;
+    gap: 14px;
+    align-content: center;
+    padding: 28px 24px 32px;
+  }
+  @media (min-width: 900px) {
+    .featured-body {
+      padding: 48px;
+    }
+  }
+  .featured-title {
+    font-size: clamp(2rem, 1.6rem + 1.6vw, 3rem);
+  }
+  .featured-title a {
+    text-decoration: none;
+  }
+  .featured-title a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+  .featured-title a:focus-visible {
+    box-shadow: none;
+  }
+  .featured:has(a:focus-visible) {
+    box-shadow: var(--focus);
+  }
+  .featured:hover .featured-title a {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 5px;
+  }
+  .featured-dek {
+    max-width: 30rem;
+    color: var(--ink-soft);
+  }
+  .featured .link-arrow {
+    min-height: auto;
+  }
+
+  .latest {
+    padding-top: 40px;
+    padding-bottom: 72px;
+    border-top: 1px solid var(--line-soft);
+  }
+  .sort {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .sort select {
+    appearance: none;
+    padding-right: 36px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5l5-5' fill='none' stroke='%2322170f' stroke-width='1.6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+  }
+  .grid {
+    display: grid;
+    gap: 40px 24px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  @media (min-width: 640px) {
+    .grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (min-width: 1000px) {
+    .grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  .grid > [hidden] {
+    display: none;
+  }
+  .empty {
+    padding: 24px 0;
+    color: var(--ink-soft);
+  }
+  .more {
+    display: grid;
+    justify-items: center;
+    gap: 12px;
+    margin-top: 48px;
+  }
+  .count {
+    color: var(--ink-soft);
+  }
+
+  .data-grid {
+    display: grid;
+    gap: 40px;
+  }
+  .stats {
+    display: grid;
+    gap: 28px;
+  }
+  @media (min-width: 640px) {
+    .stats {
+      grid-template-columns: 1fr 1fr;
+      gap: 32px 24px;
+    }
+    .wide {
+      grid-column: 1 / -1;
+    }
+  }
+  @media (min-width: 900px) {
+    .data-grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 56px;
+    }
+  }
+</style>
+
+<script>
+  const grid = document.querySelector<HTMLUListElement>("#story-grid")!;
+  const items = [...grid.children] as HTMLLIElement[];
+  const search = document.querySelector<HTMLInputElement>("#search")!;
+  const sort = document.querySelector<HTMLSelectElement>("#sort")!;
+  const pills = [...document.querySelectorAll<HTMLAnchorElement>("[data-filter]")];
+  const featured = document.querySelector<HTMLElement>("[data-featured-block]")!;
+  const count = document.querySelector<HTMLElement>(".count")!;
+  const more = document.querySelector<HTMLButtonElement>("[data-load-more]")!;
+  const empty = document.querySelector<HTMLElement>(".empty")!;
+  const page = Number(grid.dataset.page) || 12;
+
+  const params = new URLSearchParams(location.search);
+  let section = params.get("section") ?? "all";
+  if (!pills.some((p) => p.dataset.filter === section)) section = "all";
+  let limit = page;
+
+  function apply() {
+    const q = search.value.trim().toLowerCase();
+    const terms = q.split(/\s+/).filter(Boolean);
+    const plain = section === "all" && terms.length === 0;
+    if (featured.hidden !== !plain) featured.hidden = !plain;
+
+    const order = sort.value;
+    const sorted = [...items].sort((a, b) => {
+      if (order === "oldest") return Number(b.dataset.order) - Number(a.dataset.order);
+      if (order === "shortest") return Number(a.dataset.read) - Number(b.dataset.read) || Number(a.dataset.order) - Number(b.dataset.order);
+      return Number(a.dataset.order) - Number(b.dataset.order);
+    });
+    if (sorted.some((li, i) => grid.children[i] !== li)) grid.append(...sorted);
+
+    const matches = sorted.filter((li) => {
+      if (plain && li.hasAttribute("data-featured")) return false;
+      if (section !== "all" && li.dataset.section !== section) return false;
+      return terms.every((t) => (li.dataset.search ?? "").includes(t));
+    });
+    const show = new Set(matches.slice(0, limit));
+    // Only touch cards whose state changes, so visible cards are not repainted.
+    sorted.forEach((li) => {
+      const hide = !show.has(li);
+      if (li.hidden !== hide) li.hidden = hide;
+    });
+
+    const shown = Math.min(limit, matches.length);
+    count.textContent = matches.length === 0 ? "No stories found" : `Showing ${shown} of ${matches.length} stories`;
+    more.hidden = matches.length <= limit;
+    empty.hidden = matches.length > 0;
+    pills.forEach((p) => p.setAttribute("aria-current", String(p.dataset.filter === section)));
+  }
+
+  pills.forEach((p) =>
+    p.addEventListener("click", (e) => {
+      e.preventDefault();
+      section = p.dataset.filter ?? "all";
+      limit = page;
+      const url = new URL(location.href);
+      if (section === "all") url.searchParams.delete("section");
+      else url.searchParams.set("section", section);
+      history.replaceState(null, "", url);
+      apply();
+    }),
+  );
+  let t: number | undefined;
+  search.addEventListener("input", () => {
+    clearTimeout(t);
+    t = window.setTimeout(() => {
+      limit = page;
+      apply();
+    }, 120);
+  });
+  sort.addEventListener("change", apply);
+  more.addEventListener("click", () => {
+    const firstNew = items.filter((li) => li.hidden === false).length;
+    limit += page;
+    apply();
+    const visible = ([...grid.children] as HTMLLIElement[]).filter((li) => !li.hidden);
+    visible[firstNew]?.querySelector("a")?.focus();
+  });
+  if (location.hash === "#search") search.focus();
+  apply();
+</script>

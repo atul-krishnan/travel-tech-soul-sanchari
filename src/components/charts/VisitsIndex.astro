@@ -1,0 +1,45 @@
+---
+import IndexedLine from "./IndexedLine.astro";
+import { CHART } from "@/lib/chart";
+import { kerala, keralaText, keralaTourism, sources } from "@/lib/data";
+import { int } from "@/lib/format";
+
+interface Props {
+  id: string;
+  headingLevel?: 2 | 3;
+}
+const { id, headingLevel } = Astro.props;
+const base = kerala.baseYear;
+const latest = kerala.year;
+const description =
+  `Line chart of tourist visits to Kerala from ${base} to ${latest}, indexed so that ${base} equals 100. ` +
+  `Both fell sharply in 2020. Domestic visits passed their ${base} level in ${kerala.domesticFirstAboveBase} and reached ` +
+  `${Math.round(kerala.domesticIndexLatest)} in ${latest}; foreign visits reached ${Math.round(kerala.foreignIndexLatest)}.`;
+---
+
+<IndexedLine
+  id={id}
+  headingLevel={headingLevel}
+  title={`Domestic travel has surged. Foreign visits are still ${keralaText.foreignShortOfBase} short.`}
+  subtitle={`Tourist visits to Kerala, indexed so that ${base} = 100`}
+  baseLabel={`${base} level`}
+  series={[
+    { name: "Domestic visits", color: CHART.series1, points: kerala.index.map((p) => ({ x: p.year, y: p.domestic })) },
+    { name: "Foreign visits", color: CHART.series2, points: kerala.index.map((p) => ({ x: p.year, y: p.foreign })) },
+  ]}
+  description={description}
+  table={{
+    caption: `Tourist visits to Kerala, ${base} to ${latest}, with index (${base} = 100)`,
+    columns: ["Year", "Domestic visits", "Domestic index", "Foreign visits", "Foreign index"],
+    rows: keralaTourism.trend.map((y, i) => [
+      y.year,
+      int(y.domestic),
+      Math.round(kerala.index[i].domestic),
+      int(y.foreign),
+      Math.round(kerala.index[i].foreign),
+    ]),
+  }}
+  source={sources.keralaTourism}
+  sourceTitle="Tourist Statistics 2024"
+  sourceNote="Kerala Tourism counts tourist visits, not individual people, so one traveller can be counted more than once."
+/>

@@ -1,0 +1,33 @@
+---
+// On a story page the story is known (hidden fields, tagged with its URL);
+// on About the reader names it.
+import Form from "./Form.astro";
+import Field from "./Field.astro";
+
+interface Props {
+  story?: { title: string; url: string };
+  labelledby?: string;
+}
+const { story, labelledby } = Astro.props;
+---
+
+<Form name="correction" privacy="Your email is optional and only used to reply about this correction." labelledby={labelledby}>
+  {
+    story ? (
+      <>
+        <input type="hidden" name="story" value={story.title} />
+        <input type="hidden" name="storyUrl" value={story.url} />
+        <Field name="change" label="What should we know?" as="textarea" required placeholder="A wrong figure, a date, a village, a better source" idPrefix="cr" requiredMessage="Please tell us what should change and your source." />
+        <Field name="email" label="Email (optional)" type="email" autocomplete="email" placeholder="you@example.com" hint="Only so we can reply." idPrefix="cr" />
+        <div><button type="submit" class="btn btn-primary">Send to the editor</button></div>
+      </>
+    ) : (
+      <>
+        <Field name="story" label="Which story? (link or title)" required idPrefix="cr" requiredMessage="Please tell us which story." />
+        <Field name="change" label="What should change, and what is your source?" as="textarea" required idPrefix="cr" requiredMessage="Please tell us what should change and your source." />
+        <Field name="email" label="Email (optional)" type="email" autocomplete="email" placeholder="you@example.com" hint="Only so we can reply." idPrefix="cr" />
+        <div><button type="submit" class="btn btn-primary">Send correction</button></div>
+      </>
+    )
+  }
+</Form>

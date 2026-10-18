@@ -1,0 +1,29 @@
+---
+import Form from "./Form.astro";
+import Choices from "./Choices.astro";
+import EmailRow from "./EmailRow.astro";
+import { INTERESTS } from "@/lib/forms/definitions";
+
+interface Props {
+  showInterests?: boolean;
+  idPrefix?: string;
+  labelledby?: string;
+}
+const { showInterests = true, idPrefix = "nl", labelledby } = Astro.props;
+---
+
+<Form
+  name="newsletter"
+  tone="dark"
+  labelledby={labelledby}
+  privacy={showInterests
+    ? "We use your email only to send the Sanchari Letter on the topics you pick, and we ask you to confirm first."
+    : "We use your email only to send the Sanchari Letter, and we ask you to confirm first."}
+>
+  {
+    showInterests && (
+      <Choices name="interests" legend="What would you like to hear about?" options={INTERESTS} type="checkbox" tone="dark" idPrefix={idPrefix} />
+    )
+  }
+  <EmailRow button="Sign up" idPrefix={idPrefix} />
+</Form>

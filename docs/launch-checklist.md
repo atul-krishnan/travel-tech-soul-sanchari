@@ -1,36 +1,31 @@
-# Soul Sanchari Launch Checklist
+# Launch checklist
 
-## Before DNS Goes Live
+`npm run build` lists everything still outstanding. The production build fails until all of it is resolved.
 
-- Configure MX records before using `hello@soulsanchari.com`; until then, public contact links use `soulsanchari@gmail.com`.
-- Keep the business WhatsApp link pointed to `+91 79941 56854` unless the number changes.
-- Replace remote placeholder photos with owned or licensed images where possible.
-- Connect the Sanchari Letter form to a real newsletter provider.
-- Replace route-map placeholders with custom My Maps or Mapbox embeds.
-- Connect the GitHub repo to Vercel.
-- Add `soulsanchari.com` and `www.soulsanchari.com` in Vercel.
-- Verify `/sitemap.xml` and `/robots.txt` after deployment.
-- Submit the sitemap in Google Search Console.
+## Content needed (waiting on Atul)
 
-## First 30 Days
+- [ ] Replace the placeholder photos with real ones over time (drop the file in `src/assets/images` and point `hero.image` at it).
 
-- Publish 4 original India travel articles.
-- Publish 2 road-trip guides.
-- Publish 1 culture/history deep dive.
-- Publish 1 first-international-trip guide.
-- Add a basic newsletter form.
-- Add analytics.
-- Publish one route map per road-trip guide.
+## Done
 
-## Content Quality Bar
+- [x] All six resource files are in `public/files/` and wired up, with copy for the three new resources (Theyyam card, acclimatisation planner, itinerary template).
+- [x] The when-to-go grid is published as editorial judgement (18 October 2026).
+- [x] The Theyyam field guide is complete, and it and the Kerala data story are published (18 October 2026), with two new stories: Parassinikkadavu and the Hornbill Festival.
+- [x] About bio, Terms, and the Privacy retention, grievance and date details (18 October 2026).
+- [x] Theyyam season and forms figure now cite Kerala Tourism (retrieved 2026-10-18).
+- [x] Kannur rainfall is labelled as modelled climate averages, not station data.
+- [ ] Owner: set Google Analytics data retention to 2 months (GA4 Admin, Data collection and modification, Data retention) so the Privacy notice stays true.
 
-Every published article should include:
+## Accounts and settings (owner to do)
 
-- Searchable title
-- Useful introduction
-- Clear H2 structure
-- Practical planning notes
-- Cultural or local context
-- Internal links
-- Original images where possible
-- Honest safety or seasonal caveats
+Full steps: `docs/vercel-setup.md`.
+
+
+- [ ] **Vercel**: import the repo (preset Astro), add `www.soulsanchari.com` and the apex, set environment variables from `.env.example`.
+- [ ] **MailerLite**: create the groups (letter, four interests, season calendar, resources), switch on *Double opt-in for API and integrations*, create an API token.
+- [ ] **Email**: set up the contact@soulsanchari.com mailbox (MX records) so replies arrive.
+- [ ] **Resend**: verify soulsanchari.com as a sending domain and create an API key. Form messages go to contact@soulsanchari.com and are sent from it.
+- [ ] **Upstash**: add Upstash for Redis from the Vercel Marketplace (free) for a shared spam rate limit.
+- [ ] Set `FORMS_MODE=live` only after a test run in preview.
+- [ ] **Google Analytics**: create a GA4 property for www.soulsanchari.com, turn off Google signals and ads personalisation, and set its measurement ID as `PUBLIC_GA_MEASUREMENT_ID` in Vercel.
+- [ ] After DNS: submit `https://www.soulsanchari.com/sitemap-index.xml` in Search Console.

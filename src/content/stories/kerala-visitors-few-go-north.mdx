@@ -1,0 +1,73 @@
+---
+title: "Kerala has more visitors than ever. Few of them go north."
+shortTitle: "Kerala has more visitors than ever. Few go north"
+dek: "Official figures show record domestic travel, a slow foreign recovery and a Theyyam heartland that barely registers in the count."
+section: data-stories
+kind: data-story
+label: "Data story · Kerala"
+destinations: [kerala]
+published: 2026-10-18
+readTime: 6
+hero:
+  image: "../../assets/images/north-malabar-coast.jpg"
+  alt: "Quiet North Malabar coastline in Kannur, Kerala with empty sand beach, coconut palms and a wooden fishing boat"
+  caption: "A quiet stretch of coastline in North Malabar, Kannur district."
+  credit: "Illustration, generated with AI"
+tags: ["Kerala", "Data", "Tourism", "Kannur", "Kasaragod"]
+next:
+  story: how-to-watch-a-theyyam-with-respect
+  note: "The field guide, with the season chart up front."
+sources:
+  - title: "Kerala Tourism, Tourist Statistics 2024"
+    url: "https://www.keralatourism.org/tourismstatistics/tourists_statistics_202420250926131606.pdf"
+---
+import { kerala, keralaText as k, keralaTourism } from "@/lib/data";
+import { int, millions } from "@/lib/format";
+import { words } from "@/lib/words";
+
+export const d = keralaTourism.district_2024;
+
+<StatRow>
+  <StatTile value={k.northDomesticShare} label={`of Kerala's domestic visits went to Kannur and Kasaragod in ${kerala.year}`} detail={k.northDomesticOfTotal} />
+  <StatTile value={k.northForeignShare} label="of its foreign visits did" detail={k.northForeignOfTotal} />
+  <StatTile value={k.topForeignVsNorthTimes} label={`${kerala.topForeign.name}'s foreign visits compared with the two northern districts combined`} detail={k.topForeignVsNorthDetail} />
+</StatRow>
+
+Kerala recorded {k.domesticTotalMillions} domestic and {k.foreignTotal} foreign tourist visits in {kerala.year}, according to Kerala Tourism. Both are far above the pandemic lows, and the domestic count is {k.domesticAboveBase} above {kerala.baseYear}.
+
+## Where the visits go
+
+{kerala.topDomestic.name}, home to Kochi, recorded {millions(kerala.topDomestic.domestic, 2)} domestic visits. Thiruvananthapuram and Idukki each recorded more than {millions(Math.floor(Math.min(d.Thiruvananthapuram.domestic, d.Idukki.domestic) / 100_000) * 100_000)}. Kannur logged {int(d.Kannur.domestic)} and Kasaragod {int(d.Kasaragod.domestic)}, the lowest of Kerala's {words(kerala.districtCount)} districts. Together they account for {k.northDomesticShare} of domestic visits.
+
+<DistrictVisits id="district-visits" headingLevel={3} />
+
+## Foreign travellers barely register
+
+The gap is starker for visitors from abroad. Kannur recorded {int(d.Kannur.foreign)} foreign visits in {kerala.year} and Kasaragod {int(d.Kasaragod.foreign)}: {int(kerala.northForeign)} combined, or {k.northForeignShare} of Kerala's {k.foreignTotal}. {kerala.topForeign.name} alone recorded {int(kerala.topForeign.foreign)}, {k.topForeignVsNorthWords} as many.
+
+## A slow recovery
+
+Domestic visits passed their {kerala.baseYear} level in {kerala.domesticFirstAboveBase} and have kept climbing. Foreign visits have not: at {k.foreignTotal} they stand at {k.foreignOfBase} of the {int(kerala.base.foreign)} recorded in {kerala.baseYear}.
+
+<VisitsIndex id="visits-index" headingLevel={3} />
+
+## The season, and the rain
+
+Theyyam runs through the dry months in Kannur, from late October to the end of May.
+
+<SeasonRainfall id="season-rainfall" headingLevel={3} />
+
+## What the numbers can't tell us
+
+These are counts of visits, gathered district by district. They say nothing about why people choose where they go. Theyyam is seasonal, village-based and often unticketed, so it may be poorly captured by a count built around hotels and paid sites. That is a hypothesis, not a finding, and it is something we are now reporting on.
+
+If you run a kavu, a homestay or a guide service in Kannur or Kasaragod, [tell us what you see](#corrections).
+
+<MethodBox>
+  <p><strong>Source.</strong> Kerala Tourism, <cite>Tourist Statistics 2024</cite>: the district-wise table for {kerala.year} and the {kerala.baseYear} to {kerala.year} trends table (<a href={keralaTourism.url}>keralatourism.org</a>).</p>
+  <p><strong>Index.</strong> Each year's visits divided by the {kerala.baseYear} figure, times 100. Domestic and foreign visits share one axis because both are indexed.</p>
+  <p><strong>Shares.</strong> Kannur plus Kasaragod, divided by the Kerala total for the same year and category.</p>
+  <p><strong>Season.</strong> The Theyyam season window (10th Thulam to mid-Edavam, about late October to the end of May) follows Kerala Tourism. It should be confirmed with local kavu committees, so treat it as a guide, not a timetable.</p>
+  <p><strong>Rainfall.</strong> The rainfall chart shows modelled climate averages for Kannur, not a weather-station record.</p>
+  <p><strong>Limits.</strong> Visits, not people; calendar years; official counts as published. Every chart has a table under it.</p>
+</MethodBox>

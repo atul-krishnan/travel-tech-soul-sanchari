@@ -1,0 +1,15 @@
+---
+import Form from "./Form.astro";
+import Field from "./Field.astro";
+import { RESOURCE_FORMATS } from "@/lib/forms/definitions";
+const opts = Object.entries(RESOURCE_FORMATS).map(([value, label]) => ({ value, label }));
+---
+
+<Form name="resource-request" class="card form-card" privacy="Your email is optional and only used to tell you when it is ready.">
+  <div class="grid-2">
+    <Field name="what" label="What are you planning?" required placeholder="e.g. a family trip to Rajasthan" idPrefix="rr" requiredMessage="Please tell us what you are planning." />
+    <Field name="format" label="Preferred format" as="select" options={opts} idPrefix="rr" />
+  </div>
+  <Field name="email" label="Email (optional)" type="email" autocomplete="email" placeholder="you@example.com" hint="So we can tell you when it is ready." idPrefix="rr" />
+  <div><button type="submit" class="btn btn-primary">Send request</button></div>
+</Form>

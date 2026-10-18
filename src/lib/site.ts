@@ -1,0 +1,58 @@
+// Site-wide settings. Keep everything here pan-India: Kerala and Theyyam
+// wording belongs only on Kerala and Theyyam pages.
+export const site = {
+  name: "Soul Sanchari",
+  tagline: "Journeys that stay with you",
+  description:
+    "Stories on India's roads, cultures and seasons, and the places beyond, for people who love stories.",
+  publisher: "Nirveya Ventures LLP",
+  /** Public contact address; also where form messages go by default. */
+  email: "contact@soulsanchari.com",
+  editor: "Atul Krishnan",
+  locale: "en_IN",
+  defaultOgImage: "/images/og-default.jpg",
+} as const;
+
+export const socials = [
+  { label: "Instagram", href: "https://instagram.com/soul.sanchari" },
+  { label: "YouTube", href: "https://youtube.com/@thetravelcodebyatul" },
+  { label: "WhatsApp", href: "https://wa.me/917994156854" },
+] as const;
+
+export const primaryNav = [
+  { label: "Stories", href: "/stories", match: ["/stories", "/blog"] },
+  { label: "Destinations", href: "/destinations", match: ["/destinations"] },
+  { label: "Resources", href: "/resources", match: ["/resources"] },
+] as const;
+
+export const footerNav = [
+  {
+    heading: "Read",
+    links: [
+      { label: "Stories", href: "/stories" },
+      { label: "Destinations", href: "/destinations" },
+      { label: "Resources", href: "/resources" },
+      { label: "Videos", href: "/stories?section=videos" },
+    ],
+  },
+  {
+    heading: "Sections",
+    links: [
+      { label: "India", href: "/stories?section=india" },
+      { label: "International", href: "/stories?section=international" },
+      { label: "Culture", href: "/stories?section=culture" },
+      { label: "Road trips", href: "/stories?section=road-trips" },
+      { label: "Data stories", href: "/stories?section=data-stories" },
+    ],
+  },
+  {
+    heading: "Soul Sanchari",
+    links: [
+      { label: "About", href: "/about" },
+      { label: "Editorial standards", href: "/about#standards" },
+      { label: "Corrections", href: "/about#corrections" },
+      { label: "Collaborate", href: "/collaborate" },
+      { label: "Contact", href: "/about#contact" },
+    ],
+  },
+] as const;

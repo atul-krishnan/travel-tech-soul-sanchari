@@ -1,0 +1,170 @@
+---
+import Logo from "./Logo.astro";
+import { footerNav, site, socials } from "@/lib/site";
+---
+
+<footer class="site-footer on-dark">
+  <div class="container">
+    <div class="top">
+      <div class="brand">
+        <a href="/" class="home-link">
+          <Logo tone="light" tagline />
+        </a>
+        <p class="about">{site.description}</p>
+      </div>
+      {
+        footerNav.map((group) => (
+          <nav aria-label={group.heading}>
+            <h2 class="heading">{group.heading}</h2>
+            <ul>
+              {group.links.map((link) => (
+                <li>
+                  <a href={link.href}>{link.label}</a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        ))
+      }
+      <nav aria-label="Follow">
+        <h2 class="heading">Follow</h2>
+        <ul class="follow">
+          {
+            socials.map((s) => (
+              <li>
+                <a href={s.href} rel="me noopener" target="_blank">
+                  {s.label}
+                  <span class="visually-hidden"> (opens in a new tab)</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+    </div>
+    <div class="bottom">
+      <p>© 2026 Soul Sanchari, run by {site.publisher}. All rights reserved.</p>
+      <ul>
+        <li><a href="/privacy">Privacy</a></li>
+        <li><a href="/terms">Terms</a></li>
+        <li><button type="button" class="cookie-btn" data-open-consent hidden>Cookie settings</button></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--green-deep);
+    color: var(--on-dark);
+    padding-block: 56px 28px;
+  }
+  .top {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px 24px;
+  }
+  .brand {
+    grid-column: 1 / -1;
+  }
+  .home-link {
+    display: inline-flex;
+    min-height: var(--target);
+    align-items: center;
+    text-decoration: none;
+  }
+  .about {
+    margin-top: 12px;
+    max-width: 22rem;
+    font-size: 0.875rem;
+    color: var(--on-dark-soft);
+  }
+  .heading {
+    font-family: var(--text);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .top a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+    font-size: 0.875rem;
+    text-decoration: none;
+  }
+  .top a:hover,
+  .bottom a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .follow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 20px;
+  }
+  .bottom {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid rgb(247 241 232 / 0.16);
+    font-size: 0.75rem;
+    color: var(--on-dark-soft);
+  }
+  .bottom ul {
+    display: flex;
+    gap: 20px;
+  }
+  .cookie-btn {
+    min-height: var(--target);
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+  .cookie-btn:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .bottom li:has(> [hidden]) {
+    display: none;
+  }
+  .bottom a {
+    display: inline-flex;
+    min-height: var(--target);
+    align-items: center;
+    text-decoration: none;
+  }
+  @media (min-width: 900px) {
+    .top {
+      grid-template-columns: 2.1fr 1fr 1fr 1fr 0.8fr;
+      gap: 24px;
+    }
+    .brand {
+      grid-column: auto;
+      padding-right: 32px;
+    }
+    .follow {
+      display: block;
+    }
+  }
+  /* Phone layout per MobileStory board: two columns, Follow as a row. */
+  @media (max-width: 899px) {
+    nav[aria-label="Follow"] {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

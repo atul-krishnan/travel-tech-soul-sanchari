@@ -1,0 +1,358 @@
+---
+// Shared shell for every chart: title, legend, the plot (two static SVG
+// layouts, wide and narrow, switched by container width), hover and
+// keyboard tooltips, "View as table", and a source line.
+import type { SourceInfo } from "@/lib/data";
+
+export interface LegendItem {
+  label: string;
+  color: string;
+  kind?: "square" | "line" | "hatch";
+}
+export interface ChartTable {
+  caption: string;
+  columns: string[];
+  rows: (string | number)[][];
+  /** Row indexes to emphasise */
+  emphasis?: number[];
+}
+
+interface Props {
+  title: string;
+  subtitle: string;
+  legend: LegendItem[];
+  table: ChartTable;
+  source: SourceInfo;
+  /** Sentence(s) after the source name, e.g. what the counts mean. */
+  sourceNote?: string;
+  /** Source title to italicise, e.g. "Tourist Statistics 2024" */
+  sourceTitle?: string;
+  headingLevel?: 2 | 3;
+  id: string;
+  surface?: "card" | "plain";
+}
+
+const { title, subtitle, legend, table, source, sourceNote, sourceTitle, headingLevel = 3, id, surface = "card" } =
+  Astro.props;
+const H = `h${headingLevel}` as "h2" | "h3";
+const host = new URL(source.url).hostname.replace(/^www\./, "");
+const [publisher, ...restOfSource] = sourceTitle ? source.source.split(sourceTitle) : [source.source];
+const retrieved =
+  /^\d{4}-\d{2}-\d{2}$/.test(source.retrieved)
+    ? new Date(source.retrieved).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })
+    : null;
+// Bare URLs in the source note become links (shown by host name).
+const noteParts = (sourceNote ?? "")
+  .split(/(https?:\/\/[^\s)]+)/g)
+  .filter(Boolean)
+  .map((part) =>
+    /^https?:\/\//.test(part) ? { href: part, text: new URL(part).hostname.replace(/^www\./, "") } : { href: "", text: part },
+  );
+---
+
+<figure class:list={["chart", `chart-${surface}`]} data-chart id={id} aria-labelledby={`${id}-title`}>
+  <H class="chart-title" id={`${id}-title`}>{title}</H>
+  <p class="chart-subtitle">{subtitle}</p>
+  {
+    legend.length > 1 && (
+      <ul class="legend" aria-label="Legend">
+        {legend.map((item) => (
+          <li>
+            <span
+              class:list={["key", `key-${item.kind ?? "square"}`]}
+              style={`--key:${item.color}`}
+              aria-hidden="true"
+            />
+            {item.label}
+          </li>
+        ))}
+      </ul>
+    )
+  }
+
+  <div
+    class="plot"
+    tabindex="0"
+    role="group"
+    aria-label={`${title}: interactive chart. Use the arrow keys to read each value.`}
+    aria-describedby={`${id}-live`}
+  >
+    <div class="layout layout-wide"><slot name="wide" /></div>
+    <div class="layout layout-narrow"><slot name="narrow" /></div>
+    <div class="tip" aria-hidden="true" hidden></div>
+    <p class="visually-hidden" id={`${id}-live`} aria-live="polite"></p>
+  </div>
+
+  <details class="as-table">
+    <summary>View as table</summary>
+    <div class="table-wrap">
+      <table>
+        <caption>{table.caption}</caption>
+        <thead>
+          <tr>{table.columns.map((c, i) => <th scope="col" class:list={{ num: i > 0 }}>{c}</th>)}</tr>
+        </thead>
+        <tbody>
+          {
+            table.rows.map((row, r) => (
+              <tr class:list={{ em: table.emphasis?.includes(r) }}>
+                {row.map((cell, i) =>
+                  i === 0 ? <th scope="row">{cell}</th> : <td class="num">{cell}</td>,
+                )}
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </details>
+
+  <figcaption class="source">
+    {`Source: ${publisher}`}{sourceTitle && <cite>{sourceTitle}</cite>}{sourceTitle && restOfSource.join(sourceTitle)}{" ("}<a
+      href={source.url}>{host}</a>{retrieved ? `, retrieved ${retrieved}` : ""}{")."}{sourceNote ? " " : ""}{noteParts.map((part) => (part.href ? <a href={part.href}>{part.text}</a> : part.text))}
+  </figcaption>
+</figure>
+
+<style>
+  .chart {
+    margin: 0;
+    container-type: inline-size;
+    min-width: 0;
+  }
+  .chart-card {
+    background: var(--white);
+    border-radius: var(--r-card);
+    box-shadow: var(--shadow-card);
+    padding: 24px 20px 20px;
+  }
+  @media (min-width: 640px) {
+    .chart-card {
+      padding: 32px 32px 24px;
+    }
+  }
+  .chart-title {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: clamp(1.375rem, 1.2rem + 0.8vw, 1.75rem);
+    line-height: 1.12;
+  }
+  .chart-subtitle {
+    margin-top: 6px;
+    font-size: 0.8125rem;
+    color: var(--ink-soft);
+  }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 18px;
+    margin: 6px 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.75rem;
+    color: var(--ink-soft);
+  }
+  .legend li {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .key {
+    display: inline-block;
+    width: 11px;
+    height: 11px;
+    border-radius: 2px;
+    background: var(--key);
+  }
+  .key-line {
+    width: 16px;
+    height: 2px;
+    border-radius: 1px;
+  }
+  .key-hatch {
+    background: repeating-linear-gradient(45deg, var(--key) 0 2px, #fff 2px 4px);
+    box-shadow: inset 0 0 0 1px var(--key);
+  }
+
+  .plot {
+    position: relative;
+    margin-top: 16px;
+    border-radius: 4px;
+  }
+  .plot:focus-visible {
+    box-shadow: 0 0 0 2px var(--white), 0 0 0 4px var(--green);
+  }
+  .layout-wide {
+    display: none;
+  }
+  @container (min-width: 520px) {
+    .layout-wide {
+      display: block;
+    }
+    .layout-narrow {
+      display: none;
+    }
+  }
+  .plot :global(svg) {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+    font-family: var(--text);
+  }
+  .plot :global(.chart-mark) {
+    cursor: default;
+  }
+  .plot :global(.chart-mark.is-active) {
+    filter: brightness(0.86);
+  }
+  .plot :global(.chart-point.is-active) {
+    stroke: var(--ink);
+    stroke-width: 2;
+  }
+
+  .tip {
+    position: absolute;
+    z-index: 2;
+    pointer-events: none;
+    max-width: 220px;
+    padding: 6px 10px;
+    border-radius: 6px;
+    background: var(--ink);
+    color: var(--white);
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.35;
+    transform: translate(-50%, calc(-100% - 10px));
+    white-space: nowrap;
+  }
+
+  .as-table {
+    margin-top: 16px;
+  }
+  .as-table summary {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--target);
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--accent-text);
+    cursor: pointer;
+    list-style: none;
+  }
+  .as-table summary::-webkit-details-marker {
+    display: none;
+  }
+  .as-table[open] summary {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .table-wrap {
+    position: relative;
+    overflow-x: auto;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.8125rem;
+    font-variant-numeric: tabular-nums;
+  }
+  caption {
+    text-align: left;
+    font-size: 0.75rem;
+    color: var(--ink-muted);
+    padding-bottom: 6px;
+  }
+  th,
+  td {
+    padding: 6px 8px;
+    border-bottom: 1px solid var(--chart-grid);
+    text-align: left;
+    font-weight: 400;
+  }
+  thead th {
+    font-weight: 600;
+    border-bottom-color: var(--ink);
+  }
+  .num {
+    text-align: right;
+  }
+  tr.em th,
+  tr.em td {
+    font-weight: 600;
+  }
+
+  .source {
+    margin-top: 16px;
+    font-size: 0.6875rem;
+    line-height: 1.55;
+    color: var(--ink-muted);
+  }
+  .source a {
+    color: inherit;
+  }
+</style>
+
+<script>
+  // Hover and keyboard tooltips. Marks carry data-tip, data-i (order) and
+  // sit inside the visible layout; the hidden layout is ignored.
+  function setup(fig: HTMLElement) {
+    const plot = fig.querySelector<HTMLElement>(".plot")!;
+    const tip = plot.querySelector<HTMLElement>(".tip")!;
+    const live = plot.querySelector<HTMLElement>("[aria-live]")!;
+    let index = -1;
+
+    const marks = () => {
+      const layout = [...plot.querySelectorAll<HTMLElement>(".layout")].find((l) => l.offsetParent !== null);
+      return layout ? [...layout.querySelectorAll<SVGElement>("[data-tip]")] : [];
+    };
+
+    const show = (el: SVGElement, announce: boolean) => {
+      plot.querySelectorAll(".is-active").forEach((n) => n.classList.remove("is-active"));
+      el.classList.add("is-active");
+      const anchor = (el.querySelector("[data-anchor]") as SVGGraphicsElement | null) ?? (el as SVGGraphicsElement);
+      const box = anchor.getBoundingClientRect();
+      const host = plot.getBoundingClientRect();
+      tip.textContent = el.dataset.tip ?? "";
+      tip.hidden = false;
+      tip.style.left = `${Math.min(Math.max(box.left + box.width / 2 - host.left, 60), host.width - 60)}px`;
+      tip.style.top = `${box.top - host.top}px`;
+      if (announce) live.textContent = el.dataset.tip ?? "";
+    };
+    const hide = () => {
+      tip.hidden = true;
+      plot.querySelectorAll(".is-active").forEach((n) => n.classList.remove("is-active"));
+    };
+
+    plot.addEventListener("pointerover", (e) => {
+      const el = (e.target as Element).closest<SVGElement>("[data-tip]");
+      if (el) show(el, false);
+    });
+    plot.addEventListener("pointerleave", () => {
+      if (document.activeElement !== plot) hide();
+    });
+    plot.addEventListener("focus", () => {
+      const list = marks();
+      index = index < 0 ? 0 : Math.min(index, list.length - 1);
+      if (list[index]) show(list[index], true);
+    });
+    plot.addEventListener("blur", hide);
+    plot.addEventListener("keydown", (e) => {
+      const list = marks();
+      if (!list.length) return;
+      const step: Record<string, number> = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 };
+      if (e.key in step) {
+        e.preventDefault();
+        index = (index + step[e.key] + list.length) % list.length;
+      } else if (e.key === "Home") {
+        e.preventDefault();
+        index = 0;
+      } else if (e.key === "End") {
+        e.preventDefault();
+        index = list.length - 1;
+      } else if (e.key === "Escape") {
+        hide();
+        return;
+      } else return;
+      show(list[index], true);
+    });
+  }
+  document.querySelectorAll<HTMLElement>("[data-chart]").forEach(setup);
+</script>

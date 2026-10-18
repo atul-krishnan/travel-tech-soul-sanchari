@@ -1,0 +1,149 @@
+---
+// Indexed line chart (base year = 100): one axis, a labelled reference line
+// at 100, 2px lines, direct end labels, legend for two or more series.
+import ChartFrame, { type ChartTable } from "./ChartFrame.astro";
+import type { SourceInfo } from "@/lib/data";
+import { CHART, linear, r1 } from "@/lib/chart";
+
+export interface Series {
+  name: string;
+  color: string;
+  points: { x: number; y: number }[];
+}
+
+interface Props {
+  id: string;
+  title: string;
+  subtitle: string;
+  series: Series[];
+  baseLabel: string;
+  description: string;
+  table: ChartTable;
+  source: SourceInfo;
+  sourceTitle?: string;
+  sourceNote?: string;
+  headingLevel?: 2 | 3;
+}
+
+const p = Astro.props;
+const xs = p.series[0].points.map((pt) => pt.x);
+const yMaxData = Math.max(...p.series.flatMap((s) => s.points.map((pt) => pt.y)));
+const step = 25;
+const yMax = Math.max(125, Math.ceil(yMaxData / step) * step);
+const yTicks = Array.from({ length: yMax / step + 1 }, (_, i) => i * step);
+
+function layout(width: number, narrow: boolean) {
+  const left = narrow ? 28 : 34;
+  const right = narrow ? 64 : 84;
+  const top = 12;
+  const plotH = narrow ? 170 : 220;
+  const height = top + plotH + 26;
+  const x = linear(xs[0], xs[xs.length - 1], left, width - right);
+  const y = linear(0, yMax, top + plotH, top);
+  const font = narrow ? 11 : 12;
+  return { width, left, right, top, plotH, height, x, y, font, narrow };
+}
+const layouts = { wide: layout(640, false), narrow: layout(340, true) };
+const fmt = (v: number) => Math.round(v).toString();
+
+// Keep end labels from colliding.
+function endLabelYs(L: ReturnType<typeof layout>) {
+  const ends = p.series.map((s) => ({ s, y: L.y(s.points[s.points.length - 1].y) }));
+  ends.sort((a, b) => a.y - b.y);
+  for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 30) ends[i].y = ends[i - 1].y + 30;
+  return new Map(ends.map((e) => [e.s.name, e.y]));
+}
+---
+
+<ChartFrame
+  id={p.id}
+  title={p.title}
+  subtitle={p.subtitle}
+  legend={p.series.map((s) => ({ label: s.name, color: s.color, kind: "line" as const }))}
+  table={p.table}
+  source={p.source}
+  sourceTitle={p.sourceTitle}
+  sourceNote={p.sourceNote}
+  headingLevel={p.headingLevel}
+>
+  {
+    (["wide", "narrow"] as const).map((key) => {
+      const L = layouts[key];
+      const labelY = endLabelYs(L);
+      return (
+        <svg slot={key} viewBox={`0 0 ${L.width} ${L.height}`} role="img" aria-label={p.description} font-size={L.font}>
+          {yTicks.map((t) => (
+            <>
+              <line x1={L.left} x2={L.width - L.right} y1={r1(L.y(t))} y2={r1(L.y(t))} stroke={CHART.grid} stroke-width="1" />
+              <text x={L.left - 8} y={r1(L.y(t))} dy="0.35em" text-anchor="end" fill={CHART.axis} font-size={L.font - 1}>
+                {t}
+              </text>
+            </>
+          ))}
+          <line
+            x1={L.left}
+            x2={L.width - L.right}
+            y1={r1(L.y(100))}
+            y2={r1(L.y(100))}
+            stroke={CHART.axis}
+            stroke-width="1"
+            opacity="0.55"
+          />
+          <text x={L.width - L.right + 8} y={r1(L.y(100))} dy="0.35em" fill={CHART.axis} font-size={L.font - 1}>
+            {p.baseLabel}
+          </text>
+          {xs.map((x) => (
+            <text x={r1(L.x(x))} y={L.top + L.plotH + 18} text-anchor="middle" fill={CHART.axis} font-size={L.font - 1}>
+              {x}
+            </text>
+          ))}
+          {p.series.map((s) => (
+            <polyline
+              points={s.points.map((pt) => `${r1(L.x(pt.x))},${r1(L.y(pt.y))}`).join(" ")}
+              fill="none"
+              stroke={s.color}
+              stroke-width={CHART.line}
+              stroke-linejoin="round"
+              stroke-linecap="round"
+            />
+          ))}
+          {p.series.map((s) => {
+            const last = s.points[s.points.length - 1];
+            const ly = labelY.get(s.name)!;
+            return (
+              <g>
+                <text x={L.width - L.right + 8} y={ly - 2} font-weight="600" fill={CHART.ink}>
+                  {fmt(last.y)}
+                </text>
+                <text x={L.width - L.right + 8} y={ly + 12} fill={CHART.axis} font-size={L.font - 1}>
+                  {s.name.replace(/ visits$/, "")}
+                </text>
+              </g>
+            );
+          })}
+          {xs.map((x, i) => (
+            <g class="chart-mark" data-tip={`${x}: ${p.series.map((s) => `${s.name} ${fmt(s.points[i].y)}`).join(", ")}`}>
+              <rect
+                x={r1(L.x(x) - (L.x(xs[1]) - L.x(xs[0])) / 2)}
+                y={L.top}
+                width={r1(L.x(xs[1]) - L.x(xs[0]))}
+                height={L.plotH}
+                fill="transparent"
+              />
+              {p.series.map((s, si) => (
+                <circle
+                  class="chart-point"
+                  cx={r1(L.x(x))}
+                  cy={r1(L.y(s.points[i].y))}
+                  r="3.5"
+                  fill={s.color}
+                  data-anchor={si === 0 ? "" : undefined}
+                />
+              ))}
+            </g>
+          ))}
+        </svg>
+      );
+    })
+  }
+</ChartFrame>

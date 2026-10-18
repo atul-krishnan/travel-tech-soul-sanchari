@@ -1,0 +1,141 @@
+---
+// Rainfall columns, June to May, coloured by Theyyam-season status:
+// in season (accent), season starts or ends (hatched), outside (muted).
+// A bracket above the columns marks the in-season months.
+import ChartFrame from "./ChartFrame.astro";
+import { kannurRainfall, rain, sources, theyyamSeason } from "@/lib/data";
+import { CHART, linear, r1, ticksUpTo, vBar } from "@/lib/chart";
+import { int } from "@/lib/format";
+
+interface Props {
+  id: string;
+  title?: string;
+  headingLevel?: 2 | 3;
+}
+const { id, title = "The Theyyam season follows the dry months", headingLevel = 3 } = Astro.props;
+
+const months = rain.months;
+const yMax = rain.max.mm;
+const yTicks = ticksUpTo(yMax, 3);
+const statusText = {
+  in: "in the Theyyam season",
+  edge: "the season starts or ends this month",
+  outside: "outside the season",
+} as const;
+const monthName: Record<string, string> = {
+  Jan: "January", Feb: "February", Mar: "March", Apr: "April", May: "May", Jun: "June",
+  Jul: "July", Aug: "August", Sep: "September", Oct: "October", Nov: "November", Dec: "December",
+};
+
+function layout(width: number, narrow: boolean) {
+  const left = narrow ? 30 : 40;
+  const right = 4;
+  const top = narrow ? 44 : 48;
+  const plotH = narrow ? 160 : 200;
+  const height = top + plotH + 24;
+  const band = (width - left - right) / months.length;
+  const barW = Math.min(CHART.maxThickness, band * 0.62);
+  const y = linear(0, yMax, top + plotH, top);
+  const cx = (i: number) => left + band * (i + 0.5);
+  const font = narrow ? 11 : 12;
+  return { width, left, right, top, plotH, height, band, barW, y, cx, font, narrow };
+}
+const layouts = { wide: layout(640, false), narrow: layout(340, true) };
+const inIdx = months.map((m, i) => (m.status === "in" ? i : -1)).filter((i) => i >= 0);
+
+const description =
+  `Column chart of modelled average monthly rainfall in Kannur from June to May. ` +
+  `Rain peaks at ${rain.max.mm} mm in ${monthName[rain.max.month]} and falls to ${rain.min.mm} mm in ${monthName[rain.min.month]}. ` +
+  `The Theyyam season, ${theyyamSeason.season_short.charAt(0).toLowerCase()}${theyyamSeason.season_short.slice(1)}, sits in the dry months: ` +
+  `${Math.round(rain.monsoonShare * 100)}% of the year's modelled rain falls from June to September and ${Math.round(rain.dryShare * 100)}% from December to March.`;
+---
+
+<ChartFrame
+  id={id}
+  title={title}
+  subtitle="Modelled average monthly rainfall in Kannur (mm), June to May"
+  headingLevel={headingLevel}
+  legend={[
+    { label: "In the season", color: CHART.series1 },
+    { label: "Season starts or ends", color: CHART.series1, kind: "hatch" },
+    { label: "Outside the season", color: CHART.muted },
+  ]}
+  table={{
+    caption: "Modelled average monthly rainfall in Kannur and Theyyam season status",
+    columns: ["Month", "Rainfall (mm)", "Theyyam season"],
+    rows: months.map((m) => [
+      monthName[m.month],
+      int(m.mm),
+      m.status === "in" ? "In season" : m.status === "edge" ? "Starts or ends" : "Outside",
+    ]),
+  }}
+  source={sources.rainfall}
+  sourceNote={`${kannurRainfall.note ?? ""} Season window: ${theyyamSeason.season}, per ${theyyamSeason.source.split(",")[0]}.`.trim()}
+>
+  {
+    (["wide", "narrow"] as const).map((key) => {
+      const L = layouts[key];
+      const hatchId = `${id}-hatch-${key}`;
+      const bx0 = L.cx(inIdx[0]) - L.barW / 2;
+      const bx1 = L.cx(inIdx[inIdx.length - 1]) + L.barW / 2;
+      const by = L.top - (L.narrow ? 22 : 26);
+      return (
+        <svg slot={key} viewBox={`0 0 ${L.width} ${L.height}`} role="img" aria-label={description} font-size={L.font}>
+          <defs>
+            <pattern id={hatchId} width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+              <rect width="5" height="5" fill="#fff" />
+              <rect width="2.2" height="5" fill={CHART.series1} />
+            </pattern>
+          </defs>
+          <text x={L.left - 8} y={L.top - 10} text-anchor="end" fill={CHART.axis} font-size={L.font - 1}>
+            mm
+          </text>
+          {yTicks.map((t) => (
+            <>
+              <line x1={L.left} x2={L.width - L.right} y1={r1(L.y(t))} y2={r1(L.y(t))} stroke={CHART.grid} stroke-width="1" />
+              <text x={L.left - 8} y={r1(L.y(t))} dy="0.35em" text-anchor="end" fill={CHART.axis} font-size={L.font - 1}>
+                {t}
+              </text>
+            </>
+          ))}
+          <g aria-hidden="true">
+            <path
+              d={`M${r1(bx0)},${by + 6}V${by}H${r1(bx1)}V${by + 6}`}
+              fill="none"
+              stroke={CHART.ink}
+              stroke-width="1"
+            />
+            <text x={r1((bx0 + bx1) / 2)} y={by - 6} text-anchor="middle" font-weight="600" fill={CHART.ink} font-size={L.font - 1}>
+              Theyyam season
+            </text>
+          </g>
+          {months.map((m, i) => {
+            const x = L.cx(i) - L.barW / 2;
+            const fill = m.status === "in" ? CHART.series1 : m.status === "edge" ? `url(#${hatchId})` : CHART.muted;
+            const extreme = m.month === rain.max.month || m.month === rain.min.month;
+            return (
+              <g class="chart-mark" data-tip={`${monthName[m.month]}: ${int(m.mm)} mm, ${statusText[m.status]}`}>
+                <rect x={r1(L.cx(i) - L.band / 2)} y={L.top} width={r1(L.band)} height={L.plotH} fill="transparent" />
+                <path
+                  d={vBar(r1(x), r1(L.barW), L.y(0), L.y(m.mm))}
+                  fill={fill}
+                  stroke={m.status === "edge" ? CHART.series1 : "none"}
+                  stroke-width="1"
+                  data-anchor
+                />
+                {extreme && (
+                  <text x={r1(L.cx(i))} y={r1(L.y(m.mm) - 6)} text-anchor="middle" font-weight="600" fill={CHART.ink} font-size={L.font - 1}>
+                    {m.mm}
+                  </text>
+                )}
+                <text x={r1(L.cx(i))} y={L.top + L.plotH + 16} text-anchor="middle" fill={CHART.axis} font-size={L.font - 1}>
+                  {m.month}
+                </text>
+              </g>
+            );
+          })}
+        </svg>
+      );
+    })
+  }
+</ChartFrame>

@@ -1,0 +1,57 @@
+---
+// Saves a story in this browser only (localStorage). No account, nothing sent.
+interface Props {
+  slug: string;
+  title: string;
+  url: string;
+}
+const { slug, title, url } = Astro.props;
+---
+
+<button type="button" class="save" data-save={slug} data-title={title} data-url={url} aria-pressed="false">
+  <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
+    <path d="M6.5 3.5h11v17L12 16l-5.5 4.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path>
+  </svg>
+  <span>Save this story</span>
+</button>
+
+<style>
+  .save {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: var(--target);
+    padding: 0 18px;
+    border: 1px solid var(--line);
+    border-radius: var(--r-pill);
+    background: transparent;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .save:hover {
+    border-color: var(--ink);
+  }
+  .save[aria-pressed="true"] {
+    background: var(--green);
+    border-color: var(--green);
+    color: var(--white);
+  }
+  .save[aria-pressed="true"] path {
+    fill: currentColor;
+  }
+</style>
+
+<script>
+  import { isSaved, toggleSaved } from "@/lib/saved";
+  for (const btn of document.querySelectorAll<HTMLButtonElement>("[data-save]")) {
+    const label = btn.querySelector("span")!;
+    const render = (on: boolean) => {
+      btn.setAttribute("aria-pressed", String(on));
+      label.textContent = on ? "Saved" : "Save this story";
+    };
+    const item = { slug: btn.dataset.save!, title: btn.dataset.title!, url: btn.dataset.url! };
+    render(isSaved(item.slug));
+    btn.addEventListener("click", () => render(toggleSaved(item)));
+  }
+</script>

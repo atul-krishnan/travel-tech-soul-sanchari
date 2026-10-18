@@ -1,0 +1,21 @@
+{
+  "source": "Soul Sanchari editorial judgement, checked against seasonal rainfall and temperature patterns for each region",
+  "url": "https://www.soulsanchari.com/destinations",
+  "retrieved": "2026-10-18",
+  "note": "Ratings are editorial judgement, not measured data. Conditions vary by year and by district, so check the forecast and local advice before you book.",
+  "scale": { "best": "Best", "fine": "Fine, with trade-offs", "hard": "Hard: monsoon, heat, snow or closures" },
+  "months": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+  "rows": {
+    "kerala":    ["best", "best", "best", "fine", "fine", "hard", "hard", "fine", "fine", "fine", "best", "best"],
+    "coorg":     ["best", "best", "fine", "fine", "fine", "hard", "hard", "hard", "fine", "best", "best", "best"],
+    "goa":       ["best", "best", "fine", "fine", "hard", "hard", "hard", "hard", "fine", "fine", "best", "best"],
+    "rajasthan": ["best", "best", "fine", "hard", "hard", "hard", "hard", "hard", "fine", "best", "best", "best"],
+    "kashmir":   ["fine", "fine", "fine", "best", "best", "best", "best", "best", "best", "best", "fine", "fine"],
+    "spiti":     ["hard", "hard", "hard", "fine", "fine", "best", "best", "best", "best", "fine", "hard", "hard"],
+    "ladakh":    ["hard", "hard", "hard", "hard", "fine", "best", "best", "best", "best", "fine", "hard", "hard"],
+    "meghalaya": ["fine", "fine", "best", "best", "fine", "hard", "hard", "hard", "fine", "best", "best", "fine"],
+    "nepal":     ["fine", "fine", "best", "best", "fine", "hard", "hard", "hard", "fine", "best", "best", "fine"],
+    "thailand":  ["best", "best", "fine", "fine", "hard", "hard", "hard", "hard", "hard", "fine", "best", "best"],
+    "bali":      ["hard", "hard", "fine", "best", "best", "best", "best", "best", "best", "best", "fine", "hard"]
+  }
+}

@@ -1,0 +1,69 @@
+---
+import TextPage from "@/layouts/TextPage.astro";
+---
+
+<TextPage title="Saved stories" description="Stories you have saved on this device." noindex>
+  <p>Stories you save are kept only in this browser. Nothing is sent to us.</p>
+  <ul class="saved-list" data-saved-list></ul>
+  <p data-saved-empty hidden>You have not saved any stories yet. Use “Save this story” on any story, or <a href="/stories">browse all stories</a>.</p>
+</TextPage>
+
+<style>
+  .saved-list {
+    list-style: none;
+    padding: 0 !important;
+    margin-top: 24px !important;
+  }
+  .saved-list :global(li) {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .saved-list :global(a) {
+    font-family: var(--display);
+    font-size: 1.375rem;
+    color: var(--ink) !important;
+  }
+  .saved-list :global(button) {
+    min-height: var(--target);
+    padding: 0 14px;
+    border: 1px solid var(--line);
+    border-radius: var(--r-pill);
+    background: transparent;
+    cursor: pointer;
+    font-size: 0.8125rem;
+  }
+</style>
+
+<script>
+  import { readSaved, removeSaved } from "@/lib/saved";
+  const list = document.querySelector<HTMLUListElement>("[data-saved-list]")!;
+  const empty = document.querySelector<HTMLElement>("[data-saved-empty]")!;
+  function render() {
+    const items = readSaved().filter((i) => i.url.startsWith("/blog/"));
+    list.replaceChildren(
+      ...items.map((item) => {
+        const li = document.createElement("li");
+        const a = document.createElement("a");
+        a.href = item.url;
+        a.textContent = item.title;
+        const b = document.createElement("button");
+        b.type = "button";
+        b.textContent = "Remove";
+        b.setAttribute("aria-label", `Remove ${item.title}`);
+        b.addEventListener("click", () => {
+          removeSaved(item.slug);
+          render();
+          (list.querySelector("a") ?? empty).focus?.();
+        });
+        li.append(a, b);
+        return li;
+      }),
+    );
+    empty.hidden = items.length > 0;
+  }
+  render();
+</script>

@@ -1,0 +1,61 @@
+---
+interface Props {
+  name: string;
+  required?: boolean;
+  requiredMessage?: string;
+  tone?: "light" | "dark";
+  idPrefix?: string;
+}
+const { name, required = false, requiredMessage, tone = "light", idPrefix = "k" } = Astro.props;
+const id = `${idPrefix}-${name}`;
+---
+
+<div class:list={["check", `tone-${tone}`]}>
+  <input
+    type="checkbox"
+    id={id}
+    name={name}
+    required={required}
+    data-required={requiredMessage}
+    aria-describedby={`${id}-err`}
+  />
+  <label for={id}><slot /></label>
+  <p class="error" id={`${id}-err`} data-error-for={name} hidden></p>
+</div>
+
+<style>
+  .check {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 4px 12px;
+    align-items: start;
+  }
+  input {
+    width: 22px;
+    height: 22px;
+    margin: 0;
+    accent-color: var(--gold);
+    cursor: pointer;
+  }
+  label {
+    min-height: 22px;
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    padding-top: 1px;
+    cursor: pointer;
+  }
+  /* Keep the hit area at 44px tall. */
+  .check {
+    min-height: var(--target);
+    padding-top: 11px;
+  }
+  .error {
+    grid-column: 2;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: #a3341a;
+  }
+  .tone-dark .error {
+    color: #f6b39b;
+  }
+</style>

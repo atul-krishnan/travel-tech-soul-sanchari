@@ -1,0 +1,95 @@
+---
+// Email field with the submit button beside it (newsletter-style).
+interface Props {
+  button: string;
+  tone?: "light" | "dark";
+  idPrefix: string;
+  label?: string;
+}
+const { button, tone = "dark", idPrefix, label = "Email address" } = Astro.props;
+const id = `${idPrefix}-email`;
+---
+
+<div class:list={["email-row", `tone-${tone}`]}>
+  <label for={id} class="label">{label}<span class="req" aria-hidden="true"> *</span></label>
+  <div class="row">
+    <input
+      id={id}
+      class="control"
+      type="email"
+      name="email"
+      required
+      autocomplete="email"
+      placeholder="you@example.com"
+      maxlength="254"
+      aria-describedby={`${id}-err`}
+      data-required="Please enter your email address."
+    />
+    <button type="submit" class="btn btn-gold">{button}</button>
+  </div>
+  <p class="error" id={`${id}-err`} data-error-for="email" hidden></p>
+</div>
+
+<style>
+  .email-row {
+    display: grid;
+    gap: 6px;
+  }
+  .label {
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+  .req {
+    color: var(--gold);
+  }
+  .tone-light .req {
+    color: var(--accent-text);
+  }
+  .row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .control {
+    flex: 1 1 220px;
+    min-width: 0;
+    min-height: 48px;
+    padding: 0 20px;
+    border-radius: var(--r-pill);
+    border: 1px solid rgb(247 241 232 / 0.6);
+    background: rgb(255 255 255 / 0.04);
+    color: var(--white);
+    font-size: 1rem;
+  }
+  .control::placeholder {
+    color: rgb(247 241 232 / 0.72);
+  }
+  .tone-light .control {
+    border-color: #b9ab98;
+    background: var(--white);
+    color: var(--ink);
+  }
+  .tone-light .control::placeholder {
+    color: #8a7d70;
+  }
+  .control[aria-invalid="true"] {
+    border-color: #f2a487;
+    border-width: 2px;
+  }
+  .btn {
+    min-height: 48px;
+  }
+  .error {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: #f6b39b;
+  }
+  .tone-light .error {
+    color: #a3341a;
+  }
+  @media (max-width: 480px) {
+    .btn {
+      flex: 1 1 100%;
+    }
+  }
+</style>

@@ -1,0 +1,21 @@
+---
+import Form from "./Form.astro";
+import Field from "./Field.astro";
+import Check from "./Check.astro";
+import { VISITORS_WELCOME } from "@/lib/forms/definitions";
+const opts = (o: Record<string, string>) => Object.entries(o).map(([value, label]) => ({ value, label }));
+---
+
+<Form name="kavu" class="card form-card" privacy="We use these details only to confirm the date with the committee. Nothing is listed without their consent.">
+  <div class="grid-2">
+    <Field name="kavu" label="Kavu or shrine name" required idPrefix="kv" requiredMessage="Please tell us the kavu or shrine name." />
+    <Field name="village" label="Village and district" required placeholder="Village, Kannur or Kasaragod" idPrefix="kv" requiredMessage="Please add the village and district." />
+    <Field name="dates" label="Date or dates" required placeholder="e.g. 14 to 16 January" hint="Include the Malayalam date if you know it." idPrefix="kv" requiredMessage="Please add the date or dates." />
+    <Field name="visitors" label="Are visitors welcome?" as="select" required options={opts(VISITORS_WELCOME)} idPrefix="kv" />
+  </div>
+  <Field name="contact" label="A contact we can confirm with" required placeholder="Email or phone" idPrefix="kv" requiredMessage="Please add an email or phone number we can confirm with." />
+  <Check name="permission" required requiredMessage="Please confirm you are part of the committee or have its permission." idPrefix="kv">
+    I am part of this committee or have its permission to share these details.
+  </Check>
+  <div><button type="submit" class="btn btn-primary">Send for review</button></div>
+</Form>

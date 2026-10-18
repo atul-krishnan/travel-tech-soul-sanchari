@@ -1,0 +1,574 @@
+---
+// Story template. One file per story in src/content/stories; the `kind`
+// field picks the layout: standard, field-guide (data opener) or data-story.
+import { render } from "astro:content";
+import Base from "@/layouts/Base.astro";
+import Img from "@/components/Img.astro";
+import Todo from "@/components/ui/Todo.astro";
+import Breadcrumbs from "@/components/Breadcrumbs.astro";
+import SaveButton from "@/components/story/SaveButton.astro";
+import PullQuote from "@/components/story/PullQuote.astro";
+import MethodBox from "@/components/story/MethodBox.astro";
+import StatRow from "@/components/story/StatRow.astro";
+import StatTile from "@/components/StatTile.astro";
+import TheyyamSeasonOpener from "@/components/story/TheyyamSeasonOpener.astro";
+import KeepReading from "@/components/story/KeepReading.astro";
+import DistrictVisits from "@/components/charts/DistrictVisits.astro";
+import VisitsIndex from "@/components/charts/VisitsIndex.astro";
+import SeasonRainfall from "@/components/charts/SeasonRainfall.astro";
+import CorrectionForm from "@/components/forms/CorrectionForm.astro";
+import NewsletterBand from "@/components/sections/NewsletterBand.astro";
+import { SECTIONS } from "@/content.config";
+import { byId, destinationUrl, formatDate, getDestinations, getStories, storyEyebrow, storyUrl, type Story } from "@/lib/content";
+import { heroPreload } from "@/lib/images";
+import { site } from "@/lib/site";
+
+export async function getStaticPaths() {
+  const stories = await getStories();
+  return stories.map((story) => ({ params: { slug: story.id }, props: { story } }));
+}
+
+interface Props {
+  story: Story;
+}
+const { story } = Astro.props;
+const d = story.data;
+const { Content } = await render(story);
+const stories = await getStories();
+const destinations = await getDestinations();
+const url = storyUrl(story);
+const kind = d.kind;
+const primaryDestination = d.destinations[0] ? byId(destinations, d.destinations[0].id) : undefined;
+const kindLabel = kind === "field-guide" ? "Field guide" : kind === "data-story" ? "Data story" : (d.shortTitle ?? d.title);
+
+const crumbs = [
+  { name: "Stories", href: "/stories" },
+  primaryDestination
+    ? { name: primaryDestination.data.name, href: destinationUrl(primaryDestination) }
+    : { name: SECTIONS[d.section], href: `/stories?section=${d.section}` },
+  { name: kindLabel, href: url },
+];
+
+// Keep reading: same destination, then same section, then newest.
+const others = stories.filter((s) => s.id !== story.id);
+const destIds = new Set(d.destinations.map((x) => x.id));
+const score = (s: Story) => (s.data.destinations.some((x) => destIds.has(x.id)) ? 2 : 0) + (s.data.section === d.section ? 1 : 0);
+const keep = [...others].sort((a, b) => score(b) - score(a)).slice(0, 3);
+
+const isKerala = destIds.has("kerala");
+const keralaData = isKerala && kind !== "data-story" ? others.find((s) => s.data.kind === "data-story" && s.data.destinations.some((x) => x.id === "kerala")) : undefined;
+const next = d.next ? byId(stories, d.next.story.id) : undefined;
+
+const heroSizes = "(min-width: 1280px) 1184px, 100vw";
+const preload = kind === "data-story" ? undefined : await heroPreload(d.hero.image, heroSizes);
+
+const components = { PullQuote, MethodBox, StatRow, StatTile, DistrictVisits, VisitsIndex, SeasonRainfall, Todo };
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: d.title,
+  description: d.dek,
+  image: [new URL(preload?.href ?? site.defaultOgImage, Astro.site).href],
+  author: { "@type": "Person", name: d.author, url: new URL("/about", Astro.site).href },
+  publisher: { "@type": "Organization", name: site.name, parentOrganization: { "@type": "Organization", name: site.publisher } },
+  mainEntityOfPage: new URL(url, Astro.site).href,
+  articleSection: SECTIONS[d.section],
+  keywords: d.tags.join(", "),
+  ...(d.published ? { datePublished: d.published.toISOString() } : {}),
+  ...(d.updated || d.published ? { dateModified: (d.updated ?? d.published)!.toISOString() } : {}),
+  ...(d.sponsored ? { sponsor: { "@type": "Organization", name: d.sponsor ?? "Sponsor" } } : {}),
+};
+const faqLd = d.faqs.length
+  ? [{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: d.faqs.map((f) => ({ "@type": "Question", name: f.question, acceptedAnswer: { "@type": "Answer", text: f.answer } })) }]
+  : [];
+---
+
+<Base
+  title={d.title}
+  description={d.dek}
+  ogType="article"
+  ogImage={preload?.href}
+  preloadImage={preload}
+  breadcrumbs={[{ name: "Home", href: "/" }, ...crumbs]}
+  jsonLd={[jsonLd, ...faqLd]}
+  article={{ published: d.published, modified: d.updated, section: SECTIONS[d.section] }}
+>
+  <article class:list={["story", `kind-${kind}`]}>
+    <header class="container head">
+      <Breadcrumbs items={crumbs} />
+      <p class="eyebrow">
+        {d.sponsored && <span class="sponsored-tag">Sponsored · </span>}
+        {storyEyebrow(story, { long: true })}
+      </p>
+      <h1 class="h-page title">{d.title}</h1>
+      <p class="dek">{d.dek}</p>
+      {
+        d.sponsored && (
+          <p class="sponsor-note">
+            This is a sponsored story{d.sponsor ? `, paid for by ${d.sponsor}` : ""}. The editor had the final say on what it says.
+            <a href="/collaborate">How sponsorship works</a>.
+          </p>
+        )
+      }
+      <div class="byline">
+        <p>
+          By {d.author} ·{" "}
+          {d.published ? <time datetime={d.published.toISOString()}>{formatDate(d.published)}</time> : <span>[Date]</span>}
+          {d.updated && <> · Updated <time datetime={d.updated.toISOString()}>{formatDate(d.updated)}</time></>}
+          {kind === "data-story" && d.sources[0] && <> · Data: {d.sources[0].title.split(",")[0]}</>}
+        </p>
+        <SaveButton slug={story.id} title={d.title} url={url} />
+      </div>
+    </header>
+
+    {
+      kind !== "data-story" && (
+        <figure class="container hero">
+          <Img src={d.hero.image} alt={d.hero.alt} sizes={heroSizes} priority />
+          {(d.hero.caption || d.hero.credit) && (
+            <figcaption>
+              {d.hero.caption}
+              {d.hero.credit && <span class="credit"> Photo: {d.hero.credit}</span>}
+            </figcaption>
+          )}
+        </figure>
+      )
+    }
+
+    {
+      d.opener === "theyyam-season" && (
+        <div class="container opener-wrap">
+          <TheyyamSeasonOpener />
+        </div>
+      )
+    }
+
+    <div class="container layout">
+      <div class="prose">
+        <Content components={components} />
+
+        {
+          d.faqs.length > 0 && (
+            <section class="faqs" aria-labelledby="faq-heading">
+              <h2 id="faq-heading">Questions readers ask</h2>
+              {d.faqs.map((f) => (
+                <details>
+                  <summary>{f.question}</summary>
+                  <p>{f.answer}</p>
+                </details>
+              ))}
+            </section>
+          )
+        }
+
+        {
+          d.sources.length > 0 && kind !== "data-story" && (
+            <section class="sources" aria-labelledby="sources-heading">
+              <h2 id="sources-heading">Sources</h2>
+              <ul>
+                {d.sources.map((s) => (
+                  <li>
+                    <a href={s.url}>{s.title}</a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )
+        }
+
+        <section class="corrections-log" aria-labelledby="corrections-log-heading">
+          <h2 id="corrections-log-heading">Corrections</h2>
+          {
+            d.corrections.length ? (
+              <ul>
+                {d.corrections.map((c) => (
+                  <li>
+                    <time datetime={c.date.toISOString()}>{formatDate(c.date)}</time>: {c.note}
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p>No corrections so far. If something is wrong, tell us below and we will fix it here with a dated note.</p>
+            )
+          }
+        </section>
+      </div>
+
+      {
+        kind !== "data-story" && (d.glance.length > 0 || isKerala) && (
+          <aside class="aside" aria-label="About this story">
+            {d.glance.length > 0 && (
+              <section class="card glance" aria-labelledby="glance-heading">
+                <h2 id="glance-heading" class="eyebrow">At a glance</h2>
+                <dl>
+                  {d.glance.map((g) => (
+                    <div>
+                      <dt>{g.label}</dt>
+                      <dd>{g.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </section>
+            )}
+            {isKerala && (
+              <a class="promo promo-green" href="/destinations/kerala#calendar">
+                <span class="eyebrow">Season calendar</span>
+                <span class="promo-title">Get notified when the Theyyam calendar opens →</span>
+              </a>
+            )}
+            {keralaData && (
+              <a class="promo promo-line" href={storyUrl(keralaData)}>
+                <span class="eyebrow">Data story</span>
+                <span class="promo-title">{keralaData.data.shortTitle ?? keralaData.data.title} →</span>
+              </a>
+            )}
+          </aside>
+        )
+      }
+    </div>
+
+    <section class="container fix" id="corrections" aria-labelledby="fix-heading">
+      <div class:list={["fix-grid", { "has-next": next }]}>
+        <div class="card fix-card">
+          <p class="eyebrow">Help us get it right</p>
+          <h2 id="fix-heading" class="fix-title">Spotted a mistake, or know something we should add?</h2>
+          <CorrectionForm story={{ title: d.title, url }} labelledby="fix-heading" />
+        </div>
+        {
+          next && (
+            <a class="next" href={storyUrl(next)}>
+              <span class="eyebrow">Next</span>
+              <span class="next-title">{next.data.title} →</span>
+              <span class="next-note">{d.next!.note}</span>
+            </a>
+          )
+        }
+      </div>
+    </section>
+  </article>
+
+  <KeepReading stories={keep} />
+  <NewsletterBand />
+</Base>
+
+<style>
+  .head {
+    display: grid;
+    gap: 14px;
+    padding-top: 40px;
+    padding-bottom: 28px;
+  }
+  .head > :global(*) {
+    max-width: 860px;
+  }
+  .title {
+    margin-top: 2px;
+  }
+  .kind-standard .title,
+  .kind-field-guide .title {
+    font-size: clamp(2.5rem, 1.6rem + 3.6vw, 4.25rem);
+  }
+  .sponsored-tag {
+    color: var(--ink);
+  }
+  .sponsor-note {
+    padding: 10px 14px;
+    border-left: 3px solid var(--gold);
+    background: var(--white);
+    font-size: 0.875rem;
+  }
+  .byline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.8125rem;
+    color: var(--ink-soft);
+  }
+
+  .hero {
+    margin-block: 0 48px;
+  }
+  .hero :global(img) {
+    width: 100%;
+    max-height: 560px;
+    aspect-ratio: 16 / 7;
+    object-fit: cover;
+    border-radius: var(--r-image);
+  }
+  @media (max-width: 640px) {
+    .hero {
+      padding-inline: 0;
+    }
+    .hero :global(img) {
+      aspect-ratio: 4 / 3;
+      border-radius: 0;
+    }
+    .hero figcaption {
+      padding-inline: var(--gutter);
+    }
+  }
+  figcaption {
+    margin-top: 10px;
+    font-size: 0.75rem;
+    color: var(--ink-soft);
+  }
+  .credit {
+    color: var(--ink-muted);
+  }
+
+  .opener-wrap {
+    padding-bottom: 56px;
+  }
+
+  .layout {
+    display: grid;
+    gap: 40px;
+    padding-bottom: 56px;
+  }
+  @media (min-width: 1000px) {
+    .layout {
+      grid-template-columns: minmax(0, 700px) 300px;
+      gap: 56px;
+    }
+    .kind-data-story .layout {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  /* ---------- Story body ---------- */
+  .prose {
+    min-width: 0;
+    font-family: var(--display);
+    font-size: 1.3125rem;
+    line-height: 1.62;
+  }
+  .prose > :global(*) {
+    max-width: 700px;
+  }
+  .kind-data-story .prose > :global(figure) {
+    max-width: 820px;
+  }
+  .kind-data-story .prose > :global(.stat-row) {
+    max-width: none;
+  }
+  .prose :global(.stat p) {
+    margin: 0;
+    font-family: var(--text);
+  }
+  .prose :global(.stat .stat-label) {
+    margin-top: 12px;
+  }
+  .prose :global(.stat .stat-detail) {
+    margin-top: 4px;
+  }
+  .prose :global(p) {
+    margin: 0 0 1em;
+  }
+  .prose :global(h2) {
+    margin: 1.6em 0 0.35em;
+    font-size: clamp(1.75rem, 1.5rem + 0.8vw, 2.125rem);
+    line-height: 1.15;
+  }
+  .prose :global(h3) {
+    margin: 1.4em 0 0.3em;
+    font-size: 1.5rem;
+  }
+  .prose :global(ul),
+  .prose :global(ol) {
+    margin: 0 0 1em;
+    padding-left: 1.2em;
+  }
+  .prose :global(li) {
+    margin-bottom: 0.35em;
+  }
+  .prose :global(a) {
+    color: var(--accent-text);
+    text-underline-offset: 3px;
+  }
+  .prose :global(figure.chart) {
+    margin: 32px 0 40px;
+  }
+  .prose :global(figure.chart *) {
+    font-family: var(--text);
+  }
+  .prose :global(figure.chart .chart-title) {
+    font-family: var(--display);
+    margin: 0;
+  }
+  .prose :global(figure.chart p) {
+    margin: 0;
+  }
+  .prose :global(figure.chart h3) {
+    margin: 0;
+  }
+
+  .faqs,
+  .sources,
+  .corrections-log {
+    margin-top: 48px;
+  }
+  .faqs h2,
+  .sources h2,
+  .corrections-log h2 {
+    margin-top: 0;
+  }
+  .faqs details {
+    border-top: 1px solid var(--line);
+    padding: 4px 0;
+  }
+  .faqs details:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+  .faqs summary {
+    display: flex;
+    align-items: center;
+    min-height: var(--target);
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .faqs details p {
+    font-size: 1.125rem;
+  }
+  .corrections-log {
+    font-family: var(--text);
+    font-size: 0.875rem;
+    color: var(--ink-soft);
+  }
+  .corrections-log h2 {
+    font-family: var(--text);
+    font-size: 0.75rem !important;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent-text);
+    margin-bottom: 8px;
+  }
+
+  /* ---------- Aside ---------- */
+  .aside {
+    display: grid;
+    gap: 12px;
+    align-content: start;
+  }
+  @media (min-width: 1000px) {
+    .aside {
+      position: sticky;
+      top: 24px;
+    }
+  }
+  .glance {
+    padding: 20px;
+  }
+  .glance h2 {
+    margin-bottom: 8px;
+    font-size: 0.6875rem;
+  }
+  dl {
+    margin: 0;
+    display: grid;
+    gap: 10px;
+  }
+  dt {
+    font-size: 0.6875rem;
+    color: var(--ink-muted);
+  }
+  dd {
+    margin: 0;
+    font-family: var(--display);
+    font-size: 1.125rem;
+    line-height: 1.25;
+  }
+  .promo {
+    display: grid;
+    gap: 6px;
+    padding: 18px 20px;
+    border-radius: var(--r-card);
+    text-decoration: none;
+  }
+  .promo .eyebrow {
+    font-size: 0.625rem;
+  }
+  .promo-title {
+    font-family: var(--display);
+    font-size: 1.25rem;
+    line-height: 1.2;
+  }
+  .promo-green {
+    background: var(--green);
+    color: var(--white);
+  }
+  .promo-green .eyebrow {
+    color: var(--gold);
+  }
+  .promo-line {
+    border: 1px solid var(--line);
+  }
+  .promo:hover .promo-title {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* ---------- Corrections + next ---------- */
+  .fix {
+    padding-bottom: 72px;
+  }
+  .fix-grid {
+    display: grid;
+    gap: 16px;
+    max-width: 700px;
+  }
+  .fix-grid.has-next {
+    max-width: none;
+  }
+  @media (min-width: 900px) {
+    .fix-grid.has-next {
+      grid-template-columns: 1fr 1fr;
+      align-items: start;
+    }
+  }
+  .fix-card {
+    display: grid;
+    gap: 10px;
+    padding: 24px 20px;
+  }
+  @media (min-width: 640px) {
+    .fix-card {
+      padding: 28px;
+    }
+  }
+  .fix-title {
+    font-size: clamp(1.5rem, 1.3rem + 0.6vw, 1.75rem);
+    margin-bottom: 6px;
+  }
+  .next {
+    display: grid;
+    gap: 8px;
+    padding: 24px 28px;
+    border-radius: var(--r-card);
+    background: var(--green);
+    color: var(--white);
+    text-decoration: none;
+  }
+  .next .eyebrow {
+    color: var(--gold);
+    font-size: 0.625rem;
+  }
+  .next-title {
+    font-family: var(--display);
+    font-size: clamp(1.5rem, 1.3rem + 0.6vw, 1.875rem);
+    line-height: 1.15;
+  }
+  .next-note {
+    font-size: 0.8125rem;
+    color: var(--on-dark-soft);
+  }
+  .next:hover .next-title {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+</style>

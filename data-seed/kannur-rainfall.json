@@ -1,0 +1,39 @@
+{
+  "source": "climate-data.org, Kannur monthly average precipitation (modelled averages)",
+  "url": "https://en.climate-data.org/asia/india/kerala/kannur-29583/",
+  "retrieved": "2026-10-18",
+  "todo": "Replace with IMD station normals (or another primary source) before publishing.",
+  "monthly_mm": {
+    "Jan": 5,
+    "Feb": 4,
+    "Mar": 21,
+    "Apr": 83,
+    "May": 231,
+    "Jun": 615,
+    "Jul": 555,
+    "Aug": 362,
+    "Sep": 210,
+    "Oct": 230,
+    "Nov": 75,
+    "Dec": 19
+  },
+  "theyyam_season_status": {
+    "0": "outside season",
+    "1": "season starts or ends this month (Oct, May)",
+    "2": "in season",
+    "by_month": {
+      "Jun": 0,
+      "Jul": 0,
+      "Aug": 0,
+      "Sep": 0,
+      "Oct": 1,
+      "Nov": 2,
+      "Dec": 2,
+      "Jan": 2,
+      "Feb": 2,
+      "Mar": 2,
+      "Apr": 2,
+      "May": 1
+    }
+  }
+}

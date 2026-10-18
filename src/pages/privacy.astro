@@ -1,0 +1,98 @@
+---
+// Draft privacy notice describing what this site actually does, structured
+// for India's Digital Personal Data Protection Act, 2023. Needs legal review.
+import TextPage from "@/layouts/TextPage.astro";
+import { site } from "@/lib/site";
+---
+
+<TextPage title="Privacy notice" eyebrow="Soul Sanchari" description="What personal data Soul Sanchari collects, why, who processes it, and how to exercise your rights.">
+  <p>
+    Soul Sanchari is run by {site.publisher} ("we"). This notice explains what personal data we collect through this
+    website, why, and what you can do about it. We collect only what each form needs, and only when you choose to send
+    it.
+  </p>
+
+  <h2>What we collect, and why</h2>
+  <table>
+    <thead>
+      <tr><th scope="col">Form</th><th scope="col">What we collect</th><th scope="col">Why</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Sanchari Letter</td><td>Email address, topics you pick</td><td>To send the newsletter you asked for, after you confirm by email</td></tr>
+      <tr><td>Season calendar</td><td>Email address, when you hope to visit</td><td>To write to you about the Theyyam calendar, with your consent</td></tr>
+      <tr><td>Resource download</td><td>Email address</td><td>To email you the file once; the newsletter only if you tick the box</td></tr>
+      <tr><td>Contact, corrections, suggestions, resource requests</td><td>What you write; your name and email where asked or offered</td><td>To read and reply to your message</td></tr>
+      <tr><td>Kavu or committee dates</td><td>Shrine details and a contact you give us</td><td>To confirm the date with the committee before anything is listed</td></tr>
+      <tr><td>Collaboration enquiry</td><td>Name, organisation, work email, website and your message</td><td>To reply to your enquiry</td></tr>
+    </tbody>
+  </table>
+  <p>We never put what you type into web addresses, and we do not sell or share your data for advertising.</p>
+
+  <h2>Consent</h2>
+  <p>
+    We only add you to a mailing list when you ask, and we ask you to confirm by clicking a link in an email first
+    (double opt-in). Every letter has a one-click unsubscribe link. You can withdraw consent at any time, as easily as
+    you gave it.
+  </p>
+
+  <h2>Who processes your data for us</h2>
+  <ul>
+    <li><strong>MailerLite</strong> stores newsletter and season-calendar subscribers.</li>
+    <li><strong>Resend</strong> delivers form messages to the editor and sends files you request.</li>
+    <li><strong>Vercel</strong> hosts the website and processes the request when you send a form.</li>
+    <li><strong>Google</strong> (Google Analytics) counts visits, only if you allow analytics.</li>
+  </ul>
+  <p>To limit spam we briefly keep a scrambled (hashed) form of your IP address in memory. It is not stored.</p>
+
+  <h2 id="analytics">Cookies and analytics</h2>
+  <p>
+    We use Google Analytics to understand which stories people read and how they find us, but only if you choose
+    "Allow analytics" in the banner. Until then nothing is loaded from Google and no analytics cookies are set.
+  </p>
+  <p>
+    If you allow it, Google Analytics sets cookies (named <code>_ga</code>) and receives details such as the pages you
+    visit, roughly where you are, your device and browser, and how you arrived. Google may process this outside India.
+    We switch off Google's advertising features and signals, and we never send it anything you type into a form. We
+    record only that a form was sent, and which one.
+  </p>
+  <p>
+    You can change your mind at any time with "Cookie settings" at the bottom of every page; saying no removes the
+    analytics cookies. If you save a story, the list is kept only in your own browser and never sent to us.
+  </p>
+
+  <h2>How long we keep it</h2>
+  <ul>
+    <li>
+      <strong>Newsletter and season-calendar subscribers:</strong> until you unsubscribe. After that we keep only your email
+      address on a suppression list so we never write to you again by mistake. People who never confirm their email are
+      removed within 30 days.
+    </li>
+    <li><strong>Messages, corrections, suggestions and resource requests:</strong> for 12 months after our last reply, then deleted.</li>
+    <li><strong>Collaboration enquiries:</strong> for 24 months after our last message, then deleted.</li>
+    <li>
+      <strong>Kavu or committee dates:</strong> the contact details you give are deleted at the end of the Theyyam season (by
+      30 June). The confirmed date and shrine name may stay listed.
+    </li>
+    <li>
+      <strong>Resource downloads:</strong> we use your email only to send the file. Delivery records are held by our email
+      provider under its own policy.
+    </li>
+    <li><strong>Spam protection:</strong> a scrambled form of your IP address is held in memory for about ten minutes.</li>
+    <li><strong>Analytics, only if you allow it:</strong> kept for two months in Google Analytics, then deleted by Google's settings.</li>
+  </ul>
+
+  <h2>Your rights</h2>
+  <p>
+    You can ask us to tell you what personal data we hold about you, to correct or complete it, or to erase it. You can
+    also nominate someone to exercise these rights for you. Write to us at <a href={`mailto:${site.email}`}>{site.email}</a>.
+  </p>
+
+  <h2>Grievances</h2>
+  <p>
+    If you have a question or complaint about how we handle your data, write to Atul Krishnan, editor, at{" "}
+    <a href={`mailto:${site.email}`}>{site.email}</a>. We reply within 7 days and aim to resolve it within 30 days. If you
+    are not satisfied with our response, you may approach the Data Protection Board of India.
+  </p>
+
+  <p class="small">Last updated: 18 October 2026</p>
+</TextPage>

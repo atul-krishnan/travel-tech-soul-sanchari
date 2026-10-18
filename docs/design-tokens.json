@@ -1,0 +1,38 @@
+{
+  "color": {
+    "ink": "#22170f",
+    "cream": "#f7f1e8",
+    "sand": "#ead7c1",
+    "sage": "#e4e9e1",
+    "green": "#173f35",
+    "greenDeep": "#0f2a23",
+    "gold": "#c69b54",
+    "terracotta": "#a7472a",
+    "white": "#ffffff"
+  },
+  "chart": {
+    "series1": "#1b8d68",
+    "series2": "#c2512b",
+    "muted": "#a8a08c",
+    "grid": "#e8e0cf",
+    "hatch": "45deg stripes of series1 on white",
+    "note": "series1 and series2 validated as a pair on the cream surface (lightness band, chroma floor, CVD separation, contrast)."
+  },
+  "font": {
+    "display": "Cormorant Garamond 500/600 + italic 500",
+    "text": "Inter 400/500/600"
+  },
+  "radius": {
+    "card": "8px",
+    "image": "4px",
+    "pill": "999px",
+    "input": "10px"
+  },
+  "layout": {
+    "maxWidth": 1280,
+    "gutterDesktop": 48,
+    "gutterMobile": 20,
+    "mobileBoard": 390,
+    "minTarget": 44
+  }
+}

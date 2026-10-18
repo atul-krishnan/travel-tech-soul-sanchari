@@ -1,0 +1,16 @@
+---
+import Form from "./Form.astro";
+import Field from "./Field.astro";
+import { CONTACT_TOPICS } from "@/lib/forms/definitions";
+const opts = Object.entries(CONTACT_TOPICS).map(([value, label]) => ({ value, label }));
+---
+
+<Form name="contact" privacy="We use your name and email only to reply to you." labelledby="contact-heading">
+  <div class="grid-2">
+    <Field name="name" label="Your name" required autocomplete="name" idPrefix="ct" requiredMessage="Please tell us your name." />
+    <Field name="email" label="Email" type="email" required autocomplete="email" placeholder="you@example.com" idPrefix="ct" requiredMessage="Please enter your email address." />
+  </div>
+  <Field name="topic" label="What is it about?" as="select" options={opts} idPrefix="ct" />
+  <Field name="message" label="Message" as="textarea" required rows={5} idPrefix="ct" requiredMessage="Please write your message." />
+  <div><button type="submit" class="btn btn-primary">Send message</button></div>
+</Form>

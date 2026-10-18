@@ -1,0 +1,115 @@
+---
+// A group of radio buttons or checkboxes drawn as pills (interest chips,
+// visit windows, collaboration interest). Real inputs, real fieldset.
+interface Props {
+  name: string;
+  legend: string;
+  options: Record<string, string>;
+  type?: "radio" | "checkbox";
+  required?: boolean;
+  requiredMessage?: string;
+  checked?: string[];
+  tone?: "light" | "dark";
+  idPrefix?: string;
+}
+const { name, legend, options, type = "radio", required = false, requiredMessage, checked = [], tone = "light", idPrefix = "c" } = Astro.props;
+const errId = `${idPrefix}-${name}-err`;
+---
+
+<fieldset
+  class:list={["choices", `tone-${tone}`]}
+  data-required={requiredMessage}
+  data-required-group={required ? "" : undefined}
+  aria-describedby={errId}
+>
+  <legend class="label">{legend}{required && <span class="req" aria-hidden="true"> *</span>}</legend>
+  <div class="row">
+    {
+      Object.entries(options).map(([value, label]) => (
+        <label class="chip">
+          <input type={type} name={name} value={value} checked={checked.includes(value)} required={required && type === "radio"} />
+          <span>{label}</span>
+        </label>
+      ))
+    }
+  </div>
+  <p class="error" id={errId} data-error-for={name} hidden></p>
+</fieldset>
+
+<style>
+  .choices {
+    border: 0;
+    margin: 0;
+    padding: 0;
+    min-width: 0;
+  }
+  .label {
+    padding: 0;
+    margin-bottom: 8px;
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+  .req {
+    color: var(--accent-text);
+  }
+  .tone-dark .req {
+    color: var(--gold);
+  }
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .chip {
+    position: relative;
+    display: inline-flex;
+  }
+  .chip input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    margin: 0;
+    cursor: pointer;
+  }
+  .chip span {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--target);
+    padding: 0 16px;
+    border-radius: var(--r-pill);
+    border: 1px solid #b9ab98;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    background: transparent;
+  }
+  .chip input:checked + span {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--ink);
+  }
+  .tone-light .chip input:checked + span {
+    background: var(--gold);
+  }
+  .chip input:focus-visible + span {
+    box-shadow: var(--focus);
+  }
+  .tone-dark .chip span {
+    border-color: rgb(247 241 232 / 0.6);
+    color: var(--white);
+  }
+  .tone-dark .chip input:checked + span {
+    color: var(--ink);
+  }
+  .tone-dark .chip input:focus-visible + span {
+    box-shadow: 0 0 0 3px var(--green), 0 0 0 5px var(--gold);
+  }
+  .error {
+    margin-top: 6px;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: #a3341a;
+  }
+  .tone-dark .error {
+    color: #f6b39b;
+  }
+</style>

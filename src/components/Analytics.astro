@@ -1,0 +1,107 @@
+---
+// Google Analytics 4, loaded only after the reader says yes. Nothing from
+// Google is requested before consent, and the choice can be changed at any
+// time from "Cookie settings" in the footer. Renders nothing unless
+// PUBLIC_GA_MEASUREMENT_ID is set at build time.
+import { gaMeasurementId } from "@/lib/analytics";
+---
+
+{
+  gaMeasurementId && (
+    <div class="consent" role="region" aria-labelledby="consent-title" data-consent data-ga={gaMeasurementId} hidden>
+      <p id="consent-title" class="consent-title">May we count your visit?</p>
+      <p class="consent-text">
+        We would like to use Google Analytics to see which stories people read. It sets cookies, and only if you allow it.{" "}
+        <a href="/privacy#analytics">Privacy notice</a>
+      </p>
+      <div class="consent-actions">
+        <button type="button" class="btn btn-primary" data-consent-choice="granted">
+          Allow analytics
+        </button>
+        <button type="button" class="btn btn-outline" data-consent-choice="denied">
+          No thanks
+        </button>
+      </div>
+    </div>
+  )
+}
+
+<style>
+  .consent {
+    position: fixed;
+    z-index: 50;
+    left: var(--gutter);
+    right: var(--gutter);
+    bottom: 16px;
+    display: grid;
+    gap: 10px;
+    max-width: 420px;
+    padding: 18px 20px;
+    background: var(--white);
+    border-radius: var(--r-card);
+    box-shadow: 0 20px 48px -16px rgb(34 23 15 / 0.45);
+    border: 1px solid var(--line-soft);
+  }
+  .consent[hidden] {
+    display: none;
+  }
+  @media (min-width: 640px) {
+    .consent {
+      left: auto;
+    }
+  }
+  .consent-title {
+    font-family: var(--display);
+    font-size: 1.375rem;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+  .consent-text {
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    color: var(--ink-soft);
+  }
+  .consent-text a {
+    color: var(--accent-text);
+  }
+  .consent-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .consent-actions .btn {
+    flex: 1 1 auto;
+  }
+</style>
+
+<script>
+  import { getConsent, setConsent, trackFormSent, type Consent } from "@/lib/analytics";
+
+  const banner = document.querySelector<HTMLElement>("[data-consent]");
+  if (banner) {
+    const id = banner.dataset.ga!;
+    const show = () => {
+      banner.hidden = false;
+      banner.querySelector<HTMLButtonElement>("[data-consent-choice]")?.focus({ preventScroll: true });
+    };
+
+    const choice = getConsent();
+    if (choice === "granted") setConsent("granted", id);
+    else if (choice === null) banner.hidden = false;
+
+    banner.querySelectorAll<HTMLButtonElement>("[data-consent-choice]").forEach((btn) =>
+      btn.addEventListener("click", () => {
+        setConsent(btn.dataset.consentChoice as Consent, id);
+        banner.hidden = true;
+      }),
+    );
+
+    document.querySelectorAll<HTMLButtonElement>("[data-open-consent]").forEach((btn) => {
+      btn.hidden = false;
+      btn.addEventListener("click", show);
+    });
+
+    // Count successful form submissions by form name only (never what was typed).
+    document.addEventListener("ss:form-sent", (e) => trackFormSent((e as CustomEvent<{ form: string }>).detail.form));
+  }
+</script>

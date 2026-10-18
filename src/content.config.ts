@@ -1,0 +1,107 @@
+import { defineCollection, reference } from "astro:content";
+import { glob } from "astro/loaders";
+import { z } from "astro/zod";
+
+export const SECTIONS = {
+  india: "India",
+  international: "International",
+  culture: "Culture",
+  "road-trips": "Road trips",
+  videos: "Videos",
+  "data-stories": "Data stories",
+} as const;
+export type SectionKey = keyof typeof SECTIONS;
+
+export const REGIONS = {
+  north: "North",
+  south: "South",
+  west: "West",
+  "east-northeast": "East and Northeast",
+  international: "International",
+} as const;
+
+const sectionKey = z.enum(Object.keys(SECTIONS) as [SectionKey, ...SectionKey[]]);
+
+const stories = defineCollection({
+  loader: glob({ pattern: "**/*.mdx", base: "./src/content/stories" }),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      /** Short label for teasers and "also featured" links */
+      shortTitle: z.string().optional(),
+      dek: z.string(),
+      section: sectionKey,
+      /** Template: standard story, field guide (data opener) or data story */
+      kind: z.enum(["standard", "field-guide", "data-story"]).default("standard"),
+      /** Eyebrow override, e.g. "Kerala · Field guide" */
+      label: z.string().optional(),
+      destinations: z.array(reference("destinations")).default([]),
+      author: z.string().default("Atul Krishnan"),
+      /** Leave out until the story has a real publication date (renders a placeholder). */
+      published: z.coerce.date().optional(),
+      updated: z.coerce.date().optional(),
+      readTime: z.number().int().positive(),
+      hero: z.object({
+        image: image(),
+        alt: z.string().min(1),
+        caption: z.string().optional(),
+        /** Optional. Shown under the image only when set. */
+        credit: z.string().optional(),
+      }),
+      sponsored: z.boolean().default(false),
+      sponsor: z.string().optional(),
+      featured: z.boolean().default(false),
+      tags: z.array(z.string()).default([]),
+      sources: z.array(z.object({ title: z.string(), url: z.url() })).default([]),
+      corrections: z.array(z.object({ date: z.coerce.date(), note: z.string() })).default([]),
+      faqs: z.array(z.object({ question: z.string(), answer: z.string() })).default([]),
+      /** At-a-glance facts for the sidebar of field guides */
+      glance: z.array(z.object({ label: z.string(), value: z.string() })).default([]),
+      /** Data opener rendered between hero and body (field guides) */
+      opener: z.enum(["theyyam-season"]).optional(),
+      /** "Next" card shown beside the corrections form */
+      next: z.object({ story: reference("stories"), note: z.string() }).optional(),
+      draft: z.boolean().default(false),
+    }),
+});
+
+const destinations = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/destinations" }),
+  schema: ({ image }) =>
+    z.object({
+      name: z.string(),
+      region: z.enum(Object.keys(REGIONS) as [keyof typeof REGIONS, ...(keyof typeof REGIONS)[]]),
+      /** "Theyyam season · Temple towns · Backwaters" */
+      tagline: z.string(),
+      summary: z.string(),
+      hero: z.object({ image: image(), alt: z.string().min(1), credit: z.string().optional() }),
+      /** Key into src/data/when-to-go.json, when the destination has a row */
+      season: z.string().optional(),
+      order: z.number().default(100),
+      bestTime: z.string().optional(),
+      howToReach: z.string().optional(),
+      gettingAround: z.string().optional(),
+      budget: z.string().optional(),
+      highlights: z.array(z.string()).default([]),
+    }),
+});
+
+const resources = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/resources" }),
+  schema: z.object({
+    title: z.string(),
+    type: z.enum(["checklist", "sheet", "guide"]),
+    format: z.string(),
+    description: z.string(),
+    /** Path under /public of the downloadable file, once it exists. */
+    file: z.string().optional(),
+    gated: z.boolean().default(true),
+    featured: z.boolean().default(false),
+    order: z.number().default(100),
+    preview: z.array(z.string()).default([]),
+    updated: z.coerce.date().optional(),
+    relatedStories: z.array(reference("stories")).default([]),
+  }),
+});
+
+export const collections = { stories, destinations, resources };

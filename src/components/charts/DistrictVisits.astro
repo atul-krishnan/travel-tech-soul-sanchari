@@ -1,0 +1,39 @@
+---
+import HorizontalBars from "./HorizontalBars.astro";
+import { kerala, keralaTourism, sources, THEYYAM_DISTRICTS } from "@/lib/data";
+import { int, millions } from "@/lib/format";
+
+interface Props {
+  id: string;
+  headingLevel?: 2 | 3;
+}
+const { id, headingLevel } = Astro.props;
+const highlighted = new Set<string>(THEYYAM_DISTRICTS);
+const [a, b] = THEYYAM_DISTRICTS;
+const description =
+  `Horizontal bar chart of domestic tourist visits to Kerala's ${kerala.districtCount} districts in ${kerala.year}. ` +
+  `${kerala.topDomestic.name} leads with ${millions(kerala.topDomestic.domestic, 2)}. ` +
+  `${a} recorded ${int(keralaTourism.district_2024[a].domestic)} and ${b} ${int(keralaTourism.district_2024[b].domestic)}, ` +
+  `together ${(kerala.northDomesticShare * 100).toFixed(1)}% of the state's domestic visits.`;
+---
+
+<HorizontalBars
+  id={id}
+  headingLevel={headingLevel}
+  title="Most of Kerala's visitors never reach the north"
+  subtitle={`Domestic tourist visits by district, ${kerala.year}`}
+  bars={kerala.districts.map((d) => ({ label: d.name, value: d.domestic, highlight: highlighted.has(d.name) }))}
+  highlightLabel={`${THEYYAM_DISTRICTS.join(" and ")} (Theyyam heartland)`}
+  otherLabel="Other districts"
+  unit="domestic visits"
+  description={description}
+  table={{
+    caption: `Tourist visits by district, Kerala, ${kerala.year}`,
+    columns: ["District", "Domestic visits", "Foreign visits"],
+    rows: kerala.districts.map((d) => [d.name, int(d.domestic), int(d.foreign)]),
+    emphasis: kerala.districts.flatMap((d, i) => (highlighted.has(d.name) ? [i] : [])),
+  }}
+  source={sources.keralaTourism}
+  sourceTitle="Tourist Statistics 2024"
+  sourceNote="Kerala Tourism counts tourist visits, not individual people, so one traveller can be counted more than once."
+/>

@@ -1,0 +1,118 @@
+---
+// Sorted horizontal bars. Highlighted rows use the accent colour, the rest
+// are muted. Value labels sit at each bar's end; one axis, solid hairlines.
+import ChartFrame, { type ChartTable } from "./ChartFrame.astro";
+import type { SourceInfo } from "@/lib/data";
+import { CHART, hBar, linear, r1, ticksUpTo } from "@/lib/chart";
+import { compact, int } from "@/lib/format";
+
+export interface Bar {
+  label: string;
+  value: number;
+  highlight?: boolean;
+}
+
+interface Props {
+  id: string;
+  title: string;
+  subtitle: string;
+  bars: Bar[];
+  highlightLabel: string;
+  otherLabel: string;
+  /** Full-sentence description for screen readers. */
+  description: string;
+  unit: string;
+  table: ChartTable;
+  source: SourceInfo;
+  sourceTitle?: string;
+  sourceNote?: string;
+  headingLevel?: 2 | 3;
+}
+
+const p = Astro.props;
+const bars = [...p.bars].sort((a, b) => b.value - a.value);
+const max = Math.max(...bars.map((b) => b.value));
+const ticks = ticksUpTo(max, 4);
+
+function layout(width: number, narrow: boolean) {
+  const labelW = narrow ? 104 : 124;
+  const valueW = narrow ? 40 : 52;
+  const rowH = narrow ? 24 : 28;
+  const barH = narrow ? 11 : 12;
+  const top = 4;
+  const x0 = labelW + 8;
+  const x1 = width - valueW;
+  const x = linear(0, max, x0, x1);
+  const plotH = bars.length * rowH;
+  const height = top + plotH + 24;
+  const font = narrow ? 11 : 12;
+  return { width, labelW, rowH, barH, top, x0, x1, x, plotH, height, font };
+}
+const layouts = { wide: layout(640, false), narrow: layout(340, true) };
+const tip = (b: Bar) => `${b.label}: ${int(b.value)} ${p.unit}`;
+---
+
+<ChartFrame
+  id={p.id}
+  title={p.title}
+  subtitle={p.subtitle}
+  legend={[
+    { label: p.highlightLabel, color: CHART.series2 },
+    { label: p.otherLabel, color: CHART.muted },
+  ]}
+  table={p.table}
+  source={p.source}
+  sourceTitle={p.sourceTitle}
+  sourceNote={p.sourceNote}
+  headingLevel={p.headingLevel}
+>
+  {
+    (["wide", "narrow"] as const).map((key) => {
+      const L = layouts[key];
+      return (
+        <svg
+          slot={key}
+          viewBox={`0 0 ${L.width} ${L.height}`}
+          role="img"
+          aria-label={p.description}
+          font-size={L.font}
+        >
+          <g class="grid">
+            {ticks.map((t) => (
+              <>
+                <line x1={r1(L.x(t))} x2={r1(L.x(t))} y1={L.top - 2} y2={L.top + L.plotH} stroke={CHART.grid} stroke-width="1" />
+                <text x={r1(L.x(t))} y={L.top + L.plotH + 16} text-anchor="middle" fill={CHART.axis} font-size={L.font - 1}>
+                  {compact(t, 0)}
+                </text>
+              </>
+            ))}
+          </g>
+          <line x1={L.x0} x2={L.x0} y1={L.top - 2} y2={L.top + L.plotH} stroke={CHART.axis} stroke-width="1" />
+          {bars.map((b, i) => {
+            const y = L.top + i * L.rowH + (L.rowH - L.barH) / 2;
+            const color = b.highlight ? CHART.series2 : CHART.muted;
+            return (
+              <g class="chart-mark" data-tip={tip(b)}>
+                <rect x="0" y={L.top + i * L.rowH} width={L.width} height={L.rowH} fill="transparent" />
+                <text
+                  x={L.labelW}
+                  y={y + L.barH / 2}
+                  dy="0.35em"
+                  text-anchor="end"
+                  fill={CHART.ink}
+                  font-weight={b.highlight ? 600 : 400}
+                >
+                  {b.label}
+                </text>
+                <path d={hBar(L.x0, L.x(b.value), y, L.barH)} fill={color} data-anchor />
+                <text x={r1(L.x(b.value) + 6)} y={y + L.barH / 2} dy="0.35em" fill={CHART.ink} font-weight={b.highlight ? 600 : 400} font-size={L.font - 1}>
+                  {compact(b.value)}
+                </text>
+              </g>
+            );
+          })}
+        </svg>
+      );
+    })
+  }
+</ChartFrame>

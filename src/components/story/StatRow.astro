@@ -1,0 +1,21 @@
+<div class="stat-row"><slot /></div>
+
+<style>
+  .stat-row {
+    display: grid;
+    gap: 24px;
+    margin: 0 0 40px;
+    font-family: var(--text);
+  }
+  @media (min-width: 640px) {
+    .stat-row {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  .stat-row :global(p) {
+    margin: 0;
+  }
+  .stat-row :global(.stat-label) {
+    margin-top: 12px;
+  }
+</style>

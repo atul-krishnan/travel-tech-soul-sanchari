@@ -5,8 +5,6 @@
 ## Content needed (waiting on Atul)
 
 - [ ] Replace the placeholder photos with real ones over time (drop the file in `src/assets/images` and point `hero.image` at it).
-- [ ] Publication dates for the two new stories (`published:` in `how-to-watch-a-theyyam-with-respect.mdx` and `kerala-visitors-few-go-north.mdx`).
-- [ ] The rest of the Theyyam field guide body, if the board did not show all of it.
 - [ ] Downloadable files for the six gated resources (put them in `public/files/` and set `file:`), and copy for the three new resources (Theyyam etiquette card, acclimatisation planner, itinerary template).
 
 ## Data to confirm
@@ -15,6 +13,7 @@
 
 ## Done
 
+- [x] The Theyyam field guide is complete, and it and the Kerala data story are published (18 October 2026), with two new stories: Parassinikkadavu and the Hornbill Festival.
 - [x] About bio, Terms, and the Privacy retention, grievance and date details (18 October 2026).
 - [x] Theyyam season and forms figure now cite Kerala Tourism (retrieved 2026-10-18).
 - [x] Kannur rainfall is labelled as modelled climate averages, not station data.

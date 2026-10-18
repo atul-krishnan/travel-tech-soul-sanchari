@@ -4,7 +4,6 @@
 
 ## Content needed
 
-- [ ] The real logo SVG (replaces the drawn roundel in `src/components/Logo.astro`).
 - [ ] Replace the placeholder photos with real ones over time (drop the file in `src/assets/images` and point `hero.image` at it).
 - [ ] Publication dates for the two new stories (`published:` in `how-to-watch-a-theyyam-with-respect.mdx` and `kerala-visitors-few-go-north.mdx`).
 - [ ] The rest of the Theyyam field guide body, if the board did not show all of it.

@@ -10,6 +10,7 @@ import {
   rain,
   rainText,
   seasonIntensity,
+  theyyamSeason,
   sumDistricts,
   whenToGo,
 } from "@/lib/data";
@@ -80,11 +81,39 @@ describe("Kannur rainfall", () => {
     expect(rain.months.filter((m) => m.status === "edge").map((m) => m.month)).toEqual(["Oct", "May"]);
     expect(rain.max).toMatchObject({ month: "Jun", mm: 615 });
     expect(rain.min).toMatchObject({ month: "Feb", mm: 4 });
-    expect(kannurRainfall.todo).toBeTruthy(); // stays flagged until IMD normals replace it
+    // Labelled for what it is: modelled averages, never presented as IMD station data.
+    expect(kannurRainfall.source).toMatch(/^Modelled climate averages/);
+    expect(kannurRainfall.note).toMatch(/not a weather-station record/);
+    expect(kannurRainfall.todo).toBeUndefined();
   });
 
   it("marks January to April as the busiest season", () => {
     expect(seasonIntensity.filter((m) => m.level === 4).map((m) => m.month)).toEqual(["Jan", "Feb", "Mar", "Apr"]);
+  });
+});
+
+describe("Theyyam season", () => {
+  it("cites Kerala Tourism, with a retrieval date and no outstanding todo", () => {
+    expect(theyyamSeason.source).toMatch(/^Kerala Tourism/);
+    expect(theyyamSeason.url).toContain("keralatourism.org");
+    expect(theyyamSeason.retrieved).toBe("2026-10-18");
+    expect(theyyamSeason.todo).toBeUndefined();
+    expect(theyyamSeason.also_cited?.[0].url).toContain("keralatourism.org");
+  });
+
+  it("states the forms figure as 400+, not the old 450+ from a tour operator", () => {
+    expect(theyyamSeason.forms_performed).toBe("400+");
+    expect(JSON.stringify(theyyamSeason)).not.toContain("450");
+    expect(theyyamSeason.source).not.toMatch(/Tyndis/i); // the tour operator is no longer the cited source
+  });
+});
+
+describe("Open data todos", () => {
+  it("only the when-to-go grid still waits on the editor", () => {
+    const withTodo = readdirSync("src/data")
+      .filter((f) => f.endsWith(".json"))
+      .filter((f) => JSON.parse(readFileSync(`src/data/${f}`, "utf8")).todo);
+    expect(withTodo).toEqual(["when-to-go.json"]);
   });
 });
 

@@ -41,6 +41,13 @@ const retrieved =
   /^\d{4}-\d{2}-\d{2}$/.test(source.retrieved)
     ? new Date(source.retrieved).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })
     : null;
+// Bare URLs in the source note become links (shown by host name).
+const noteParts = (sourceNote ?? "")
+  .split(/(https?:\/\/[^\s)]+)/g)
+  .filter(Boolean)
+  .map((part) =>
+    /^https?:\/\//.test(part) ? { href: part, text: new URL(part).hostname.replace(/^www\./, "") } : { href: "", text: part },
+  );
 ---
 
 <figure class:list={["chart", `chart-${surface}`]} data-chart id={id} aria-labelledby={`${id}-title`}>
@@ -101,7 +108,7 @@ const retrieved =
 
   <figcaption class="source">
     {`Source: ${publisher}`}{sourceTitle && <cite>{sourceTitle}</cite>}{sourceTitle && restOfSource.join(sourceTitle)}{" ("}<a
-      href={source.url}>{host}</a>{retrieved ? `, retrieved ${retrieved}` : ""}{")."}{sourceNote ? ` ${sourceNote}` : ""}
+      href={source.url}>{host}</a>{retrieved ? `, retrieved ${retrieved}` : ""}{")."}{sourceNote ? " " : ""}{noteParts.map((part) => (part.href ? <a href={part.href}>{part.text}</a> : part.text))}
   </figcaption>
 </figure>
 

@@ -44,16 +44,16 @@ const layouts = { wide: layout(640, false), narrow: layout(340, true) };
 const inIdx = months.map((m, i) => (m.status === "in" ? i : -1)).filter((i) => i >= 0);
 
 const description =
-  `Column chart of average monthly rainfall in Kannur from June to May. ` +
+  `Column chart of modelled average monthly rainfall in Kannur from June to May. ` +
   `Rain peaks at ${rain.max.mm} mm in ${monthName[rain.max.month]} and falls to ${rain.min.mm} mm in ${monthName[rain.min.month]}. ` +
-  `The Theyyam season, ${theyyamSeason.season_short.toLowerCase()}, sits in the dry months: ` +
-  `${Math.round(rain.monsoonShare * 100)}% of the year's rain falls from June to September and ${Math.round(rain.dryShare * 100)}% from December to March.`;
+  `The Theyyam season, ${theyyamSeason.season_short.charAt(0).toLowerCase()}${theyyamSeason.season_short.slice(1)}, sits in the dry months: ` +
+  `${Math.round(rain.monsoonShare * 100)}% of the year's modelled rain falls from June to September and ${Math.round(rain.dryShare * 100)}% from December to March.`;
 ---
 
 <ChartFrame
   id={id}
   title={title}
-  subtitle="Average monthly rainfall in Kannur (mm), June to May"
+  subtitle="Modelled average monthly rainfall in Kannur (mm), June to May"
   headingLevel={headingLevel}
   legend={[
     { label: "In the season", color: CHART.series1 },
@@ -61,7 +61,7 @@ const description =
     { label: "Outside the season", color: CHART.muted },
   ]}
   table={{
-    caption: "Average monthly rainfall in Kannur and Theyyam season status",
+    caption: "Modelled average monthly rainfall in Kannur and Theyyam season status",
     columns: ["Month", "Rainfall (mm)", "Theyyam season"],
     rows: months.map((m) => [
       monthName[m.month],
@@ -70,7 +70,7 @@ const description =
     ]),
   }}
   source={sources.rainfall}
-  sourceNote={`Season window: ${theyyamSeason.season}, per ${theyyamSeason.source.split(",")[0]}.${kannurRainfall.todo ? " To be replaced with IMD station normals before publishing." : ""}`}
+  sourceNote={`${kannurRainfall.note ?? ""} Season window: ${theyyamSeason.season}, per ${theyyamSeason.source.split(",")[0]}.`.trim()}
 >
   {
     (["wide", "narrow"] as const).map((key) => {

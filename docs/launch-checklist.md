@@ -2,21 +2,23 @@
 
 `npm run build` lists everything still outstanding. The production build fails until all of it is resolved.
 
-## Content needed
+## Content needed (waiting on Atul)
 
 - [ ] Replace the placeholder photos with real ones over time (drop the file in `src/assets/images` and point `hero.image` at it).
 - [ ] Publication dates for the two new stories (`published:` in `how-to-watch-a-theyyam-with-respect.mdx` and `kerala-visitors-few-go-north.mdx`).
 - [ ] The rest of the Theyyam field guide body, if the board did not show all of it.
-- [ ] The About bio in Atul's own voice.
 - [ ] Downloadable files for the six gated resources (put them in `public/files/` and set `file:`), and copy for the three new resources (Theyyam etiquette card, acclimatisation planner, itinerary template).
-- [ ] Terms of use.
-- [ ] Privacy notice: legal review, grievance officer name, retention periods. (Contact email is contact@soulsanchari.com.)
 
-## Data to replace or confirm
+## Data to confirm
 
-- [ ] Kannur rainfall: replace climate-data.org modelled averages with IMD station normals (`src/data/kannur-rainfall.json`), then remove `todo`.
-- [ ] Theyyam season and the "450+ forms" figure: confirm with kavu committees and Kerala Tourism, record the retrieval date (`src/data/theyyam-season.json`), then remove `todo`. Consider a primary source rather than a tour operator.
-- [ ] When-to-go grid: confirm each row (`src/data/when-to-go.json`), then remove `todo`.
+- [ ] When-to-go grid (`src/data/when-to-go.json`): every row needs confirming against a source Atul trusts; then remove `todo`.
+
+## Done
+
+- [x] About bio, Terms, and the Privacy retention, grievance and date details (18 October 2026).
+- [x] Theyyam season and forms figure now cite Kerala Tourism (retrieved 2026-10-18).
+- [x] Kannur rainfall is labelled as modelled climate averages, not station data.
+- [ ] Owner: set Google Analytics data retention to 2 months (GA4 Admin, Data collection and modification, Data retention) so the Privacy notice stays true.
 
 ## Accounts and settings (owner to do)
 

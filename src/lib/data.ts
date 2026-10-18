@@ -14,6 +14,8 @@ const sourced = {
   retrieved: z.string().min(1),
   todo: z.string().optional(),
   note: z.string().optional(),
+  /** Further sources the figures lean on. */
+  also_cited: z.array(z.object({ title: z.string(), url: z.url() })).optional(),
 };
 
 const visits = z.object({ domestic: z.number().int().nonnegative(), foreign: z.number().int().nonnegative() });
@@ -46,7 +48,7 @@ export const theyyamSeasonSchema = z.object({
   season_short: z.string(),
   busiest: z.string(),
   busiest_months: z.array(z.enum(MONTHS)),
-  forms_recorded: z.string(),
+  forms_performed: z.string(),
 });
 
 const rating = z.enum(["best", "fine", "hard"]);
@@ -62,7 +64,14 @@ export const kannurRainfall = rainfallSchema.parse(kannurRainfallRaw);
 export const theyyamSeason = theyyamSeasonSchema.parse(theyyamSeasonRaw);
 export const whenToGo = whenToGoSchema.parse(whenToGoRaw);
 
-export type SourceInfo = { source: string; url: string; retrieved: string; todo?: string; note?: string };
+export type SourceInfo = {
+  source: string;
+  url: string;
+  retrieved: string;
+  todo?: string;
+  note?: string;
+  also_cited?: { title: string; url: string }[];
+};
 
 // ---------------------------------------------------------------------------
 // Kerala tourism, derived

@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { handleForm, type Deps } from "@/lib/forms/handle";
 import { forms } from "@/lib/forms/definitions";
-import { isBot, rateLimit, resetRateLimit, RATE_LIMIT } from "@/lib/forms/spam";
+import { isBot, rateLimit, rateLimitMemory, resetRateLimit, upstashConfig, RATE_LIMIT } from "@/lib/forms/spam";
 
 const NOW = 1_800_000_000_000;
 const started = String(NOW - 10_000);
@@ -29,7 +29,11 @@ const valid: Record<keyof typeof forms, Record<string, unknown>> = {
   collaboration: { name: "Ravi", organisation: "Homestay", email: "ravi@example.org", website: "https://example.org", interest: "stay-feature", timing: "this-season", message: "We run a homestay", consent: "on" },
 };
 
-beforeEach(() => resetRateLimit());
+beforeEach(() => {
+  resetRateLimit();
+  vi.unstubAllEnvs();
+  vi.unstubAllGlobals();
+});
 
 describe("every form", () => {
   for (const name of Object.keys(forms) as (keyof typeof forms)[]) {
@@ -130,9 +134,40 @@ describe("spam protection", () => {
   });
 
   it("rate limits repeated submissions from one address", async () => {
-    for (let i = 0; i < RATE_LIMIT.max; i++) expect(rateLimit("k", NOW).ok).toBe(true);
-    expect(rateLimit("k", NOW).ok).toBe(false);
-    expect(rateLimit("k", NOW + RATE_LIMIT.windowMs + 1).ok).toBe(true);
+    for (let i = 0; i < RATE_LIMIT.max; i++) expect(rateLimitMemory("k", NOW).ok).toBe(true);
+    expect(rateLimitMemory("k", NOW).ok).toBe(false);
+    expect(rateLimitMemory("k", NOW + RATE_LIMIT.windowMs + 1).ok).toBe(true);
+  });
+
+  it("reads Upstash settings from either the Vercel integration or a direct database", () => {
+    expect(upstashConfig({})).toBeNull();
+    expect(upstashConfig({ KV_REST_API_URL: "https://kv.example/", KV_REST_API_TOKEN: "t" })).toEqual({ url: "https://kv.example", token: "t" });
+    expect(upstashConfig({ UPSTASH_REDIS_REST_URL: "https://u.example", UPSTASH_REDIS_REST_TOKEN: "u" })).toEqual({ url: "https://u.example", token: "u" });
+  });
+
+  it("shares the limit through Upstash when it is configured", async () => {
+    vi.stubEnv("UPSTASH_REDIS_REST_URL", "https://u.example");
+    vi.stubEnv("UPSTASH_REDIS_REST_TOKEN", "secret");
+    let count = 0;
+    const fetchMock = vi.fn(async (_url: string, init: RequestInit) => {
+      const cmds = JSON.parse(String(init.body));
+      expect(cmds[0][0]).toBe("INCR");
+      count++;
+      return new Response(JSON.stringify([{ result: count }, { result: 1 }, { result: 420 }]));
+    });
+    vi.stubGlobal("fetch", fetchMock);
+    for (let i = 0; i < RATE_LIMIT.max; i++) expect((await rateLimit("shared", NOW)).ok).toBe(true);
+    expect(await rateLimit("shared", NOW)).toEqual({ ok: false, retryAfter: 420 });
+    expect(fetchMock.mock.calls[0][0]).toBe("https://u.example/pipeline");
+    expect((fetchMock.mock.calls[0][1].headers as Record<string, string>).Authorization).toBe("Bearer secret");
+  });
+
+  it("falls back to the per-instance limit if Upstash is down", async () => {
+    vi.stubEnv("UPSTASH_REDIS_REST_URL", "https://u.example");
+    vi.stubEnv("UPSTASH_REDIS_REST_TOKEN", "secret");
+    vi.stubGlobal("fetch", vi.fn(async () => new Response("down", { status: 503 })));
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+    expect((await rateLimit("fallback", NOW)).ok).toBe(true);
   });
 
   it("returns 429 once the limit is hit", async () => {

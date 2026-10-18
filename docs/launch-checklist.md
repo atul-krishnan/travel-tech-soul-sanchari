@@ -22,10 +22,14 @@
 
 ## Accounts and settings (owner to do)
 
+Full steps: `docs/vercel-setup.md`.
+
+
 - [ ] **Vercel**: import the repo (preset Astro), add `www.soulsanchari.com` and the apex, set environment variables from `.env.example`.
 - [ ] **MailerLite**: create the groups (letter, four interests, season calendar, resources), switch on *Double opt-in for API and integrations*, create an API token.
 - [ ] **Email**: set up the contact@soulsanchari.com mailbox (MX records) so replies arrive.
 - [ ] **Resend**: verify soulsanchari.com as a sending domain and create an API key. Form messages go to contact@soulsanchari.com and are sent from it.
+- [ ] **Upstash**: add Upstash for Redis from the Vercel Marketplace (free) for a shared spam rate limit.
 - [ ] Set `FORMS_MODE=live` only after a test run in preview.
 - [ ] **Google Analytics**: create a GA4 property for www.soulsanchari.com, turn off Google signals and ads personalisation, and set its measurement ID as `PUBLIC_GA_MEASUREMENT_ID` in Vercel.
 - [ ] After DNS: submit `https://www.soulsanchari.com/sitemap-index.xml` in Search Console.

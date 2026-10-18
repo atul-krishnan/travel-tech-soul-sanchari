@@ -85,8 +85,10 @@ keyboard tooltips (focus the chart, then use the arrow keys), `role="img"` with 
 ## Forms
 
 All nine forms post to `/api/forms/<name>` and also work without JavaScript. Each one has inline errors,
-success and failure states, a privacy line, a honeypot, a minimum fill time and a per-IP rate limit.
-Nothing personal is ever put in a URL.
+success and failure states, a privacy line, a honeypot, a minimum fill time and a per-IP rate limit
+(5 sends per 10 minutes per form). The limit is shared across servers through Upstash Redis when its
+variables are set (free tier), and falls back to a per-server count otherwise. Nothing personal is ever
+put in a URL.
 
 | Form | Goes to |
 |---|---|
@@ -115,6 +117,8 @@ filter, `/travel-guides`, `/search` and `/start-here` go to `/stories`, `/airpla
 `/feed.xml` still serves the feed (also at `/rss.xml`).
 
 ## Deployment
+
+Step-by-step owner setup: `docs/vercel-setup.md`.
 
 Vercel, framework preset Astro, build command `npm run build`. Set the environment variables from
 `.env.example`. `vercel.json` sets security headers and a strict Content-Security-Policy; the only

@@ -54,7 +54,7 @@ export async function handleForm(name: FormName, input: FormData | Record<string
   // Bots get a normal-looking success so they learn nothing.
   if (isBot(raw[HONEYPOT], raw[STARTED], deps.now)) return { status: 200, ok: true, message: SUCCESS[name] };
 
-  const limited = rateLimit(clientKey(ip, name), deps.now);
+  const limited = await rateLimit(clientKey(ip, name), deps.now);
   if (!limited.ok) {
     return { status: 429, ok: false, message: "Too many tries. Please wait a few minutes and try again.", retryAfter: limited.retryAfter };
   }

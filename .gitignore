@@ -12,3 +12,4 @@ playwright-report/
 coverage/
 lhci-report/
 .lighthouseci/
+phone-preview/

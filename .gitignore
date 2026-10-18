@@ -13,3 +13,5 @@ coverage/
 lhci-report/
 .lighthouseci/
 phone-preview/
+.next/
+next-env.d.ts

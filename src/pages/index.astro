@@ -72,7 +72,7 @@ const preload = await heroPreload(heroImage, heroSizes);
     </div>
     <div class="container hero-body">
       <p class="kicker">In season: Theyyam, from late October</p>
-      <h1 id="hero-title" class="h-hero">Where the gods still come down to be <em>seen.</em></h1>
+      <h1 id="hero-title" class="h-hero">Where the Gods still come down to be <em>seen.</em></h1>
       <p class="hero-lede">
         Theyyam season opens in North Malabar this month. Start with our field guide, then read on across India: roads,
         forts, passes and first trips abroad.
@@ -233,12 +233,13 @@ const preload = await heroPreload(heroImage, heroSizes);
 <style>
   .hero {
     position: relative;
-    min-height: 640px;
+    /* Mobile: let content set the height so no empty band opens under the logo. */
+    min-height: 0;
     color: var(--white);
     display: flex;
     align-items: flex-end;
     padding-bottom: 72px;
-    padding-top: calc(var(--header-h) + 40px);
+    padding-top: calc(var(--header-h) + 32px);
     background: var(--green-deep);
   }
   @media (min-width: 900px) {

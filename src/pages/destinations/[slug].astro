@@ -9,6 +9,7 @@ import NewsletterBand from "@/components/sections/NewsletterBand.astro";
 import { byId, destinationUrl, getDestinations, getStories, regionLabel, storiesFor, type Destination } from "@/lib/content";
 import { whenToGo } from "@/lib/data";
 import { heroPreload } from "@/lib/images";
+import { touristDestinationLd } from "@/lib/schema";
 
 export async function getStaticPaths() {
   const destinations = await getDestinations();
@@ -54,6 +55,7 @@ const description = isKerala
   breadcrumbs={crumbs}
   preloadImage={preload}
   ogImage={preload.href}
+  jsonLd={[touristDestinationLd({ name: d.name, description, url: destinationUrl(destination), image: preload.href }, Astro.site!)]}
 >
   {
     isKerala ? (

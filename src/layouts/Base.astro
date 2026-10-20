@@ -12,7 +12,10 @@ export interface Crumb {
 }
 
 interface Props {
+  /** On-page title (the H1 as written); also used for Open Graph. */
   title: string;
+  /** Search-intent title for the <title> tag, when it should differ from the editorial headline. */
+  seoTitle?: string;
   description: string;
   /** Absolute or root-relative image for Open Graph. Defaults to the site image. */
   ogImage?: string;
@@ -31,6 +34,7 @@ interface Props {
 
 const {
   title,
+  seoTitle,
   description,
   ogImage = site.defaultOgImage,
   ogType = "website",
@@ -44,7 +48,7 @@ const {
 
 const siteUrl = Astro.site!;
 const canonical = new URL(Astro.url.pathname.replace(/\.html$/, "").replace(/(.)\/$/, "$1"), siteUrl).href;
-const fullTitle = Astro.url.pathname === "/" ? `${site.name}: ${site.tagline}` : `${title} | ${site.name}`;
+const fullTitle = Astro.url.pathname === "/" ? `${site.name}: ${site.tagline}` : `${seoTitle ?? title} | ${site.name}`;
 const ogImageUrl = new URL(ogImage, siteUrl).href;
 
 const graph: Record<string, unknown>[] = [...jsonLd];

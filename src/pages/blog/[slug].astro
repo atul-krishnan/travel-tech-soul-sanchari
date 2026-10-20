@@ -21,6 +21,7 @@ import NewsletterBand from "@/components/sections/NewsletterBand.astro";
 import { SECTIONS } from "@/content.config";
 import { byId, destinationUrl, formatDate, getDestinations, getStories, storyEyebrow, storyUrl, type Story } from "@/lib/content";
 import { heroPreload } from "@/lib/images";
+import { datasetLd, publisherLd } from "@/lib/schema";
 import { site } from "@/lib/site";
 
 export async function getStaticPaths() {
@@ -73,7 +74,7 @@ const jsonLd = {
   description: d.dek,
   image: [new URL(preload?.href ?? site.defaultOgImage, Astro.site).href],
   author: { "@type": "Person", name: d.author, url: new URL("/about", Astro.site).href },
-  publisher: { "@type": "Organization", name: site.name, parentOrganization: { "@type": "Organization", name: site.publisher } },
+  publisher: publisherLd(Astro.site!),
   mainEntityOfPage: new URL(url, Astro.site).href,
   articleSection: SECTIONS[d.section],
   keywords: d.tags.join(", "),
@@ -81,6 +82,27 @@ const jsonLd = {
   ...(d.updated || d.published ? { dateModified: (d.updated ?? d.published)!.toISOString() } : {}),
   ...(d.sponsored ? { sponsor: { "@type": "Organization", name: d.sponsor ?? "Sponsor" } } : {}),
 };
+const metaDescription = d.seoDescription ?? d.dek;
+const datasetJsonLd =
+  kind === "data-story"
+    ? [
+        datasetLd(
+          {
+            name: d.seoTitle ?? d.title,
+            description: metaDescription,
+            url,
+            author: d.author,
+            keywords: d.tags,
+            sources: d.sources,
+            published: d.published,
+            modified: d.updated ?? d.published,
+            ...d.dataset,
+            variables: d.dataset?.variables ?? [],
+          },
+          Astro.site!,
+        ),
+      ]
+    : [];
 const faqLd = d.faqs.length
   ? [{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: d.faqs.map((f) => ({ "@type": "Question", name: f.question, acceptedAnswer: { "@type": "Answer", text: f.answer } })) }]
   : [];
@@ -88,12 +110,13 @@ const faqLd = d.faqs.length
 
 <Base
   title={d.title}
-  description={d.dek}
+  seoTitle={d.seoTitle}
+  description={metaDescription}
   ogType="article"
   ogImage={preload?.href}
   preloadImage={preload}
   breadcrumbs={[{ name: "Home", href: "/" }, ...crumbs]}
-  jsonLd={[jsonLd, ...faqLd]}
+  jsonLd={[jsonLd, ...datasetJsonLd, ...faqLd]}
   article={{ published: d.published, modified: d.updated, section: SECTIONS[d.section] }}
 >
   <article class:list={["story", `kind-${kind}`]}>

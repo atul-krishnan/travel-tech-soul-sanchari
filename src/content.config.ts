@@ -39,6 +39,10 @@ const stories = defineCollection({
       /** Short label for teasers and "also featured" links */
       shortTitle: z.string().optional(),
       dek: z.string(),
+      /** Search-intent <title> text (without the site name). The H1 stays `title`. */
+      seoTitle: z.string().optional(),
+      /** Meta description when the dek is not the best search snippet. */
+      seoDescription: z.string().optional(),
       section: sectionKey,
       /** Template: standard story, field guide (data opener) or data story */
       kind: z.enum(["standard", "field-guide", "data-story"]).default("standard"),
@@ -70,6 +74,14 @@ const stories = defineCollection({
       faqs: z.array(z.object({ question: z.string(), answer: z.string() })).default([]),
       /** At-a-glance facts for the sidebar of field guides */
       glance: z.array(z.object({ label: z.string(), value: z.string() })).default([]),
+      /** Data stories: feeds Dataset JSON-LD alongside `sources` */
+      dataset: z
+        .object({
+          temporalCoverage: z.string().optional(),
+          spatialCoverage: z.string().optional(),
+          variables: z.array(z.string()).default([]),
+        })
+        .optional(),
       /** Data opener rendered between hero and body (field guides) */
       opener: z.enum(["theyyam-season"]).optional(),
       /** "Next" card shown beside the corrections form */

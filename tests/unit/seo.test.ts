@@ -1,0 +1,68 @@
+import { describe, expect, it } from "vitest";
+import { readFileSync, readdirSync } from "node:fs";
+import { datasetLd, organizationLd, touristDestinationLd, websiteLd } from "@/lib/schema";
+
+const base = "https://www.soulsanchari.com";
+
+describe("host canonicalisation", () => {
+  const vercel = JSON.parse(readFileSync("vercel.json", "utf8"));
+
+  it("301s the apex host to www, keeping path", () => {
+    const rule = vercel.redirects.find((r: { has?: { value: string }[] }) => r.has?.some((h) => h.value === "soulsanchari.com"));
+    expect(rule).toMatchObject({ source: "/(.*)", destination: "https://www.soulsanchari.com/$1", permanent: true });
+    expect(rule.has).toEqual([{ type: "host", value: "soulsanchari.com" }]);
+  });
+});
+
+describe("JSON-LD builders", () => {
+  it("organization names the legal entity, founder and social profiles", () => {
+    const o = organizationLd(base);
+    expect(o).toMatchObject({ "@type": "Organization", legalName: "Nirveya Ventures LLP", founder: { name: "Atul Krishnan" } });
+    expect(o.sameAs).toEqual(["https://instagram.com/soul.sanchari", "https://youtube.com/@thetravelcodebyatul"]);
+    expect(websiteLd(base).publisher["@id"]).toBe(o["@id"]);
+  });
+
+  it("dataset carries coverage, variables and the source it is based on", () => {
+    const ld = datasetLd(
+      { name: "N", description: "D", url: "/blog/x", author: "A", keywords: [], sources: [{ title: "S", url: "https://e.org/s.pdf" }], temporalCoverage: "2019/2024", spatialCoverage: "Kerala, India", variables: ["v"] },
+      base,
+    );
+    expect(ld).toMatchObject({
+      "@type": "Dataset",
+      url: `${base}/blog/x`,
+      temporalCoverage: "2019/2024",
+      spatialCoverage: { name: "Kerala, India" },
+      variableMeasured: ["v"],
+      isBasedOn: [{ url: "https://e.org/s.pdf" }],
+    });
+    expect(ld).not.toHaveProperty("keywords");
+  });
+
+  it("tourist destination uses absolute URLs", () => {
+    const ld = touristDestinationLd({ name: "Goa", description: "d", url: "/destinations/goa", image: "/_astro/goa.jpg" }, base);
+    expect(ld).toMatchObject({ "@type": "TouristDestination", url: `${base}/destinations/goa`, image: `${base}/_astro/goa.jpg` });
+  });
+});
+
+describe("story SEO fields", () => {
+  const field = (slug: string, key: string) =>
+    readFileSync(`src/content/stories/${slug}.mdx`, "utf8").match(new RegExp(`^${key}: "(.*)"$`, "m"))?.[1];
+
+  it("flagship stories have a search-intent title and description", () => {
+    for (const slug of ["kerala-visitors-few-go-north", "theyyam-every-day-parassinikkadavu-muthappan", "how-to-watch-a-theyyam-with-respect"]) {
+      expect(field(slug, "seoTitle"), slug).toBeTruthy();
+      expect(field(slug, "seoDescription"), slug).toBeTruthy();
+    }
+  });
+
+  it("no two stories share a meta description", () => {
+    const seen = new Map<string, string>();
+    for (const f of readdirSync("src/content/stories")) {
+      const slug = f.replace(/\.mdx$/, "");
+      const d = field(slug, "seoDescription") ?? field(slug, "dek");
+      if (!d) continue;
+      expect(seen.get(d), `${slug} duplicates ${seen.get(d)}`).toBeUndefined();
+      seen.set(d, slug);
+    }
+  });
+});

@@ -9,8 +9,17 @@ export const SECTIONS = {
   "road-trips": "Road trips",
   videos: "Videos",
   "data-stories": "Data stories",
+  "inner-journeys": "Inner Journeys",
 } as const;
 export type SectionKey = keyof typeof SECTIONS;
+
+/** Topics inside the Inner Journeys section (stories with `section: inner-journeys`). */
+export const TOPICS = {
+  yoga: "Yoga",
+  meditation: "Meditation",
+  wellness: "Wellness",
+} as const;
+export type TopicKey = keyof typeof TOPICS;
 
 export const REGIONS = {
   north: "North",
@@ -36,6 +45,10 @@ const stories = defineCollection({
       /** Eyebrow override, e.g. "Kerala · Field guide" */
       label: z.string().optional(),
       destinations: z.array(reference("destinations")).default([]),
+      /** Inner Journeys only: which topic hub the story belongs to */
+      topic: z.enum(Object.keys(TOPICS) as [TopicKey, ...TopicKey[]]).optional(),
+      /** Health-adjacent stories: a short safety note shown above the body */
+      healthNote: z.string().optional(),
       author: z.string().default("Atul Krishnan"),
       /** Leave out until the story has a real publication date (renders a placeholder). */
       published: z.coerce.date().optional(),

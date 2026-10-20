@@ -1,6 +1,11 @@
 import { describe, expect, it } from "vitest";
 import keralaRaw from "@/data/kerala-tourism.json";
+import innerJourneysRaw from "@/data/inner-journeys.json";
 import {
+  ij,
+  ijText,
+  innerJourneys,
+  innerJourneysSchema,
   JUNE_TO_MAY,
   kannurRainfall,
   kerala,
@@ -133,5 +138,48 @@ describe("When to go grid", () => {
     expect(whenToGo.source).toMatch(/editorial judgement/);
     expect(whenToGo.note).toMatch(/not measured data/);
     expect(whenToGo.note).not.toMatch(/Vietnam/); // there is no Vietnam grid on the site
+  });
+});
+
+describe("Inner Journeys evidence file", () => {
+  it("every block carries its own source, link and retrieval date", () => {
+    for (const [k, block] of Object.entries(innerJourneys)) {
+      if (block && typeof block === "object" && !Array.isArray(block)) {
+        const b = block as Record<string, unknown>;
+        expect(b.source, k).toBeTypeOf("string");
+        expect(b.url, k).toMatch(/^https:\/\//);
+        expect(b.retrieved, k).toBeTypeOf("string");
+      }
+    }
+  });
+
+  it("rejects a block that has lost its source", () => {
+    const { source: _drop, ...rest } = innerJourneysRaw.meditation_review;
+    expect(() => innerJourneysSchema.parse({ ...innerJourneysRaw, meditation_review: rest })).toThrow();
+  });
+
+  it("quotes the meditation meta-analysis as published", () => {
+    expect(ijText.trials).toBe("47");
+    expect(ijText.participants).toBe("3,515");
+    expect(ijText.anxietyEffect).toBe("0.38");
+    expect(ijText.depressionEffect).toBe("0.30");
+    expect(ijText.painEffect).toBe("0.33");
+  });
+
+  it("derives the wellness tourism shares and multiples", () => {
+    expect(ijText.domesticShare).toBe("88%");
+    expect(ijText.inboundShare).toBe("12%");
+    expect(ijText.spendMultiple).toBe("2.6 times");
+    // The Institute rounds each component, so the parts differ from the total by under a million trips.
+    expect(Math.abs(ij.wellness.domestic_trips_million + ij.wellness.inbound_trips_million - ij.wellness.trips_million)).toBeLessThan(1);
+  });
+
+  it("derives the Rajpath record margin", () => {
+    expect(ijText.recordMargin).toBe("20%");
+  });
+
+  it("states the mental health survey prevalence to one decimal place", () => {
+    expect(ijText.mentalPrevalence).toBe("10.6%");
+    expect(ijText.treatmentGap).toBe("70 to 92 per cent");
   });
 });

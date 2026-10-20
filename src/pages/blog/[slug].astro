@@ -43,9 +43,11 @@ const kindLabel = kind === "field-guide" ? "Field guide" : kind === "data-story"
 
 const crumbs = [
   { name: "Stories", href: "/stories" },
-  primaryDestination
-    ? { name: primaryDestination.data.name, href: destinationUrl(primaryDestination) }
-    : { name: SECTIONS[d.section], href: `/stories?section=${d.section}` },
+  d.section === "inner-journeys"
+    ? { name: "Inner Journeys", href: "/inner-journeys" }
+    : primaryDestination
+      ? { name: primaryDestination.data.name, href: destinationUrl(primaryDestination) }
+      : { name: SECTIONS[d.section], href: `/stories?section=${d.section}` },
   { name: kindLabel, href: url },
 ];
 
@@ -55,7 +57,7 @@ const destIds = new Set(d.destinations.map((x) => x.id));
 const score = (s: Story) => (s.data.destinations.some((x) => destIds.has(x.id)) ? 2 : 0) + (s.data.section === d.section ? 1 : 0);
 const keep = [...others].sort((a, b) => score(b) - score(a)).slice(0, 3);
 
-const isKerala = destIds.has("kerala");
+const isKerala = destIds.has("kerala") && d.section !== "inner-journeys";
 const keralaData = isKerala && kind !== "data-story" ? others.find((s) => s.data.kind === "data-story" && s.data.destinations.some((x) => x.id === "kerala")) : undefined;
 const next = d.next ? byId(stories, d.next.story.id) : undefined;
 
@@ -146,6 +148,14 @@ const faqLd = d.faqs.length
 
     <div class="container layout">
       <div class="prose">
+        {
+          d.healthNote && (
+            <aside class="health-note on-sand" aria-label="Health note">
+              <p class="eyebrow">Health note</p>
+              <p>{d.healthNote}</p>
+            </aside>
+          )
+        }
         <Content components={components} />
 
         {
@@ -253,6 +263,19 @@ const faqLd = d.faqs.length
 </Base>
 
 <style>
+  .health-note {
+    margin: 0 0 32px;
+    padding: 18px 20px;
+    border-left: 3px solid var(--gold);
+    background: var(--sand);
+    border-radius: 4px;
+  }
+  .health-note p {
+    margin: 0;
+  }
+  .health-note .eyebrow {
+    margin-bottom: 6px;
+  }
   .head {
     display: grid;
     gap: 14px;

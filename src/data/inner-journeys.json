@@ -1,0 +1,126 @@
+{
+  "source": "Inner Journeys evidence file: figures quoted in the yoga, meditation and wellness stories",
+  "url": "https://ich.unesco.org/en/RL/Yoga-01163",
+  "retrieved": "2026-10-20",
+  "note": "Each block below carries its own source, link and retrieval date. Figures were confirmed against search-indexed copies of each publication on the retrieval date; where an official PDF could not be opened, the block says so in its note.",
+  "meditation_review": {
+    "source": "Goyal M et al., Meditation Programs for Psychological Stress and Well-being: A Systematic Review and Meta-analysis, JAMA Internal Medicine (2014)",
+    "url": "https://doi.org/10.1001/jamainternmed.2013.13018",
+    "retrieved": "2026-10-20",
+    "citations_screened": 18753,
+    "trials": 47,
+    "participants": 3515,
+    "search_through": "November 2012",
+    "effect_sizes": {
+      "anxiety_8_weeks": 0.38,
+      "depression_8_weeks": 0.3,
+      "pain": 0.33,
+      "anxiety_3_to_6_months": 0.22,
+      "depression_3_to_6_months": 0.23
+    },
+    "note": "Effect sizes are standardised mean differences for mindfulness programmes against active controls. The authors graded the evidence for anxiety, depression and pain as moderate, and for stress, distress and quality of life as low. They found no evidence that meditation beat other active treatments such as drugs, exercise or other behavioural therapies."
+  },
+  "yoga_back_pain": {
+    "source": "Wieland LS et al., Yoga for chronic non-specific low back pain, Cochrane Database of Systematic Reviews (2022)",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/36398843/",
+    "retrieved": "2026-10-20",
+    "update_year": 2022,
+    "latest_search": "31 August 2021",
+    "earlier_version_year": 2017,
+    "earlier_version_trials": 12,
+    "earlier_version_participants": 1080,
+    "note": "The 2022 update concludes that yoga may reduce back pain symptoms by a small amount compared with no specific treatment, from studies with short follow-up, and that there is little or no difference between yoga and other back-focused exercise at three and six months. Trial and participant counts above are for the 2017 version; check the Cochrane Library for the 2022 counts. In the 2017 version, about 5 per cent more yoga participants than comparison participants reported increased back pain, which the authors said may be similar to the risk with other back-focused exercise.",
+    "earlier_version_extra_back_pain_pct": 5
+  },
+  "breathing_trial": {
+    "source": "Balban MY et al., Brief structured respiration practices enhance mood and reduce physiological arousal, Cell Reports Medicine (2023)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9873947/",
+    "retrieved": "2026-10-20",
+    "minutes_per_day": 5,
+    "duration_days": 28,
+    "registration": "NCT05304000",
+    "note": "A remote randomised trial that compared three breathing practices (cyclic sighing, box breathing, cyclic hyperventilation with retention) with mindfulness meditation over a month, with data from a wearable tracker and daily surveys. Cyclic sighing, which stresses long exhalations, improved mood and lowered respiratory rate more than mindfulness meditation. It ran during the pandemic and was not a clinical trial in patients."
+  },
+  "mental_health_survey": {
+    "source": "NIMHANS for the Ministry of Health and Family Welfare, National Mental Health Survey of India, 2015-16",
+    "url": "https://mohfw.gov.in/sites/default/files/National%20Mental%20Health%20Survey%2C%202015-16%20-%20Summary%20Report_0.pdf",
+    "retrieved": "2026-10-20",
+    "states": 12,
+    "adult_current_prevalence_pct": 10.56,
+    "adult_lifetime_prevalence_pct": 13.67,
+    "treatment_gap_low_pct": 70,
+    "treatment_gap_high_pct": 92,
+    "note": "Prevalence is quoted as 10.5 per cent in the summary report and 10.56 per cent in the full report and academic summaries; we round to one in ten. The treatment gap ranges from about 70 per cent to about 92 per cent depending on the disorder, per secondary summaries of the survey, because the official PDF could not be opened on the retrieval date. Re-check against the summary report before changing the wording."
+  },
+  "wellness_tourism": {
+    "source": "Global Wellness Institute, Global Wellness Economy Monitor 2023 (2022 figures)",
+    "url": "https://globalwellnessinstitute.org/global-wellness-institute-blog/2023/11/28/wellness-tourism-will-cross-the-1-trillion-mark-in-2024/",
+    "retrieved": "2026-10-20",
+    "year": 2022,
+    "trips_million": 819.4,
+    "domestic_trips_million": 725,
+    "inbound_trips_million": 95,
+    "spend_billion_usd": 651,
+    "spend_per_trip_international_usd": 1764,
+    "spend_per_trip_domestic_usd": 668,
+    "projected_2024_trillion_usd": 1,
+    "earlier": {
+      "year": 2017,
+      "spend_billion_usd": 639,
+      "india_added_trips_2015_2017_million": 17,
+      "source": "Global Wellness Institute, Global Wellness Tourism Economy (2018)",
+      "url": "https://globalwellnessinstitute.org/industry-research/global-wellness-tourism-economy/"
+    },
+    "note": "Figures are global. The Institute's India-specific series sits behind its data tables and is not quoted here; the 2018 report ranked India second for growth in wellness trips between 2015 and 2017."
+  },
+  "yoga_day": {
+    "source": "UN General Assembly draft resolution A/69/L.17 and India's Permanent Mission to the UN; Guinness World Records",
+    "url": "https://pminewyork.gov.in/IndiaatUNGA?id=NzE1",
+    "retrieved": "2026-10-20",
+    "un_resolution_year": 2014,
+    "date": "21 June",
+    "co_sponsors_over": 170,
+    "first_event_year": 2015,
+    "rajpath_participants": 35985,
+    "rajpath_nationalities": 84,
+    "previous_record_participants": 29973,
+    "previous_record_year": 2005,
+    "unesco_year": 2016,
+    "unesco_url": "https://ich.unesco.org/en/RL/Yoga-01163",
+    "also_cited": [
+      {
+        "title": "Guinness World Records, Prime Minister Modi helps India stretch its way to world records",
+        "url": "https://www.guinnessworldrecords.com/news/2015/6/prime-minister-modi-helps-india-stretch-its-way-to-world-records-during-internati-386074"
+      },
+      {
+        "title": "UNESCO, Yoga on the Representative List of the Intangible Cultural Heritage of Humanity",
+        "url": "https://ich.unesco.org/en/RL/Yoga-01163"
+      }
+    ],
+    "note": "Sources give the number of co-sponsors as 175 at introduction and 177 at adoption, and the adoption date as 10 or 11 December 2014, so the stories say 'more than 170' and 'December 2014'."
+  },
+  "vipassana_course": {
+    "source": "Vipassana Meditation as taught by S.N. Goenka, course information and FAQs (dhamma.org)",
+    "url": "https://pataka.dhamma.org/course-information/faq",
+    "retrieved": "2026-10-20",
+    "course_days": 10,
+    "silent_full_days": 9,
+    "wake_bell": "4:00 a.m.",
+    "day_ends": "9:00 p.m.",
+    "evening_discourse": "7:00 p.m.",
+    "meditation_hours_per_day": 10,
+    "precepts": 5,
+    "course_ends": "about 7:30 a.m. on day 11",
+    "dhamma_giri_opened": 1976,
+    "note": "The timetable is the standard one published by centres teaching in Goenka's tradition. Individual centres may vary slightly; check the schedule of the centre you apply to. Course costs are not charged; centres run on donations from past students."
+  },
+  "ayurveda_metals": {
+    "source": "Saper RB et al., Lead, Mercury, and Arsenic in US- and Indian-Manufactured Ayurvedic Medicines Sold via the Internet, JAMA (2008)",
+    "url": "https://doi.org/10.1001/jama.300.8.915",
+    "retrieved": "2026-10-20",
+    "products_tested": 193,
+    "share_with_metals_pct": 20.7,
+    "year": 2008,
+    "note": "Researchers bought Ayurvedic medicines from websites, from both US and Indian manufacturers, and tested them. About one in five contained detectable lead, mercury or arsenic. The study covered products sold online, not treatment at a clinic, and its authors did not say all Ayurvedic medicine is unsafe. Secondary reports differ on how many products exceeded daily limits, so only the headline share is quoted; check the paper before quoting more."
+  }
+}

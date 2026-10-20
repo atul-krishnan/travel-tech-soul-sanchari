@@ -7,6 +7,8 @@ export const PAGES = [
   { name: "story-standard", path: "/blog/mahabaleshwar-in-monsoon" },
   { name: "story-researched", path: "/blog/theyyam-every-day-parassinikkadavu-muthappan" },
   { name: "story-festival", path: "/blog/hornbill-festival-2026-how-to-go" },
+  { name: "inner-journeys", path: "/inner-journeys" },
+  { name: "story-inner-journeys", path: "/blog/does-meditation-work-for-anxiety-and-depression" },
   { name: "destinations", path: "/destinations" },
   { name: "kerala-hub", path: "/destinations/kerala" },
   { name: "destination", path: "/destinations/spiti" },

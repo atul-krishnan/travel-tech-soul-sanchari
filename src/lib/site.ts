@@ -21,6 +21,7 @@ export const socials = [
 
 export const primaryNav = [
   { label: "Stories", href: "/stories", match: ["/stories", "/blog"] },
+  { label: "Inner Journeys", href: "/inner-journeys", match: ["/inner-journeys"] },
   { label: "Destinations", href: "/destinations", match: ["/destinations"] },
   { label: "Resources", href: "/resources", match: ["/resources"] },
 ] as const;
@@ -30,6 +31,7 @@ export const footerNav = [
     heading: "Read",
     links: [
       { label: "Stories", href: "/stories" },
+      { label: "Inner Journeys", href: "/inner-journeys" },
       { label: "Destinations", href: "/destinations" },
       { label: "Resources", href: "/resources" },
       { label: "Videos", href: "/stories?section=videos" },
@@ -43,6 +45,7 @@ export const footerNav = [
       { label: "Culture", href: "/stories?section=culture" },
       { label: "Road trips", href: "/stories?section=road-trips" },
       { label: "Data stories", href: "/stories?section=data-stories" },
+      { label: "Inner Journeys", href: "/stories?section=inner-journeys" },
     ],
   },
   {

@@ -28,7 +28,7 @@ sitemap and in the RSS feed.
 ---
 title: "Hampi after the rains"
 dek: "One sentence that tells the reader what they get."
-section: india            # india | international | culture | road-trips | videos | data-stories
+section: india            # india | international | culture | road-trips | videos | data-stories | inner-journeys
 destinations: [rajasthan] # file names from src/content/destinations (optional)
 published: 2026-11-02     # leave out until it goes live (the page shows [Date])
 readTime: 8
@@ -51,6 +51,9 @@ Body text in Markdown. Use `##` for section headings.
 
 <PullQuote>A line worth pulling out.</PullQuote>
 ```
+
+Inner Journeys stories (`section: inner-journeys`) also take `topic` (yoga | meditation | wellness) and `healthNote`;
+see `docs/inner-journeys-editorial-plan.md`.
 
 Optional fields: `shortTitle`, `kind` (`field-guide` or `data-story` for those layouts), `label` (eyebrow,
 e.g. "Kerala · Field guide"), `updated`, `glance` (At a glance sidebar), `faqs`, `opener`, `next`, `draft: true`.

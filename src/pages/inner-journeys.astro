@@ -1,0 +1,209 @@
+---
+import Base from "@/layouts/Base.astro";
+import StoryCard from "@/components/cards/StoryCard.astro";
+import StatTile from "@/components/StatTile.astro";
+import NewsletterBand from "@/components/sections/NewsletterBand.astro";
+import { TOPICS, type TopicKey } from "@/content.config";
+import { byId, getStories, storyUrl } from "@/lib/content";
+import { ijText } from "@/lib/data";
+
+const all = await getStories();
+const stories = all.filter((s) => s.data.section === "inner-journeys");
+
+const blurbs: Record<TopicKey, string> = {
+  yoga: "Where the practice comes from, how to choose a teacher or ashram, and what a first class or a first month really involves.",
+  meditation: "Vipassana, silent retreats and the research on what meditation does and does not do, with the places in India to learn it.",
+  wellness: "Breathing, Ayurveda, mental health and the business of wellness travel, covered with sources and plain safety notes.",
+};
+
+const topics = (Object.keys(TOPICS) as TopicKey[]).map((key) => ({
+  key,
+  label: TOPICS[key],
+  blurb: blurbs[key],
+  stories: stories.filter((s) => s.data.topic === key),
+}));
+
+const research = byId(stories, "does-meditation-work-for-anxiety-and-depression");
+const numbers = byId(stories, "indias-wellness-travel-boom-what-the-numbers-show");
+const history = byId(stories, "history-of-yoga-patanjali-to-the-united-nations");
+---
+
+<Base
+  title="Inner Journeys: yoga, meditation and wellness in India"
+  description="Sourced guides to yoga, meditation and wellness in India: where the practices began, how to choose a retreat, and what the research says."
+  breadcrumbs={[
+    { name: "Home", href: "/" },
+    { name: "Inner Journeys", href: "/inner-journeys" },
+  ]}
+>
+  <section class="container intro">
+    <p class="eyebrow">Inner Journeys</p>
+    <h1 class="h-page">Yoga, meditation and wellness, where they began.</h1>
+    <p class="dek">
+      Practical, sourced guides to the practices India gave the world, and to the places where you can learn them without the marketing gloss.
+    </p>
+    <nav class="topic-nav" aria-label="Topics">
+      <ul>
+        {
+          topics.map((t) => (
+            <li>
+              <a class="pill" href={`#${t.key}`}>
+                {t.label}
+              </a>
+            </li>
+          ))
+        }
+        <li><a class="pill" href="/stories?section=inner-journeys">All Inner Journeys stories</a></li>
+      </ul>
+    </nav>
+  </section>
+
+  {
+    topics.map((t, i) => (
+      <section class:list={["topic", i % 2 === 1 ? "band-sand" : ""]} id={t.key} aria-labelledby={`${t.key}-heading`}>
+        <div class="container section">
+          <div class="topic-head">
+            <h2 id={`${t.key}-heading`} class="h-section">
+              {t.label}
+            </h2>
+            <p class="topic-blurb">{t.blurb}</p>
+          </div>
+          <ul class="grid">
+            {t.stories.map((s) => (
+              <li>
+                <StoryCard story={s} showDek />
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    ))
+  }
+
+  <section class="band-green on-dark data" aria-labelledby="numbers-heading">
+    <div class="container section data-grid">
+      <div class="split-intro">
+        <p class="eyebrow">By the numbers</p>
+        <h2 id="numbers-heading" class="h-section">What the evidence says, and what it does not.</h2>
+        <p>Every figure comes from a published source that we link in the story. Where the evidence is thin, we say so.</p>
+        <div class="links">
+          <a class="btn btn-gold" href={storyUrl(research)}>The meditation research</a>
+          <a class="link-arrow" href={storyUrl(numbers)}>The wellness travel numbers →</a>
+        </div>
+      </div>
+      <div class="stats">
+        <StatTile value={ijText.trials} label="randomised trials in a landmark meditation review" detail={`${ijText.participants} participants, JAMA Internal Medicine`} />
+        <StatTile value={ijText.domesticShare} label={`of the world's wellness trips in ${ijText.wellnessYear} were domestic`} detail={`${ijText.wellnessTrips} trips in all`} />
+        <div class="wide">
+          <StatTile value={ijText.rajpath} label="people in one yoga session at Rajpath on the first International Day of Yoga" detail={`${ijText.rajpathNationalities} nationalities; ${ijText.recordMargin} above the previous record`} />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container section standards" aria-labelledby="how-heading">
+    <div class="how">
+      <p class="eyebrow">How we cover this</p>
+      <h2 id="how-heading" class="h-section">Reported, sourced and careful with health claims.</h2>
+      <ul>
+        <li>We cite the study, the survey or the institution behind every claim, and we say how strong the evidence is.</li>
+        <li>These guides are journalism, not medical advice. Stories that touch the body or the mind carry a health note.</li>
+        <li>We credit the traditions and teachers a practice comes from, and we avoid promising cures.</li>
+        <li>Psychedelic and plant-medicine retreats are outside our scope.</li>
+        <li>
+          Spotted a mistake? Every story has a corrections form and a dated corrections log. Start with
+          <a href={storyUrl(history)}>the history of yoga</a>.
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <NewsletterBand />
+</Base>
+
+<style>
+  .intro {
+    display: grid;
+    gap: 16px;
+    padding-top: 48px;
+    padding-bottom: 40px;
+  }
+  .intro .h-page {
+    max-width: 14em;
+  }
+  .topic-nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    list-style: none;
+    margin: 8px 0 0;
+    padding: 0;
+  }
+  .topic {
+    scroll-margin-top: var(--header-h);
+  }
+  .topic-head {
+    display: grid;
+    gap: 10px;
+    margin-bottom: 28px;
+    max-width: 44rem;
+  }
+  .topic-blurb {
+    margin: 0;
+    color: var(--ink-soft);
+  }
+  .grid {
+    display: grid;
+    gap: 40px 24px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  @media (min-width: 640px) {
+    .grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (min-width: 1100px) {
+    .grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  .data-grid {
+    display: grid;
+    gap: 40px;
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 24px;
+    align-items: center;
+  }
+  .stats {
+    display: grid;
+    gap: 32px;
+  }
+  @media (min-width: 900px) {
+    .data-grid {
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+    }
+    .stats {
+      grid-template-columns: 1fr 1fr;
+    }
+    .stats .wide {
+      grid-column: 1 / -1;
+    }
+  }
+  .standards .how {
+    max-width: 48rem;
+    display: grid;
+    gap: 14px;
+  }
+  .how ul {
+    margin: 0;
+    padding-left: 1.2em;
+    display: grid;
+    gap: 10px;
+  }
+</style>

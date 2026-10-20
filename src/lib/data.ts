@@ -6,6 +6,7 @@ import keralaTourismRaw from "@/data/kerala-tourism.json";
 import kannurRainfallRaw from "@/data/kannur-rainfall.json";
 import theyyamSeasonRaw from "@/data/theyyam-season.json";
 import whenToGoRaw from "@/data/when-to-go.json";
+import innerJourneysRaw from "@/data/inner-journeys.json";
 import { compact, int, millions, pct } from "./format";
 
 const sourced = {
@@ -59,10 +60,103 @@ export const whenToGoSchema = z.object({
   rows: z.record(z.string(), z.array(rating).length(12)),
 });
 
+const num = z.number().nonnegative();
+
+export const innerJourneysSchema = z.object({
+  ...sourced,
+  meditation_review: z.object({
+    ...sourced,
+    citations_screened: z.number().int().positive(),
+    trials: z.number().int().positive(),
+    participants: z.number().int().positive(),
+    search_through: z.string(),
+    effect_sizes: z.object({
+      anxiety_8_weeks: num,
+      depression_8_weeks: num,
+      pain: num,
+      anxiety_3_to_6_months: num,
+      depression_3_to_6_months: num,
+    }),
+  }),
+  yoga_back_pain: z.object({
+    ...sourced,
+    update_year: z.number().int(),
+    latest_search: z.string(),
+    earlier_version_year: z.number().int(),
+    earlier_version_trials: z.number().int().positive(),
+    earlier_version_participants: z.number().int().positive(),
+    earlier_version_extra_back_pain_pct: num,
+  }),
+  ayurveda_metals: z.object({
+    ...sourced,
+    products_tested: z.number().int().positive(),
+    share_with_metals_pct: num,
+    year: z.number().int(),
+  }),
+  breathing_trial: z.object({
+    ...sourced,
+    minutes_per_day: z.number().int().positive(),
+    duration_days: z.number().int().positive(),
+    registration: z.string(),
+  }),
+  mental_health_survey: z.object({
+    ...sourced,
+    states: z.number().int().positive(),
+    adult_current_prevalence_pct: num,
+    adult_lifetime_prevalence_pct: num,
+    treatment_gap_low_pct: num,
+    treatment_gap_high_pct: num,
+  }),
+  wellness_tourism: z.object({
+    ...sourced,
+    year: z.number().int(),
+    trips_million: num,
+    domestic_trips_million: num,
+    inbound_trips_million: num,
+    spend_billion_usd: num,
+    spend_per_trip_international_usd: num,
+    spend_per_trip_domestic_usd: num,
+    projected_2024_trillion_usd: num,
+    earlier: z.object({
+      year: z.number().int(),
+      spend_billion_usd: num,
+      india_added_trips_2015_2017_million: num,
+      source: z.string(),
+      url: z.url(),
+    }),
+  }),
+  yoga_day: z.object({
+    ...sourced,
+    un_resolution_year: z.number().int(),
+    date: z.string(),
+    co_sponsors_over: z.number().int(),
+    first_event_year: z.number().int(),
+    rajpath_participants: z.number().int().positive(),
+    rajpath_nationalities: z.number().int().positive(),
+    previous_record_participants: z.number().int().positive(),
+    previous_record_year: z.number().int(),
+    unesco_year: z.number().int(),
+    unesco_url: z.url(),
+  }),
+  vipassana_course: z.object({
+    ...sourced,
+    course_days: z.number().int().positive(),
+    silent_full_days: z.number().int().positive(),
+    wake_bell: z.string(),
+    day_ends: z.string(),
+    evening_discourse: z.string(),
+    meditation_hours_per_day: z.number().int().positive(),
+    precepts: z.number().int().positive(),
+    course_ends: z.string(),
+    dhamma_giri_opened: z.number().int(),
+  }),
+});
+
 export const keralaTourism = keralaTourismSchema.parse(keralaTourismRaw);
 export const kannurRainfall = rainfallSchema.parse(kannurRainfallRaw);
 export const theyyamSeason = theyyamSeasonSchema.parse(theyyamSeasonRaw);
 export const whenToGo = whenToGoSchema.parse(whenToGoRaw);
+export const innerJourneys = innerJourneysSchema.parse(innerJourneysRaw);
 
 export type SourceInfo = {
   source: string;
@@ -195,9 +289,87 @@ export const seasonIntensity = JUNE_TO_MAY.map((m) => {
 });
 
 // ---------------------------------------------------------------------------
+// Inner Journeys, derived
+// ---------------------------------------------------------------------------
+function deriveInnerJourneys(data = innerJourneys) {
+  const w = data.wellness_tourism;
+  const y = data.yoga_day;
+  return {
+    meditation: data.meditation_review,
+    wellness: {
+      ...w,
+      domesticShare: w.domestic_trips_million / w.trips_million,
+      inboundShare: w.inbound_trips_million / w.trips_million,
+      /** International spend per trip as a multiple of domestic spend per trip */
+      spendMultiple: w.spend_per_trip_international_usd / w.spend_per_trip_domestic_usd,
+      /** Average spend over all trips, in US dollars */
+      spendPerTripAll: (w.spend_billion_usd * 1000) / w.trips_million,
+    },
+    yogaDay: {
+      ...y,
+      /** Rajpath 2015 against the previous record, as a share above it */
+      recordMargin: y.rajpath_participants / y.previous_record_participants - 1,
+    },
+    mentalHealth: data.mental_health_survey,
+    vipassana: data.vipassana_course,
+  };
+}
+
+export const ij = deriveInnerJourneys();
+
+/** Pre-formatted strings for Inner Journeys story copy. */
+export const ijText = {
+  trials: int(ij.meditation.trials),
+  participants: int(ij.meditation.participants),
+  citations: int(ij.meditation.citations_screened),
+  anxietyEffect: ij.meditation.effect_sizes.anxiety_8_weeks.toFixed(2),
+  depressionEffect: ij.meditation.effect_sizes.depression_8_weeks.toFixed(2),
+  painEffect: ij.meditation.effect_sizes.pain.toFixed(2),
+  anxietyLater: ij.meditation.effect_sizes.anxiety_3_to_6_months.toFixed(2),
+  depressionLater: ij.meditation.effect_sizes.depression_3_to_6_months.toFixed(2),
+  backPainTrials: int(innerJourneys.yoga_back_pain.earlier_version_trials),
+  backPainParticipants: int(innerJourneys.yoga_back_pain.earlier_version_participants),
+  backPainExtra: `${innerJourneys.yoga_back_pain.earlier_version_extra_back_pain_pct} per cent`,
+  ayurvedaProducts: int(innerJourneys.ayurveda_metals.products_tested),
+  ayurvedaMetals: `${innerJourneys.ayurveda_metals.share_with_metals_pct}%`,
+  ayurvedaYear: String(innerJourneys.ayurveda_metals.year),
+  breathingMinutes: String(innerJourneys.breathing_trial.minutes_per_day),
+  breathingDays: String(innerJourneys.breathing_trial.duration_days),
+  mentalPrevalence: `${ij.mentalHealth.adult_current_prevalence_pct.toFixed(1)}%`,
+  mentalStates: String(ij.mentalHealth.states),
+  treatmentGap: `${ij.mentalHealth.treatment_gap_low_pct} to ${ij.mentalHealth.treatment_gap_high_pct} per cent`,
+  wellnessTrips: millions(ij.wellness.trips_million * 1_000_000),
+  wellnessSpend: `$${int(ij.wellness.spend_billion_usd)} billion`,
+  wellnessYear: String(ij.wellness.year),
+  domesticShare: pct(ij.wellness.domesticShare, 0),
+  inboundShare: pct(ij.wellness.inboundShare, 0),
+  spendMultiple: `${ij.wellness.spendMultiple.toFixed(1)} times`,
+  spendDomestic: `$${int(ij.wellness.spend_per_trip_domestic_usd)}`,
+  spendInternational: `$${int(ij.wellness.spend_per_trip_international_usd)}`,
+  spend2017: `$${int(ij.wellness.earlier.spend_billion_usd)} billion`,
+  indiaAddedTrips: `${ij.wellness.earlier.india_added_trips_2015_2017_million} million`,
+  rajpath: int(ij.yogaDay.rajpath_participants),
+  rajpathNationalities: String(ij.yogaDay.rajpath_nationalities),
+  previousRecord: int(ij.yogaDay.previous_record_participants),
+  recordMargin: pct(ij.yogaDay.recordMargin, 0),
+  coSponsors: `more than ${ij.yogaDay.co_sponsors_over}`,
+  vipassanaDays: String(ij.vipassana.course_days),
+  vipassanaSilent: String(ij.vipassana.silent_full_days),
+  vipassanaHours: String(ij.vipassana.meditation_hours_per_day),
+  vipassanaWake: ij.vipassana.wake_bell,
+  vipassanaEnd: ij.vipassana.day_ends,
+  vipassanaDiscourse: ij.vipassana.evening_discourse,
+  vipassanaPrecepts: String(ij.vipassana.precepts),
+  vipassanaFinish: ij.vipassana.course_ends,
+  dhammaGiri: String(ij.vipassana.dhamma_giri_opened),
+  int,
+};
+
+// ---------------------------------------------------------------------------
 // Source lines
 // ---------------------------------------------------------------------------
 export const sources = {
+  innerJourneys: innerJourneys as SourceInfo,
   keralaTourism: keralaTourism as SourceInfo,
   rainfall: kannurRainfall as SourceInfo,
   theyyamSeason: theyyamSeason as SourceInfo,

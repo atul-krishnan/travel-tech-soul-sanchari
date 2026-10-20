@@ -46,7 +46,11 @@ test("the field guide keeps its season opener and the 'Notice who is paid' secti
 
 test("the new stories appear on the Stories page and in the feed", async ({ page, request }) => {
   await page.goto("/stories");
+  // The grid shows twelve stories at a time, newest first, so older stories are found with the search box.
+  const search = page.getByLabel("Search stories");
+  await search.fill("Hornbill");
   await expect(page.getByRole("link", { name: "Hornbill Festival 2026: a state showcase, and how to go well" })).toHaveCount(1);
+  await search.fill("Muthappan");
   await expect(page.getByRole("link", { name: "Theyyam every day: the Muthappan temple at Parassinikkadavu" })).toHaveCount(1);
   const feed = await (await request.get("/rss.xml")).text();
   expect(feed).toContain("/blog/hornbill-festival-2026-how-to-go");

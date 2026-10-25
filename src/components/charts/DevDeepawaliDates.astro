@@ -1,0 +1,94 @@
+---
+// Dot plot: the day in November on which Dev Deepawali fell, one row per year.
+// The festival follows the lunar calendar (Kartik Purnima), so the date moves.
+import ChartFrame from "./ChartFrame.astro";
+import { CHART, linear, r1 } from "@/lib/chart";
+import { sources, varanasi, varanasiText } from "@/lib/data";
+
+interface Props {
+  id: string;
+  headingLevel?: 2 | 3;
+}
+const { id, headingLevel } = Astro.props;
+const rows = varanasi.dates;
+const next = rows.find((d) => d.expected);
+const ticks = [1, 8, 15, 22, 29];
+const label = (d: (typeof rows)[number]) => `${d.weekday.slice(0, 3)} ${d.day} Nov`;
+const tip = (d: (typeof rows)[number]) => `${d.year}${d.expected ? " (expected)" : ""}: ${d.weekday}, ${d.day} November`;
+const description =
+  `Dot plot of the November date of Dev Deepawali in Varanasi. ` +
+  rows.map((d) => `${d.year}: ${d.weekday} ${d.day} November${d.expected ? " (expected)" : ""}`).join("; ") +
+  `. Across these years the date moves by ${varanasiText.spreadDays} days.`;
+
+function layout(width: number, narrow: boolean) {
+  const labelW = narrow ? 40 : 52;
+  const valueW = narrow ? 76 : 96;
+  const rowH = narrow ? 28 : 32;
+  const top = 6;
+  const x0 = labelW + 12;
+  const x1 = width - valueW;
+  const x = linear(1, 30, x0, x1);
+  const plotH = rows.length * rowH;
+  const height = top + plotH + 26;
+  const font = narrow ? 11 : 12;
+  return { width, labelW, rowH, top, x0, x1, x, plotH, height, font, r: narrow ? 5 : 6 };
+}
+const layouts = { wide: layout(640, false), narrow: layout(340, true) };
+---
+
+<ChartFrame
+  id={id}
+  headingLevel={headingLevel}
+  title={`The date moves by ${varanasiText.spreadDays} days, so book the year, not the month`}
+  subtitle="Day in November on which Dev Deepawali fell in Varanasi"
+  legend={[
+    { label: `${next?.year ?? ""} (expected)`, color: CHART.series2 },
+    { label: "Past years", color: CHART.muted },
+  ]}
+  table={{
+    caption: "Date of Dev Deepawali in Varanasi",
+    columns: ["Year", "Date"],
+    rows: rows.map((d) => [d.year, `${d.weekday}, ${d.day} November${d.expected ? " (expected)" : ""}`]),
+    emphasis: rows.flatMap((d, i) => (d.expected ? [i] : [])),
+  }}
+  source={sources.devDeepawali}
+  sourceTitle="All India Radio"
+  sourceNote="Kartik Purnima follows the lunar calendar. 2021 is left out because we could not confirm its date. Confirm the 2026 date against a Varanasi panchang before you book."
+>
+  {
+    (["wide", "narrow"] as const).map((key) => {
+      const L = layouts[key];
+      return (
+        <svg slot={key} viewBox={`0 0 ${L.width} ${L.height}`} role="img" aria-label={description} font-size={L.font}>
+          <g class="grid">
+            {ticks.map((t) => (
+              <>
+                <line x1={r1(L.x(t))} x2={r1(L.x(t))} y1={L.top - 2} y2={L.top + L.plotH} stroke={CHART.grid} stroke-width="1" />
+                <text x={r1(L.x(t))} y={L.top + L.plotH + 16} text-anchor="middle" fill={CHART.axis} font-size={L.font - 1}>
+                  {t} Nov
+                </text>
+              </>
+            ))}
+          </g>
+          {rows.map((d, i) => {
+            const cy = L.top + i * L.rowH + L.rowH / 2;
+            const color = d.expected ? CHART.series2 : CHART.muted;
+            return (
+              <g class="chart-mark" data-tip={tip(d)}>
+                <rect x="0" y={L.top + i * L.rowH} width={L.width} height={L.rowH} fill="transparent" />
+                <text x={L.labelW} y={cy} dy="0.35em" text-anchor="end" fill={CHART.ink} font-weight={d.expected ? 600 : 400}>
+                  {d.year}
+                </text>
+                <line x1={L.x0} x2={r1(L.x(d.day))} y1={cy} y2={cy} stroke={CHART.grid} stroke-width="2" />
+                <circle cx={r1(L.x(d.day))} cy={cy} r={L.r} fill={color} data-anchor />
+                <text x={r1(L.x(d.day) + L.r + 8)} y={cy} dy="0.35em" fill={CHART.ink} font-weight={d.expected ? 600 : 400} font-size={L.font - 1}>
+                  {label(d)}
+                </text>
+              </g>
+            );
+          })}
+        </svg>
+      );
+    })
+  }
+</ChartFrame>

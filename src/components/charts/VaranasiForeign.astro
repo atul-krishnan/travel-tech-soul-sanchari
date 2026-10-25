@@ -1,0 +1,37 @@
+---
+import HorizontalBars from "./HorizontalBars.astro";
+import { sources, varanasi, varanasiText, varanasiTourism } from "@/lib/data";
+import { int } from "@/lib/format";
+
+interface Props {
+  id: string;
+  headingLevel?: 2 | 3;
+}
+const { id, headingLevel } = Astro.props;
+const { foreignFirst: first, foreignLast: last } = varanasi;
+const description =
+  `Horizontal bar chart of foreign tourist visits to Varanasi, ${first.year} to ${last.year}. ` +
+  `Visits rose from ${int(first.visits)} in ${first.year} to ${int(last.visits)} in ${last.year}, ` +
+  `about ${varanasiText.foreignMultiple.replace("×", " times")} as many.`;
+---
+
+<HorizontalBars
+  id={id}
+  headingLevel={headingLevel}
+  title={`Foreign visits to Varanasi are ${varanasiText.foreignMultiple} what they were in ${first.year}`}
+  subtitle={`Foreign tourist visits to Varanasi, ${first.year} to ${last.year}`}
+  bars={varanasiTourism.foreign.map((y) => ({ label: String(y.year), value: y.visits, highlight: y.year === last.year }))}
+  highlightLabel={String(last.year)}
+  otherLabel="Earlier years"
+  unit="foreign visits"
+  description={description}
+  table={{
+    caption: `Foreign tourist visits to Varanasi, ${first.year} to ${last.year}`,
+    columns: ["Year", "Foreign visits"],
+    rows: varanasiTourism.foreign.map((y) => [y.year, int(y.visits)]),
+    emphasis: [varanasiTourism.foreign.length - 1],
+  }}
+  source={sources.varanasiTourism}
+  sourceTitle="The Organiser"
+  sourceNote="2021 was a pandemic year, so the starting point is unusually low. Figures are visits, not people."
+/>

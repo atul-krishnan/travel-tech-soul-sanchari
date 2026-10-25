@@ -38,7 +38,10 @@ test("every chart has a role=img label, a table and a source", async ({ page }) 
 
 test("stories can be filtered by section and searched", async ({ page }) => {
   await page.goto("/stories?section=data-stories");
-  await expect(page.locator("#story-grid > li:visible")).toHaveCount(1);
+  // Data stories: Kerala and Varanasi.
+  await expect(page.locator("#story-grid > li:visible")).toHaveCount(2);
+  await expect(page.locator("#story-grid")).toContainText(/Kerala/);
+  await expect(page.locator("#story-grid")).toContainText(/Varanasi/);
   await page.goto("/stories");
   await page.getByLabel("Search stories").fill("spiti");
   await expect(page.locator("#story-grid > li:visible").first()).toContainText(/Spiti/);

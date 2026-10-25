@@ -7,7 +7,9 @@ import kannurRainfallRaw from "@/data/kannur-rainfall.json";
 import theyyamSeasonRaw from "@/data/theyyam-season.json";
 import whenToGoRaw from "@/data/when-to-go.json";
 import innerJourneysRaw from "@/data/inner-journeys.json";
-import { compact, int, millions, pct } from "./format";
+import varanasiTourismRaw from "@/data/varanasi-tourism.json";
+import devDeepawaliRaw from "@/data/dev-deepawali.json";
+import { compact, int, lakh, millions, pct } from "./format";
 
 const sourced = {
   source: z.string().min(1),
@@ -152,7 +154,32 @@ export const innerJourneysSchema = z.object({
   }),
 });
 
+export const varanasiTourismSchema = z.object({
+  ...sourced,
+  foreign: z.array(z.object({ year: z.number().int(), visits: z.number().int().positive() })).min(2),
+  domestic_2021_approx: z.number().int().positive(),
+  domestic_2024: z.number().int().positive(),
+  total_2024: z.number().int().positive(),
+});
+
+export const devDeepawaliSchema = z.object({
+  ...sourced,
+  dates: z
+    .array(z.object({ year: z.number().int(), date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/), expected: z.boolean().default(false) }))
+    .min(2),
+  lamps: z.array(
+    z.object({
+      year: z.number().int(),
+      lamps: z.number().int().positive(),
+      planned: z.number().int().positive().optional(),
+      scope: z.string().min(1),
+    }),
+  ),
+});
+
 export const keralaTourism = keralaTourismSchema.parse(keralaTourismRaw);
+export const varanasiTourism = varanasiTourismSchema.parse(varanasiTourismRaw);
+export const devDeepawali = devDeepawaliSchema.parse(devDeepawaliRaw);
 export const kannurRainfall = rainfallSchema.parse(kannurRainfallRaw);
 export const theyyamSeason = theyyamSeasonSchema.parse(theyyamSeasonRaw);
 export const whenToGo = whenToGoSchema.parse(whenToGoRaw);
@@ -240,6 +267,54 @@ export const keralaText = {
   topDomesticMillions: millions(kerala.topDomestic.domestic, 2),
   compact,
   int,
+};
+
+// ---------------------------------------------------------------------------
+// Varanasi visitors and Dev Deepawali, derived
+// ---------------------------------------------------------------------------
+const WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"] as const;
+
+function deriveVaranasi(data = varanasiTourism, fest = devDeepawali) {
+  const first = data.foreign[0];
+  const last = data.foreign[data.foreign.length - 1];
+  const daysIn2024 = 366;
+  const dates = fest.dates.map((d) => {
+    const [y, m, day] = d.date.split("-").map(Number);
+    const weekday = WEEKDAYS[new Date(Date.UTC(y, m - 1, day)).getUTCDay()];
+    return { ...d, month: m, day, weekday };
+  });
+  const days = dates.map((d) => d.day);
+  const lamps = [...fest.lamps].sort((a, b) => a.year - b.year);
+  return {
+    foreignFirst: first,
+    foreignLast: last,
+    foreignMultiple: last.visits / first.visits,
+    domesticMultiple: data.domestic_2024 / data.domestic_2021_approx,
+    perDay2024: data.total_2024 / daysIn2024,
+    dates,
+    earliestNov: Math.min(...days),
+    latestNov: Math.max(...days),
+    spreadDays: Math.max(...days) - Math.min(...days),
+    lamps,
+    lampsMin: Math.min(...lamps.map((l) => l.lamps)),
+    lampsMax: Math.max(...lamps.map((l) => l.lamps)),
+  };
+}
+
+export const varanasi = deriveVaranasi();
+
+/** Pre-formatted strings for stat tiles and story copy. */
+export const varanasiText = {
+  foreignMultiple: `${Math.round(varanasi.foreignMultiple)}×`,
+  foreignDetail: `${int(varanasi.foreignLast.visits)} vs ${int(varanasi.foreignFirst.visits)}`,
+  domesticMultiple: `${Math.round(varanasi.domesticMultiple)}×`,
+  domesticDetail: `${(varanasiTourism.domestic_2024 / 10_000_000).toFixed(2)} crore vs about ${lakh(varanasiTourism.domestic_2021_approx)}`,
+  total2024Crore: `${Number((varanasiTourism.total_2024 / 10_000_000).toFixed(1))} crore`,
+  perDayLakh: lakh(varanasi.perDay2024),
+  lampsRange: `${lakh(varanasi.lampsMin)} to ${lakh(varanasi.lampsMax)}`,
+  spreadDays: String(varanasi.spreadDays),
+  int,
+  lakh,
 };
 
 // ---------------------------------------------------------------------------
@@ -371,6 +446,8 @@ export const ijText = {
 export const sources = {
   innerJourneys: innerJourneys as SourceInfo,
   keralaTourism: keralaTourism as SourceInfo,
+  varanasiTourism: varanasiTourism as SourceInfo,
+  devDeepawali: devDeepawali as SourceInfo,
   rainfall: kannurRainfall as SourceInfo,
   theyyamSeason: theyyamSeason as SourceInfo,
   whenToGo: whenToGo as SourceInfo,

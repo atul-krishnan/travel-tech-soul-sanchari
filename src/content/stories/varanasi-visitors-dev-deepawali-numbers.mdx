@@ -1,0 +1,114 @@
+---
+title: "Varanasi is booming. The numbers behind Dev Deepawali are harder to pin down."
+shortTitle: "Varanasi is booming. Dev Deepawali's numbers are harder to pin down"
+dek: "Foreign visits to Varanasi grew from 2,566 in 2021 to 309,932 in 2024. The festival's own figures, from lamps to crowds, count different things."
+seoTitle: "Varanasi Tourist Statistics 2021–2024 and Dev Deepawali Data"
+seoDescription: "Foreign visits to Varanasi rose from 2,566 in 2021 to 309,932 in 2024. What the Dev Deepawali lamp counts, crowd estimates and dates tell us, and what they cannot."
+section: data-stories
+kind: data-story
+label: "Data story · Varanasi"
+destinations: [varanasi]
+published: 2026-10-25
+readTime: 7
+hero:
+  image: "../../assets/images/dev-deepawali-diya-patterns-from-boat.jpg"
+  alt: "Rows of lit lamps on a riverside ghat forming patterns on the sand, a line of lamps along the water's edge and golden reflections on the Ganga, seen from a boat at night"
+  caption: "Lamps laid out on the ghats on Dev Deepawali night, seen from the river."
+tags: ["Varanasi", "Data", "Tourism", "Dev Deepawali", "Kashi"]
+next:
+  story: dev-deepawali-varanasi-guide
+  note: "The field guide: what the night is and how it runs."
+dataset:
+  temporalCoverage: "2021/2026"
+  spatialCoverage: "Varanasi, Uttar Pradesh, India"
+  variables:
+    - "Foreign tourist visits to Varanasi (2021 to 2024)"
+    - "Domestic tourist visits to Varanasi (2021 and 2024)"
+    - "Dev Deepawali lamp counts as reported (2023 to 2025)"
+    - "Date of Dev Deepawali in Varanasi (2020 to 2026)"
+sources:
+  - title: "The Organiser, Varanasi surpasses Goa and Shimla: over 11 crore visitors in 2024 (7 October 2025), citing Uttar Pradesh Tourism Department data"
+    url: "https://organiser.org/2025/10/07/319729/bharat/up-varanasi-surpasses-goa-and-shimla-to-become-indias-fastest-growing-tourism-hub-over-11-crore-visitors-in-2024/"
+  - title: "Curly Tales, Foreign tourist footfall in Varanasi rises 120 times"
+    url: "https://curlytales.com/india/travel/foreign-tourist-footfall-in-varanasi-rises-times-surpasses-popular-destinations-like-goa-shimla/"
+  - title: "All India Radio, Dev Deepawali celebrated at Varanasi ghats on Kartik Purnima (15 November 2024)"
+    url: "https://www.newsonair.gov.in/uttar-pradesh-dev-deepawali-celebrated-at-varanasi-ghats-on-kartik-purnima"
+  - title: "ANI, Kashi glows in splendour on Dev Diwali with display of 21 lakh diyas (27 November 2023)"
+    url: "https://aninews.in/news/national/general-news/kashi-glows-in-splendour-on-dev-diwali-with-display-of-21-lakh-diyas-cm-adityanath-lights-first-lamp20231127222230/"
+  - title: "ETV Bharat (PTI), 25 lakh diyas lit across Varanasi ghats (5 November 2025)"
+    url: "https://www.etvbharat.com/en/state/uttar-pradesh-25-lakh-diyas-lit-across-varanasi-ghats-to-celebrate-dev-deepawali-enn25110506730"
+  - title: "IANS, Kashi Vishwanath Dham sets new record with 6 lakh devotees in a day (2 April 2024)"
+    url: "https://ianslive.in/kashi-vishwanath-dham-sets-new-record-with-6-lakh-devotees-in-a-day--20240402080605"
+---
+import { varanasi, varanasiText as v, varanasiTourism } from "@/lib/data";
+import { int, lakh } from "@/lib/format";
+
+<StatRow>
+  <StatTile value={v.foreignMultiple} label={`more foreign visits to Varanasi in ${varanasi.foreignLast.year} than in ${varanasi.foreignFirst.year}`} detail={v.foreignDetail} />
+  <StatTile value={v.domesticMultiple} label="more domestic visits in 2024 than in 2021" detail={v.domesticDetail} />
+  <StatTile value={v.lampsRange} label="Dev Deepawali lamps reported lit, 2023 to 2025" detail="Each count covers a different area" />
+</StatRow>
+
+Varanasi recorded {v.total2024Crore} tourist visits in 2024, according to Uttar Pradesh Tourism Department figures reported by The Organiser. Of those, {int(varanasiTourism.domestic_2024)} were domestic and {int(varanasi.foreignLast.visits)} foreign. The growth since 2021 is steep, but 2021 was a pandemic year, so the starting point is unusually low.
+
+## Foreign visits, from a pandemic base
+
+Foreign visits rose from {int(varanasi.foreignFirst.visits)} in {varanasi.foreignFirst.year} to {int(varanasi.foreignLast.visits)} in {varanasi.foreignLast.year}, about {Math.round(varanasi.foreignMultiple)} times as many. Curly Tales and The Organiser give the same series.
+
+<VaranasiForeign id="varanasi-foreign" headingLevel={3} />
+
+## Domestic visits, and a number that does not agree with itself
+
+Domestic visits were about {lakh(varanasiTourism.domestic_2021_approx)} in 2021 and {(varanasiTourism.domestic_2024 / 10_000_000).toFixed(2)} crore in 2024. The 2023 total is where the reports part ways: one gives about 9.3 crore, which fits the 18.7 per cent growth it reports for 2024, and another gives 10.19 crore. We could not tell which is right, so we compare 2021 and 2024 only.
+
+Spread across the year, 2024 works out to about {v.perDayLakh} visits a day on average. For scale, Kashi Vishwanath Dham recorded 6,36,975 devotees on 31 March 2024, which IANS reported as its busiest non-festival day. A visit count and a headcount are different things, so treat the two as a rough sense of size, not a ratio.
+
+## The lamps: three counts, three scopes
+
+The lamp counts for the last three Dev Deepawali nights are all of the same order. They do not count the same thing.
+
+<DevDeepawaliLamps id="dev-deepawali-lamps" headingLevel={3} />
+
+| Year | Reported | What the report counts |
+| --- | --- | --- |
+| 2023 | 21 lakh | Lit in Kashi city, reported after the event by ANI. The state's plan had been 12 lakh. |
+| 2024 | More than 17 lakh | Across the whole city, 11 lakh of them on the 84 ghats, according to All India Radio. Another report adds about 4 lakh around the temple city, which makes 21 lakh. |
+| 2025 | About 25 lakh | Along the ghats, according to PTI. One report says about 15 lakh were arranged by the tourism department and the rest by residents and committees. |
+
+Read it as scale, not a trend. A rise from 17 to 25 lakh may be real, or it may be a change in what was counted. The counts are also announced by officials and repeated by the press, and we found no independent audit.
+
+## The crowd: estimates, not counts
+
+We did not find an official count of how many people attend. What exists are estimates, and they come at different moments.
+
+| Year | Figure | What it is |
+| --- | --- | --- |
+| 2023 | 7 to 8 lakh devotees | Pre-event expectation in press reports |
+| 2023 | 5 lakh tourists | An estimate cited in a police review before the event |
+| 2023 | Over 12 lakh people on the ghats | ANI, describing the night itself |
+| 2024 | About 10 lakh tourists | Official estimate before the event, with hotels, homestays and boats reported already booked |
+
+Three of those four come from before the night. The only figure from the night itself is a description of a crowd, not a turnstile count.
+
+## The date moves
+
+Dev Deepawali follows the lunar calendar, so the date shifts. Across the years we could confirm, it has fallen anywhere from {varanasi.dates.reduce((a, b) => (b.day < a.day ? b : a)).day} to {varanasi.dates.reduce((a, b) => (b.day > a.day ? b : a)).day} November, a spread of {v.spreadDays} days. For 2026 most sources give Tuesday 24 November.
+
+<DevDeepawaliDates id="dev-deepawali-dates" headingLevel={3} />
+
+## What the numbers can't tell us
+
+- **Visits are not people.** One traveller can be counted many times, and the department's definition of a visit is not clear from press reports.
+- **We are reading copies.** The visitor figures come from press reports of department data. We could not reach the department's own tables.
+- **Lamp counts are announced, not audited.** And each year's count covers a different area.
+- **Nothing here measures spending, hotel occupancy or what the festival does to the city.** We did not find reliable figures, so we have not guessed.
+
+If you run a boat, a guesthouse or a shop on the ghats and can tell us what the night looks like from your side, [tell us](#corrections).
+
+<MethodBox>
+  <p><strong>Visitor figures.</strong> Uttar Pradesh Tourism Department data as reported by The Organiser and Curly Tales: foreign visits for 2021 to 2024, domestic visits for 2021 (about 30.7 lakh, rounded in the report) and 2024.</p>
+  <p><strong>Multiples.</strong> The 2024 figure divided by the 2021 figure. The 2021 base is a pandemic year, so the multiples overstate underlying growth.</p>
+  <p><strong>Visits a day.</strong> The 2024 total divided by 366 days.</p>
+  <p><strong>Lamps and crowds.</strong> As reported by ANI (2023), All India Radio (2024) and PTI via ETV Bharat (2025). Where reports disagree we show the figure most clearly tied to the night itself and note the other.</p>
+  <p><strong>Dates.</strong> Taken from press reports of each year's festival; 2026 is the date most sources give. We left out 2021 because we could not confirm its date.</p>
+</MethodBox>

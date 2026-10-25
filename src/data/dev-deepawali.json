@@ -1,0 +1,46 @@
+{
+  "source": "Uttar Pradesh government statements as reported by ANI, All India Radio and PTI",
+  "url": "https://www.newsonair.gov.in/uttar-pradesh-dev-deepawali-celebrated-at-varanasi-ghats-on-kartik-purnima",
+  "retrieved": "2026-10-25",
+  "note": "Lamp counts are announced by officials and repeated by the press. They are not independently audited, and each year's count covers a different area. Dates follow press reports of each year's festival; 2026 is the expected date. We left out 2021 because we could not confirm its date.",
+  "also_cited": [
+    {
+      "title": "ANI, Kashi glows in splendour on Dev Diwali with display of 21 lakh diyas (27 November 2023)",
+      "url": "https://aninews.in/news/national/general-news/kashi-glows-in-splendour-on-dev-diwali-with-display-of-21-lakh-diyas-cm-adityanath-lights-first-lamp20231127222230/"
+    },
+    {
+      "title": "ETV Bharat (PTI), 25 lakh diyas lit across Varanasi ghats (5 November 2025)",
+      "url": "https://www.etvbharat.com/en/state/uttar-pradesh-25-lakh-diyas-lit-across-varanasi-ghats-to-celebrate-dev-deepawali-enn25110506730"
+    },
+    {
+      "title": "Wikipedia, Dev Deepavali (Varanasi)",
+      "url": "https://en.wikipedia.org/wiki/Dev_Deepavali_(Varanasi)"
+    }
+  ],
+  "dates": [
+    { "year": 2020, "date": "2020-11-30" },
+    { "year": 2022, "date": "2022-11-07" },
+    { "year": 2023, "date": "2023-11-27" },
+    { "year": 2024, "date": "2024-11-15" },
+    { "year": 2025, "date": "2025-11-05" },
+    { "year": 2026, "date": "2026-11-24", "expected": true }
+  ],
+  "lamps": [
+    {
+      "year": 2023,
+      "lamps": 2100000,
+      "planned": 1200000,
+      "scope": "Lit in Kashi city, reported after the event; the state's plan had been 12 lakh"
+    },
+    {
+      "year": 2024,
+      "lamps": 1700000,
+      "scope": "More than 17 lakh across the whole city, 11 lakh of them on the 84 ghats (All India Radio). Another report adds about 4 lakh around the temple city, which makes 21 lakh"
+    },
+    {
+      "year": 2025,
+      "lamps": 2500000,
+      "scope": "About 25 lakh along the ghats (PTI). One report says about 15 lakh were arranged by the tourism department and the rest by residents and committees"
+    }
+  ]
+}

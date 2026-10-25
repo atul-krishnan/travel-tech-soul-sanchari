@@ -17,8 +17,14 @@ import {
   seasonIntensity,
   theyyamSeason,
   sumDistricts,
+  varanasi,
+  varanasiText,
+  varanasiTourism,
+  varanasiTourismSchema,
   whenToGo,
 } from "@/lib/data";
+import { lakh } from "@/lib/format";
+import varanasiRaw from "@/data/varanasi-tourism.json";
 import { readdirSync, readFileSync } from "node:fs";
 
 describe("src/data files", () => {
@@ -181,5 +187,37 @@ describe("Inner Journeys evidence file", () => {
   it("states the mental health survey prevalence to one decimal place", () => {
     expect(ijText.mentalPrevalence).toBe("10.6%");
     expect(ijText.treatmentGap).toBe("70 to 92 per cent");
+  });
+});
+
+describe("Varanasi tourism and Dev Deepawali", () => {
+  it("domestic and foreign visits add up to the 2024 total", () => {
+    expect(varanasiTourism.domestic_2024 + varanasi.foreignLast.visits).toBe(varanasiTourism.total_2024);
+    expect(varanasi.foreignLast).toEqual({ year: 2024, visits: 309_932 });
+  });
+
+  it("derives the multiples quoted in the data story", () => {
+    expect(varanasiText.foreignMultiple).toBe("121×");
+    expect(varanasiText.domesticMultiple).toBe("36×");
+    expect(varanasiText.total2024Crore).toBe("11 crore");
+    expect(varanasiText.perDayLakh).toBe("3 lakh");
+  });
+
+  it("orders lamp counts by year and keeps the range", () => {
+    expect(varanasi.lamps.map((l) => l.year)).toEqual([2023, 2024, 2025]);
+    expect(varanasiText.lampsRange).toBe("17 lakh to 25 lakh");
+    expect(lakh(2_100_000)).toBe("21 lakh");
+  });
+
+  it("works out the weekday and the spread of the festival dates", () => {
+    const d2026 = varanasi.dates.find((d) => d.year === 2026)!;
+    expect(d2026).toMatchObject({ weekday: "Tuesday", day: 24, expected: true });
+    expect(varanasi.spreadDays).toBe(25);
+    expect(varanasi.dates.every((d) => d.month === 11)).toBe(true);
+  });
+
+  it("rejects a Varanasi file that has lost its foreign series", () => {
+    const { foreign: _drop, ...rest } = varanasiRaw;
+    expect(() => varanasiTourismSchema.parse(rest)).toThrow();
   });
 });

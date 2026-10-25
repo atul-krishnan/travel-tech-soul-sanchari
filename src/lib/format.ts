@@ -20,6 +20,11 @@ export function millions(n: number, digits = 1): string {
   return `${trim((n / 1_000_000).toFixed(digits))} million`;
 }
 
+/** 17 lakh, 2.5 lakh: Indian-style counts for lamps and crowds */
+export function lakh(n: number, digits = 1): string {
+  return `${trim((n / 100_000).toFixed(digits))} lakh`;
+}
+
 /** 5.1% */
 export function pct(share: number, digits = 1): string {
   return `${(share * 100).toFixed(digits)}%`;

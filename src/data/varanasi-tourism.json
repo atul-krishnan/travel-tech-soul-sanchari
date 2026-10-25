@@ -1,0 +1,21 @@
+{
+  "source": "Uttar Pradesh Tourism Department figures, as reported by The Organiser",
+  "url": "https://organiser.org/2025/10/07/319729/bharat/up-varanasi-surpasses-goa-and-shimla-to-become-indias-fastest-growing-tourism-hub-over-11-crore-visitors-in-2024/",
+  "retrieved": "2026-10-25",
+  "note": "Counts are tourist visits, not individual people. We could not reach the department's own tables, so these figures come from press reports of them. Reports disagree on the 2023 total (about 9.3 crore in one, 10.19 crore in another), so domestic visits are compared for 2021 and 2024 only.",
+  "also_cited": [
+    {
+      "title": "Curly Tales, Foreign tourist footfall in Varanasi rises 120 times",
+      "url": "https://curlytales.com/india/travel/foreign-tourist-footfall-in-varanasi-rises-times-surpasses-popular-destinations-like-goa-shimla/"
+    }
+  ],
+  "foreign": [
+    { "year": 2021, "visits": 2566 },
+    { "year": 2022, "visits": 83741 },
+    { "year": 2023, "visits": 201904 },
+    { "year": 2024, "visits": 309932 }
+  ],
+  "domestic_2021_approx": 3070000,
+  "domestic_2024": 109787811,
+  "total_2024": 110097743
+}

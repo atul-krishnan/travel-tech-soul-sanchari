@@ -16,11 +16,15 @@ import KeepReading from "@/components/story/KeepReading.astro";
 import DistrictVisits from "@/components/charts/DistrictVisits.astro";
 import VisitsIndex from "@/components/charts/VisitsIndex.astro";
 import SeasonRainfall from "@/components/charts/SeasonRainfall.astro";
+import VaranasiForeign from "@/components/charts/VaranasiForeign.astro";
+import DevDeepawaliLamps from "@/components/charts/DevDeepawaliLamps.astro";
+import DevDeepawaliDates from "@/components/charts/DevDeepawaliDates.astro";
 import CorrectionForm from "@/components/forms/CorrectionForm.astro";
 import NewsletterBand from "@/components/sections/NewsletterBand.astro";
 import { SECTIONS } from "@/content.config";
 import { byId, destinationUrl, formatDate, getDestinations, getStories, storyEyebrow, storyUrl, type Story } from "@/lib/content";
 import { heroPreload } from "@/lib/images";
+import { datasetLd, publisherLd } from "@/lib/schema";
 import { site } from "@/lib/site";
 
 export async function getStaticPaths() {
@@ -64,7 +68,7 @@ const next = d.next ? byId(stories, d.next.story.id) : undefined;
 const heroSizes = "(min-width: 1280px) 1184px, 100vw";
 const preload = kind === "data-story" ? undefined : await heroPreload(d.hero.image, heroSizes);
 
-const components = { PullQuote, MethodBox, StatRow, StatTile, DistrictVisits, VisitsIndex, SeasonRainfall, Todo };
+const components = { PullQuote, MethodBox, StatRow, StatTile, DistrictVisits, VisitsIndex, SeasonRainfall, VaranasiForeign, DevDeepawaliLamps, DevDeepawaliDates, Todo };
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -73,7 +77,7 @@ const jsonLd = {
   description: d.dek,
   image: [new URL(preload?.href ?? site.defaultOgImage, Astro.site).href],
   author: { "@type": "Person", name: d.author, url: new URL("/about", Astro.site).href },
-  publisher: { "@type": "Organization", name: site.name, parentOrganization: { "@type": "Organization", name: site.publisher } },
+  publisher: publisherLd(Astro.site!),
   mainEntityOfPage: new URL(url, Astro.site).href,
   articleSection: SECTIONS[d.section],
   keywords: d.tags.join(", "),
@@ -81,6 +85,27 @@ const jsonLd = {
   ...(d.updated || d.published ? { dateModified: (d.updated ?? d.published)!.toISOString() } : {}),
   ...(d.sponsored ? { sponsor: { "@type": "Organization", name: d.sponsor ?? "Sponsor" } } : {}),
 };
+const metaDescription = d.seoDescription ?? d.dek;
+const datasetJsonLd =
+  kind === "data-story"
+    ? [
+        datasetLd(
+          {
+            name: d.seoTitle ?? d.title,
+            description: metaDescription,
+            url,
+            author: d.author,
+            keywords: d.tags,
+            sources: d.sources,
+            published: d.published,
+            modified: d.updated ?? d.published,
+            ...d.dataset,
+            variables: d.dataset?.variables ?? [],
+          },
+          Astro.site!,
+        ),
+      ]
+    : [];
 const faqLd = d.faqs.length
   ? [{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: d.faqs.map((f) => ({ "@type": "Question", name: f.question, acceptedAnswer: { "@type": "Answer", text: f.answer } })) }]
   : [];
@@ -88,12 +113,13 @@ const faqLd = d.faqs.length
 
 <Base
   title={d.title}
-  description={d.dek}
+  seoTitle={d.seoTitle}
+  description={metaDescription}
   ogType="article"
   ogImage={preload?.href}
   preloadImage={preload}
   breadcrumbs={[{ name: "Home", href: "/" }, ...crumbs]}
-  jsonLd={[jsonLd, ...faqLd]}
+  jsonLd={[jsonLd, ...datasetJsonLd, ...faqLd]}
   article={{ published: d.published, modified: d.updated, section: SECTIONS[d.section] }}
 >
   <article class:list={["story", `kind-${kind}`]}>
@@ -412,6 +438,28 @@ const faqLd = d.faqs.length
   .prose :global(a) {
     color: var(--accent-text);
     text-underline-offset: 3px;
+  }
+  .prose :global(table) {
+    width: 100%;
+    max-width: 820px;
+    margin: 0 0 1.4em;
+    border-collapse: collapse;
+    font-family: var(--text);
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+  .prose :global(th),
+  .prose :global(td) {
+    padding: 8px 12px 8px 0;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+  }
+  .prose :global(thead th) {
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
   }
   .prose :global(figure.chart) {
     margin: 32px 0 40px;

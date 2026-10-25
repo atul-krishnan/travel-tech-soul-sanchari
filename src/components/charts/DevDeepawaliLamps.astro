@@ -1,0 +1,37 @@
+---
+import HorizontalBars from "./HorizontalBars.astro";
+import { sources, varanasi } from "@/lib/data";
+import { int, lakh } from "@/lib/format";
+
+interface Props {
+  id: string;
+  headingLevel?: 2 | 3;
+}
+const { id, headingLevel } = Astro.props;
+const latest = varanasi.lamps[varanasi.lamps.length - 1];
+const description =
+  `Horizontal bar chart of the headline lamp counts reported for Dev Deepawali in Varanasi. ` +
+  varanasi.lamps.map((l) => `${l.year}: ${lakh(l.lamps)}`).join("; ") +
+  `. The counts cover different areas, so the bars are not a like-for-like trend.`;
+---
+
+<HorizontalBars
+  id={id}
+  headingLevel={headingLevel}
+  title="The headline lamp counts do not measure the same thing"
+  subtitle="Lamps reported lit for Dev Deepawali, Varanasi (officials and press)"
+  bars={varanasi.lamps.map((l) => ({ label: String(l.year), value: l.lamps, highlight: l.year === latest.year }))}
+  highlightLabel={String(latest.year)}
+  otherLabel="Earlier years"
+  unit="lamps"
+  description={description}
+  table={{
+    caption: "Lamps reported lit for Dev Deepawali, Varanasi",
+    columns: ["Year", "Lamps reported"],
+    rows: varanasi.lamps.map((l) => [l.year, `${int(l.lamps)} (${lakh(l.lamps)})`]),
+    emphasis: [varanasi.lamps.length - 1],
+  }}
+  source={sources.devDeepawali}
+  sourceTitle="All India Radio"
+  sourceNote="Announced counts, not independently audited. The 2023 count is for the city, 2024 is the city total in one report, and 2025 is along the ghats."
+/>

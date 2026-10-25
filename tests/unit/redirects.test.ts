@@ -35,7 +35,7 @@ describe("legacy redirects", () => {
 
   it("keep every old destination and resource page", () => {
     const dest = readdirSync("src/content/destinations").map((f) => f.replace(/\.md$/, ""));
-    expect(dest).toHaveLength(21);
+    expect(dest).toHaveLength(22); // the 21 from the previous site, plus Varanasi
     const res = new Set(readdirSync("src/content/resources").map((f) => f.replace(/\.md$/, "")));
     for (const slug of ["monsoon-packing-checklist", "first-international-trip-document-checklist", "weekend-road-trip-budget-sheet", "fort-visit-etiquette-guide", "kerala-temple-etiquette-guide", "northeast-permits-and-ilp-guide"]) {
       expect(res.has(slug), slug).toBe(true);

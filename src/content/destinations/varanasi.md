@@ -4,8 +4,8 @@ region: north
 tagline: "Dev Deepawali · Ganga ghats · Evening aarti"
 summary: "A city built along a river bend, where the ghats are the main street. Come for the evening aarti, stay for the lamps of Dev Deepawali, and read the numbers behind the crowds before you book."
 hero:
-  image: "../../assets/images/dev-deepawali-ghat-lights-crowd.jpg"
-  alt: "A crowded ghat on the Ganga at night, its towers wrapped in green, blue and orange lights, lamps lining the steps and a burst of golden sparks above"
+  image: "../../assets/images/varanasi-ghats-dawn-boats.jpg"
+  alt: "The stepped ghats of a riverside city at dawn, rows of wooden boats at anchor on misty water"
 bestTime: "October to March are the cooler months. Dev Deepawali falls on Kartik Purnima: Tuesday 24 November 2026 according to most sources. Mornings can be foggy and cold from mid-November."
 howToReach: "Lal Bahadur Shastri International Airport is at Babatpur, roughly 26 km north-west of the centre. Trains reach Varanasi Junction and Banaras station. On festival evenings, plan to walk the last stretch to the ghats."
 gettingAround: "The ghats are best on foot and by boat. Roads close to the ghats are restricted on big evenings, so ask your hotel which lane to enter by."

@@ -123,6 +123,7 @@ const faqLd = d.faqs.length
   breadcrumbs={[{ name: "Home", href: "/" }, ...crumbs]}
   jsonLd={[jsonLd, ...datasetJsonLd, ...faqLd]}
   article={{ published: d.published, modified: d.updated, section: SECTIONS[d.section] }}
+  noindex={d.noindex}
 >
   <article class:list={["story", `kind-${kind}`]}>
     <header class="container head">

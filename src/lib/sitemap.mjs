@@ -1,0 +1,94 @@
+// Sitemap helpers for astro.config.mjs, which runs before content collections
+// exist, so this reads the few frontmatter fields it needs straight from disk.
+// Checked by tests/unit/sitemap.test.ts.
+import { execFileSync } from "node:child_process";
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+
+/**
+ * @typedef {{ slug: string, published?: string, updated?: string, destinations: string[], related: string[], section?: string, noindex: boolean }} Entry
+ */
+
+/** @param {string} text @param {string} key */
+const field = (text, key) => text.match(new RegExp(`^${key}:\\s*"?([^"\\n]*)"?\\s*$`, "m"))?.[1]?.trim();
+/** @param {string} text @param {string} key @returns {string[]} */
+const list = (text, key) =>
+  (field(text, key) ?? "")
+    .replace(/^\[|\]$/g, "")
+    .split(",")
+    .map((s) => s.trim())
+    .filter(Boolean);
+
+/** @param {string} dir @returns {Entry[]} */
+function readEntries(dir) {
+  return readdirSync(dir)
+    .filter((f) => /\.mdx?$/.test(f))
+    .map((f) => {
+      const text = readFileSync(join(dir, f), "utf8").split(/^---$/m)[1] ?? "";
+      return {
+        slug: f.replace(/\.mdx?$/, ""),
+        published: field(text, "published"),
+        updated: field(text, "updated"),
+        destinations: list(text, "destinations"),
+        related: list(text, "relatedStories"),
+        section: field(text, "section"),
+        noindex: field(text, "noindex") === "true",
+      };
+    });
+}
+
+/** @param {(string | undefined)[]} dates */
+const newest = (dates) => dates.filter(Boolean).sort().at(-1);
+
+/** Git date of the last commit touching a file, or undefined (shallow clones, no git). @param {string} file */
+function gitDate(file) {
+  try {
+    return execFileSync("git", ["log", "-1", "--format=%cs", "--", file], { encoding: "utf8" }).trim() || undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+/**
+ * Builds the lastmod lookup and the list of story URLs kept out of the sitemap.
+ * @param {string} root project root
+ */
+export function sitemapData(root) {
+  const content = join(root, "src/content");
+  const stories = readEntries(join(content, "stories")).filter((s) => !s.noindex);
+  const hidden = readEntries(join(content, "stories")).filter((s) => s.noindex).map((s) => `/blog/${s.slug}`);
+  const resources = readEntries(join(content, "resources"));
+  const destinations = readEntries(join(content, "destinations"));
+
+  /** @param {Entry} s */
+  const storyDate = (s) => s.updated ?? s.published;
+  /** @type {Map<string, string>} */
+  const dates = new Map();
+  for (const s of stories) {
+    const d = storyDate(s);
+    if (d) dates.set(`/blog/${s.slug}`, d);
+  }
+  for (const d of destinations) {
+    const latest = newest(stories.filter((s) => s.destinations.includes(d.slug)).map(storyDate));
+    if (latest) dates.set(`/destinations/${d.slug}`, latest);
+  }
+  for (const r of resources) {
+    const latest = r.updated ?? newest(stories.filter((s) => r.related.includes(s.slug)).map(storyDate));
+    if (latest) dates.set(`/resources/${r.slug}`, latest);
+  }
+  const latestStory = newest(stories.map(storyDate));
+  for (const path of ["/", "/stories", "/destinations"]) if (latestStory) dates.set(path, latestStory);
+  const latestInner = newest(stories.filter((s) => s.section === "inner-journeys").map(storyDate));
+  if (latestInner) dates.set("/inner-journeys", latestInner);
+  const latestResource = newest(resources.map((r) => r.updated));
+  if (latestResource) dates.set("/resources", latestResource);
+
+  const buildDate = new Date().toISOString().slice(0, 10);
+  /** lastmod for a path: content dates first, then the page source's git date, then today. @param {string} path */
+  const lastmod = (path) => {
+    const known = dates.get(path);
+    if (known) return known;
+    return gitDate(join(root, "src/pages", `${path.slice(1) || "index"}.astro`)) ?? buildDate;
+  };
+  return { lastmod, hidden };
+}

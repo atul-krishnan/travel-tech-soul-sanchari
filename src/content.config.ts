@@ -87,6 +87,8 @@ const stories = defineCollection({
       /** "Next" card shown beside the corrections form */
       next: z.object({ story: reference("stories"), note: z.string() }).optional(),
       draft: z.boolean().default(false),
+      /** Keep the page live but out of search results and the sitemap (noindex, follow). */
+      noindex: z.boolean().default(false),
     }),
 });
 

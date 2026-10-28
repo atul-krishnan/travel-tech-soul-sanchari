@@ -6,7 +6,7 @@ description: "A planning checklist for Indian travellers dealing with Inner Line
 gated: false
 order: 22
 updated: 2026-06-04
-relatedStories: [northeast-india-first-trip-guide]
+relatedStories: [northeast-india-first-trip-guide, hornbill-festival-2026-how-to-go]
 ---
 
 A planning checklist for Indian travellers dealing with Inner Line Permits, printed IDs, border areas, and buffer days.

@@ -24,7 +24,7 @@ import DevDeepawaliDates from "@/components/charts/DevDeepawaliDates.astro";
 import CorrectionForm from "@/components/forms/CorrectionForm.astro";
 import NewsletterBand from "@/components/sections/NewsletterBand.astro";
 import { SECTIONS } from "@/content.config";
-import { byId, destinationUrl, formatDate, getDestinations, getStories, storyEyebrow, storyUrl, type Story } from "@/lib/content";
+import { byId, destinationUrl, formatDate, getDestinations, getResources, getStories, resourceUrl, storyEyebrow, storyUrl, type Story } from "@/lib/content";
 import { heroPreload, shareImage } from "@/lib/images";
 import { authorLd, datasetLd, publisherLd } from "@/lib/schema";
 
@@ -64,6 +64,8 @@ const keep = [...others].sort((a, b) => score(b) - score(a)).slice(0, 3);
 const isKerala = destIds.has("kerala") && d.section !== "inner-journeys";
 const keralaData = isKerala && kind !== "data-story" ? others.find((s) => s.data.kind === "data-story" && s.data.destinations.some((x) => x.id === "kerala")) : undefined;
 const next = d.next ? byId(stories, d.next.story.id) : undefined;
+// Planning tools that name this story as one they support.
+const tools = (await getResources()).filter((r) => r.data.relatedStories.some((x) => x.id === story.id));
 
 const heroSizes = "(min-width: 1280px) 1184px, 100vw";
 const preload = kind === "data-story" ? undefined : await heroPreload(d.hero.image, heroSizes);
@@ -205,6 +207,21 @@ const faqLd = d.faqs.length
         }
         {d.video && <VideoEmbed youtubeId={d.video.youtubeId} title={d.title} />}
         <Content components={components} />
+
+        {
+          tools.length > 0 && (
+            <section class="tools" aria-labelledby="tools-heading">
+              <h2 id="tools-heading">Planning tools for this trip</h2>
+              <ul>
+                {tools.map((r) => (
+                  <li>
+                    <a href={resourceUrl(r)}>{r.data.title}</a>: {r.data.description}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )
+        }
 
         {
           d.faqs.length > 0 && (
@@ -500,11 +517,13 @@ const faqLd = d.faqs.length
     margin: 0;
   }
 
+  .tools,
   .faqs,
   .sources,
   .corrections-log {
     margin-top: 48px;
   }
+  .tools h2,
   .faqs h2,
   .sources h2,
   .corrections-log h2 {

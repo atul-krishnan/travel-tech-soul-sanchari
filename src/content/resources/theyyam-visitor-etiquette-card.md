@@ -8,7 +8,7 @@ file: "/files/theyyam-visitor-etiquette-card.pdf"
 gated: true
 order: 4
 updated: 2026-10-18
-relatedStories: [how-to-watch-a-theyyam-with-respect]
+relatedStories: [how-to-watch-a-theyyam-with-respect, theyyam-ritual-art-north-kerala, theyyam-every-day-parassinikkadavu-muthappan, video-kannur-theyyam-night]
 ---
 
 A one-page card to read before a Theyyam and to keep on your phone: where to stand, what to wear, and when to put the camera down.

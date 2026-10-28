@@ -16,7 +16,7 @@ preview:
   - "A light rain shell with a hood"
 order: 1
 updated: 2026-10-18
-relatedStories: [mahabaleshwar-in-monsoon, motorcycle-monsoon-travel-checklist]
+relatedStories: [mahabaleshwar-in-monsoon, motorcycle-monsoon-travel-checklist, video-western-ghats-monsoon-ride]
 ---
 
 A field-ready packing list for wet roads, foggy viewpoints, damp stays, and electronics that need to survive the rain.

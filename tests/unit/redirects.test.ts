@@ -13,6 +13,10 @@ describe("legacy redirects", () => {
     }
   });
 
+  it("send the bare /blog path to the Stories index", () => {
+    expect(legacyRedirects["/blog"]).toEqual({ status: 301, destination: "/stories" });
+  });
+
   it("keep every old /blog/:slug as a real page", () => {
     const legacySlugs = [
       "mahabaleshwar-in-monsoon", "maharashtra-road-trips-for-weekends", "indian-forts-cultural-travel-guide",

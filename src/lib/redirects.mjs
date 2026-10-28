@@ -44,6 +44,8 @@ export const legacyRedirects = {
   "/search": permanent("/stories"),
   // Retired: "Start here" is not part of the new navigation.
   "/start-here": permanent("/stories"),
+  // Stories live at /blog/:slug, but the index is /stories.
+  "/blog": permanent("/stories"),
   // The sitemap moved to Astro's index file.
   "/sitemap.xml": permanent("/sitemap-index.xml"),
   // Retired: out of scope for an editorial-only publication.

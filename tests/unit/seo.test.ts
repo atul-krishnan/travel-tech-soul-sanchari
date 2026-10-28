@@ -29,7 +29,7 @@ describe("JSON-LD builders", () => {
   it("the editor is one Person entity that articles and the organization point at", () => {
     const p = personLd(base);
     expect(p).toMatchObject({ "@type": "Person", "@id": `${base}/about#atul-krishnan`, name: "Atul Krishnan", worksFor: { "@id": `${base}/#organization` } });
-    expect(authorLd("Atul Krishnan", base)["@id"]).toBe(personId(base));
+    expect(authorLd("Atul Krishnan", base)).toMatchObject({ "@id": personId(base) });
     expect(organizationLd(base).founder["@id"]).toBe(personId(base));
   });
 

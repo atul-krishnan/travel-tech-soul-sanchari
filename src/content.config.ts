@@ -95,6 +95,10 @@ const destinations = defineCollection({
   schema: ({ image }) =>
     z.object({
       name: z.string(),
+      /** Search-intent <title> text; the H1 shows the same words, with the name set large. */
+      seoTitle: z.string().optional(),
+      /** Meta description when the on-page summary is too long for a search snippet. */
+      seoDescription: z.string().optional(),
       region: z.enum(Object.keys(REGIONS) as [keyof typeof REGIONS, ...(keyof typeof REGIONS)[]]),
       /** "Theyyam season · Temple towns · Backwaters" */
       tagline: z.string(),

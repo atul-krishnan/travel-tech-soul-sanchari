@@ -1,5 +1,6 @@
 ---
 name: "Bali"
+seoTitle: "Bali for Indian Travellers: Visa, Costs, Route"
 region: international
 tagline: "Beyond the beach clubs"
 summary: "Rice terraces, temple culture, volcano sunrises, and beach towns — a famously easy and value-rich introduction to long-haul travel."

@@ -1,5 +1,6 @@
 ---
 name: "Ladakh"
+seoTitle: "Ladakh Travel Guide: Acclimatise, Routes, Season"
 region: north
 tagline: "Passes · Monasteries · Road trips"
 summary: "The big one for Indian riders and road-trippers: 5,000 m passes, turquoise lakes, Buddhist monasteries, and serious altitude."

@@ -1,5 +1,6 @@
 ---
 name: "Manali"
+seoTitle: "Manali Travel Guide: Treks & Best Time"
 region: north
 tagline: "Beginner treks · High passes · Acclimatisation"
 summary: "Pine forests, alpine meadows, and high passes — a base for treks that range from easy day walks to demanding climbs."

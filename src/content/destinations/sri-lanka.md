@@ -1,5 +1,6 @@
 ---
 name: "Sri Lanka"
+seoTitle: "Sri Lanka for Indian Travellers: Visa & Route"
 region: international
 tagline: "ETA online · Hill-country train · Beaches and ruins"
 summary: "Tea hills, ancient cities, train rides, and a south coast of beaches — a short hop from India with familiar food and an easy pace."

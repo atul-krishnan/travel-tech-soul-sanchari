@@ -1,5 +1,6 @@
 ---
 name: "Mahabaleshwar"
+seoTitle: "Mahabaleshwar Travel Guide: Monsoon & Weekends"
 region: west
 tagline: "Monsoon viewpoints · Panchgani detours · Slow hill drives"
 summary: "Viewpoints wrapped in cloud, old market lanes, strawberry farms, forest roads, and wet-season drives across the Sahyadris."

@@ -1,5 +1,6 @@
 ---
 name: "Dubai"
+seoTitle: "Dubai for First-Time Indian Travellers"
 region: international
 tagline: "Visa on arrival options · Desert safari · Family friendly"
 summary: "Desert and skyline, souks and malls, easy Indian food everywhere — a quick, well-connected first trip that suits families and first-timers."

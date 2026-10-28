@@ -1,5 +1,6 @@
 ---
 name: "Kerala"
+seoTitle: "Kerala Travel Guide: Theyyam, Temples, Backwaters"
 region: south
 tagline: "Theyyam season · Temple towns · Backwaters"
 summary: "Temple towns, Theyyam season in the north, backwater routes, spice hills, and a green coastline made for slow travel."

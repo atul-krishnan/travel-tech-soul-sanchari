@@ -1,5 +1,6 @@
 ---
 name: "Singapore"
+seoTitle: "Singapore for First-Time Indian Travellers"
 region: international
 tagline: "Easy transit · Hawker food · Family friendly"
 summary: "Clean, safe, and effortless to navigate — gardens, hawker food, Little India, and a city that works perfectly for nervous first-timers."

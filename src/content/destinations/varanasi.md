@@ -1,5 +1,7 @@
 ---
 name: "Varanasi"
+seoTitle: "Varanasi Travel Guide: Ghats & Dev Deepawali"
+seoDescription: "Varanasi's ghats, the evening aarti and Dev Deepawali on 24 November 2026: when to go, how to reach the city and every guide to the festival night."
 region: north
 tagline: "Dev Deepawali · Ganga ghats · Evening aarti"
 summary: "A city built along a river bend, where the ghats are the main street. Come for the evening aarti, stay for the lamps of Dev Deepawali, and read the numbers behind the crowds before you book."

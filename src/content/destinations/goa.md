@@ -1,5 +1,7 @@
 ---
 name: "Goa"
+seoTitle: "Goa Travel Guide: Beyond the Beaches"
+seoDescription: "Portuguese churches, laterite villages, interior spice farms and quiet coastal drives: a slow traveller's guide to Goa beyond the beach-shack strip."
 region: west
 tagline: "Coast roads · Old Goa · Slow beaches"
 summary: "Portuguese churches, red-laterite villages, spice farms in the interior, and a coastline that rewards those who explore beyond the beach-shack strip. Goa is richer for slow travellers than its party reputation suggests."

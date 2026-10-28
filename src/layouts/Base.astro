@@ -3,7 +3,7 @@ import { Font } from "astro:assets";
 import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
 import Analytics from "@/components/Analytics.astro";
-import { site } from "@/lib/site";
+import { site, TITLE_MAX } from "@/lib/site";
 import "@/styles/global.css";
 
 export interface Crumb {
@@ -48,7 +48,10 @@ const {
 
 const siteUrl = Astro.site!;
 const canonical = new URL(Astro.url.pathname.replace(/\.html$/, "").replace(/(.)\/$/, "$1"), siteUrl).href;
-const fullTitle = Astro.url.pathname === "/" ? `${site.name}: ${site.tagline}` : `${seoTitle ?? title} | ${site.name}`;
+// Search results cut titles at about 60 characters, so the site name is added only when it fits.
+const pageTitle = seoTitle ?? title;
+const withSite = pageTitle.includes(site.name) ? pageTitle : `${pageTitle} | ${site.name}`;
+const fullTitle = withSite.length <= TITLE_MAX ? withSite : pageTitle;
 const ogImageUrl = new URL(ogImage, siteUrl).href;
 
 const graph: Record<string, unknown>[] = [...jsonLd];

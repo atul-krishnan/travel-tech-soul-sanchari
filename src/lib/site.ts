@@ -13,6 +13,9 @@ export const site = {
   defaultOgImage: "/images/og-default.jpg",
 } as const;
 
+/** Longest <title> before search results truncate it. Checked after every build by scripts/check-seo.mjs. */
+export const TITLE_MAX = 60;
+
 export const socials = [
   { label: "Instagram", href: "https://instagram.com/soul.sanchari" },
   { label: "YouTube", href: "https://youtube.com/@thetravelcodebyatul" },

@@ -1,5 +1,7 @@
 ---
 name: "Nepal"
+seoTitle: "Nepal for Indian Travellers: Entry, Costs, Route"
+seoDescription: "No passport needed for Indian citizens, only Aadhaar or voter ID. Kathmandu's temple squares, Pokhara's lakeside and Poon Hill, at budgets that work."
 region: international
 tagline: "Trails, valleys and towns"
 summary: "No passport required for Indian citizens — just Aadhaar or voter ID. Nepal combines Himalayan trekking, UNESCO-listed temple squares, and lakeside towns at budgets that work well for Indian travellers."

@@ -1,5 +1,6 @@
 ---
 name: "Vietnam"
+seoTitle: "Vietnam for Indian Travellers: Visa & Route"
 region: international
 tagline: "North to south, by region"
 summary: "Old towns, limestone bays, coffee culture, and long scenic routes — a high-value, culturally rich trip that still feels familiar to Indian palates."

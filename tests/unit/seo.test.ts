@@ -14,6 +14,22 @@ describe("host canonicalisation", () => {
   });
 });
 
+describe("content security policy", () => {
+  const vercel = JSON.parse(readFileSync("vercel.json", "utf8"));
+  const csp: string = vercel.headers[0].headers.find((h: { key: string }) => h.key === "Content-Security-Policy").value;
+  const directive = (name: string) => csp.split(";").map((d) => d.trim()).find((d) => d.startsWith(`${name} `)) ?? "";
+
+  it("allows the YouTube facade and player, and nothing else in frames", () => {
+    expect(directive("frame-src")).toBe("frame-src https://www.youtube-nocookie.com");
+    expect(directive("img-src")).toContain("https://i.ytimg.com");
+  });
+
+  it("still lets GA4 load and report", () => {
+    expect(directive("script-src")).toContain("https://www.googletagmanager.com");
+    expect(directive("connect-src")).toContain("https://*.google-analytics.com");
+  });
+});
+
 describe("JSON-LD builders", () => {
   it("organization names the legal entity, founder and social profiles", () => {
     const o = organizationLd(base);

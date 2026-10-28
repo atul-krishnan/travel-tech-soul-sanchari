@@ -84,6 +84,15 @@ const stories = defineCollection({
         .optional(),
       /** Data opener rendered between hero and body (field guides) */
       opener: z.enum(["theyyam-season"]).optional(),
+      /** Video companion posts: the published YouTube episode, embedded with a click-to-load facade. */
+      video: z
+        .object({
+          youtubeId: z.string().regex(/^[\w-]{11}$/, "an 11-character YouTube video ID"),
+          uploadDate: z.coerce.date(),
+          /** ISO 8601 duration, e.g. "PT12M30S" */
+          duration: z.string().regex(/^PT(\d+H)?(\d+M)?(\d+S)?$/).optional(),
+        })
+        .optional(),
       /** "Next" card shown beside the corrections form */
       next: z.object({ story: reference("stories"), note: z.string() }).optional(),
       draft: z.boolean().default(false),

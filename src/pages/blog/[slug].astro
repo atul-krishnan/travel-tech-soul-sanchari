@@ -13,6 +13,7 @@ import StatRow from "@/components/story/StatRow.astro";
 import StatTile from "@/components/StatTile.astro";
 import TheyyamSeasonOpener from "@/components/story/TheyyamSeasonOpener.astro";
 import KeepReading from "@/components/story/KeepReading.astro";
+import VideoEmbed from "@/components/story/VideoEmbed.astro";
 import DistrictVisits from "@/components/charts/DistrictVisits.astro";
 import VisitsIndex from "@/components/charts/VisitsIndex.astro";
 import SeasonRainfall from "@/components/charts/SeasonRainfall.astro";
@@ -108,6 +109,21 @@ const datasetJsonLd =
         ),
       ]
     : [];
+const videoLd = d.video
+  ? [
+      {
+        "@context": "https://schema.org",
+        "@type": "VideoObject",
+        name: d.title,
+        description: metaDescription,
+        thumbnailUrl: `https://i.ytimg.com/vi/${d.video.youtubeId}/hqdefault.jpg`,
+        uploadDate: d.video.uploadDate.toISOString(),
+        embedUrl: `https://www.youtube-nocookie.com/embed/${d.video.youtubeId}`,
+        ...(d.video.duration ? { duration: d.video.duration } : {}),
+        publisher: publisherLd(Astro.site!),
+      },
+    ]
+  : [];
 const faqLd = d.faqs.length
   ? [{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: d.faqs.map((f) => ({ "@type": "Question", name: f.question, acceptedAnswer: { "@type": "Answer", text: f.answer } })) }]
   : [];
@@ -121,7 +137,7 @@ const faqLd = d.faqs.length
   ogImage={share.src}
   preloadImage={preload}
   breadcrumbs={[{ name: "Home", href: "/" }, ...crumbs]}
-  jsonLd={[jsonLd, ...datasetJsonLd, ...faqLd]}
+  jsonLd={[jsonLd, ...datasetJsonLd, ...videoLd, ...faqLd]}
   article={{ published: d.published, modified: d.updated, section: SECTIONS[d.section] }}
   noindex={d.noindex}
 >
@@ -185,6 +201,7 @@ const faqLd = d.faqs.length
             </aside>
           )
         }
+        {d.video && <VideoEmbed youtubeId={d.video.youtubeId} title={d.title} />}
         <Content components={components} />
 
         {

@@ -3,11 +3,12 @@ title: "First international trip document checklist"
 type: checklist
 format: "PDF"
 description: "Passport, visas, insurance and copies, in the order you need them."
+seoDescription: "A document checklist for Indians going abroad for the first time: passport, visa, insurance, copies and arrival backups, in the order you need them."
 file: "/files/first-international-trip-document-checklist.pdf"
 gated: true
 order: 2
 updated: 2026-10-18
-relatedStories: [first-international-trips-for-indian-travellers]
+relatedStories: [first-international-trips-for-indian-travellers, first-international-trip-planning-india, video-first-international-thailand-confidence]
 ---
 
 A simple document stack for Indian travellers taking their first trip abroad, from passport validity to arrival backups.

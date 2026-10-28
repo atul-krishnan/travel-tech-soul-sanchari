@@ -3,11 +3,12 @@ title: "High-altitude acclimatisation planner"
 type: checklist
 format: "PDF"
 description: "Day-by-day pacing for Spiti, Ladakh and the high passes."
+seoDescription: "A day-by-day acclimatisation planner for Spiti, Ladakh and the high passes: pacing rules, warning signs, an altitude table and a log to fill in."
 file: "/files/high-altitude-acclimatisation-planner.pdf"
 gated: true
 order: 5
 updated: 2026-10-18
-relatedStories: [spiti-valley-road-trip-guide, ladakh-road-trip-first-timers]
+relatedStories: [spiti-valley-road-trip-guide, ladakh-road-trip-first-timers, video-ladakh-first-days-acclimatisation, treks-around-manali-beginner-guide]
 ---
 
 A day-by-day pacing planner for Spiti, Ladakh and the high passes: the common rules, warning signs and what to do about them, an altitude table for stops on these routes, and a log to fill in as you go.

@@ -34,6 +34,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx astro build
+      - name: Titles and meta descriptions
+        run: node scripts/check-seo.mjs
       # Reports every unresolved TODO(content) and [placeholder]. CI stays green
       # while content is outstanding; the production build on Vercel runs the
       # same check in strict mode and fails until they are resolved.

@@ -1,5 +1,6 @@
 ---
 name: "Thailand"
+seoTitle: "Thailand for First-Time Indian Travellers"
 region: international
 tagline: "A first trip abroad"
 summary: "Temples, street food, islands, and friendly logistics — one of the smoothest first international trips for Indian travellers."

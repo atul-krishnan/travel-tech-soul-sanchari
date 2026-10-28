@@ -1,5 +1,7 @@
 ---
 name: "Meghalaya"
+seoTitle: "Meghalaya Travel Guide: Root Bridges & Falls"
+seoDescription: "Living root bridges, waterfalls that drop into green gorges and the Shillong plateau: when to go, how to reach Meghalaya and a first-timer's route."
 region: east-northeast
 tagline: "Living roots · Rain · Caves"
 summary: "One of the wettest places on earth, with living root bridges grown over centuries, waterfalls that drop into green gorges, and a plateau culture that is distinct from mainland India in food, music, and pace."

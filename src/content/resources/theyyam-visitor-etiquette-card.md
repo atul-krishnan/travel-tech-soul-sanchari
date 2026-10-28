@@ -3,11 +3,12 @@ title: "Theyyam visitor etiquette card"
 type: guide
 format: "PDF · printable"
 description: "Where to stand, what to wear and when to put the camera down."
+seoDescription: "A one-page Theyyam etiquette card for first-time visitors in North Kerala: where to stand, what to wear and when to put the camera down at the shrine."
 file: "/files/theyyam-visitor-etiquette-card.pdf"
 gated: true
 order: 4
 updated: 2026-10-18
-relatedStories: [how-to-watch-a-theyyam-with-respect]
+relatedStories: [how-to-watch-a-theyyam-with-respect, theyyam-ritual-art-north-kerala, theyyam-every-day-parassinikkadavu-muthappan, video-kannur-theyyam-night]
 ---
 
 A one-page card to read before a Theyyam and to keep on your phone: where to stand, what to wear, and when to put the camera down.

@@ -1,5 +1,7 @@
 ---
 name: "Kashmir"
+seoTitle: "Kashmir Travel Guide: Best Time & Routes"
+seoDescription: "Dal Lake houseboats at dawn, the meadows of Gulmarg and the Lidder valley road to Pahalgam: when to go, how to reach Kashmir and a five-day route."
 region: north
 tagline: "Dal Lake · Gulmarg · Sonamarg"
 summary: "Dal Lake houseboats at dawn, the wide meadows of Gulmarg, the Lidder valley road to Pahalgam — Kashmir is a place of real scale and beauty, best experienced slowly and with local guidance."

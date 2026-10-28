@@ -1,5 +1,6 @@
 ---
 name: "Dubai"
+seoTitle: "Dubai for First-Time Indian Travellers"
 region: international
 tagline: "Visa on arrival options · Desert safari · Family friendly"
 summary: "Desert and skyline, souks and malls, easy Indian food everywhere — a quick, well-connected first trip that suits families and first-timers."
@@ -18,3 +19,10 @@ highlights: ["Visa on arrival options", "Desert safari", "Family friendly"]
 - **Day 1:** Old Dubai: the creek, gold and spice souks, and an abra boat ride.
 - **Day 2:** Burj Khalifa, Dubai Mall, and the fountain show.
 - **Days 3–4:** A desert safari, the beaches, and a day trip to Abu Dhabi.
+
+## Before you book
+
+- [Dubai for first-timers](/blog/dubai-first-trip-indian-travellers): the full guide to a short hop with big variety.
+- [How Dubai compares](/destinations/first-international-trips) with Nepal, Sri Lanka, Thailand, Vietnam, Bali and Singapore as a first trip abroad: entry, flights and rough costs side by side.
+- [Passport, visa and money](/blog/first-international-trip-planning-india): the paperwork in the order you need it.
+- [First international trip document checklist](/resources/first-international-trip-document-checklist): passport, visa, insurance and copies on one page.

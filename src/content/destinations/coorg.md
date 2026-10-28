@@ -1,5 +1,6 @@
 ---
 name: "Coorg"
+seoTitle: "Coorg Travel Guide: Best Time, Drives, Budget"
 region: south
 tagline: "Coffee country in monsoon"
 summary: "Misty coffee estates, spice plantations, forest streams, and easy ghat drives — Karnataka's green hill country, made for slow weekends."

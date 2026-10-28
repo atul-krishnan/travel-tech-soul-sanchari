@@ -1,0 +1,42 @@
+---
+// "How we reported this": states plainly whether we went, when, and whether
+// anyone paid for it. Shown only when the story's `reporting` field is filled in.
+interface Props {
+  reporting: { visited: boolean; visitedWhen?: string; hosted?: boolean; hostedBy?: string; notes?: string };
+  hasSources: boolean;
+}
+const { reporting: r, hasSources } = Astro.props;
+---
+
+<aside class="reporting" aria-label="How we reported this">
+  <p class="eyebrow">How we reported this</p>
+  <p>
+    {
+      r.visited
+        ? `Reported from a visit${r.visitedWhen ? ` in ${r.visitedWhen}` : ""}.`
+        : `Not visited for this piece. It is compiled from ${hasSources ? "the sources listed below" : "published sources"}.`
+    }
+    {r.hosted && ` The trip was hosted${r.hostedBy ? ` by ${r.hostedBy}` : ""}.`}
+    {r.notes && ` ${r.notes}`}
+    {" "}<a href="/about#standards">Our standards</a>.
+  </p>
+</aside>
+
+<style>
+  .reporting {
+    margin: 0 0 32px;
+    padding: 16px 20px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    font-family: var(--text);
+    font-size: 0.875rem;
+    line-height: 1.55;
+    color: var(--ink-soft);
+  }
+  .reporting p {
+    margin: 0;
+  }
+  .reporting .eyebrow {
+    margin-bottom: 6px;
+  }
+</style>

@@ -84,9 +84,34 @@ const stories = defineCollection({
         .optional(),
       /** Data opener rendered between hero and body (field guides) */
       opener: z.enum(["theyyam-season"]).optional(),
+      /**
+       * "How we reported this" box. Fill in only what is true: whether we visited,
+       * when, and whether the trip was hosted. Leave out until the editor confirms.
+       */
+      reporting: z
+        .object({
+          visited: z.boolean(),
+          /** e.g. "November 2025" */
+          visitedWhen: z.string().optional(),
+          hosted: z.boolean().default(false),
+          hostedBy: z.string().optional(),
+          notes: z.string().optional(),
+        })
+        .optional(),
+      /** Video companion posts: the published YouTube episode, embedded with a click-to-load facade. */
+      video: z
+        .object({
+          youtubeId: z.string().regex(/^[\w-]{11}$/, "an 11-character YouTube video ID"),
+          uploadDate: z.coerce.date(),
+          /** ISO 8601 duration, e.g. "PT12M30S" */
+          duration: z.string().regex(/^PT(\d+H)?(\d+M)?(\d+S)?$/).optional(),
+        })
+        .optional(),
       /** "Next" card shown beside the corrections form */
       next: z.object({ story: reference("stories"), note: z.string() }).optional(),
       draft: z.boolean().default(false),
+      /** Keep the page live but out of search results and the sitemap (noindex, follow). */
+      noindex: z.boolean().default(false),
     }),
 });
 
@@ -95,6 +120,10 @@ const destinations = defineCollection({
   schema: ({ image }) =>
     z.object({
       name: z.string(),
+      /** Search-intent <title> text; the H1 shows the same words, with the name set large. */
+      seoTitle: z.string().optional(),
+      /** Meta description when the on-page summary is too long for a search snippet. */
+      seoDescription: z.string().optional(),
       region: z.enum(Object.keys(REGIONS) as [keyof typeof REGIONS, ...(keyof typeof REGIONS)[]]),
       /** "Theyyam season · Temple towns · Backwaters" */
       tagline: z.string(),
@@ -118,6 +147,8 @@ const resources = defineCollection({
     type: z.enum(["checklist", "sheet", "guide"]),
     format: z.string(),
     description: z.string(),
+    /** Meta description; the short `description` stays on cards and as the dek. */
+    seoDescription: z.string().optional(),
     /** Path under /public of the downloadable file, once it exists. */
     file: z.string().optional(),
     gated: z.boolean().default(true),

@@ -1,6 +1,6 @@
 // Permanent (301) redirects for URLs from the previous Next.js site.
 // Story URLs (/blog/:slug), destinations and resources keep their paths, so
-// only retired section pages and out-of-scope pages are listed here.
+// only retired section pages, out-of-scope pages and renamed stories are listed here.
 // Imported by astro.config.mjs and checked by tests/redirects.test.ts.
 
 /** Old section page -> new section filter value on /stories */
@@ -44,6 +44,10 @@ export const legacyRedirects = {
   "/search": permanent("/stories"),
   // Retired: "Start here" is not part of the new navigation.
   "/start-here": permanent("/stories"),
+  // Stories live at /blog/:slug, but the index is /stories.
+  "/blog": permanent("/stories"),
+  // Renamed: the old slug described the page as a template.
+  "/blog/travel-guide-template-indian-destinations": permanent("/blog/how-to-research-an-indian-destination"),
   // The sitemap moved to Astro's index file.
   "/sitemap.xml": permanent("/sitemap-index.xml"),
   // Retired: out of scope for an editorial-only publication.

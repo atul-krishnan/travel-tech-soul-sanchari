@@ -9,9 +9,21 @@ export const site = {
   /** Public contact address; also where form messages go by default. */
   email: "contact@soulsanchari.com",
   editor: "Atul Krishnan",
+  /** Byline for unsigned staff pieces. JSON-LD credits these to the Organization, not a person. */
+  desk: "Soul Sanchari desk",
   locale: "en_IN",
   defaultOgImage: "/images/og-default.jpg",
 } as const;
+
+/**
+ * The editor's own public profiles, emitted as `sameAs` on his Person entity.
+ * Leave empty until real URLs are confirmed: a wrong profile is worse than none.
+ * TODO(atul): add your Instagram, YouTube and LinkedIn profile URLs.
+ */
+export const editorProfiles: string[] = [];
+
+/** Longest <title> before search results truncate it. Checked after every build by scripts/check-seo.mjs. */
+export const TITLE_MAX = 60;
 
 export const socials = [
   { label: "Instagram", href: "https://instagram.com/soul.sanchari" },

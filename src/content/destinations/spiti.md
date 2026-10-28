@@ -1,5 +1,6 @@
 ---
 name: "Spiti Valley"
+seoTitle: "Spiti Valley Travel Guide: Road Trip & Season"
 region: north
 tagline: "High passes · Acclimatisation"
 summary: "Monasteries above 4,000 m, river crossings, fossil villages, and one of India's most demanding and rewarding mountain road trips."

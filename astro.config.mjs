@@ -1,11 +1,14 @@
 // @ts-check
+import { fileURLToPath } from "node:url";
 import { defineConfig, fontProviders } from "astro/config";
 import mdx from "@astrojs/mdx";
 import sitemap from "@astrojs/sitemap";
 import vercel from "@astrojs/vercel";
 import { legacyRedirects } from "./src/lib/redirects.mjs";
+import { sitemapData } from "./src/lib/sitemap.mjs";
 
 const SITE = process.env.SITE_URL ?? "https://www.soulsanchari.com";
+const { lastmod, hidden } = sitemapData(fileURLToPath(new URL(".", import.meta.url)));
 /** @param {string} file */
 const font = (file) => `./src/assets/fonts/${file}.woff2`;
 
@@ -18,7 +21,8 @@ export default defineConfig({
   integrations: [
     mdx(),
     sitemap({
-      filter: (page) => !/\/(saved|thanks|404)(\/|$)/.test(page),
+      filter: (page) => !/\/(saved|thanks|404)(\/|$)/.test(page) && !hidden.includes(new URL(page).pathname),
+      serialize: (item) => ({ ...item, lastmod: lastmod(new URL(item.url).pathname.replace(/(.)\/$/, "$1")) }),
     }),
   ],
   redirects: legacyRedirects,

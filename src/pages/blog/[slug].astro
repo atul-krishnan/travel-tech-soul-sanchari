@@ -13,6 +13,8 @@ import StatRow from "@/components/story/StatRow.astro";
 import StatTile from "@/components/StatTile.astro";
 import TheyyamSeasonOpener from "@/components/story/TheyyamSeasonOpener.astro";
 import KeepReading from "@/components/story/KeepReading.astro";
+import VideoEmbed from "@/components/story/VideoEmbed.astro";
+import ReportingBox from "@/components/story/ReportingBox.astro";
 import DistrictVisits from "@/components/charts/DistrictVisits.astro";
 import VisitsIndex from "@/components/charts/VisitsIndex.astro";
 import SeasonRainfall from "@/components/charts/SeasonRainfall.astro";
@@ -22,10 +24,9 @@ import DevDeepawaliDates from "@/components/charts/DevDeepawaliDates.astro";
 import CorrectionForm from "@/components/forms/CorrectionForm.astro";
 import NewsletterBand from "@/components/sections/NewsletterBand.astro";
 import { SECTIONS } from "@/content.config";
-import { byId, destinationUrl, formatDate, getDestinations, getStories, storyEyebrow, storyUrl, type Story } from "@/lib/content";
-import { heroPreload } from "@/lib/images";
-import { datasetLd, publisherLd } from "@/lib/schema";
-import { site } from "@/lib/site";
+import { byId, destinationUrl, formatDate, getDestinations, getResources, getStories, resourceUrl, storyEyebrow, storyUrl, type Story } from "@/lib/content";
+import { heroPreload, shareImage } from "@/lib/images";
+import { authorLd, datasetLd, publisherLd } from "@/lib/schema";
 
 export async function getStaticPaths() {
   const stories = await getStories();
@@ -43,7 +44,6 @@ const destinations = await getDestinations();
 const url = storyUrl(story);
 const kind = d.kind;
 const primaryDestination = d.destinations[0] ? byId(destinations, d.destinations[0].id) : undefined;
-const kindLabel = kind === "field-guide" ? "Field guide" : kind === "data-story" ? "Data story" : (d.shortTitle ?? d.title);
 
 const crumbs = [
   { name: "Stories", href: "/stories" },
@@ -52,7 +52,7 @@ const crumbs = [
     : primaryDestination
       ? { name: primaryDestination.data.name, href: destinationUrl(primaryDestination) }
       : { name: SECTIONS[d.section], href: `/stories?section=${d.section}` },
-  { name: kindLabel, href: url },
+  { name: d.shortTitle ?? d.title, href: url },
 ];
 
 // Keep reading: same destination, then same section, then newest.
@@ -64,21 +64,27 @@ const keep = [...others].sort((a, b) => score(b) - score(a)).slice(0, 3);
 const isKerala = destIds.has("kerala") && d.section !== "inner-journeys";
 const keralaData = isKerala && kind !== "data-story" ? others.find((s) => s.data.kind === "data-story" && s.data.destinations.some((x) => x.id === "kerala")) : undefined;
 const next = d.next ? byId(stories, d.next.story.id) : undefined;
+// Planning tools that name this story as one they support.
+const tools = (await getResources()).filter((r) => r.data.relatedStories.some((x) => x.id === story.id));
 
 const heroSizes = "(min-width: 1280px) 1184px, 100vw";
 const preload = kind === "data-story" ? undefined : await heroPreload(d.hero.image, heroSizes);
+const share = await shareImage(d.hero.image);
+const pageUrl = new URL(url, Astro.site).href;
 
 const components = { PullQuote, MethodBox, StatRow, StatTile, DistrictVisits, VisitsIndex, SeasonRainfall, VaranasiForeign, DevDeepawaliLamps, DevDeepawaliDates, Todo };
 
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Article",
+  "@id": `${pageUrl}#article`,
   headline: d.title,
-  description: d.dek,
-  image: [new URL(preload?.href ?? site.defaultOgImage, Astro.site).href],
-  author: { "@type": "Person", name: d.author, url: new URL("/about", Astro.site).href },
+  description: d.seoDescription ?? d.dek,
+  image: { "@type": "ImageObject", url: new URL(share.src, Astro.site).href, width: share.width, height: share.height },
+  author: authorLd(d.author, Astro.site!),
   publisher: publisherLd(Astro.site!),
-  mainEntityOfPage: new URL(url, Astro.site).href,
+  mainEntityOfPage: pageUrl,
+  inLanguage: "en-IN",
   articleSection: SECTIONS[d.section],
   keywords: d.tags.join(", "),
   ...(d.published ? { datePublished: d.published.toISOString() } : {}),
@@ -106,6 +112,21 @@ const datasetJsonLd =
         ),
       ]
     : [];
+const videoLd = d.video
+  ? [
+      {
+        "@context": "https://schema.org",
+        "@type": "VideoObject",
+        name: d.title,
+        description: metaDescription,
+        thumbnailUrl: `https://i.ytimg.com/vi/${d.video.youtubeId}/hqdefault.jpg`,
+        uploadDate: d.video.uploadDate.toISOString(),
+        embedUrl: `https://www.youtube-nocookie.com/embed/${d.video.youtubeId}`,
+        ...(d.video.duration ? { duration: d.video.duration } : {}),
+        publisher: publisherLd(Astro.site!),
+      },
+    ]
+  : [];
 const faqLd = d.faqs.length
   ? [{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: d.faqs.map((f) => ({ "@type": "Question", name: f.question, acceptedAnswer: { "@type": "Answer", text: f.answer } })) }]
   : [];
@@ -116,11 +137,12 @@ const faqLd = d.faqs.length
   seoTitle={d.seoTitle}
   description={metaDescription}
   ogType="article"
-  ogImage={preload?.href}
+  ogImage={share.src}
   preloadImage={preload}
   breadcrumbs={[{ name: "Home", href: "/" }, ...crumbs]}
-  jsonLd={[jsonLd, ...datasetJsonLd, ...faqLd]}
+  jsonLd={[jsonLd, ...datasetJsonLd, ...videoLd, ...faqLd]}
   article={{ published: d.published, modified: d.updated, section: SECTIONS[d.section] }}
+  noindex={d.noindex}
 >
   <article class:list={["story", `kind-${kind}`]}>
     <header class="container head">
@@ -174,6 +196,7 @@ const faqLd = d.faqs.length
 
     <div class="container layout">
       <div class="prose">
+        {d.reporting && <ReportingBox reporting={d.reporting} hasSources={d.sources.length > 0 && kind !== "data-story"} />}
         {
           d.healthNote && (
             <aside class="health-note on-sand" aria-label="Health note">
@@ -182,7 +205,23 @@ const faqLd = d.faqs.length
             </aside>
           )
         }
+        {d.video && <VideoEmbed youtubeId={d.video.youtubeId} title={d.title} />}
         <Content components={components} />
+
+        {
+          tools.length > 0 && (
+            <section class="tools" aria-labelledby="tools-heading">
+              <h2 id="tools-heading">Planning tools for this trip</h2>
+              <ul>
+                {tools.map((r) => (
+                  <li>
+                    <a href={resourceUrl(r)}>{r.data.title}</a>: {r.data.description}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )
+        }
 
         {
           d.faqs.length > 0 && (
@@ -478,11 +517,13 @@ const faqLd = d.faqs.length
     margin: 0;
   }
 
+  .tools,
   .faqs,
   .sources,
   .corrections-log {
     margin-top: 48px;
   }
+  .tools h2,
   .faqs h2,
   .sources h2,
   .corrections-log h2 {

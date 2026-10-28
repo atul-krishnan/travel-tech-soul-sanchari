@@ -5,6 +5,8 @@ import portrait from "@/assets/images/atul-krishnan.jpg";
 import ContactForm from "@/components/forms/ContactForm.astro";
 import CorrectionForm from "@/components/forms/CorrectionForm.astro";
 import { storyUrl } from "@/lib/content";
+import { getImage } from "astro:assets";
+import { personId, personLd, publisherLd } from "@/lib/schema";
 import { site } from "@/lib/site";
 
 const standards = [
@@ -13,11 +15,12 @@ const standards = [
   { n: "03", title: "Numbers with sources", text: "When we use data we link it, show the table and say what it cannot tell us.", link: { label: "See an example.", href: storyUrl("kerala-visitors-few-go-north") } },
   { n: "04", title: "We correct in public", text: "Mistakes are fixed on the page with a dated note. Tell us if we got it wrong." },
 ];
+const portraitJpg = await getImage({ src: portrait, width: Math.min(800, portrait.width), format: "jpg" });
 ---
 
 <Base
   title="About"
-  description="Soul Sanchari is an independent travel publication on India's roads, cultures and seasons, and the places beyond. Our editorial standards, the editor, and how to reach us."
+  description="Soul Sanchari is an independent travel publication on India's roads, cultures and seasons. Our editorial standards, the editor, and how to reach us."
   breadcrumbs={[
     { name: "Home", href: "/" },
     { name: "About", href: "/about" },
@@ -27,8 +30,11 @@ const standards = [
       "@context": "https://schema.org",
       "@type": "AboutPage",
       name: "About Soul Sanchari",
-      publisher: { "@type": "Organization", name: site.name, parentOrganization: { "@type": "Organization", name: site.publisher } },
+      url: new URL("/about", Astro.site).href,
+      mainEntity: { "@id": personId(Astro.site!) },
+      publisher: publisherLd(Astro.site!),
     },
+    personLd(Astro.site!, portraitJpg.src),
   ]}
 >
   <section class="container hero">

@@ -1,5 +1,6 @@
 ---
 name: "Uttarakhand"
+seoTitle: "Uttarakhand Travel Guide: Valley of Flowers"
 region: north
 tagline: "Valley of Flowers · Char Dham roads · Forest foothills"
 summary: "Flower valleys, glacial sources, pilgrim towns, and forested foothills — a Himalayan state for treks, road trips, and slow mountain time."

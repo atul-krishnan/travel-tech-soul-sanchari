@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync, readdirSync } from "node:fs";
-import { datasetLd, organizationLd, touristDestinationLd, websiteLd } from "@/lib/schema";
+import { authorLd, datasetLd, organizationLd, personId, personLd, touristDestinationLd, websiteLd } from "@/lib/schema";
 
 const base = "https://www.soulsanchari.com";
 
@@ -14,12 +14,44 @@ describe("host canonicalisation", () => {
   });
 });
 
+describe("content security policy", () => {
+  const vercel = JSON.parse(readFileSync("vercel.json", "utf8"));
+  const csp: string = vercel.headers[0].headers.find((h: { key: string }) => h.key === "Content-Security-Policy").value;
+  const directive = (name: string) => csp.split(";").map((d) => d.trim()).find((d) => d.startsWith(`${name} `)) ?? "";
+
+  it("allows the YouTube facade and player, and nothing else in frames", () => {
+    expect(directive("frame-src")).toBe("frame-src https://www.youtube-nocookie.com");
+    expect(directive("img-src")).toContain("https://i.ytimg.com");
+  });
+
+  it("still lets GA4 load and report", () => {
+    expect(directive("script-src")).toContain("https://www.googletagmanager.com");
+    expect(directive("connect-src")).toContain("https://*.google-analytics.com");
+  });
+});
+
 describe("JSON-LD builders", () => {
   it("organization names the legal entity, founder and social profiles", () => {
     const o = organizationLd(base);
     expect(o).toMatchObject({ "@type": "Organization", legalName: "Nirveya Ventures LLP", founder: { name: "Atul Krishnan" } });
     expect(o.sameAs).toEqual(["https://instagram.com/soul.sanchari", "https://youtube.com/@thetravelcodebyatul"]);
     expect(websiteLd(base).publisher["@id"]).toBe(o["@id"]);
+  });
+
+  it("organization logo is a square image of at least 112px", () => {
+    expect(organizationLd(base).logo).toEqual({ "@type": "ImageObject", url: `${base}/logo-512.png`, width: 512, height: 512 });
+  });
+
+  it("the editor is one Person entity that articles and the organization point at", () => {
+    const p = personLd(base);
+    expect(p).toMatchObject({ "@type": "Person", "@id": `${base}/about#atul-krishnan`, name: "Atul Krishnan", worksFor: { "@id": `${base}/#organization` } });
+    expect(authorLd("Atul Krishnan", base)).toMatchObject({ "@id": personId(base) });
+    expect(organizationLd(base).founder["@id"]).toBe(personId(base));
+  });
+
+  it("desk bylines credit the publication, not a made-up person", () => {
+    expect(authorLd("Soul Sanchari desk", base)).toMatchObject({ "@type": "Organization", "@id": `${base}/#organization` });
+    expect(authorLd("A Contributor", base)).toEqual({ "@type": "Person", name: "A Contributor" });
   });
 
   it("dataset carries coverage, variables and the source it is based on", () => {

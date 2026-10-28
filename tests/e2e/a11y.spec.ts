@@ -18,7 +18,10 @@ for (const page of PAGES) {
     await expect(p.locator("footer.site-footer")).toHaveCount(1);
     const canonical = await p.locator('link[rel="canonical"]').getAttribute("href");
     expect(canonical).toMatch(/^https:\/\/www\.soulsanchari\.com/);
-    expect(await p.title()).toMatch(/Soul Sanchari/);
+    // Titles fit in 60 characters; the site name is left off only when adding it would not fit.
+    const title = await p.title();
+    expect(title.length, title).toBeLessThanOrEqual(60);
+    if (!title.includes("Soul Sanchari")) expect(`${title} | Soul Sanchari`.length, title).toBeGreaterThan(60);
     const width = p.viewportSize()!.width;
     const scrollWidth = await p.evaluate(() => document.documentElement.scrollWidth);
     expect(scrollWidth, "no horizontal scroll").toBeLessThanOrEqual(width + 1);

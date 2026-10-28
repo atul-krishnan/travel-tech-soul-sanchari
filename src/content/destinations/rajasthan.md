@@ -1,5 +1,6 @@
 ---
 name: "Rajasthan"
+seoTitle: "Rajasthan Travel Guide: Forts & Stepwells"
 region: north
 tagline: "Forts · Stepwells · Crafts"
 summary: "Palaces, forts, stepwells, desert roads, craft towns, and the etiquette of travelling through royal and rural histories."

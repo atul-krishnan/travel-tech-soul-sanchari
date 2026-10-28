@@ -8,7 +8,7 @@ import KeralaHub from "@/components/hub/KeralaHub.astro";
 import NewsletterBand from "@/components/sections/NewsletterBand.astro";
 import { byId, destinationUrl, getDestinations, getStories, regionLabel, storiesFor, type Destination } from "@/lib/content";
 import { whenToGo } from "@/lib/data";
-import { heroPreload } from "@/lib/images";
+import { heroPreload, shareImage } from "@/lib/images";
 import { touristDestinationLd } from "@/lib/schema";
 
 export async function getStaticPaths() {
@@ -36,6 +36,7 @@ const heroImg = hubHero?.image ?? d.hero.image;
 const heroAlt = hubHero?.alt ?? d.hero.alt;
 const heroSizes = isKerala ? "(min-width: 900px) 560px, 100vw" : "(min-width: 900px) 580px, 100vw";
 const preload = await heroPreload(heroImg, heroSizes);
+const share = await shareImage(heroImg);
 
 const season = d.season ? whenToGo.rows[d.season] : undefined;
 const facts = [
@@ -44,18 +45,21 @@ const facts = [
   ["Getting around", d.gettingAround],
   ["Rough budget", d.budget],
 ].filter((f): f is [string, string] => Boolean(f[1]));
-const description = isKerala
-  ? "Theyyam season, field guides, the data behind Kerala's visitor numbers and a public season calendar for North Malabar."
-  : d.summary;
+const description =
+  d.seoDescription ??
+  (isKerala ? "Theyyam season, field guides, the data behind Kerala's visitor numbers and a public season calendar for North Malabar." : d.summary);
+const pageTitle = d.seoTitle ?? (isKerala ? "Kerala and Theyyam" : d.name);
+// H1 carries the same words as <title>: the place name large, the rest of the promise beneath it.
+const h1Rest = pageTitle.startsWith(d.name) ? pageTitle.slice(d.name.length).trim() : undefined;
 ---
 
 <Base
-  title={isKerala ? "Kerala and Theyyam" : d.name}
+  title={pageTitle}
   description={description}
   breadcrumbs={crumbs}
   preloadImage={preload}
-  ogImage={preload.href}
-  jsonLd={[touristDestinationLd({ name: d.name, description, url: destinationUrl(destination), image: preload.href }, Astro.site!)]}
+  ogImage={share.src}
+  jsonLd={[touristDestinationLd({ name: d.name, description, url: destinationUrl(destination), image: share.src }, Astro.site!)]}
 >
   {
     isKerala ? (
@@ -66,7 +70,15 @@ const description = isKerala
           <div class="hero-text">
             <Breadcrumbs items={crumbs.slice(1)} />
             <p class="eyebrow">{regionLabel(destination)}</p>
-            <h1 class="h-page">{d.name}</h1>
+            <h1 class="h-page">
+              {h1Rest !== undefined ? (
+                <>
+                  {d.name} <span class="h1-rest">{h1Rest}</span>
+                </>
+              ) : (
+                pageTitle
+              )}
+            </h1>
             <p class="tagline">{d.tagline}</p>
             <p class="lede">{d.summary}</p>
           </div>
@@ -76,7 +88,7 @@ const description = isKerala
           </figure>
         </section>
 
-        {(season || facts.length > 0) && (
+        {(season || facts.length > 0 || destination.body?.trim()) && (
           <section class="container section plan" aria-labelledby="plan-heading">
             <h2 id="plan-heading" class="h-section">Plan your trip</h2>
             {season && (
@@ -151,6 +163,16 @@ const description = isKerala
   .hero-text {
     display: grid;
     gap: 14px;
+  }
+  .h1-rest {
+    display: block;
+    margin-top: 6px;
+    font-size: clamp(1.375rem, 1.2rem + 0.8vw, 1.875rem);
+    line-height: 1.2;
+    color: var(--ink-soft);
+  }
+  .h1-rest:empty {
+    display: none;
   }
   .tagline {
     font-family: var(--display);
@@ -245,6 +267,32 @@ const description = isKerala
   }
   .prose :global(ul) {
     padding-left: 1.2em;
+  }
+  .prose :global(table) {
+    width: 100%;
+    margin: 0 0 1.2em;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+  .prose :global(th),
+  .prose :global(td) {
+    padding: 8px 12px 8px 0;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+  }
+  .prose :global(thead th) {
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+  @media (max-width: 640px) {
+    .prose :global(table) {
+      display: block;
+      overflow-x: auto;
+    }
   }
   .heading {
     margin-bottom: 28px;

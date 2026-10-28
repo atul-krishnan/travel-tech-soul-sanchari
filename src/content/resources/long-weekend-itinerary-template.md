@@ -3,6 +3,7 @@ title: "Long-weekend itinerary template"
 type: sheet
 format: "Spreadsheet"
 description: "A simple grid for drives, stops and buffers."
+seoDescription: "A long-weekend itinerary template for drives and rides: type a start time, add your stops and each row works out when it ends, with buffers built in."
 file: "/files/long-weekend-itinerary-template.xlsx"
 gated: true
 order: 6

@@ -3,6 +3,7 @@ title: "High-altitude acclimatisation planner"
 type: checklist
 format: "PDF"
 description: "Day-by-day pacing for Spiti, Ladakh and the high passes."
+seoDescription: "A day-by-day acclimatisation planner for Spiti, Ladakh and the high passes: pacing rules, warning signs, an altitude table and a log to fill in."
 file: "/files/high-altitude-acclimatisation-planner.pdf"
 gated: true
 order: 5

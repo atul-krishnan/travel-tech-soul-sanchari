@@ -3,6 +3,7 @@ title: "Monsoon packing checklist"
 type: checklist
 format: "PDF"
 description: "What stays dry, what dries fast, what to leave at home."
+seoDescription: "A monsoon packing checklist for wet roads, foggy viewpoints and damp stays in the Western Ghats, Kerala and beyond: what stays dry and what to leave."
 file: "/files/monsoon-packing-checklist.pdf"
 gated: true
 featured: true

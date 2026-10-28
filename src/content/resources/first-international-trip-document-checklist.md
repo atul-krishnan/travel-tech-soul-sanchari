@@ -3,6 +3,7 @@ title: "First international trip document checklist"
 type: checklist
 format: "PDF"
 description: "Passport, visas, insurance and copies, in the order you need them."
+seoDescription: "A document checklist for Indians going abroad for the first time: passport, visa, insurance, copies and arrival backups, in the order you need them."
 file: "/files/first-international-trip-document-checklist.pdf"
 gated: true
 order: 2

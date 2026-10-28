@@ -3,6 +3,7 @@ title: "Theyyam visitor etiquette card"
 type: guide
 format: "PDF · printable"
 description: "Where to stand, what to wear and when to put the camera down."
+seoDescription: "A one-page Theyyam etiquette card for first-time visitors in North Kerala: where to stand, what to wear and when to put the camera down at the shrine."
 file: "/files/theyyam-visitor-etiquette-card.pdf"
 gated: true
 order: 4

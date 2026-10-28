@@ -3,6 +3,7 @@ title: "Weekend road-trip budget sheet"
 type: sheet
 format: "Spreadsheet"
 description: "Fuel, tolls, stays and food in one place, split per person."
+seoDescription: "A weekend road-trip budget sheet for car and motorcycle trips: fuel, tolls, stays, meals, parking and entry fees, split into a real per-person cost."
 file: "/files/weekend-road-trip-budget-sheet.xlsx"
 gated: true
 order: 3

@@ -21,7 +21,7 @@ describe("legacy redirects", () => {
     const legacySlugs = [
       "mahabaleshwar-in-monsoon", "maharashtra-road-trips-for-weekends", "indian-forts-cultural-travel-guide",
       "indian-cultural-travel-without-tokenism", "first-international-trips-for-indian-travellers",
-      "motorcycle-monsoon-travel-checklist", "travel-guide-template-indian-destinations", "video-western-ghats-monsoon-ride",
+      "motorcycle-monsoon-travel-checklist", "video-western-ghats-monsoon-ride",
       "video-kannur-theyyam-night", "video-ladakh-first-days-acclimatisation", "video-first-international-thailand-confidence",
       "video-goa-beyond-beaches-heritage-day", "video-story-template-road-trip", "theyyam-ritual-art-north-kerala",
       "kerala-temples-slow-travel-guide", "treks-around-manali-beginner-guide", "northeast-india-first-trip-guide",
@@ -35,6 +35,15 @@ describe("legacy redirects", () => {
     ];
     const files = new Set(readdirSync("src/content/stories").map((f) => f.replace(/\.mdx$/, "")));
     for (const slug of legacySlugs) expect(files.has(slug), slug).toBe(true);
+  });
+
+  it("301 renamed stories to a story that exists", () => {
+    const files = new Set(readdirSync("src/content/stories").map((f) => f.replace(/\.mdx$/, "")));
+    expect(legacyRedirects["/blog/travel-guide-template-indian-destinations"]).toEqual({ status: 301, destination: "/blog/how-to-research-an-indian-destination" });
+    for (const [from, r] of Object.entries(legacyRedirects).filter(([from]) => from.startsWith("/blog/"))) {
+      expect(files.has(from.slice(6)), `${from} should no longer be a page`).toBe(false);
+      expect(files.has(r.destination.slice(6)), r.destination).toBe(true);
+    }
   });
 
   it("keep every old destination and resource page", () => {

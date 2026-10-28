@@ -54,6 +54,10 @@ const withSite = pageTitle.includes(site.name) ? pageTitle : `${pageTitle} | ${s
 const fullTitle = withSite.length <= TITLE_MAX ? withSite : pageTitle;
 const ogImageUrl = new URL(ogImage, siteUrl).href;
 
+const speculationRules = {
+  prefetch: [{ where: { and: [{ href_matches: "/*" }, { not: { href_matches: "/api/*" } }] }, eagerness: "moderate" }],
+};
+
 const graph: Record<string, unknown>[] = [...jsonLd];
 if (breadcrumbs?.length) {
   graph.push({
@@ -114,6 +118,8 @@ if (breadcrumbs?.length) {
     {article?.section && <meta property="article:section" content={article.section} />}
 
     {graph.map((obj) => <script type="application/ld+json" set:html={JSON.stringify(obj)} />)}
+    <!-- Prefetch same-site pages on hover or press, so the next page opens instantly. -->
+    <script type="speculationrules" is:inline set:html={JSON.stringify(speculationRules)} />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>

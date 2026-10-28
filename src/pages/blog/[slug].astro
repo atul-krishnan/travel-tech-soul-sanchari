@@ -14,6 +14,7 @@ import StatTile from "@/components/StatTile.astro";
 import TheyyamSeasonOpener from "@/components/story/TheyyamSeasonOpener.astro";
 import KeepReading from "@/components/story/KeepReading.astro";
 import VideoEmbed from "@/components/story/VideoEmbed.astro";
+import ReportingBox from "@/components/story/ReportingBox.astro";
 import DistrictVisits from "@/components/charts/DistrictVisits.astro";
 import VisitsIndex from "@/components/charts/VisitsIndex.astro";
 import SeasonRainfall from "@/components/charts/SeasonRainfall.astro";
@@ -193,6 +194,7 @@ const faqLd = d.faqs.length
 
     <div class="container layout">
       <div class="prose">
+        {d.reporting && <ReportingBox reporting={d.reporting} hasSources={d.sources.length > 0 && kind !== "data-story"} />}
         {
           d.healthNote && (
             <aside class="health-note on-sand" aria-label="Health note">

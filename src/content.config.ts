@@ -84,6 +84,20 @@ const stories = defineCollection({
         .optional(),
       /** Data opener rendered between hero and body (field guides) */
       opener: z.enum(["theyyam-season"]).optional(),
+      /**
+       * "How we reported this" box. Fill in only what is true: whether we visited,
+       * when, and whether the trip was hosted. Leave out until the editor confirms.
+       */
+      reporting: z
+        .object({
+          visited: z.boolean(),
+          /** e.g. "November 2025" */
+          visitedWhen: z.string().optional(),
+          hosted: z.boolean().default(false),
+          hostedBy: z.string().optional(),
+          notes: z.string().optional(),
+        })
+        .optional(),
       /** Video companion posts: the published YouTube episode, embedded with a click-to-load facade. */
       video: z
         .object({

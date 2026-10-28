@@ -8,7 +8,7 @@ import KeralaHub from "@/components/hub/KeralaHub.astro";
 import NewsletterBand from "@/components/sections/NewsletterBand.astro";
 import { byId, destinationUrl, getDestinations, getStories, regionLabel, storiesFor, type Destination } from "@/lib/content";
 import { whenToGo } from "@/lib/data";
-import { heroPreload } from "@/lib/images";
+import { heroPreload, shareImage } from "@/lib/images";
 import { touristDestinationLd } from "@/lib/schema";
 
 export async function getStaticPaths() {
@@ -36,6 +36,7 @@ const heroImg = hubHero?.image ?? d.hero.image;
 const heroAlt = hubHero?.alt ?? d.hero.alt;
 const heroSizes = isKerala ? "(min-width: 900px) 560px, 100vw" : "(min-width: 900px) 580px, 100vw";
 const preload = await heroPreload(heroImg, heroSizes);
+const share = await shareImage(heroImg);
 
 const season = d.season ? whenToGo.rows[d.season] : undefined;
 const facts = [
@@ -57,8 +58,8 @@ const h1Rest = pageTitle.startsWith(d.name) ? pageTitle.slice(d.name.length).tri
   description={description}
   breadcrumbs={crumbs}
   preloadImage={preload}
-  ogImage={preload.href}
-  jsonLd={[touristDestinationLd({ name: d.name, description, url: destinationUrl(destination), image: preload.href }, Astro.site!)]}
+  ogImage={share.src}
+  jsonLd={[touristDestinationLd({ name: d.name, description, url: destinationUrl(destination), image: share.src }, Astro.site!)]}
 >
   {
     isKerala ? (

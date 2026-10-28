@@ -1,10 +1,40 @@
 // schema.org builders shared by page templates. Pure functions so they can be unit tested.
-import { site, socials } from "@/lib/site";
+import { editorProfiles, site, socials } from "@/lib/site";
 
 const abs = (path: string, base: string | URL) => new URL(path, base).href;
 
 /** Stable @id so Article, WebSite and Organization objects point at one entity. */
 export const organizationId = (base: string | URL) => abs("/#organization", base);
+
+/** Stable @id for the editor, defined in full on /about. */
+export const personId = (base: string | URL) => abs("/about#atul-krishnan", base);
+
+/** Inline reference to the editor. Name and URL travel with the @id for the same reason as publisherLd. */
+export const editorRef = (base: string | URL) => ({
+  "@type": "Person",
+  "@id": personId(base),
+  name: site.editor,
+  url: abs("/about", base),
+});
+
+/** The editor as a full entity, for /about. */
+export function personLd(base: string | URL, image?: string) {
+  return {
+    "@context": "https://schema.org",
+    ...editorRef(base),
+    jobTitle: "Founder and editor",
+    worksFor: { "@id": organizationId(base) },
+    ...(image ? { image: abs(image, base) } : {}),
+    ...(editorProfiles.length ? { sameAs: editorProfiles } : {}),
+  };
+}
+
+/** Author for a byline: the editor's entity, the publication for desk pieces, or a named person. */
+export function authorLd(name: string, base: string | URL) {
+  if (name === site.editor) return editorRef(base);
+  if (name === site.desk) return publisherLd(base);
+  return { "@type": "Person", name };
+}
 
 /** Inline publisher reference. Crawlers do not resolve a bare @id across pages, so name travels with it. */
 export const publisherLd = (base: string | URL) => ({
@@ -24,9 +54,9 @@ export function organizationLd(base: string | URL) {
     name: site.name,
     legalName: site.publisher,
     url: abs("/", base),
-    logo: abs("/apple-touch-icon.png", base),
+    logo: { "@type": "ImageObject", url: abs("/logo-512.png", base), width: 512, height: 512 },
     description: site.description,
-    founder: { "@type": "Person", name: site.editor, url: abs("/about", base) },
+    founder: editorRef(base),
     sameAs: socials.filter((s) => s.label === "Instagram" || s.label === "YouTube").map((s) => s.href),
   };
 }
@@ -64,7 +94,7 @@ export function datasetLd(input: DatasetInput, base: string | URL) {
     name: input.name,
     description: input.description,
     url: abs(input.url, base),
-    creator: { "@type": "Person", name: input.author, url: abs("/about", base) },
+    creator: authorLd(input.author, base),
     publisher: publisherLd(base),
     isBasedOn: input.sources.map((s) => ({ "@type": "CreativeWork", name: s.title, url: s.url })),
     inLanguage: "en-IN",

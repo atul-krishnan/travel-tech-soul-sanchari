@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync, readdirSync } from "node:fs";
-import { datasetLd, organizationLd, touristDestinationLd, websiteLd } from "@/lib/schema";
+import { authorLd, datasetLd, organizationLd, personId, personLd, touristDestinationLd, websiteLd } from "@/lib/schema";
 
 const base = "https://www.soulsanchari.com";
 
@@ -20,6 +20,22 @@ describe("JSON-LD builders", () => {
     expect(o).toMatchObject({ "@type": "Organization", legalName: "Nirveya Ventures LLP", founder: { name: "Atul Krishnan" } });
     expect(o.sameAs).toEqual(["https://instagram.com/soul.sanchari", "https://youtube.com/@thetravelcodebyatul"]);
     expect(websiteLd(base).publisher["@id"]).toBe(o["@id"]);
+  });
+
+  it("organization logo is a square image of at least 112px", () => {
+    expect(organizationLd(base).logo).toEqual({ "@type": "ImageObject", url: `${base}/logo-512.png`, width: 512, height: 512 });
+  });
+
+  it("the editor is one Person entity that articles and the organization point at", () => {
+    const p = personLd(base);
+    expect(p).toMatchObject({ "@type": "Person", "@id": `${base}/about#atul-krishnan`, name: "Atul Krishnan", worksFor: { "@id": `${base}/#organization` } });
+    expect(authorLd("Atul Krishnan", base)["@id"]).toBe(personId(base));
+    expect(organizationLd(base).founder["@id"]).toBe(personId(base));
+  });
+
+  it("desk bylines credit the publication, not a made-up person", () => {
+    expect(authorLd("Soul Sanchari desk", base)).toMatchObject({ "@type": "Organization", "@id": `${base}/#organization` });
+    expect(authorLd("A Contributor", base)).toEqual({ "@type": "Person", name: "A Contributor" });
   });
 
   it("dataset carries coverage, variables and the source it is based on", () => {

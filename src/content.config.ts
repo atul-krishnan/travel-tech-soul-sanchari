@@ -64,6 +64,8 @@ const stories = defineCollection({
         caption: z.string().optional(),
         /** Optional. Shown under the image only when set. */
         credit: z.string().optional(),
+        /** Optional. Where the photo came from (e.g. its Wikimedia Commons page); the credit links to it. */
+        creditUrl: z.url().optional(),
       }),
       sponsored: z.boolean().default(false),
       sponsor: z.string().optional(),
@@ -128,7 +130,7 @@ const destinations = defineCollection({
       /** "Theyyam season · Temple towns · Backwaters" */
       tagline: z.string(),
       summary: z.string(),
-      hero: z.object({ image: image(), alt: z.string().min(1), credit: z.string().optional() }),
+      hero: z.object({ image: image(), alt: z.string().min(1), credit: z.string().optional(), creditUrl: z.url().optional() }),
       /** Key into src/data/when-to-go.json, when the destination has a row */
       season: z.string().optional(),
       order: z.number().default(100),
@@ -160,4 +162,32 @@ const resources = defineCollection({
   }),
 });
 
-export const collections = { stories, destinations, resources };
+/**
+ * Copy-and-paste AI prompts, unlocked with an email. One file per prompt; the
+ * page template at /prompts/[slug] is shared. `prompt` and `tips` are gated:
+ * they are never rendered into a page, only returned by /api/forms/prompt-unlock.
+ */
+const prompts = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/prompts" }),
+  schema: z.object({
+    title: z.string(),
+    /** Dek under the title and the line on cards. */
+    description: z.string(),
+    /** Search-intent <title> text (without the site name). */
+    seoTitle: z.string().optional(),
+    /** Meta description when `description` is not the best snippet. */
+    seoDescription: z.string().optional(),
+    /** Public bullets: what the reader gets after unlocking. */
+    includes: z.array(z.string()).default([]),
+    /** GATED. The prompt itself. Never render this into a page. */
+    prompt: z.string().min(1),
+    /** GATED. Short how-to tips, returned together with the prompt. */
+    tips: z.array(z.string()).default([]),
+    order: z.number().default(100),
+    updated: z.coerce.date().optional(),
+    relatedStories: z.array(reference("stories")).default([]),
+    destination: reference("destinations").optional(),
+  }),
+});
+
+export const collections = { stories, destinations, resources, prompts };

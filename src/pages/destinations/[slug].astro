@@ -34,6 +34,8 @@ const crumbs = [
 const hubHero = isKerala ? byId(stories, "how-to-watch-a-theyyam-with-respect").data.hero : undefined;
 const heroImg = hubHero?.image ?? d.hero.image;
 const heroAlt = hubHero?.alt ?? d.hero.alt;
+const heroCredit = hubHero?.credit ?? d.hero.credit;
+const heroCreditUrl = hubHero?.creditUrl ?? d.hero.creditUrl;
 const heroSizes = isKerala ? "(min-width: 900px) 560px, 100vw" : "(min-width: 900px) 580px, 100vw";
 const preload = await heroPreload(heroImg, heroSizes);
 const share = await shareImage(heroImg);
@@ -63,7 +65,7 @@ const h1Rest = pageTitle.startsWith(d.name) ? pageTitle.slice(d.name.length).tri
 >
   {
     isKerala ? (
-      <KeralaHub destination={destination} stories={stories} heroImage={heroImg} heroAlt={heroAlt} />
+      <KeralaHub destination={destination} stories={stories} heroImage={heroImg} heroAlt={heroAlt} heroCredit={heroCredit} heroCreditUrl={heroCreditUrl} />
     ) : (
       <>
         <section class="container hero">
@@ -84,7 +86,11 @@ const h1Rest = pageTitle.startsWith(d.name) ? pageTitle.slice(d.name.length).tri
           </div>
           <figure class="hero-media">
             <Img src={heroImg} alt={heroAlt} sizes={heroSizes} priority />
-            {d.hero.credit && <figcaption>Photo: {d.hero.credit}</figcaption>}
+            {heroCredit && (
+              <figcaption>
+                Photo: {heroCreditUrl ? <a href={heroCreditUrl} rel="noopener">{heroCredit}</a> : heroCredit}
+              </figcaption>
+            )}
           </figure>
         </section>
 

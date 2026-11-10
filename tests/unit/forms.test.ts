@@ -6,10 +6,16 @@ import { isBot, rateLimit, rateLimitMemory, resetRateLimit, upstashConfig, RATE_
 const NOW = 1_800_000_000_000;
 const started = String(NOW - 10_000);
 
-function deps(over: Partial<Deps> = {}): Deps & { sendMail: ReturnType<typeof vi.fn>; subscribe: ReturnType<typeof vi.fn> } {
+const PROMPT = { slug: "woven-atlas", title: "The Woven Atlas city poster prompt", prompt: "SECRET PROMPT TEXT [CITY]", tips: ["Change only the city."] };
+
+function deps(
+  over: Partial<Deps> = {},
+): Deps & { sendMail: ReturnType<typeof vi.fn>; subscribe: ReturnType<typeof vi.fn>; saveLead: ReturnType<typeof vi.fn> } {
   return {
     sendMail: vi.fn(async () => ({ ok: true, mode: "test" as const })),
     subscribe: vi.fn(async () => ({ ok: true, mode: "test" as const })),
+    saveLead: vi.fn(async () => ({ ok: true, mode: "test" as const })),
+    findPrompt: async (slug: string) => (slug === "woven-atlas" ? PROMPT : null),
     findResource: async (slug: string) => (slug === "monsoon-packing-checklist" ? { title: "Monsoon packing checklist", url: "https://www.soulsanchari.com/files/m.pdf" } : null),
     site: "https://www.soulsanchari.com/",
     now: NOW,
@@ -22,6 +28,7 @@ const valid: Record<keyof typeof forms, Record<string, unknown>> = {
   "season-calendar": { email: "reader@example.com", window: "jan-feb", consent: "on" },
   kavu: { kavu: "Example kavu", village: "Village, Kannur", dates: "14 to 16 January", visitors: "yes", contact: "committee@example.com", permission: "on" },
   "resource-gate": { email: "reader@example.com", resource: "monsoon-packing-checklist" },
+  "prompt-unlock": { email: "reader@example.com", prompt: "woven-atlas" },
   "resource-request": { what: "A family trip to Rajasthan", format: "checklist" },
   "suggest-place": { place: "Majuli", region: "india-east-northeast", why: "River island culture" },
   contact: { name: "Asha", email: "asha@example.com", topic: "story-idea", message: "Hello" },
@@ -41,7 +48,7 @@ describe("every form", () => {
       const d = deps();
       const res = await handleForm(name, { ...valid[name], _started: started }, `1.1.1.${name.length}`, d);
       expect(res).toMatchObject({ status: 200, ok: true });
-      expect(d.sendMail.mock.calls.length + d.subscribe.mock.calls.length).toBeGreaterThan(0);
+      expect(d.sendMail.mock.calls.length + d.subscribe.mock.calls.length + d.saveLead.mock.calls.length).toBeGreaterThan(0);
     });
 
     it(`${name}: rejects an empty submission with field errors`, async () => {
@@ -116,6 +123,58 @@ describe("delivery", () => {
     const d = deps({ sendMail: vi.fn(async () => ({ ok: false, mode: "test" as const, error: "down" })) });
     const res = await handleForm("contact", { ...valid.contact, _started: started }, "4.4.4.5", d);
     expect(res).toMatchObject({ status: 502, ok: false });
+  });
+});
+
+describe("prompt unlock", () => {
+  it("stores the sign-up and returns the prompt for the page to show", async () => {
+    const d = deps();
+    const res = await handleForm("prompt-unlock", { email: "Reader@Example.com", prompt: "woven-atlas", page: "/prompts/woven-atlas", _started: started }, "7.7.7.1", d);
+    expect(res).toMatchObject({ status: 200, ok: true, data: { prompt: PROMPT } });
+    expect(d.saveLead).toHaveBeenCalledOnce();
+    expect(d.saveLead.mock.calls[0][0]).toMatchObject({ email: "Reader@Example.com", source: "woven-atlas", page: "/prompts/woven-atlas" });
+    expect(d.sendMail).not.toHaveBeenCalled();
+  });
+
+  it("still shows the prompt when the sign-up store is down, and logs it", async () => {
+    const err = vi.spyOn(console, "error").mockImplementation(() => {});
+    const d = deps({ saveLead: vi.fn(async () => ({ ok: false, mode: "live" as const, error: "Sheet responded 500" })) });
+    const res = await handleForm("prompt-unlock", { ...valid["prompt-unlock"], _started: started }, "7.7.7.2", d);
+    expect(res).toMatchObject({ status: 200, ok: true, data: { prompt: PROMPT } });
+    expect(err).toHaveBeenCalled();
+    err.mockRestore();
+  });
+
+  it("still shows the prompt when the sign-up store throws", async () => {
+    const err = vi.spyOn(console, "error").mockImplementation(() => {});
+    const d = deps({ saveLead: vi.fn(async () => Promise.reject(new Error("boom"))) });
+    const res = await handleForm("prompt-unlock", { ...valid["prompt-unlock"], _started: started }, "7.7.7.3", d);
+    expect(res).toMatchObject({ status: 200, ok: true });
+    err.mockRestore();
+  });
+
+  it("does not store anything for an unknown prompt", async () => {
+    const d = deps();
+    const res = await handleForm("prompt-unlock", { email: "reader@example.com", prompt: "nope", _started: started }, "7.7.7.4", d);
+    expect(res).toMatchObject({ status: 404, ok: false });
+    expect(res.data).toBeUndefined();
+    expect(d.saveLead).not.toHaveBeenCalled();
+  });
+
+  it("never returns the prompt for a bad email, a bot or a rate-limited caller", async () => {
+    const d = deps();
+    const bad = await handleForm("prompt-unlock", { email: "not-an-email", prompt: "woven-atlas", _started: started }, "7.7.7.5", d);
+    expect(bad.status).toBe(422);
+    expect(JSON.stringify(bad)).not.toContain("SECRET PROMPT TEXT");
+
+    const bot = await handleForm("prompt-unlock", { ...valid["prompt-unlock"], company_url: "http://spam", _started: started }, "7.7.7.6", d);
+    expect(bot.data).toBeUndefined();
+    expect(d.saveLead).not.toHaveBeenCalled();
+
+    let last;
+    for (let i = 0; i <= RATE_LIMIT.max; i++) last = await handleForm("prompt-unlock", { ...valid["prompt-unlock"], _started: started }, "7.7.7.7", deps());
+    expect(last).toMatchObject({ status: 429, ok: false });
+    expect(last?.data).toBeUndefined();
   });
 });
 

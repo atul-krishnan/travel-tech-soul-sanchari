@@ -1,0 +1,59 @@
+---
+// The locked state of a prompt page: say what happens, then ask for an email.
+// PromptReveal.astro swaps this out for the prompt once the form succeeds.
+import Form from "./Form.astro";
+import EmailRow from "./EmailRow.astro";
+
+interface Props {
+  slug: string;
+}
+const { slug } = Astro.props;
+---
+
+<aside class="gate card on-dark" data-prompt-gate data-slug={slug} aria-labelledby="gate-heading">
+  <h2 id="gate-heading" class="gate-title">Unlock the prompt. It's free.</h2>
+  <p class="lead">Enter your email and the prompt appears on this page. You will also join the Sanchari Letter, our occasional travel newsletter.</p>
+  <noscript><p class="lead nojs">Unlocking the prompt needs JavaScript. Please turn it on and reload this page.</p></noscript>
+  <div class="form-wrap">
+    <Form name="prompt-unlock" tone="dark" privacy="We use your email to add you to the Sanchari Letter. Every letter has a one-click unsubscribe link.">
+      <input type="hidden" name="prompt" value={slug} />
+      <EmailRow button="Unlock the prompt" idPrefix="pu" />
+    </Form>
+  </div>
+</aside>
+
+<noscript>
+  <style>
+    .form-wrap {
+      display: none;
+    }
+  </style>
+</noscript>
+
+<style>
+  .gate {
+    display: grid;
+    gap: 16px;
+    padding: 28px;
+    background: var(--green);
+    color: var(--white);
+  }
+  .gate[hidden] {
+    display: none;
+  }
+  @media (min-width: 1000px) {
+    .gate {
+      position: sticky;
+      top: 24px;
+    }
+  }
+  .gate-title {
+    font-size: 1.75rem;
+    color: var(--white);
+  }
+  .lead {
+    font-size: 1rem;
+    line-height: 1.55;
+    color: var(--on-dark-soft);
+  }
+</style>

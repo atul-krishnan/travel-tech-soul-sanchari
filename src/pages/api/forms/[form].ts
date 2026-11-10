@@ -1,9 +1,10 @@
 import type { APIRoute } from "astro";
 import { getEntry } from "astro:content";
 import { isFormName } from "@/lib/forms/definitions";
-import { handleForm } from "@/lib/forms/handle";
+import { handleForm, type FormResult } from "@/lib/forms/handle";
 import { sendMail } from "@/lib/forms/mail";
 import { subscribe } from "@/lib/forms/mailerlite";
+import { saveLead } from "@/lib/forms/leads";
 import { resourceUrl } from "@/lib/content";
 
 export const prerender = false;
@@ -35,7 +36,12 @@ export const POST: APIRoute = async ({ params, request, clientAddress, site }) =
   const result = await handleForm(name, input, clientAddress ?? "unknown", {
     sendMail,
     subscribe,
+    saveLead,
     site: (site ?? new URL(request.url)).href,
+    findPrompt: async (slug) => {
+      const p = await getEntry("prompts", slug);
+      return p ? { slug: p.id, title: p.data.title, prompt: p.data.prompt, tips: p.data.tips } : null;
+    },
     findResource: async (slug) => {
       const r = await getEntry("resources", slug);
       if (!r) return null;
@@ -45,11 +51,11 @@ export const POST: APIRoute = async ({ params, request, clientAddress, site }) =
   });
   return respond(result);
 
-  function respond(r: { status: number; ok: boolean; message: string; errors?: Record<string, string>; retryAfter?: number }) {
+  function respond(r: FormResult) {
     const headers: Record<string, string> = { "Cache-Control": "no-store" };
     if (r.retryAfter) headers["Retry-After"] = String(r.retryAfter);
     if (wantsJson) {
-      return new Response(JSON.stringify({ ok: r.ok, message: r.message, errors: r.errors }), {
+      return new Response(JSON.stringify({ ok: r.ok, message: r.message, errors: r.errors, data: r.data }), {
         status: r.status,
         headers: { ...headers, "Content-Type": "application/json" },
       });

@@ -1,0 +1,66 @@
+---
+import Base from "@/layouts/Base.astro";
+import Breadcrumbs from "@/components/Breadcrumbs.astro";
+import { getPrompts, promptUrl } from "@/lib/content";
+
+const prompts = await getPrompts();
+const crumbs = [
+  { name: "Home", href: "/" },
+  { name: "Prompts", href: "/prompts" },
+];
+---
+
+<Base
+  title="Prompts"
+  seoTitle="Free AI image prompts to copy and use"
+  description="Copy-and-paste AI prompts from Soul Sanchari, like the Woven Atlas city posters. Free with your email."
+  breadcrumbs={crumbs}
+>
+  <section class="container page">
+    <Breadcrumbs items={crumbs.slice(1)} />
+    <p class="eyebrow">Prompts</p>
+    <h1 class="h-page">Prompts you can copy and use.</h1>
+    <p class="dek">The prompts behind our AI-generated travel posters. Enter your email and the prompt unlocks on the page.</p>
+    <ul class="list">
+      {
+        prompts.map((p) => (
+          <li class="card item">
+            <h2 class="title">
+              <a href={promptUrl(p)}>{p.data.title}</a>
+            </h2>
+            <p>{p.data.description}</p>
+            <p class="small"><a href={promptUrl(p)}>Get the prompt</a></p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</Base>
+
+<style>
+  .page {
+    display: grid;
+    gap: 14px;
+    padding-top: 40px;
+    padding-bottom: 72px;
+    max-width: calc(820px + 2 * var(--gutter));
+  }
+  .list {
+    display: grid;
+    gap: 20px;
+    margin: 16px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .item {
+    display: grid;
+    gap: 8px;
+    padding: 24px;
+  }
+  .title {
+    font-size: 1.5rem;
+  }
+  .item p {
+    color: var(--ink-soft);
+  }
+</style>

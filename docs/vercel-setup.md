@@ -20,6 +20,7 @@ Every branch and pull request gets its own preview link (e.g. `travel-tech-soul-
 | **Upstash** (shared spam rate limit) | Vercel project → **Storage → Create → Upstash for Redis** (free), connect it to this project | Sets `KV_REST_API_URL` and `KV_REST_API_TOKEN` automatically |
 | **Resend** (form email) | Sign up at resend.com, **Domains → Add** `soulsanchari.com`, add the DNS records it shows, create an API key | `RESEND_API_KEY` |
 | **MailerLite** (newsletter) | Create the 7 groups (Letter, Kerala and Theyyam, Himalaya and road trips, Culture and history, International, Season calendar, Resources), switch on **Double opt-in for API and integrations**, create an API token | `MAILERLITE_API_TOKEN` and the 7 `MAILERLITE_GROUP_*` IDs |
+| **Google Sheet** (prompt unlock sign-ups) | Follow `docs/google-sheet-leads.md`: a private Sheet plus a short Apps Script web app | `GOOGLE_SHEET_WEBHOOK_URL` and `GOOGLE_SHEET_SECRET` |
 | **Google Analytics** | Create a GA4 property for `www.soulsanchari.com`; in its settings turn off Google signals and ads personalisation | `PUBLIC_GA_MEASUREMENT_ID` (`G-…`) |
 | **Mailbox** | Make sure `contact@soulsanchari.com` exists and receives mail (MX records at your email provider) | — |
 
@@ -36,6 +37,8 @@ Vercel project → **Settings → Environment Variables**. Add each one for Prod
 | `MAIL_FROM` | `Soul Sanchari <contact@soulsanchari.com>` |
 | `MAILERLITE_API_TOKEN` | from MailerLite |
 | `MAILERLITE_GROUP_LETTER`, `_KERALA`, `_HIMALAYA`, `_CULTURE`, `_INTERNATIONAL`, `_SEASON_CALENDAR`, `_RESOURCES` | group IDs from MailerLite |
+| `LEADS_MODE` | `live` to store prompt unlock sign-ups (only the prompt pages; `FORMS_MODE` stays as it is) |
+| `GOOGLE_SHEET_WEBHOOK_URL`, `GOOGLE_SHEET_SECRET` | from `docs/google-sheet-leads.md` (prompt unlock sign-ups). `MAILERLITE_GROUP_PROMPTS` is only needed if you use MailerLite for them instead |
 | `PUBLIC_GA_MEASUREMENT_ID` | `G-…` from Google Analytics |
 | `RATE_LIMIT_SALT` | any long random string |
 | `KV_REST_API_URL`, `KV_REST_API_TOKEN` | set for you by the Upstash integration |

@@ -176,7 +176,7 @@ const { name, privacy, tone = "light", class: cls, labelledby } = Astro.props;
       }
       try {
         const res = await fetch(form.action, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } });
-        const data = (await res.json().catch(() => ({}))) as { ok?: boolean; message?: string; errors?: Record<string, string> };
+        const data = (await res.json().catch(() => ({}))) as { ok?: boolean; message?: string; errors?: Record<string, string>; data?: unknown };
         if (data.errors) {
           for (const [k, v] of Object.entries(data.errors)) setError(form, k, v);
           form.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
@@ -184,6 +184,9 @@ const { name, privacy, tone = "light", class: cls, labelledby } = Astro.props;
         if (res.ok && data.ok) {
           form.dataset.state = "sent";
           document.dispatchEvent(new CustomEvent("ss:form-sent", { detail: { form: form.dataset.ssForm } }));
+          // Forms that hand something back (the unlocked prompt) pass it to the page here.
+          // Kept apart from ss:form-sent so analytics never sees it.
+          if (data.data) document.dispatchEvent(new CustomEvent("ss:form-result", { detail: { form: form.dataset.ssForm, data: data.data } }));
           status(form, true, data.message ?? "Thank you.");
         } else {
           status(form, false, data.message ?? "Sorry, that did not send. Please try again.");

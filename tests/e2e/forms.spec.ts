@@ -58,6 +58,49 @@ test("Resource gate (Resources)", async ({ page }) => {
   }, /Check your inbox/);
 });
 
+test("Prompt unlock (Prompts)", async ({ page }) => {
+  // The gated text must not be in the page that anyone can fetch.
+  const html = await (await page.request.get("/prompts/woven-atlas")).text();
+  expect(html).not.toContain("hand-cut, hand-painted paper architecture");
+
+  await page.goto("/prompts/woven-atlas");
+  const form = page.locator('form[data-ss-form="prompt-unlock"]');
+  const reveal = page.locator("[data-prompt-reveal]");
+  await expect(reveal).toBeHidden();
+
+  await ready(page, form);
+  await form.locator('button[type="submit"]').click();
+  await expect(form.locator("[data-error-for]:visible").first()).toBeVisible();
+  await form.getByLabel("Email address").fill("reader@example.com");
+  await form.locator('button[type="submit"]').click();
+
+  await expect(reveal).toBeVisible();
+  await expect(reveal.locator("[data-prompt-text]")).toContainText("THE WOVEN ATLAS");
+  await expect(reveal.locator("[data-tips] li").first()).toBeVisible();
+  await expect(page.locator("[data-prompt-gate]")).toBeHidden();
+
+  await reveal.getByRole("button", { name: "Copy prompt" }).click();
+  await expect(reveal.locator("[data-copied]")).not.toBeEmpty();
+
+  // Remembered on this device, so a return visit shows the prompt straight away.
+  await page.reload();
+  await expect(reveal.locator("[data-prompt-text]")).toContainText("THE WOVEN ATLAS");
+  await expect(page.locator("[data-prompt-gate]")).toBeHidden();
+
+  // Related reading sits below the prompt.
+  await expect(page.getByRole("heading", { name: "Keep reading" })).toBeVisible();
+  await expect(page.locator("article.story-card")).toHaveCount(3);
+});
+
+test("Prompt unlock page asks for the email first on a phone-sized screen", async ({ page }) => {
+  await page.goto("/prompts/woven-atlas");
+  const gate = page.locator("[data-prompt-gate]");
+  await expect(gate).toBeVisible();
+  const box = await gate.boundingBox();
+  const viewport = page.viewportSize()!;
+  expect(box!.y + 120, "the email box starts on the first screen").toBeLessThan(viewport.height);
+});
+
 test("Resource request (Resources)", async ({ page }) => {
   await page.goto("/resources");
   const form = page.locator('form[data-ss-form="resource-request"]');

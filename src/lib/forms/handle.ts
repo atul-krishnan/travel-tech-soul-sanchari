@@ -4,6 +4,15 @@ import { forms, HONEYPOT, STARTED, type FormName, VISIT_WINDOWS, VISITORS_WELCOM
 import { isBot, rateLimit, clientKey } from "./spam";
 import { sendMail, type Mail } from "./mail";
 import { subscribe } from "./mailerlite";
+import { saveLead, PROMPT_CONSENT } from "./leads";
+
+/** The gated part of a prompt page, returned only after a valid email is entered. */
+export interface UnlockedPrompt {
+  slug: string;
+  title: string;
+  prompt: string;
+  tips: string[];
+}
 
 export interface FormResult {
   status: number;
@@ -11,13 +20,19 @@ export interface FormResult {
   message: string;
   errors?: Record<string, string>;
   retryAfter?: number;
+  /** Extra payload for the page, for example the unlocked prompt. */
+  data?: { prompt: UnlockedPrompt };
 }
 
 export interface Deps {
   sendMail: typeof sendMail;
   subscribe: typeof subscribe;
+  /** Stores a prompt-unlock sign-up (Google Sheet, or MailerLite as a fallback). */
+  saveLead: typeof saveLead;
   /** Look up a resource by slug: title and absolute download or page URL. */
   findResource: (slug: string) => Promise<{ title: string; url: string } | null>;
+  /** Look up the gated text of a prompt by slug. */
+  findPrompt: (slug: string) => Promise<UnlockedPrompt | null>;
   site: string;
   now?: number;
 }
@@ -27,6 +42,7 @@ export const SUCCESS: Record<FormName, string> = {
   "season-calendar": "Thank you. Check your inbox to confirm, and we will write when the calendar opens.",
   kavu: "Thank you. We will check these details with the committee before anything is listed.",
   "resource-gate": "Sent. Check your inbox for the file.",
+  "prompt-unlock": "Unlocked. Your prompt is on this page.",
   "resource-request": "Thank you. If enough readers ask, it goes on the list.",
   "suggest-place": "Thank you. We read every suggestion.",
   contact: "Thank you. Your message is with the editor.",
@@ -70,12 +86,30 @@ export async function handleForm(name: FormName, input: FormData | Record<string
   }
 
   try {
+    if (name === "prompt-unlock") return await unlock(parsed.data as Record<string, unknown>, deps);
     const ok = await deliver(name, parsed.data as Record<string, unknown>, deps);
     return ok ? { status: 200, ok: true, message: SUCCESS[name] } : { status: 502, ok: false, message: FAILURE };
   } catch (err) {
     console.error(`[forms] ${name} failed`, err instanceof Error ? err.message : err);
     return { status: 502, ok: false, message: FAILURE };
   }
+}
+
+/**
+ * Prompt unlock: store the sign-up, then hand the prompt back for the page to
+ * show. If the store is down the reader still gets the prompt (they followed our
+ * call to action); the failure is logged so the lost sign-up can be noticed.
+ */
+async function unlock(d: Record<string, unknown>, deps: Deps): Promise<FormResult> {
+  const found = await deps.findPrompt(String(d.prompt));
+  if (!found) return { status: 404, ok: false, message: "Sorry, we could not find that prompt." };
+  try {
+    const saved = await deps.saveLead({ email: String(d.email), source: found.slug, page: String(d.page ?? "/"), consent: PROMPT_CONSENT });
+    if (!saved.ok) console.error(`[forms] prompt-unlock: sign-up not stored (${saved.error})`);
+  } catch (err) {
+    console.error("[forms] prompt-unlock: sign-up not stored", err instanceof Error ? err.message : err);
+  }
+  return { status: 200, ok: true, message: SUCCESS["prompt-unlock"], data: { prompt: found } };
 }
 
 async function deliver(name: FormName, d: Record<string, unknown>, deps: Deps): Promise<boolean> {
@@ -140,6 +174,8 @@ async function deliver(name: FormName, d: Record<string, unknown>, deps: Deps): 
       }
       return true;
     }
+    case "prompt-unlock":
+      return false; // handled by unlock() above, never reaches here
     case "resource-request":
       return (await editor(`Resource request: ${String(d.what).slice(0, 60)}`, [["Planning", d.what], ["Preferred format", label(RESOURCE_FORMATS, d.format)], ["Reply to", d.email]], { replyTo: (d.email as string) || undefined })).ok;
     case "suggest-place":

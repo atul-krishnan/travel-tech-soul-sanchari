@@ -10,6 +10,7 @@ const GROUP_ENV: Record<string, string> = {
   international: "MAILERLITE_GROUP_INTERNATIONAL",
   "season-calendar": "MAILERLITE_GROUP_SEASON_CALENDAR",
   resources: "MAILERLITE_GROUP_RESOURCES",
+  prompts: "MAILERLITE_GROUP_PROMPTS",
 };
 
 export interface Subscription {

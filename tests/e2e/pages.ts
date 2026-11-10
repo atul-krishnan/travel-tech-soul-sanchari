@@ -18,6 +18,8 @@ export const PAGES = [
   { name: "varanasi-hub", path: "/destinations/varanasi" },
   { name: "resources", path: "/resources" },
   { name: "resource", path: "/resources/monsoon-packing-checklist" },
+  { name: "prompts", path: "/prompts" },
+  { name: "prompt", path: "/prompts/woven-atlas" },
   { name: "about", path: "/about" },
   { name: "collaborate", path: "/collaborate" },
   { name: "privacy", path: "/privacy" },

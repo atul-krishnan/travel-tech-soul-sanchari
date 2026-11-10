@@ -59,6 +59,7 @@ export function sitemapData(root) {
   const hidden = readEntries(join(content, "stories")).filter((s) => s.noindex).map((s) => `/blog/${s.slug}`);
   const resources = readEntries(join(content, "resources"));
   const destinations = readEntries(join(content, "destinations"));
+  const prompts = readEntries(join(content, "prompts"));
 
   /** @param {Entry} s */
   const storyDate = (s) => s.updated ?? s.published;
@@ -76,6 +77,12 @@ export function sitemapData(root) {
     const latest = r.updated ?? newest(stories.filter((s) => r.related.includes(s.slug)).map(storyDate));
     if (latest) dates.set(`/resources/${r.slug}`, latest);
   }
+  for (const p of prompts) {
+    const latest = p.updated ?? newest(stories.filter((s) => p.related.includes(s.slug)).map(storyDate));
+    if (latest) dates.set(`/prompts/${p.slug}`, latest);
+  }
+  const latestPrompt = newest(prompts.map((p) => p.updated));
+  if (latestPrompt) dates.set("/prompts", latestPrompt);
   const latestStory = newest(stories.map(storyDate));
   for (const path of ["/", "/stories", "/destinations"]) if (latestStory) dates.set(path, latestStory);
   const latestInner = newest(stories.filter((s) => s.section === "inner-journeys").map(storyDate));

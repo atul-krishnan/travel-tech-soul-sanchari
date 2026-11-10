@@ -1,0 +1,167 @@
+---
+// The unlocked state of a prompt page. Empty and hidden in the built HTML: the
+// prompt text only arrives from /api/forms/prompt-unlock after an email is
+// entered, and is then remembered in this browser so a return visit shows it
+// straight away. Text is inserted with textContent, never as HTML.
+interface Props {
+  slug: string;
+}
+const { slug } = Astro.props;
+---
+
+<section class="reveal card" data-prompt-reveal data-slug={slug} aria-labelledby="reveal-heading" hidden>
+  <p class="eyebrow">Unlocked</p>
+  <h2 id="reveal-heading" class="h-section" tabindex="-1">Your prompt</h2>
+  <p class="how">Copy it, change the bracketed parts, then paste it into the AI image tool you use.</p>
+  <div class="actions">
+    <button type="button" class="btn btn-primary" data-copy>Copy prompt</button>
+    <span class="copied" role="status" data-copied></span>
+  </div>
+  <pre class="prompt" data-prompt-text></pre>
+  <div class="tips" data-tips hidden>
+    <h3 class="tips-title">Tips</h3>
+    <ul></ul>
+  </div>
+</section>
+
+<style>
+  .reveal {
+    display: grid;
+    gap: 14px;
+    padding: 28px;
+    margin-bottom: 40px;
+  }
+  .reveal[hidden] {
+    display: none;
+  }
+  .reveal h2:focus {
+    outline: none;
+  }
+  .how {
+    color: var(--ink-soft);
+  }
+  .actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .copied {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--green);
+  }
+  .prompt {
+    margin: 0;
+    padding: 18px 20px;
+    background: var(--cream);
+    border: 1px solid var(--line);
+    border-radius: var(--r-input);
+    font: inherit;
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    color: var(--ink);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    /* One tap selects the whole prompt, which helps where the copy button is blocked. */
+    -webkit-user-select: all;
+    user-select: all;
+  }
+  .tips-title {
+    font-size: 1.25rem;
+    margin-bottom: 8px;
+  }
+  .tips ul {
+    margin: 0;
+    padding-left: 1.2em;
+    color: var(--ink-soft);
+  }
+  .tips li {
+    margin-bottom: 0.5em;
+  }
+</style>
+
+<script>
+  interface Unlocked {
+    slug: string;
+    title: string;
+    prompt: string;
+    tips: string[];
+  }
+  const key = (slug: string) => `ss:prompt:${slug}`;
+  const valid = (v: unknown): v is Unlocked => {
+    const u = v as Unlocked | null;
+    return !!u && typeof u.slug === "string" && typeof u.prompt === "string" && Array.isArray(u.tips) && u.tips.every((t) => typeof t === "string");
+  };
+
+  async function copyText(text: string, source: HTMLElement) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      // Older in-app browsers block the clipboard API; fall back to selecting the text.
+    }
+    try {
+      const range = document.createRange();
+      range.selectNodeContents(source);
+      const sel = getSelection();
+      sel?.removeAllRanges();
+      sel?.addRange(range);
+      return document.execCommand("copy");
+    } catch {
+      return false;
+    }
+  }
+
+  for (const root of document.querySelectorAll<HTMLElement>("[data-prompt-reveal]")) {
+    const slug = root.dataset.slug ?? "";
+    const gate = document.querySelector<HTMLElement>(`[data-prompt-gate][data-slug="${CSS.escape(slug)}"]`);
+    const heading = root.querySelector<HTMLElement>("#reveal-heading");
+    const text = root.querySelector<HTMLElement>("[data-prompt-text]")!;
+    const tips = root.querySelector<HTMLElement>("[data-tips]")!;
+    const copied = root.querySelector<HTMLElement>("[data-copied]")!;
+
+    const show = (d: Unlocked, focus: boolean) => {
+      text.textContent = d.prompt;
+      const list = tips.querySelector("ul")!;
+      list.replaceChildren(
+        ...d.tips.map((t) => {
+          const li = document.createElement("li");
+          li.textContent = t;
+          return li;
+        }),
+      );
+      tips.hidden = d.tips.length === 0;
+      root.hidden = false;
+      if (gate) gate.hidden = true;
+      if (focus) {
+        heading?.focus({ preventScroll: true });
+        root.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+      }
+    };
+
+    try {
+      const saved = JSON.parse(localStorage.getItem(key(slug)) ?? "null");
+      if (valid(saved) && saved.slug === slug) show(saved, false);
+    } catch {
+      // Storage can be blocked or empty; the form still works.
+    }
+
+    document.addEventListener("ss:form-result", (e) => {
+      const { form, data } = (e as CustomEvent<{ form: string; data?: { prompt?: unknown } }>).detail;
+      if (form !== "prompt-unlock" || !valid(data?.prompt) || data.prompt.slug !== slug) return;
+      try {
+        localStorage.setItem(key(slug), JSON.stringify(data.prompt));
+      } catch {
+        // Not remembered on this device; the prompt is still shown now.
+      }
+      show(data.prompt, true);
+    });
+
+    root.querySelector<HTMLButtonElement>("[data-copy]")!.addEventListener("click", async () => {
+      const ok = await copyText(text.textContent ?? "", text);
+      copied.textContent = ok ? "Copied." : "Press and hold the text to copy it.";
+      setTimeout(() => (copied.textContent = ""), 4000);
+    });
+  }
+</script>

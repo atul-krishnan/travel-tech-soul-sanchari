@@ -1,0 +1,183 @@
+---
+// One template for every prompt in src/content/prompts. The prompt text itself
+// is never rendered here: it is returned by /api/forms/prompt-unlock after an
+// email is entered and shown by PromptReveal. Do not pass `prompt.data.prompt`
+// into any markup on this page.
+import { render } from "astro:content";
+import Base from "@/layouts/Base.astro";
+import Breadcrumbs from "@/components/Breadcrumbs.astro";
+import StoryCard from "@/components/cards/StoryCard.astro";
+import PromptGate from "@/components/forms/PromptGate.astro";
+import PromptReveal from "@/components/forms/PromptReveal.astro";
+import { byId, destinationUrl, getDestinations, getPrompts, getStories, promptUrl, type Prompt } from "@/lib/content";
+
+export async function getStaticPaths() {
+  const prompts = await getPrompts();
+  return prompts.map((prompt) => ({ params: { slug: prompt.id }, props: { prompt } }));
+}
+
+interface Props {
+  prompt: Prompt;
+}
+const { prompt } = Astro.props;
+const p = prompt.data;
+const { Content } = await render(prompt);
+const stories = await getStories();
+const related = p.relatedStories.map((s) => byId(stories, s.id)).slice(0, 3);
+const destination = p.destination ? byId(await getDestinations(), p.destination.id) : undefined;
+const others = (await getPrompts()).filter((x) => x.id !== prompt.id);
+const crumbs = [
+  { name: "Home", href: "/" },
+  { name: "Prompts", href: "/prompts" },
+  { name: p.title, href: promptUrl(prompt) },
+];
+---
+
+<Base title={p.title} seoTitle={p.seoTitle} description={p.seoDescription ?? p.description} breadcrumbs={crumbs}>
+  <article class="container page">
+    <header class="head">
+      <Breadcrumbs items={crumbs.slice(1)} />
+      <p class="eyebrow">Prompt · Free with your email</p>
+      <h1 class="h-page">{p.title}</h1>
+      <p class="dek">{p.description}</p>
+    </header>
+
+    <div class="layout">
+      <PromptGate slug={prompt.id} />
+      <div class="main">
+        <PromptReveal slug={prompt.id} />
+        <div class="prose">
+          <Content />
+          {
+            p.includes.length > 0 && (
+              <>
+                <h2>What you get</h2>
+                <ul>
+                  {p.includes.map((item) => (
+                    <li>{item}</li>
+                  ))}
+                </ul>
+              </>
+            )
+          }
+        </div>
+      </div>
+    </div>
+  </article>
+
+  {
+    related.length > 0 && (
+      <section class="band-sand" aria-labelledby="keep-reading">
+        <div class="container section">
+          <h2 id="keep-reading" class="h-section heading">Keep reading</h2>
+          <div class="grid">
+            {related.map((s) => (
+              <StoryCard story={s} />
+            ))}
+          </div>
+          {destination && (
+            <p class="more">
+              <a href={destinationUrl(destination)}>Explore {destination.data.name}</a>
+            </p>
+          )}
+        </div>
+      </section>
+    )
+  }
+
+  {
+    others.length > 0 && (
+      <section class="container more-prompts" aria-labelledby="more-prompts">
+        <h2 id="more-prompts" class="h-section heading">More prompts</h2>
+        <ul>
+          {others.map((o) => (
+            <li>
+              <a href={promptUrl(o)}>{o.data.title}</a>
+              <span class="small muted"> · {o.data.description}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+</Base>
+
+<style>
+  .page {
+    padding-top: 40px;
+    padding-bottom: 72px;
+  }
+  .head {
+    display: grid;
+    gap: 14px;
+    max-width: 820px;
+    padding-bottom: 32px;
+    margin-bottom: 40px;
+    border-bottom: 1px solid var(--line);
+  }
+  .layout {
+    display: grid;
+    gap: 40px;
+  }
+  /* On a phone the unlock box comes first, because that is what the reader came for. */
+  @media (min-width: 1000px) {
+    .layout {
+      grid-template-columns: minmax(0, 700px) 380px;
+      gap: 56px;
+      align-items: start;
+    }
+    .main {
+      grid-column: 1;
+      grid-row: 1;
+    }
+    .layout > :global([data-prompt-gate]) {
+      grid-column: 2;
+      grid-row: 1;
+    }
+  }
+  .prose {
+    font-size: 1.0625rem;
+  }
+  .prose :global(p) {
+    margin: 0 0 1em;
+    color: var(--ink-soft);
+  }
+  .prose :global(h2) {
+    font-size: 1.75rem;
+    margin: 1.5em 0 0.5em;
+  }
+  .prose :global(ul) {
+    margin: 0 0 1em;
+    padding-left: 1.2em;
+  }
+  .prose :global(li) {
+    margin-bottom: 0.4em;
+  }
+  .heading {
+    margin-bottom: 28px;
+  }
+  .grid {
+    display: grid;
+    gap: 32px 24px;
+  }
+  @media (min-width: 640px) {
+    .grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  .more {
+    margin-top: 28px;
+    font-weight: 600;
+  }
+  .more-prompts {
+    padding-top: 48px;
+    padding-bottom: 72px;
+  }
+  .more-prompts ul {
+    margin: 0;
+    padding-left: 1.2em;
+  }
+  .more-prompts li {
+    margin-bottom: 0.6em;
+  }
+</style>

@@ -4,10 +4,12 @@ import { REGIONS, SECTIONS } from "@/content.config";
 export type Story = CollectionEntry<"stories">;
 export type Destination = CollectionEntry<"destinations">;
 export type Resource = CollectionEntry<"resources">;
+export type Prompt = CollectionEntry<"prompts">;
 
 export const storyUrl = (s: Story | string) => `/blog/${typeof s === "string" ? s : s.id}`;
 export const destinationUrl = (d: Destination | string) => `/destinations/${typeof d === "string" ? d : d.id}`;
 export const resourceUrl = (r: Resource | string) => `/resources/${typeof r === "string" ? r : r.id}`;
+export const promptUrl = (p: Prompt | string) => `/prompts/${typeof p === "string" ? p : p.id}`;
 
 export const sectionLabel = (s: Story) => SECTIONS[s.data.section];
 export const regionLabel = (d: Destination) => REGIONS[d.data.region];
@@ -38,7 +40,12 @@ export async function getResources() {
   return all.sort((a, b) => a.data.order - b.data.order);
 }
 
-export const storiesFor = (stories: Story[], destinationId: string) =>
+export async function getPrompts() {
+  const all = await getCollection("prompts");
+  return all.sort((a, b) => a.data.order - b.data.order || a.data.title.localeCompare(b.data.title));
+}
+
+export const storiesFor =(stories: Story[], destinationId: string) =>
   stories.filter((s) => s.data.destinations.some((d) => d.id === destinationId));
 
 export const byId = <T extends { id: string }>(list: T[], id: string) => {

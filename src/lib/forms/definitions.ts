@@ -108,6 +108,15 @@ export const forms = {
       page: path,
     }),
   },
+  "prompt-unlock": {
+    label: "Prompt unlock",
+    action: "unlock",
+    schema: z.object({
+      email,
+      prompt: z.string().trim().regex(/^[a-z0-9-]{1,80}$/, "Unknown prompt."),
+      page: path,
+    }),
+  },
   "resource-request": {
     label: "Resource request",
     action: "editor",

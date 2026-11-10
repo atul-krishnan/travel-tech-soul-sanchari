@@ -21,6 +21,7 @@ import { site } from "@/lib/site";
       <tr><td>Sanchari Letter</td><td>Email address, topics you pick</td><td>To send the newsletter you asked for, after you confirm by email</td></tr>
       <tr><td>Season calendar</td><td>Email address, when you hope to visit</td><td>To write to you about the Theyyam calendar, with your consent</td></tr>
       <tr><td>Resource download</td><td>Email address</td><td>To email you the file once; the newsletter only if you tick the box</td></tr>
+      <tr><td>Prompt unlock</td><td>Email address, which prompt you unlocked, the page, and the date and time</td><td>To show you the prompt, and to add you to the Sanchari Letter list, as the page says before you enter your email</td></tr>
       <tr><td>Contact, corrections, suggestions, resource requests</td><td>What you write; your name and email where asked or offered</td><td>To read and reply to your message</td></tr>
       <tr><td>Kavu or committee dates</td><td>Shrine details and a contact you give us</td><td>To confirm the date with the committee before anything is listed</td></tr>
       <tr><td>Collaboration enquiry</td><td>Name, organisation, work email, website and your message</td><td>To reply to your enquiry</td></tr>
@@ -30,14 +31,16 @@ import { site } from "@/lib/site";
 
   <h2>Consent</h2>
   <p>
-    We only add you to a mailing list when you ask, and we ask you to confirm by clicking a link in an email first
-    (double opt-in). Every letter has a one-click unsubscribe link. You can withdraw consent at any time, as easily as
-    you gave it.
+    We only add you to a mailing list when you ask. For the Sanchari Letter and the season calendar we ask you to
+    confirm by clicking a link in an email first (double opt-in). When you unlock a prompt, the page tells you before you
+    enter your email that you will also join the Sanchari Letter list, and we add you then. Every letter has a
+    one-click unsubscribe link. You can withdraw consent at any time, as easily as you gave it.
   </p>
 
   <h2>Who processes your data for us</h2>
   <ul>
     <li><strong>MailerLite</strong> stores newsletter and season-calendar subscribers.</li>
+    <li><strong>Google</strong> (Google Sheets) holds the list of people who unlocked a prompt, in a private sheet only the editor can open.</li>
     <li><strong>Resend</strong> delivers form messages to the editor and sends files you request.</li>
     <li><strong>Vercel</strong> hosts the website and processes the request when you send a form.</li>
     <li><strong>Google</strong> (Google Analytics) counts visits, only if you allow analytics.</li>
@@ -62,6 +65,10 @@ import { site } from "@/lib/site";
 
   <h2>How long we keep it</h2>
   <ul>
+    <li>
+      <strong>Prompt unlock sign-ups:</strong> until you unsubscribe. After that we keep only your email address on a
+      suppression list so we never write to you again by mistake.
+    </li>
     <li>
       <strong>Newsletter and season-calendar subscribers:</strong> until you unsubscribe. After that we keep only your email
       address on a suppression list so we never write to you again by mistake. People who never confirm their email are
@@ -94,5 +101,5 @@ import { site } from "@/lib/site";
     are not satisfied with our response, you may approach the Data Protection Board of India.
   </p>
 
-  <p class="small">Last updated: 18 October 2026</p>
+  <p class="small">Last updated: 10 November 2026</p>
 </TextPage>

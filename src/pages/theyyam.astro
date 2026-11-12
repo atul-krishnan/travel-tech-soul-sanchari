@@ -1,0 +1,676 @@
+---
+/**
+ * /theyyam: the Theyyam etiquette and travel guide we send in Instagram DMs
+ * (the "Comment THEYYAM" reel, Nov 2026). The intro is open; the guide itself
+ * opens after the reader enters an email (form "guide-unlock", stored like the
+ * prompt sign-ups). It's a soft gate: the guide is in the HTML, hidden by a class
+ * that only JavaScript adds, so readers without JavaScript still get it. Kept out of search so it doesn't compete with
+ * the full story at /blog/how-to-watch-a-theyyam-with-respect.
+ */
+import Base from "@/layouts/Base.astro";
+import Img from "@/components/Img.astro";
+import Form from "@/components/forms/Form.astro";
+import EmailRow from "@/components/forms/EmailRow.astro";
+import { socials } from "@/lib/site";
+import faceTorch from "@/assets/images/theyyam-guide/face_torch.jpg";
+import bows from "@/assets/images/theyyam-guide/bows.jpg";
+import blessing from "@/assets/images/theyyam-guide/blessing.jpg";
+import fireCrowd from "@/assets/images/theyyam-guide/fire_crowd.jpg";
+import phoneGod from "@/assets/images/theyyam-guide/phone_god.jpg";
+import monsoon from "@/assets/images/theyyam-guide/monsoon.jpg";
+
+const title = "The Theyyam guide";
+const description =
+  "Etiquette and travel guide for your first Theyyam night in North Malabar: when to go, finding tonight's kavu, dress, blessings, photography and supporting the performers.";
+
+const toc = [
+  ["when", "When to go"],
+  ["find", "Finding tonight's Theyyam"],
+  ["getting-there", "Getting there"],
+  ["dress", "Dress and arrival"],
+  ["moves", "When the Theyyam moves"],
+  ["blessing", "Receiving a blessing"],
+  ["photos", "Photography"],
+  ["support", "Supporting the performer"],
+  ["kit", "Your night kit"],
+] as const;
+
+// Season bar, June to May. "half" = the season opens partway through October.
+const months = [
+  ["Jun", "off"], ["Jul", "off"], ["Aug", "off"], ["Sep", "off"], ["Oct", "half"], ["Nov", "on"],
+  ["Dec", "on"], ["Jan", "on"], ["Feb", "on"], ["Mar", "on"], ["Apr", "on"], ["May", "on"],
+] as const;
+
+type Rule = { ok: boolean; head: string; body: string };
+const dress: Rule[] = [
+  { ok: true, head: "Cover shoulders and knees", body: "Mundu, kurta, salwar or saree all work. Carry a light shawl: nights get cool." },
+  { ok: true, head: "Shoes off where locals take theirs off", body: "Watch the people around you near the shrine." },
+  { ok: true, head: "Come early", body: "The thottam songs call the deity before the Theyyam appears. They're worth hearing." },
+  { ok: false, head: "No alcohol, no smoking", body: "Some areas may be closed to some visitors. Follow the locals." },
+];
+const moves: Rule[] = [
+  { ok: false, head: "Don't block the path", body: "A Theyyam can turn or run without warning." },
+  { ok: false, head: "Don't touch", body: "Not the performer, the costume or the props, unless the Theyyam reaches for you." },
+  { ok: true, head: "Stay behind the line", body: "Ropes, chalk or a row of elders mark the ritual space." },
+  { ok: true, head: "Fire forms: step back", body: "Embers fly. Keep children close and well back." },
+];
+const photos: Rule[] = [
+  { ok: false, head: "Never use flash", body: "It distracts the performer and the people praying. Raise your ISO instead." },
+  { ok: false, head: "Don't block anyone's view", body: "Don't stand in front of devotees, and don't climb walls or shrine steps for an angle." },
+  { ok: true, head: "Ask first", body: "Ask the committee before close-ups or shooting in the green room (aniyara). Some kavus don't allow photos at all." },
+  { ok: true, head: "Drones only with permission", body: "And put the phone down for the big moments. Just watch." },
+];
+const kit = [
+  "Torch: village paths are dark",
+  "Small notes for dakshina and tea",
+  "Water and mosquito repellent",
+  "A shawl for the 3 am chill",
+  "Power bank",
+  "Earplugs: the chenda is loud",
+  "Patience. Theyyams run late.",
+];
+
+const crumbs = [
+  { name: "Home", href: "/" },
+  { name: title, href: "/theyyam" },
+];
+---
+
+<Base title={title} seoTitle="Theyyam guide for first-time visitors" description={description} breadcrumbs={crumbs} noindex ogImage={faceTorch.src}>
+  <header class="hero band-green">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">North Malabar · Kannur and Kasaragod · Season 2026–27</p>
+        <h1 class="h-page">The Theyyam guide</h1>
+        <p class="lede">Etiquette and travel notes for your first night with the gods.</p>
+        <div class="first card">
+          <p class="eyebrow">Read this first</p>
+          <p class="first-head">It's worship, not a show.</p>
+          <p>
+            For one night, a performer becomes the deity. The people around you have come to pray and to be blessed.
+            You're a guest at someone's prayer, so act like one.
+          </p>
+        </div>
+      </div>
+      <figure class="hero-img">
+        <Img src={faceTorch} alt="A Theyyam's painted face lit by torches at a kavu in Kannur" sizes="(min-width: 900px) 420px, 100vw" priority aspect="4/5" />
+      </figure>
+    </div>
+  </header>
+
+  <nav class="toc container" aria-label="In this guide">
+    <ol>
+      {toc.map(([id, label], i) => <li><a href={`#${id}`}><span>{String(i + 1).padStart(2, "0")}</span>{label}</a></li>)}
+    </ol>
+  </nav>
+
+  <script is:inline>
+    // Lock the guide before it paints, unless this browser already unlocked it.
+    try {
+      if (localStorage.getItem("ss:guide:theyyam") !== "1") document.documentElement.dataset.guideLocked = "";
+    } catch {
+      document.documentElement.dataset.guideLocked = "";
+    }
+  </script>
+
+  <div class="container guide-gate-wrap">
+    <aside class="guide-gate" data-guide-gate aria-labelledby="gate-heading">
+      <p class="eyebrow">Free guide</p>
+      <h2 id="gate-heading" class="gate-title">Enter your email to open the full guide</h2>
+      <p class="gate-lead">All nine sections open on this page straight away. You'll also get the Sanchari Letter, our occasional travel newsletter, with an unsubscribe link in every email.</p>
+      <Form name="guide-unlock" tone="dark" privacy="We use your email to add you to the Sanchari Letter. Every letter has a one-click unsubscribe link.">
+        <input type="hidden" name="guide" value="theyyam" />
+        <EmailRow button="Open the guide" idPrefix="gu" />
+      </Form>
+    </aside>
+  </div>
+
+  <div id="guide" data-guide-body tabindex="-1">
+  <div class="container guide">
+    <section id="when" class="block">
+      <p class="eyebrow">01 · When to go</p>
+      <h2 class="h-section">Late October to May</h2>
+      <div class="season" role="img" aria-label="Theyyam season: from late October to May. June to September is off-season.">
+        {months.map(([m, s]) => <div class={`m ${s}`}><span>{m}</span></div>)}
+      </div>
+      <p class="small muted season-note">About seven months a year.</p>
+      <dl class="facts">
+        <div><dt>Opens on Thulam 10</dt><dd>The season starts on the 10th of the Malayalam month Thulam, which falls in late October or early November.</dd></div>
+        <div><dt>Closes in mid-Edavam</dt><dd>Late May or early June. Madayi Kavu closes Kannur's season, and Mannampurath Kavu in Nileshwar closes Kasaragod's.</dd></div>
+        <div><dt>Dates move every year</dt><dd>Each kavu follows the Malayalam calendar. Book flexible nights and confirm the date locally.</dd></div>
+      </dl>
+    </section>
+
+    <section id="find" class="block">
+      <p class="eyebrow">02 · Finding tonight's Theyyam</p>
+      <h2 class="h-section">Ask a local. Then check again.</h2>
+      <ol class="steps">
+        <li><strong>Your homestay host,</strong> or your auto driver. Locals know which kavu is "on" tonight.</li>
+        <li><strong>Posters and local pages.</strong> Kavu notice boards and the local pages of Malayalam dailies.</li>
+        <li><strong>Confirm on the day.</strong> Timings shift. Ask what time the Theyyam is expected to appear.</li>
+      </ol>
+    </section>
+
+    <section id="getting-there" class="block">
+      <p class="eyebrow">03 · Getting there</p>
+      <h2 class="h-section">Base yourself in the north</h2>
+      <dl class="facts">
+        <div><dt>Fly into Kannur</dt><dd>Kannur International Airport is at Mattannur. Mangaluru and Kozhikode airports also work.</dd></div>
+        <div><dt>Or take the train</dt><dd>Kannur, Payyanur, Nileshwar and Kasaragod stations are all on the coastal line.</dd></div>
+        <div><dt>Stay close</dt><dd>Kannur town, Payyanur or Nileshwar. A local homestay is the best way to hear about tonight's kavu.</dd></div>
+        <div><dt>Book your ride home</dt><dd>Most kavus are in villages and run till dawn. Fix a return auto before you go: there are few rides at 3 am.</dd></div>
+      </dl>
+    </section>
+
+    <figure class="wide">
+      <Img src={bows} alt="Devotees bowing as a Theyyam passes through the crowd" sizes="(min-width: 900px) 760px, 100vw" aspect="16/10" />
+    </figure>
+
+    <section id="dress" class="block">
+      <p class="eyebrow">04 · Dress and arrival</p>
+      <h2 class="h-section">Dress like you're visiting a temple</h2>
+      <ul class="rules">{dress.map((r) => <li class={r.ok ? "do" : "dont"}><span class="mark" aria-label={r.ok ? "Do" : "Don't"}>{r.ok ? "✓" : "✕"}</span><div><strong>{r.head}</strong><p>{r.body}</p></div></li>)}</ul>
+    </section>
+
+    <section id="moves" class="block">
+      <p class="eyebrow">05 · When the Theyyam moves</p>
+      <h2 class="h-section">Give the god the way</h2>
+      <ul class="rules">{moves.map((r) => <li class={r.ok ? "do" : "dont"}><span class="mark" aria-label={r.ok ? "Do" : "Don't"}>{r.ok ? "✓" : "✕"}</span><div><strong>{r.head}</strong><p>{r.body}</p></div></li>)}</ul>
+      <figure class="wide">
+        <Img src={fireCrowd} alt="A crowd watching a fire Theyyam from behind the line" sizes="(min-width: 900px) 760px, 100vw" aspect="16/10" />
+      </figure>
+    </section>
+
+    <section id="blessing" class="block split">
+      <div>
+        <p class="eyebrow">06 · Receiving a blessing</p>
+        <h2 class="h-section">Join the line. Copy the devotee before you.</h2>
+        <ol class="steps">
+          <li><strong>Wait your turn.</strong> Devotees queue to meet the Theyyam. Join quietly at the back.</li>
+          <li><strong>Receive with your right hand.</strong> You may be given turmeric or rice (kuri). Cup your hands and touch it to your forehead.</li>
+          <li><strong>Offer dakshina.</strong> Many devotees offer a small note. Watch what the person before you does.</li>
+        </ol>
+      </div>
+      <figure class="tall">
+        <Img src={blessing} alt="A Theyyam blessing a devotee" sizes="(min-width: 900px) 300px, 100vw" aspect="4/5" />
+      </figure>
+    </section>
+
+    <section id="photos" class="block split">
+      <div>
+        <p class="eyebrow">07 · Photography</p>
+        <h2 class="h-section">Devotees first. Camera second.</h2>
+        <ul class="rules">{photos.map((r) => <li class={r.ok ? "do" : "dont"}><span class="mark" aria-label={r.ok ? "Do" : "Don't"}>{r.ok ? "✓" : "✕"}</span><div><strong>{r.head}</strong><p>{r.body}</p></div></li>)}</ul>
+      </div>
+      <figure class="tall">
+        <Img src={phoneGod} alt="A phone held up to film a Theyyam" sizes="(min-width: 900px) 300px, 100vw" aspect="4/5" />
+      </figure>
+    </section>
+  </div>
+
+  <section id="support" class="band-green support">
+    <div class="container support-grid">
+      <figure class="tall">
+        <Img src={monsoon} alt="Monsoon rain on a window in North Malabar" sizes="(min-width: 900px) 320px, 100vw" aspect="4/5" />
+      </figure>
+      <div>
+        <p class="eyebrow">08 · Supporting the performer</p>
+        <h2 class="h-section">The god goes home to daily-wage work</h2>
+        <p class="lede">
+          The season lasts about seven months, and the honorarium is small. In the monsoon, many performers build, dig and drive autos.
+        </p>
+        <ol class="steps on-dark">
+          <li><strong>Give dakshina in person.</strong> When the Theyyam blesses you, your offering goes to the performer directly.</li>
+          <li><strong>Ask how support reaches them.</strong> Ask the temple committee, or the tharavadu (ancestral family) that hosts the Theyyam, how contributions reach the performers, drummers and costume makers.</li>
+          <li><strong>Credit them when you post.</strong> Name the Theyyam and the kavu, not just "Kerala festival".</li>
+          <li><strong>Spend locally.</strong> Homestays, local guides, autos and the kavu's food stalls.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <div class="container guide">
+    <section id="kit" class="block">
+      <p class="eyebrow">09 · Your night kit</p>
+      <h2 class="h-section">Pack for dusk to dawn</h2>
+      <ul class="kit">{kit.map((k) => <li>{k}</li>)}</ul>
+      <div class="annadanam card">
+        <p class="eyebrow">Annadanam</p>
+        <p>Many kavus serve a free meal. Accept it, join the queue and eat what you take.</p>
+      </div>
+    </section>
+
+    <section class="close">
+      <blockquote>"We photograph the god. Almost nobody asks about the man."</blockquote>
+      <p class="close-line">Stay till dawn. Ask about the man.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href={socials[0].href} rel="noopener">Follow @soul.sanchari</a>
+        <a class="btn btn-outline" href="/blog/how-to-watch-a-theyyam-with-respect">Read the full story</a>
+      </div>
+      <p class="small muted">
+        More: <a href="/blog/theyyam-ritual-art-north-kerala">Theyyam, the ritual art of North Kerala</a> ·
+        <a href="/blog/theyyam-every-day-parassinikkadavu-muthappan">The Theyyam you can see every day</a> ·
+        <a href="/destinations/kerala">Kerala</a>
+      </p>
+      <p class="small muted">Customs differ from kavu to kavu. When in doubt, ask an elder and do what devotees do. Photos: Soul Sanchari.</p>
+    </section>
+  </div>
+  </div>
+</Base>
+
+<script>
+  document.addEventListener("ss:form-result", (e) => {
+    const { form, data } = (e as CustomEvent<{ form: string; data?: { guide?: unknown } }>).detail;
+    if (form !== "guide-unlock" || data?.guide !== "theyyam") return;
+    try {
+      localStorage.setItem("ss:guide:theyyam", "1");
+    } catch {
+      // Not remembered on this device; the guide still opens now.
+    }
+    delete document.documentElement.dataset.guideLocked;
+    const body = document.getElementById("guide");
+    body?.focus({ preventScroll: true });
+    body?.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+  });
+</script>
+
+<style is:global>
+  [data-guide-gate] {
+    display: none;
+  }
+  :root[data-guide-locked] [data-guide-gate] {
+    display: grid;
+  }
+  :root[data-guide-locked] [data-guide-body] {
+    display: none;
+  }
+</style>
+
+<style>
+  .guide-gate-wrap {
+    max-width: calc(760px + 2 * var(--gutter));
+    padding-block: 24px 64px;
+  }
+  .guide-gate {
+    gap: 14px;
+    padding: 28px 24px;
+    background: var(--green);
+    color: var(--on-dark);
+    border-radius: var(--r-card);
+    box-shadow: var(--shadow-card);
+  }
+  .guide-gate .eyebrow {
+    color: var(--gold);
+  }
+  .gate-title {
+    font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+    color: var(--white);
+    margin: 0;
+  }
+  .gate-lead {
+    margin: 0;
+    color: var(--on-dark-soft);
+  }
+  #guide:focus {
+    outline: none;
+  }
+  .hero {
+    padding-block: 40px 48px;
+  }
+  .hero-grid {
+    display: grid;
+    gap: 32px;
+    align-items: center;
+  }
+  @media (min-width: 900px) {
+    .hero {
+      padding-block: 64px 72px;
+    }
+    .hero-grid {
+      grid-template-columns: minmax(0, 1fr) 420px;
+      gap: 56px;
+    }
+  }
+  .hero-copy {
+    display: grid;
+    gap: 16px;
+  }
+  .hero h1 {
+    margin: 0;
+    color: var(--on-dark);
+  }
+  .hero-img :global(img),
+  .tall :global(img),
+  .wide :global(img) {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    border-radius: var(--r-image);
+    display: block;
+  }
+  figure {
+    margin: 0;
+  }
+  .first {
+    background: var(--cream);
+    color: var(--ink);
+    padding: 20px 22px;
+    border-radius: var(--r-card);
+    border-left: 4px solid var(--gold);
+    margin-top: 8px;
+  }
+  .first p {
+    margin: 0;
+    color: var(--ink-soft);
+  }
+  .first .eyebrow {
+    color: var(--accent-text);
+    margin-bottom: 6px;
+  }
+  .first-head {
+    font-family: var(--display);
+    font-size: 1.5rem;
+    color: var(--ink) !important;
+    margin-bottom: 6px !important;
+  }
+
+  .toc {
+    padding-block: 28px 8px;
+  }
+  .toc ol {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .toc a {
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    min-height: var(--target);
+    padding: 0 14px;
+    border: 1px solid var(--line);
+    border-radius: var(--r-pill);
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 0.875rem;
+    background: var(--white);
+  }
+  .toc a:hover {
+    border-color: var(--green);
+  }
+  .toc span {
+    color: var(--accent-text);
+    font-weight: 600;
+    font-size: 0.75rem;
+  }
+
+  .guide {
+    max-width: calc(760px + 2 * var(--gutter));
+  }
+  .block {
+    padding-block: 44px;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .block h2 {
+    margin: 8px 0 20px;
+  }
+  .wide {
+    margin-block: 8px;
+  }
+  .block .wide {
+    margin-top: 28px;
+  }
+
+  .season {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 3px;
+  }
+  .m {
+    height: 44px;
+    border-radius: 3px;
+    background: var(--line-soft);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 4px;
+    font-size: 0.6875rem;
+    color: var(--ink-muted);
+  }
+  .m.on {
+    background: var(--terracotta);
+    color: var(--white);
+  }
+  .m.half {
+    background: linear-gradient(90deg, var(--line-soft) 50%, var(--terracotta) 50%);
+  }
+  .m.half span {
+    background: rgb(255 255 255 / 0.85);
+    color: var(--ink);
+    padding: 0 2px;
+    border-radius: 2px;
+  }
+  .season-note {
+    margin: 8px 0 20px;
+  }
+
+  .facts {
+    display: grid;
+    gap: 16px;
+    margin: 0;
+  }
+  .facts div {
+    padding-left: 16px;
+    border-left: 3px solid var(--gold);
+  }
+  .facts dt {
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .facts dd {
+    margin: 2px 0 0;
+    color: var(--ink-soft);
+  }
+
+  .steps {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: s;
+    display: grid;
+    gap: 14px;
+  }
+  .steps li {
+    counter-increment: s;
+    position: relative;
+    padding-left: 44px;
+    color: var(--ink-soft);
+  }
+  .steps li::before {
+    content: counter(s);
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--green);
+    color: var(--on-dark);
+    font-weight: 700;
+    font-size: 0.875rem;
+    display: grid;
+    place-items: center;
+  }
+  .steps strong {
+    color: var(--ink);
+  }
+  .steps a {
+    color: var(--accent-text);
+  }
+  .steps.on-dark li {
+    color: var(--on-dark-soft);
+  }
+  .steps.on-dark strong {
+    color: var(--on-dark);
+  }
+  .steps.on-dark li::before {
+    background: var(--gold);
+    color: var(--green-deep);
+  }
+
+  .rules {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 12px;
+  }
+  .rules li {
+    display: grid;
+    grid-template-columns: 32px 1fr;
+    gap: 12px;
+    padding: 14px 16px;
+    background: var(--white);
+    border: 1px solid var(--line-soft);
+    border-radius: var(--r-card);
+  }
+  .rules p {
+    margin: 2px 0 0;
+    color: var(--ink-soft);
+  }
+  .mark {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+  }
+  .do .mark {
+    background: var(--sage);
+    color: var(--green);
+  }
+  .dont .mark {
+    background: #f3dcd3;
+    color: #8a361d;
+  }
+
+  .split {
+    display: grid;
+    gap: 28px;
+  }
+  @media (min-width: 900px) {
+    .split {
+      grid-template-columns: minmax(0, 1fr) 260px;
+      align-items: start;
+    }
+  }
+
+  .support {
+    padding-block: 56px;
+  }
+  .support-grid {
+    display: grid;
+    gap: 32px;
+    max-width: calc(980px + 2 * var(--gutter));
+  }
+  @media (min-width: 900px) {
+    .support {
+      padding-block: 80px;
+    }
+    .support-grid {
+      grid-template-columns: 300px minmax(0, 1fr);
+      gap: 56px;
+      align-items: center;
+    }
+  }
+  .support h2 {
+    margin: 8px 0 16px;
+    color: var(--on-dark);
+  }
+  .support .lede {
+    margin: 0 0 24px;
+  }
+
+  .kit {
+    list-style: none;
+    margin: 0 0 24px;
+    padding: 0;
+    display: grid;
+    gap: 8px;
+  }
+  @media (min-width: 640px) {
+    .kit {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .kit li {
+    padding: 12px 14px 12px 40px;
+    position: relative;
+    background: var(--white);
+    border: 1px solid var(--line-soft);
+    border-radius: var(--r-card);
+    color: var(--ink-soft);
+  }
+  .kit li::before {
+    content: "";
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    width: 14px;
+    height: 14px;
+    margin-top: -7px;
+    border: 2px solid var(--green);
+    border-radius: 3px;
+  }
+  .annadanam {
+    padding: 18px 20px;
+    background: var(--sand);
+    border-radius: var(--r-card);
+  }
+  .annadanam p {
+    margin: 0;
+  }
+  .annadanam .eyebrow {
+    margin-bottom: 4px;
+    color: #8a361d;
+  }
+
+  .close {
+    padding-block: 56px 80px;
+    text-align: center;
+    display: grid;
+    gap: 16px;
+    justify-items: center;
+  }
+  blockquote {
+    margin: 0;
+    font-family: var(--display);
+    font-style: italic;
+    font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.25rem);
+    line-height: 1.25;
+    max-width: 22ch;
+  }
+  .close-line {
+    margin: 0;
+    font-weight: 700;
+    color: var(--accent-text);
+  }
+  .cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+    margin-block: 8px;
+  }
+  .close a:not(.btn) {
+    color: var(--accent-text);
+  }
+  .close .small {
+    max-width: 60ch;
+    margin: 0;
+  }
+</style>

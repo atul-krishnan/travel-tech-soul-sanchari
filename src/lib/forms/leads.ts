@@ -32,6 +32,8 @@ export interface LeadResult {
 /** Recorded next to every row, so there is a record of what the reader agreed to. */
 export const PROMPT_CONSENT = "Unlocked a prompt; told they would join the Sanchari Letter (unsubscribe link in every email)";
 
+export const GUIDE_CONSENT = "Unlocked a guide page; told they would join the Sanchari Letter (unsubscribe link in every email)";
+
 const SHEET_TIMEOUT_MS = 6000;
 
 const leadsLive = () => process.env.LEADS_MODE === "live" || isLive();

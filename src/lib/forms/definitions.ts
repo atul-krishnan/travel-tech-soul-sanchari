@@ -20,6 +20,9 @@ export const VISIT_WINDOWS = {
 
 export const VISITORS_WELCOME = { yes: "Yes", ask: "Ask the committee first", no: "No, devotees only" } as const;
 
+/** Pages unlocked with an email on the page itself (the /theyyam DM guide). */
+export const GUIDES = ["theyyam"] as const;
+
 export const RESOURCE_FORMATS = {
   checklist: "Checklist (PDF)",
   sheet: "Spreadsheet",
@@ -114,6 +117,15 @@ export const forms = {
     schema: z.object({
       email,
       prompt: z.string().trim().regex(/^[a-z0-9-]{1,80}$/, "Unknown prompt."),
+      page: path,
+    }),
+  },
+  "guide-unlock": {
+    label: "Guide unlock",
+    action: "unlock",
+    schema: z.object({
+      email,
+      guide: z.enum(GUIDES, { error: "Unknown guide." }),
       page: path,
     }),
   },

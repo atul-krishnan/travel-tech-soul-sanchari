@@ -4,7 +4,7 @@ import { forms, HONEYPOT, STARTED, type FormName, VISIT_WINDOWS, VISITORS_WELCOM
 import { isBot, rateLimit, clientKey } from "./spam";
 import { sendMail, type Mail } from "./mail";
 import { subscribe } from "./mailerlite";
-import { saveLead, PROMPT_CONSENT } from "./leads";
+import { saveLead, PROMPT_CONSENT, GUIDE_CONSENT } from "./leads";
 
 /** The gated part of a prompt page, returned only after a valid email is entered. */
 export interface UnlockedPrompt {
@@ -21,7 +21,7 @@ export interface FormResult {
   errors?: Record<string, string>;
   retryAfter?: number;
   /** Extra payload for the page, for example the unlocked prompt. */
-  data?: { prompt: UnlockedPrompt };
+  data?: { prompt: UnlockedPrompt } | { guide: string };
 }
 
 export interface Deps {
@@ -43,6 +43,7 @@ export const SUCCESS: Record<FormName, string> = {
   kavu: "Thank you. We will check these details with the committee before anything is listed.",
   "resource-gate": "Sent. Check your inbox for the file.",
   "prompt-unlock": "Unlocked. Your prompt is on this page.",
+  "guide-unlock": "Unlocked. The full guide is below.",
   "resource-request": "Thank you. If enough readers ask, it goes on the list.",
   "suggest-place": "Thank you. We read every suggestion.",
   contact: "Thank you. Your message is with the editor.",
@@ -87,6 +88,7 @@ export async function handleForm(name: FormName, input: FormData | Record<string
 
   try {
     if (name === "prompt-unlock") return await unlock(parsed.data as Record<string, unknown>, deps);
+    if (name === "guide-unlock") return await unlockGuide(parsed.data as Record<string, unknown>, deps);
     const ok = await deliver(name, parsed.data as Record<string, unknown>, deps);
     return ok ? { status: 200, ok: true, message: SUCCESS[name] } : { status: 502, ok: false, message: FAILURE };
   } catch (err) {
@@ -110,6 +112,21 @@ async function unlock(d: Record<string, unknown>, deps: Deps): Promise<FormResul
     console.error("[forms] prompt-unlock: sign-up not stored", err instanceof Error ? err.message : err);
   }
   return { status: 200, ok: true, message: SUCCESS["prompt-unlock"], data: { prompt: found } };
+}
+
+/**
+ * Guide unlock (/theyyam): store the sign-up and tell the page to open the guide.
+ * Like the prompt unlock, the reader still gets the guide if the store is down.
+ */
+async function unlockGuide(d: Record<string, unknown>, deps: Deps): Promise<FormResult> {
+  const guide = String(d.guide);
+  try {
+    const saved = await deps.saveLead({ email: String(d.email), source: `guide:${guide}`, page: String(d.page ?? "/"), consent: GUIDE_CONSENT });
+    if (!saved.ok) console.error(`[forms] guide-unlock: sign-up not stored (${saved.error})`);
+  } catch (err) {
+    console.error("[forms] guide-unlock: sign-up not stored", err instanceof Error ? err.message : err);
+  }
+  return { status: 200, ok: true, message: SUCCESS["guide-unlock"], data: { guide } };
 }
 
 async function deliver(name: FormName, d: Record<string, unknown>, deps: Deps): Promise<boolean> {
@@ -175,7 +192,8 @@ async function deliver(name: FormName, d: Record<string, unknown>, deps: Deps): 
       return true;
     }
     case "prompt-unlock":
-      return false; // handled by unlock() above, never reaches here
+    case "guide-unlock":
+      return false; // handled by unlock() / unlockGuide() above, never reaches here
     case "resource-request":
       return (await editor(`Resource request: ${String(d.what).slice(0, 60)}`, [["Planning", d.what], ["Preferred format", label(RESOURCE_FORMATS, d.format)], ["Reply to", d.email]], { replyTo: (d.email as string) || undefined })).ok;
     case "suggest-place":

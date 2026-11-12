@@ -29,6 +29,7 @@ const valid: Record<keyof typeof forms, Record<string, unknown>> = {
   kavu: { kavu: "Example kavu", village: "Village, Kannur", dates: "14 to 16 January", visitors: "yes", contact: "committee@example.com", permission: "on" },
   "resource-gate": { email: "reader@example.com", resource: "monsoon-packing-checklist" },
   "prompt-unlock": { email: "reader@example.com", prompt: "woven-atlas" },
+  "guide-unlock": { email: "reader@example.com", guide: "theyyam" },
   "resource-request": { what: "A family trip to Rajasthan", format: "checklist" },
   "suggest-place": { place: "Majuli", region: "india-east-northeast", why: "River island culture" },
   contact: { name: "Asha", email: "asha@example.com", topic: "story-idea", message: "Hello" },
@@ -123,6 +124,31 @@ describe("delivery", () => {
     const d = deps({ sendMail: vi.fn(async () => ({ ok: false, mode: "test" as const, error: "down" })) });
     const res = await handleForm("contact", { ...valid.contact, _started: started }, "4.4.4.5", d);
     expect(res).toMatchObject({ status: 502, ok: false });
+  });
+});
+
+describe("guide unlock", () => {
+  it("stores the sign-up and tells the page to open the guide", async () => {
+    const d = deps();
+    const res = await handleForm("guide-unlock", { email: "reader@example.com", guide: "theyyam", page: "/theyyam", _started: started }, "7.7.8.1", d);
+    expect(res).toMatchObject({ status: 200, ok: true, data: { guide: "theyyam" } });
+    expect(d.saveLead.mock.calls[0][0]).toMatchObject({ email: "reader@example.com", source: "guide:theyyam", page: "/theyyam" });
+    expect(d.sendMail).not.toHaveBeenCalled();
+  });
+
+  it("still opens the guide when the sign-up store is down", async () => {
+    const err = vi.spyOn(console, "error").mockImplementation(() => {});
+    const d = deps({ saveLead: vi.fn(async () => ({ ok: false, mode: "live" as const, error: "Sheet responded 500" })) });
+    const res = await handleForm("guide-unlock", { ...valid["guide-unlock"], _started: started }, "7.7.8.2", d);
+    expect(res).toMatchObject({ status: 200, ok: true, data: { guide: "theyyam" } });
+    err.mockRestore();
+  });
+
+  it("rejects an unknown guide", async () => {
+    const d = deps();
+    const res = await handleForm("guide-unlock", { email: "reader@example.com", guide: "nope", _started: started }, "7.7.8.3", d);
+    expect(res).toMatchObject({ status: 422, ok: false });
+    expect(d.saveLead).not.toHaveBeenCalled();
   });
 });
 

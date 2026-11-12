@@ -1,6 +1,6 @@
 # Store prompt sign-ups in a Google Sheet (owner)
 
-When someone unlocks a prompt on `/prompts/...`, the site adds one row to a private Google Sheet:
+When someone unlocks a prompt on `/prompts/...`, or the Theyyam guide on `/theyyam` (Source column `guide:theyyam`), the site adds one row to a private Google Sheet:
 time, email, which prompt, which page, and the wording the reader agreed to. No email is sent
 and nothing needs a paid plan. About 10 minutes.
 

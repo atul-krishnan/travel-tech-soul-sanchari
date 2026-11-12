@@ -18,8 +18,10 @@ interface Props {
   stories: Story[];
   heroImage: ImageMetadata;
   heroAlt: string;
+  heroCredit?: string;
+  heroCreditUrl?: string;
 }
-const { stories, heroImage, heroAlt } = Astro.props;
+const { stories, heroImage, heroAlt, heroCredit, heroCreditUrl } = Astro.props;
 
 const fieldGuide = byId(stories, "how-to-watch-a-theyyam-with-respect");
 const dataStory = byId(stories, "kerala-visitors-few-go-north");
@@ -50,6 +52,11 @@ const reads = [
   </div>
   <figure class="hero-media">
     <Img src={heroImage} alt={heroAlt} sizes="(min-width: 900px) 560px, 100vw" priority />
+    {heroCredit && (
+      <figcaption>
+        Photo: {heroCreditUrl ? <a href={heroCreditUrl} rel="noopener">{heroCredit}</a> : heroCredit}
+      </figcaption>
+    )}
   </figure>
 </section>
 

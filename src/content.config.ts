@@ -64,6 +64,8 @@ const stories = defineCollection({
         caption: z.string().optional(),
         /** Optional. Shown under the image only when set. */
         credit: z.string().optional(),
+        /** Optional. Where the photo came from (e.g. its Wikimedia Commons page); the credit links to it. */
+        creditUrl: z.url().optional(),
       }),
       sponsored: z.boolean().default(false),
       sponsor: z.string().optional(),
@@ -128,7 +130,7 @@ const destinations = defineCollection({
       /** "Theyyam season · Temple towns · Backwaters" */
       tagline: z.string(),
       summary: z.string(),
-      hero: z.object({ image: image(), alt: z.string().min(1), credit: z.string().optional() }),
+      hero: z.object({ image: image(), alt: z.string().min(1), credit: z.string().optional(), creditUrl: z.url().optional() }),
       /** Key into src/data/when-to-go.json, when the destination has a row */
       season: z.string().optional(),
       order: z.number().default(100),

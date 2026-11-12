@@ -179,7 +179,12 @@ const faqLd = d.faqs.length
           {(d.hero.caption || d.hero.credit) && (
             <figcaption>
               {d.hero.caption}
-              {d.hero.credit && <span class="credit"> Photo: {d.hero.credit}</span>}
+              {d.hero.credit && (
+                <span class="credit">
+                  {" "}Photo:{" "}
+                  {d.hero.creditUrl ? <a href={d.hero.creditUrl} rel="noopener">{d.hero.credit}</a> : d.hero.credit}
+                </span>
+              )}
             </figcaption>
           )}
         </figure>

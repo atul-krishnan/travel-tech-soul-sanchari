@@ -5,8 +5,10 @@ region: north
 tagline: "Forts · Stepwells · Crafts"
 summary: "Palaces, forts, stepwells, desert roads, craft towns, and the etiquette of travelling through royal and rural histories."
 hero:
-  image: "../../assets/images/rajasthan-stepwell.jpg"
-  alt: "Symmetric stone steps descending into a historic Rajasthan stepwell"
+  image: "../../assets/images/udaipur-lake-pichola-city-palace.jpg"
+  alt: "Ghats and old houses on Lake Pichola in Udaipur, with the City Palace rising behind in soft light"
+  credit: "Jakub Hałun, CC BY-SA 4.0, via Wikimedia Commons, cropped"
+  creditUrl: "https://commons.wikimedia.org/wiki/File:20191207_Lake_Pichola,_City_Palace,_Udaipur,_1516_7254.jpg"
 season: rajasthan
 order: 3
 bestTime: "October to March, when desert days are warm and nights are cool. Avoid April to June, when temperatures cross 45°C."

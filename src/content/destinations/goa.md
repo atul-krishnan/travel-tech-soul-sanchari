@@ -6,8 +6,10 @@ region: west
 tagline: "Coast roads · Old Goa · Slow beaches"
 summary: "Portuguese churches, red-laterite villages, spice farms in the interior, and a coastline that rewards those who explore beyond the beach-shack strip. Goa is richer for slow travellers than its party reputation suggests."
 hero:
-  image: "../../assets/images/goa-heritage-lanes.jpg"
-  alt: "Colorful Portuguese-era houses and a white church on a quiet Goan heritage lane"
+  image: "../../assets/images/goa-palolem-beach.jpg"
+  alt: "The curving sand of Palolem beach in South Goa, fringed by coconut palms and beach huts"
+  credit: "Nico Crisafulli, CC BY 2.0, via Wikimedia Commons, cropped"
+  creditUrl: "https://commons.wikimedia.org/wiki/File:Palolem_Beach_(5580920479).jpg"
 season: goa
 order: 6
 bestTime: "November to February for dry, comfortable weather and a lively atmosphere. The monsoon (June to September) is lush, quiet, and cheap — many shacks close, but the green interior is at its best."

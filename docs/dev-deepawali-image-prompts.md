@@ -8,10 +8,10 @@
 | `dev-deepawali-diya-patterns-from-boat.jpg` | original photo (lamp patterns seen from a boat) | Data story card |
 | `ganga-gulls-from-boat-sunrise.jpg` | original photo (gulls from a boat at sunrise) | "Where to watch" hero |
 | `plan-dev-deepawali-trip-desk.jpg` | AI image (Veo) | Trip planner hero |
-| `dev-deepawali-etiquette-ghat-steps.jpg` | AI image (Veo) | Etiquette hero |
-| `varanasi-ghats-dawn-boats.jpg` | AI image (Veo) | Varanasi destination hero |
+| `dev-deepawali-diyas-ghat-steps.jpg` | Wikimedia Commons photo by Goutam1962 (see `docs/image-credits.md`) | Etiquette hero |
+| `varanasi-ghats-dawn-boats.jpg` | Wikimedia Commons photo by Schwiki (see `docs/image-credits.md`) | Varanasi destination hero |
 
-The three AI images were trimmed at the bottom edge to remove the generator's corner mark. The story pages label them
+The one AI image left (the trip-planner desk) was trimmed at the bottom edge to remove the generator's corner mark. Its page labels it
 `credit: "Illustration, generated with AI"`, matching the other AI images on the site. The original photos carry no
 credit line. The destination page does not show a credit line.
 

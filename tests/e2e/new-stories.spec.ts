@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 const stories = [
   { path: "/blog/how-to-watch-a-theyyam-with-respect", faqs: 4, sources: 4, credit: "Wikimedia Commons" },
   { path: "/blog/theyyam-every-day-parassinikkadavu-muthappan", faqs: 3, sources: 3, credit: "Wikimedia Commons" },
-  { path: "/blog/hornbill-festival-2026-how-to-go", faqs: 3, sources: 5, credit: "Illustration, generated with AI" },
+  { path: "/blog/hornbill-festival-2026-how-to-go", faqs: 3, sources: 5, credit: "Wikimedia Commons" },
 ];
 
 for (const s of stories) {

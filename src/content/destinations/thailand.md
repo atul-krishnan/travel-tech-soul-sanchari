@@ -5,8 +5,10 @@ region: international
 tagline: "A first trip abroad"
 summary: "Temples, street food, islands, and friendly logistics — one of the smoothest first international trips for Indian travellers."
 hero:
-  image: "../../assets/images/thailand-temple-market.jpg"
-  alt: "Thai temple market scene with street food and warm evening light"
+  image: "../../assets/images/thailand-railay-longtails.jpg"
+  alt: "Longtail boats pulled up on West Railay beach in Krabi, Thailand, below limestone cliffs"
+  credit: "Krzysztof Golik, CC BY-SA 4.0, via Wikimedia Commons, cropped"
+  creditUrl: "https://commons.wikimedia.org/wiki/File:West_Rai_Leh_(3).jpg"
 season: thailand
 order: 8
 bestTime: "November to February for cool, dry weather. March to May is hot; June to October is the green, rainy, cheaper season."

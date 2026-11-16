@@ -5,8 +5,10 @@ region: international
 tagline: "North to south, by region"
 summary: "Old towns, limestone bays, coffee culture, and long scenic routes — a high-value, culturally rich trip that still feels familiar to Indian palates."
 hero:
-  image: "../../assets/images/vietnam-lantern-riverside.jpg"
-  alt: "Lantern-lit riverside street in Vietnam at dusk"
+  image: "../../assets/images/vietnam-ha-long-bay.jpg"
+  alt: "A wooden junk sailing among the forested limestone islands of Ha Long Bay, Vietnam"
+  credit: "Arianos, public domain, via Wikimedia Commons, cropped"
+  creditUrl: "https://commons.wikimedia.org/wiki/File:Asia_Cruise_Junk_in_Halong_bay.JPG"
 order: 10
 bestTime: "Vietnam is long, so seasons vary: March to April and September to November are the safest country-wide windows."
 howToReach: "One-stop and some direct flights to Hanoi and Ho Chi Minh City from India. An e-visa is available for Indian travellers (confirm current rules)."

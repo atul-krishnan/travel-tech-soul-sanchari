@@ -5,8 +5,10 @@ region: south
 tagline: "Coffee country in monsoon"
 summary: "Misty coffee estates, spice plantations, forest streams, and easy ghat drives — Karnataka's green hill country, made for slow weekends."
 hero:
-  image: "../../assets/images/coorg-coffee-estate-road.jpg"
-  alt: "Wet coffee estate road curving through misty Coorg plantations"
+  image: "../../assets/images/coorg-mandalpatti-hills.jpg"
+  alt: "Rolling grassy ridges of Mandalpatti near Madikeri in Coorg, with mist drifting over the hills"
+  credit: "Lahar Jadav, CC0, via Wikimedia Commons, cropped"
+  creditUrl: "https://commons.wikimedia.org/wiki/File:Mandalpatti_Peak,_coorg.jpg"
 season: coorg
 order: 9
 bestTime: "October to March for clear, cool weather; June to September for full monsoon green (and heavier rain)."

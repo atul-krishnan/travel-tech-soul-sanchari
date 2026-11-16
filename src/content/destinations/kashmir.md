@@ -6,8 +6,10 @@ region: north
 tagline: "Dal Lake · Gulmarg · Sonamarg"
 summary: "Dal Lake houseboats at dawn, the wide meadows of Gulmarg, the Lidder valley road to Pahalgam — Kashmir is a place of real scale and beauty, best experienced slowly and with local guidance."
 hero:
-  image: "../../assets/images/kashmir-dal-lake-summer.jpg"
-  alt: "Dal Lake shikaras and houseboats below snow-capped Kashmir mountains"
+  image: "../../assets/images/kashmir-dal-lake-shikaras.jpg"
+  alt: "Shikaras gliding across Dal Lake near Hazratbal in Srinagar, below snow-covered mountains"
+  credit: "Suhail Skindar Sofi, CC BY-SA 4.0, via Wikimedia Commons, cropped"
+  creditUrl: "https://commons.wikimedia.org/wiki/File:Dal_Lake_Hazratbal_Srinagar.jpg"
 season: kashmir
 order: 5
 bestTime: "April to June for blooming meadows, mild temperatures, and clear mountain views. December to February for snow in Gulmarg and Pahalgam, but cold in Srinagar."

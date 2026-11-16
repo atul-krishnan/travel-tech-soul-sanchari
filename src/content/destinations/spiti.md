@@ -5,8 +5,10 @@ region: north
 tagline: "High passes · Acclimatisation"
 summary: "Monasteries above 4,000 m, river crossings, fossil villages, and one of India's most demanding and rewarding mountain road trips."
 hero:
-  image: "../../assets/images/spiti-valley-road.jpg"
-  alt: "High mountain road cutting through Spiti Valley's cold desert landscape"
+  image: "../../assets/images/spiti-key-monastery.jpg"
+  alt: "Key Monastery stacked on a hill above the Spiti river valley, with sun breaking over the mountains behind"
+  credit: "Prasad Gaude, CC BY-SA 4.0, via Wikimedia Commons, cropped"
+  creditUrl: "https://commons.wikimedia.org/wiki/File:Key_Monastery_-_Spiti_-Himachal_Pradesh_MG_6796.jpg"
 season: spiti
 order: 2
 bestTime: "Mid-June to September for the full Manali–Spiti circuit; the Shimla side stays open longer. Winter is for the truly prepared only."

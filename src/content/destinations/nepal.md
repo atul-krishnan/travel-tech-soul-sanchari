@@ -6,8 +6,10 @@ region: international
 tagline: "Trails, valleys and towns"
 summary: "No passport required for Indian citizens — just Aadhaar or voter ID. Nepal combines Himalayan trekking, UNESCO-listed temple squares, and lakeside towns at budgets that work well for Indian travellers."
 hero:
-  image: "../../assets/images/nepal-himalayan-temple-view.jpg"
-  alt: "Nepal temple rooftops and prayer flags overlooking a Himalayan valley"
+  image: "../../assets/images/nepal-phewa-annapurna.jpg"
+  alt: "Phewa Lake at Pokhara below green hills, with the snow peaks of Machhapuchhre and the Annapurna range behind"
+  credit: "Jmhullot, CC BY 3.0, via Wikimedia Commons, cropped"
+  creditUrl: "https://commons.wikimedia.org/wiki/File:The_Annapurna_range_from_Pokhara.jpg"
 season: nepal
 order: 12
 bestTime: "October and November for the clearest skies and the best mountain views. March to May is also reliable. Monsoon (June to September) is green but clouds hide the Himalayas."

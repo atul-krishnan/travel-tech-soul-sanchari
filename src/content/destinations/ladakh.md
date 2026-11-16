@@ -5,8 +5,10 @@ region: north
 tagline: "Passes · Monasteries · Road trips"
 summary: "The big one for Indian riders and road-trippers: 5,000 m passes, turquoise lakes, Buddhist monasteries, and serious altitude."
 hero:
-  image: "../../assets/images/ladakh-high-pass-road.jpg"
-  alt: "Ladakh high-pass road with prayer flags and cold desert mountains"
+  image: "../../assets/images/ladakh-pangong-tso.jpg"
+  alt: "The deep blue water of Pangong Tso in eastern Ladakh between bare brown mountains under a wide sky"
+  credit: "Stanzin1945, CC BY-SA 4.0, via Wikimedia Commons, cropped"
+  creditUrl: "https://commons.wikimedia.org/wiki/File:Pangong_Tso_in_eastern_Ladakh(Changthang).jpg"
 season: ladakh
 order: 4
 bestTime: "Mid-June to September, when the Srinagar and Manali highways are both open and lake roads are clear."

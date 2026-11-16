@@ -5,8 +5,10 @@ region: international
 tagline: "Beyond the beach clubs"
 summary: "Rice terraces, temple culture, volcano sunrises, and beach towns — a famously easy and value-rich introduction to long-haul travel."
 hero:
-  image: "../../assets/images/bali-rice-temple.jpg"
-  alt: "Balinese temple gate overlooking green rice terraces near Ubud"
+  image: "../../assets/images/bali-ulun-danu-bratan.jpg"
+  alt: "The tiered meru shrines of Pura Ulun Danu Bratan standing on Lake Bratan in Bali, with cloud over the hills behind"
+  credit: "Konstantinos Trovas, CC BY-SA 3.0, via Wikimedia Commons, cropped"
+  creditUrl: "https://commons.wikimedia.org/wiki/File:Pura_Bratan_Bali.jpg"
 season: bali
 order: 11
 bestTime: "April to October is the dry season and the best time to visit. November to March is wetter but greener and quieter."

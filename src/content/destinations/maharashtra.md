@@ -5,8 +5,10 @@ region: west
 tagline: "Weekend road trips · Forts and ghats · Konkan coast"
 summary: "A state made for road trips: basalt forts, Konkan villages, monsoon ghats, temple towns, and long motorcycle weekends."
 hero:
-  image: "../../assets/images/maharashtra-fort.jpg"
-  alt: "Basalt hill fort gateway in Maharashtra at golden hour"
+  image: "../../assets/images/maharashtra-raigad-fort.jpg"
+  alt: "Round basalt bastions of Raigad fort in Maharashtra rising above monsoon-green slopes"
+  credit: "Rajalakshendra, CC BY-SA 4.0, via Wikimedia Commons, cropped"
+  creditUrl: "https://commons.wikimedia.org/wiki/File:Raigad_Fort,_Maharashtra_(2018).jpg"
 highlights: ["Weekend road trips", "Forts and ghats", "Konkan coast"]
 ---
 

@@ -5,8 +5,10 @@ region: east-northeast
 tagline: "Living root bridges · Permits and planning · Slow valleys"
 summary: "Living root bridges, high-altitude lakes, river valleys, and slow hill roads across some of India's greenest, least-rushed states."
 hero:
-  image: "../../assets/images/northeast-root-bridge.jpg"
-  alt: "Living root bridge over a stream in a misty Meghalaya forest"
+  image: "../../assets/images/kaziranga-rhino-wetland.jpg"
+  alt: "A one-horned rhinoceros grazing beside a wetland in Kaziranga National Park, Assam, with a stork nearby"
+  credit: "Rangan Datta Wiki, CC BY-SA 4.0, via Wikimedia Commons, cropped"
+  creditUrl: "https://commons.wikimedia.org/wiki/File:Rhinoceros_at_Western_zone_(Bogori),_Kaziranga_03.jpg"
 bestTime: "October to April is generally the most settled season, with clear skies and easier roads. The monsoon is lush but brings landslides, especially in Meghalaya and the hills. Spring adds rhododendrons and festivals in several states."
 howToReach: "Most first routes start by flying into Guwahati, then go on by road to Kaziranga, Shillong and Cherrapunji."
 gettingAround: "Shared Sumos or a hired cab. Hill roads are slow, so do not stack long transfers on consecutive days, and build in a buffer day when you cross states."

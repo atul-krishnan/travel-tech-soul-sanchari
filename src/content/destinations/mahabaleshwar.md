@@ -5,8 +5,10 @@ region: west
 tagline: "Monsoon viewpoints · Panchgani detours · Slow hill drives"
 summary: "Viewpoints wrapped in cloud, old market lanes, strawberry farms, forest roads, and wet-season drives across the Sahyadris."
 hero:
-  image: "../../assets/images/sahyadri-monsoon-road.jpg"
-  alt: "Wet winding ghat road through misty Sahyadri hills"
+  image: "../../assets/images/mahabaleshwar-arthurs-seat.jpg"
+  alt: "Layered basalt cliffs and forested valleys seen from Arthur's Seat in Mahabaleshwar on a cloudy day"
+  credit: "Vikas Rana, CC BY 2.0, via Wikimedia Commons, cropped"
+  creditUrl: "https://commons.wikimedia.org/wiki/File:Arthur%27s_Seat,_Mahabaleshwar_(4662703926).jpg"
 bestTime: "October to June for clear viewpoints; July to September for full monsoon atmosphere (expect fog and rain)."
 howToReach: "About 120 km from Pune (3 hours) and 250 km from Mumbai (5–6 hours) by road. Nearest railhead is Wathar; nearest airport is Pune."
 gettingAround: "A private car or two-wheeler is most flexible for the scattered viewpoints. Local taxis run fixed-point sightseeing circuits."

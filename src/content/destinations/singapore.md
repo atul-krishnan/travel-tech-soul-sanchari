@@ -5,8 +5,10 @@ region: international
 tagline: "Easy transit · Hawker food · Family friendly"
 summary: "Clean, safe, and effortless to navigate — gardens, hawker food, Little India, and a city that works perfectly for nervous first-timers."
 hero:
-  image: "../../assets/images/singapore-marina-bay.jpg"
-  alt: "Singapore Marina Bay waterfront and Gardens by the Bay at blue hour"
+  image: "../../assets/images/singapore-marina-bay-sands.jpg"
+  alt: "Marina Bay Sands and the lotus-shaped ArtScience Museum reflected in Marina Bay at blue hour"
+  credit: "Someformofhuman, CC BY-SA 3.0, via Wikimedia Commons, cropped"
+  creditUrl: "https://commons.wikimedia.org/wiki/File:Marina_Bay_Sands_in_the_evening_-_20101120.jpg"
 bestTime: "Year-round, though February to April is slightly drier. Expect warm, humid weather and short tropical showers any time."
 howToReach: "Frequent direct flights to Changi from across India (around 4–5.5 hours). Indian travellers need a visa in advance — confirm the current e-visa process."
 gettingAround: "The MRT metro is cheap, fast, and reaches almost everywhere. Buy an EZ-Link or tourist pass on arrival."

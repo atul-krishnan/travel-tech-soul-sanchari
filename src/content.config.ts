@@ -190,4 +190,51 @@ const prompts = defineCollection({
   }),
 });
 
-export const collections = { stories, destinations, resources, prompts };
+const theyyam = defineCollection({
+  loader: glob({ pattern: "*.json", base: "./src/content/theyyam" }),
+  schema: z.object({
+    shrine: z.string().trim().min(1),
+    shrineMalayalam: z.string().trim().min(1).optional(),
+    village: z.string().trim().min(1),
+    district: z.enum(["kannur", "kasaragod"]),
+    festival: z.string().trim().min(1),
+    start: z.iso.date(),
+    end: z.iso.date(),
+    malayalamDates: z.string().trim().min(1).optional(),
+    directionsUrl: z.url({ protocol: /^https$/ }).optional(),
+    programmeNote: z.string().trim().min(1).optional(),
+    schedule: z.array(z.object({
+      name: z.string().trim().min(1),
+      date: z.iso.date(),
+      time: z.string().regex(/^([01][0-9]|2[0-3]):[0-5][0-9]$/),
+    })).default([]),
+    sources: z.array(z.object({
+      title: z.string().trim().min(1),
+      url: z.url({ protocol: /^https$/ }),
+    })).min(1),
+    // Add this after the committee confirms the dates, visitor access and
+    // permission to list. Store private contact details outside the repository.
+    approval: z.object({
+      checkedOn: z.iso.date(),
+      credit: z.string().trim().min(1),
+      visitors: z.enum(["welcome", "ask-first", "restricted"]),
+      visitorNote: z.string().trim().min(1).optional(),
+    }).optional(),
+    status: z.enum(["scheduled", "changed", "cancelled"]).default("scheduled"),
+    changes: z.array(z.object({ date: z.iso.date(), note: z.string().trim().min(1) })).default([]),
+  }).superRefine((event, ctx) => {
+    if (event.end < event.start) {
+      ctx.addIssue({ code: "custom", path: ["end"], message: "End date must be on or after start date" });
+    }
+
+    if (event.schedule.some(({ date }) => date < event.start || date > event.end)) {
+      ctx.addIssue({ code: "custom", path: ["schedule"], message: "Ritual dates must fall within the festival dates" });
+    }
+
+    if (event.status !== "scheduled" && event.changes.length === 0) {
+      ctx.addIssue({ code: "custom", path: ["changes"], message: "Record a dated note when the schedule changes" });
+    }
+  }),
+});
+
+export const collections = { stories, destinations, resources, prompts, theyyam };

@@ -64,6 +64,14 @@ Components you can use in a story body: `PullQuote`, `StatRow` + `StatTile`, `Me
 
 Destinations live in `src/content/destinations/*.md`, resources in `src/content/resources/*.md`.
 
+## Update the Theyyam calendar
+
+Festival records live in \`src/content/theyyam/\`. Use one JSON file per shrine festival and season. Keep the filename stable so date changes preserve existing links. Record the Gregorian dates as YYYY-MM-DD and add the Malayalam dates if the notice gives them. Use the dates on which the Theyyams take place, and note the wider programme separately. Enter a ritual after midnight under the following date, with its time in 24-hour IST.
+
+The development server shows research leads marked **Awaiting committee check**. Production includes a record once it has an \`approval\` object. Add it after the committee or its designated contact confirms the dates, visitor access and permission to list. It needs \`checkedOn\`, \`credit\` (a public attribution) and \`visitors\` (\`welcome\`, \`ask-first\` or \`restricted\`). Keep private contacts out of the repository. Include directions and visitor notes when the committee approves them.
+
+For a date change or cancellation, update \`status\` to \`changed\` or \`cancelled\` and add a dated note in \`changes\`. Leave the existing file in place so its link continues to explain the change. The kavu and correction forms send submissions to the editor for review.
+
 ## Numbers and charts
 
 Every figure on the site comes from a file in `src/data/` that carries `source`, `url` and `retrieved`.

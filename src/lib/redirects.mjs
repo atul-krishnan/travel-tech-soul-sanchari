@@ -52,4 +52,5 @@ export const legacyRedirects = {
   "/sitemap.xml": permanent("/sitemap-index.xml"),
   // Retired: out of scope for an editorial-only publication.
   "/airplane-mode": permanent("/"),
+  "/theyyam/calendar": permanent("/theyyam-calendar"),
 };

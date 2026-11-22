@@ -1,0 +1,245 @@
+---
+import Base from "@/layouts/Base.astro";
+import Breadcrumbs from "@/components/Breadcrumbs.astro";
+import SeasonCalendarForm from "@/components/forms/SeasonCalendarForm.astro";
+import KavuForm from "@/components/forms/KavuForm.astro";
+import { calendarPath, districts, festivalUrl, getFestivals } from "@/lib/theyyam";
+import { formatDateRange, todayInIndia } from "@/lib/theyyam-dates";
+
+const title = "Theyyam calendar";
+const description = "Find Theyyam dates in Kannur and Kasaragod, check which kavus welcome visitors and see when each date was checked.";
+const crumbs = [
+  { name: "Home", href: "/" },
+  { name: "Kerala", href: "/destinations/kerala" },
+  { name: title, href: calendarPath },
+];
+const today = todayInIndia();
+const festivals = (await getFestivals()).sort((a, b) => a.data.start.localeCompare(b.data.start) || a.data.shrine.localeCompare(b.data.shrine));
+const isReview = import.meta.env.DEV && festivals.some(({ data }) => !data.approval);
+---
+
+<Base title={title} seoTitle="Theyyam Calendar 2026–27 · Kannur & Kasaragod" description={description} breadcrumbs={crumbs}>
+  <div class="container calendar-intro">
+    <Breadcrumbs items={crumbs} />
+    <h1>{title} <span>2026–27</span></h1>
+    <p>Find a shrine by date in Kannur and Kasaragod. Check visitor access and ritual timings before you go.</p>
+    <a class="link-arrow" href="/blog/how-to-watch-a-theyyam-with-respect">How to visit respectfully <span aria-hidden="true">→</span></a>
+    {isReview && <p class="review-note">Local editorial preview. Entries marked “Awaiting committee check” are research leads.</p>}
+  </div>
+
+  <section class="container agenda" aria-labelledby="agenda-heading">
+    <h2 id="agenda-heading" class="h-section">Festival dates</h2>
+    {festivals.length ? (
+      <div data-calendar>
+        <form class="filters" aria-label="Filter festival dates" data-filters hidden>
+          <div class="presets" role="group" aria-label="Date shortcuts">
+            <button type="button" data-window="upcoming" aria-pressed="true">Upcoming</button>
+            <button type="button" data-window="weekend" aria-pressed="false">This weekend</button>
+            <button type="button" data-window="month" aria-pressed="false">Next 30 days</button>
+          </div>
+          <div class="fields">
+            <label>District
+              <select name="district">
+                <option value="">Both districts</option>
+                {Object.entries(districts).map(([key, label]) => <option value={key}>{label}</option>)}
+              </select>
+            </label>
+            <label>From <input type="date" name="from" /></label>
+            <label>To <input type="date" name="to" /></label>
+            <button type="submit" class="btn btn-primary">Apply filters</button>
+          </div>
+        </form>
+
+        <div class="agenda-tools" data-tools hidden>
+          <p aria-live="polite" data-count></p>
+          <button type="button" data-share>Copy calendar link</button>
+          <p class="visually-hidden" role="status" data-share-status></p>
+        </div>
+
+        <p class="empty" data-empty hidden={festivals.some(({ data }) => data.end >= today)}>
+          No festivals are listed for these dates. <span data-next hidden>Next listed date: <a data-next-link></a>.</span>
+          <a href="/blog/theyyam-every-day-parassinikkadavu-muthappan">Read about daily Muthappan at Parassinikkadavu</a>.
+        </p>
+
+        <ol class="festival-list">
+          {festivals.map(({ id, data: festival }) => (
+            <li data-festival data-start={festival.start} data-end={festival.end} data-district={festival.district}
+                data-status={festival.status} hidden={festival.end < today}>
+              <p class="date">{formatDateRange(festival.start, festival.end)}</p>
+              <div>
+                <p class="festival-name">{festival.festival}</p>
+                <h3><a href={festivalUrl(id)}>{festival.shrine}</a></h3>
+                <p class="locality">{festival.village} · {districts[festival.district]}</p>
+              </div>
+              <p class="listing-status">
+                {!festival.approval ? "Awaiting committee check" :
+                  festival.status === "cancelled" ? "Cancelled" :
+                  festival.status === "changed" ? "Schedule changed" :
+                  festival.approval.visitors === "welcome" ? "Visitors welcome" :
+                  festival.approval.visitors === "ask-first" ? "Ask the committee first" : "Visitor access restricted"}
+              </p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    ) : (
+      <p class="empty">
+        The first dates are being checked with shrine committees. For a visit in the meantime,
+        <a href="/blog/theyyam-every-day-parassinikkadavu-muthappan">read about daily Muthappan at Parassinikkadavu</a>.
+      </p>
+    )}
+  </section>
+
+  <section class="band-green on-dark" aria-labelledby="calendar-email-heading">
+    <div class="container section split">
+      <div><h2 id="calendar-email-heading" class="h-section">Get new dates by email</h2>
+        <p class="follow-copy">One letter a month during the season with new listings and changes.</p>
+      </div>
+      <SeasonCalendarForm />
+    </div>
+  </section>
+  <section class="container section split" id="submit-date" aria-labelledby="submit-date-heading">
+    <div><h2 id="submit-date-heading" class="h-section">Share a date from your kavu</h2>
+      <p class="follow-copy">We check dates and visitor access with the committee before listing a festival.</p>
+      <a class="link-arrow" href="/about#corrections">Report a correction <span aria-hidden="true">→</span></a>
+    </div>
+    <KavuForm />
+  </section>
+</Base>
+
+<script>
+  import { addDays, formatDateRange, overlaps, todayInIndia, weekendFrom } from "@/lib/theyyam-dates";
+
+  const calendar = document.querySelector<HTMLElement>("[data-calendar]");
+  const form = calendar?.querySelector<HTMLFormElement>("[data-filters]");
+  const tools = calendar?.querySelector<HTMLElement>("[data-tools]");
+  const empty = calendar?.querySelector<HTMLElement>("[data-empty]");
+  const count = calendar?.querySelector<HTMLElement>("[data-count]");
+  const next = calendar?.querySelector<HTMLElement>("[data-next]");
+  const nextLink = next?.querySelector<HTMLAnchorElement>("a");
+  const share = calendar?.querySelector<HTMLButtonElement>("[data-share]");
+  const shareStatus = calendar?.querySelector<HTMLElement>("[data-share-status]");
+
+  if (calendar && form && tools && empty && count && next && nextLink && share && shareStatus) {
+    const from = form.querySelector<HTMLInputElement>("[name=from]")!;
+    const to = form.querySelector<HTMLInputElement>("[name=to]")!;
+    const district = form.querySelector<HTMLSelectElement>("[name=district]")!;
+    const presets = [...form.querySelectorAll<HTMLButtonElement>("[data-window]")];
+    const rows = [...calendar.querySelectorAll<HTMLElement>("[data-festival]")];
+
+    function render() {
+      const today = todayInIndia();
+      const { searchParams } = new URL(location.href);
+      from.value = searchParams.get("from") ?? "";
+      to.value = searchParams.get("to") ?? "";
+      district.value = searchParams.get("district") ?? "";
+      const selectedDistrict = district.value;
+      const firstDay = from.value || (to.value ? "" : today);
+      const lastDay = to.value;
+      const ordered = !firstDay || !lastDay || firstDay <= lastDay;
+      let matches = 0;
+
+      for (const row of rows) {
+        const districtMatches = !selectedDistrict || row.dataset.district === selectedDistrict;
+        row.hidden = !ordered || !districtMatches || !overlaps(row.dataset.start!, row.dataset.end!, firstDay, lastDay);
+        if (!row.hidden) matches++;
+      }
+
+      empty!.hidden = matches > 0;
+      count!.textContent = matches === 1 ? "1 festival" : matches + " festivals";
+      const nextRow = rows.find((row) => row.dataset.start! > (lastDay || firstDay || today) &&
+        (!selectedDistrict || row.dataset.district === selectedDistrict) && row.dataset.status !== "cancelled");
+      next!.hidden = !nextRow;
+      if (nextRow) {
+        nextLink!.href = nextRow.querySelector("h3 a")!.getAttribute("href")!;
+        nextLink!.textContent = formatDateRange(nextRow.dataset.start!, nextRow.dataset.end!);
+      }
+
+      const weekend = weekendFrom(today);
+      const active = !from.value && !to.value ? "upcoming"
+        : from.value === weekend.from && to.value === weekend.to ? "weekend"
+        : from.value === today && to.value === addDays(today, 29) ? "month" : "";
+      for (const button of presets) button.setAttribute("aria-pressed", String(button.dataset.window === active));
+    }
+
+    function update() {
+      const url = new URL(location.href);
+      for (const input of [from, to, district]) {
+        if (input.value) url.searchParams.set(input.name, input.value);
+        else url.searchParams.delete(input.name);
+      }
+      if (url.href !== location.href) history.pushState(null, "", url);
+      render();
+    }
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      to.setCustomValidity(from.value && to.value && to.value < from.value ? "Choose an end date on or after the start date." : "");
+      if (form.reportValidity()) update();
+    });
+    for (const date of [from, to]) date.addEventListener("input", () => to.setCustomValidity(""));
+    for (const button of presets) {
+      button.addEventListener("click", () => {
+        const today = todayInIndia();
+        const days = button.dataset.window === "weekend" ? weekendFrom(today)
+          : button.dataset.window === "month" ? { from: today, to: addDays(today, 29) } : { from: "", to: "" };
+        from.value = days.from;
+        to.value = days.to;
+        to.setCustomValidity("");
+        update();
+      });
+    }
+    window.addEventListener("popstate", render);
+    share.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(location.href);
+        shareStatus.textContent = "Calendar link copied";
+        share.textContent = "Link copied";
+      } catch {
+        shareStatus.textContent = "Copy the link from your browser’s address bar.";
+        share.textContent = "Copy from the address bar";
+      }
+    });
+    render();
+    form.hidden = false;
+    tools.hidden = false;
+  }
+</script>
+
+<style>
+  .calendar-intro { padding-block: 24px 48px; }
+  h1 { margin-block: 24px 12px; font-size: clamp(2.75rem, 7vw, 5.25rem); }
+  h1 span { color: var(--ink-muted); font-variant-numeric: lining-nums; }
+  .calendar-intro > p { max-width: 52ch; color: var(--ink-soft); }
+  .calendar-intro .link-arrow, .follow-copy + a { margin-top: 12px; }
+  .calendar-intro .review-note { margin-top: 24px; border-inline-start: 2px solid var(--terracotta); padding-inline-start: 12px; font-size: .875rem; }
+  .agenda { padding-block-end: 56px; }
+  .filters { margin-block: 16px; padding: 16px; background: var(--white); border: 1px solid var(--line); border-radius: 8px; }
+  .presets, .fields { display: flex; flex-wrap: wrap; gap: 8px; }
+  .presets { margin-block-end: 16px; }
+  .presets button, .agenda-tools button { min-height: 44px; padding-inline: 12px; background: transparent; border: 1px solid var(--line); border-radius: 8px; cursor: pointer; }
+  .presets button[aria-pressed="true"] { color: var(--white); background: var(--green); border-color: var(--green); }
+  .fields { align-items: end; gap: 12px; }
+  .fields label { display: grid; gap: 4px; font-size: .875rem; flex: 1 1 144px; }
+  .fields input, .fields select { min-height: 44px; min-width: 0; padding: 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--cream); }
+  .agenda-tools { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-block: 16px; color: var(--ink-soft); font-size: .875rem; }
+  [hidden] { display: none; }
+  .empty { margin-top: 16px; max-width: 64ch; }
+  .festival-list { list-style: none; padding: 0; margin-block: 16px 0; }
+  .festival-list li { border-top: 1px solid var(--line); padding-block: 16px; }
+  .festival-list li:last-child { border-bottom: 1px solid var(--line); }
+  .festival-list h3 { margin-block: 4px; font-size: clamp(1.625rem, 3vw, 2rem); }
+  .festival-list h3 a { text-decoration: none; }
+  .festival-list h3 a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .date { color: var(--green); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .festival-name, .locality, .listing-status { font-size: .875rem; color: var(--ink-soft); }
+  .festival-name, .listing-status { margin-top: 4px; }
+  .listing-status { align-self: center; }
+  .follow-copy { margin-top: 12px; max-width: 38ch; }
+  @media (min-width: 768px) {
+    .calendar-intro { padding-block-end: 64px; }
+    .agenda { padding-block-end: 80px; }
+    .filters { padding: 24px; }
+    .festival-list li:not([hidden]) { display: grid; grid-template-columns: minmax(176px, .8fr) minmax(0, 2fr) minmax(152px, .7fr); gap: 24px; align-items: start; }
+  }
+</style>

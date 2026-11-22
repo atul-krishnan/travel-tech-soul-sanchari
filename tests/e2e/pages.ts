@@ -14,8 +14,6 @@ export const PAGES = [
   { name: "story-inner-journeys", path: "/blog/does-meditation-work-for-anxiety-and-depression" },
   { name: "destinations", path: "/destinations" },
   { name: "kerala-hub", path: "/destinations/kerala" },
-  { name: "theyyam-calendar", path: "/theyyam-calendar" },
-  { name: "theyyam-festival", path: "/theyyam-calendar/edanad-thiruvarkad-2026-27" },
   { name: "destination", path: "/destinations/spiti" },
   { name: "varanasi-hub", path: "/destinations/varanasi" },
   { name: "resources", path: "/resources" },

@@ -33,10 +33,10 @@ const alsoFeatured = [
 
 const heroOf = (e: { data: { hero: { image: ImageMetadata; alt: string } } }) => ({ img: e.data.hero.image, alt: e.data.hero.alt });
 const ways = [
-  { kicker: "In season", title: "Kerala and Theyyam", href: destinationUrl("kerala"), ...heroOf(byId(destinations, "kerala")) },
-  { kicker: "Ride", title: "Road trips for a weekend", href: "/stories?section=road-trips", ...heroOf(byId(stories, "motorcycle-monsoon-travel-checklist")) },
-  { kicker: "Understand", title: "Culture and history", href: "/stories?section=culture", ...heroOf(byId(stories, "indian-forts-cultural-travel-guide")) },
-  { kicker: "Go abroad", title: "First trips abroad", href: destinationUrl("first-international-trips"), ...heroOf(byId(destinations, "thailand")) },
+  { n: "01", kicker: "In season", title: "Kerala and Theyyam", href: destinationUrl("kerala"), ...heroOf(byId(destinations, "kerala")) },
+  { n: "02", kicker: "Ride", title: "I want a road-trip weekend", href: "/stories?section=road-trips", ...heroOf(byId(stories, "motorcycle-monsoon-travel-checklist")) },
+  { n: "03", kicker: "Understand", title: "I want history, not a checklist", href: "/stories?section=culture", ...heroOf(byId(stories, "indian-forts-cultural-travel-guide")) },
+  { n: "04", kicker: "Go abroad", title: "It's my first international trip", href: destinationUrl("first-international-trips"), ...heroOf(byId(destinations, "thailand")) },
 ];
 
 const featuredDestinations = ["kerala", "spiti", "rajasthan"].map((id) => byId(destinations, id));
@@ -65,39 +65,38 @@ const preload = await heroPreload(heroImage, heroSizes);
       <div class="hero-shade" aria-hidden="true"></div>
     </div>
     <div class="container hero-body">
-      <p class="kicker">Kannur and Kasaragod</p>
-      <h1 id="hero-title" class="h-hero">Theyyam season in North Malabar</h1>
-      <p class="hero-lede">Find shrine dates for this season. Explore our travel stories and field guides from across India.</p>
+      <p class="kicker">In season: Theyyam, from late October</p>
+      <h1 id="hero-title" class="h-hero">Where the Gods still come down to be <em>seen.</em></h1>
+      <p class="hero-what">Travel stories and field guides from India's roads, rituals and seasons.</p>
+      <p class="hero-lede">
+        Theyyam season opens in North Malabar this month. Start with our field guide, then read on across India: roads,
+        forts, passes and first trips abroad.
+      </p>
       <div class="hero-actions">
-        <a class="btn btn-gold" href="/theyyam-calendar">Browse Theyyam dates</a>
-        <a class="btn btn-outline-light" href={storyUrl(fieldGuide)}>Read the field guide</a>
+        <a class="btn btn-gold" href={storyUrl(fieldGuide)}>Read the Theyyam guide</a>
+        <a class="btn btn-outline-light" href="/stories">Browse all stories</a>
       </div>
-      {fieldGuide.data.hero.credit && (
-        <p class="hero-credit">Photo: {fieldGuide.data.hero.creditUrl
-          ? <a href={fieldGuide.data.hero.creditUrl}>{fieldGuide.data.hero.credit}</a>
-          : fieldGuide.data.hero.credit}</p>
-      )}
+      <div class="also">
+        <p class="eyebrow">Also featured</p>
+        <ul>
+          {alsoFeatured.map((a) => <li><a href={storyUrl(a.story)}>{a.label}</a></li>)}
+        </ul>
+      </div>
     </div>
   </section>
 
-  <aside class="also" aria-label="Featured stories">
-    <div class="container also-bar">
-      <p class="eyebrow">Also featured</p>
-      <ul>
-        {alsoFeatured.map((a) => <li><a href={storyUrl(a.story)}>{a.label}</a></li>)}
-      </ul>
-    </div>
-  </aside>
-
   <section class="ways" aria-labelledby="ways-heading">
     <div class="container">
-      <h2 id="ways-heading" class="h-section ways-heading">Explore the guides</h2>
+      <h2 id="ways-heading" class="eyebrow ways-heading">Pick your way in</h2>
       <ul class="ways-grid">
         {
           ways.map((w) => (
             <li class="way">
               <Img src={w.img} alt={w.alt} sizes="(min-width: 900px) 280px, 45vw" widths={[240, 360, 560]} />
-              <p class="eyebrow">{w.kicker}</p>
+              <p class="eyebrow">
+                <span class="num">{w.n} · </span>
+                {w.kicker}
+              </p>
               <h3>
                 <a href={w.href}>{w.title}</a>
               </h3>
@@ -146,8 +145,8 @@ const preload = await heroPreload(heroImage, heroSizes);
   <section class="band-green on-dark flagship" aria-labelledby="flagship-heading">
     <div class="container section flagship-grid">
       <div class="split-intro">
-        <p class="eyebrow">Kerala and Theyyam</p>
-        <h2 id="flagship-heading" class="h-section">Theyyam field guides and stories</h2>
+        <p class="eyebrow">Flagship · Kerala and Theyyam</p>
+        <h2 id="flagship-heading" class="h-section">A season of living ritual in North Malabar.</h2>
         <p>
           Field guides, season notes and first-hand stories on Theyyam and the Kerala around it, written with consent and
           credit to the families who carry the ritual.
@@ -229,87 +228,218 @@ const preload = await heroPreload(heroImage, heroSizes);
 <style>
   .hero {
     position: relative;
+    /* Mobile: let content set the height so no empty band opens under the logo. */
+    min-height: 0;
     color: var(--white);
+    display: flex;
+    align-items: flex-end;
+    padding-bottom: 72px;
+    padding-top: calc(var(--header-h) + 32px);
     background: var(--green-deep);
-    padding-block: calc(var(--header-h) + 72px) 40px;
   }
-  .hero-media, .hero-shade { position: absolute; inset: 0; }
-  .hero-media { overflow: hidden; }
+  @media (min-width: 900px) {
+    .hero {
+      min-height: 690px;
+      padding-bottom: 150px;
+      align-items: center;
+    }
+  }
+  .hero-media {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
   .hero-media :global(img) {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: 64% 38%;
+    object-position: 70% 40%;
   }
   .hero-shade {
-    background: linear-gradient(0deg, rgb(15 30 22 / .96), rgb(15 30 22 / .82) 34%, rgb(15 30 22 / .22));
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgb(15 30 22 / 0.86) 0%, rgb(15 30 22 / 0.62) 45%, rgb(15 30 22 / 0.2) 100%),
+      linear-gradient(0deg, rgb(15 30 22 / 0.65) 0%, rgb(15 30 22 / 0) 50%);
   }
   .hero-body {
     position: relative;
     display: grid;
-    gap: 16px;
+    gap: 20px;
   }
-  .kicker { color: #ecd3a0; font-size: .875rem; }
-  h1 { max-width: 18ch; color: var(--white); }
-  .hero-lede {
-    max-width: 32rem;
-    font-size: 1rem;
-    line-height: 1.6;
-    color: var(--on-dark);
-  }
-  .hero-actions { display: flex; flex-wrap: wrap; gap: 8px 12px; }
-  .hero-credit { color: var(--on-dark-soft); font-size: .8125rem; }
-  .hero-credit a { text-underline-offset: 3px; }
-  @media (min-width: 900px) {
-    .hero {
-      min-height: 600px;
-      display: grid;
-      align-items: center;
-      padding-block: calc(var(--header-h) + 48px) 64px;
-    }
-    .hero-shade {
-      background: linear-gradient(90deg, rgb(15 30 22 / .92), rgb(15 30 22 / .72) 38%, rgb(15 30 22 / .1) 80%);
-    }
-    .hero-lede { font-size: 1.125rem; }
-  }
-
-  .also { border-bottom: 1px solid var(--line); }
-  .also-bar, .also ul { display: flex; flex-wrap: wrap; align-items: center; gap: 0 24px; }
-  .also ul { list-style: none; margin: 0; padding: 0; }
-  .also a {
-    display: inline-flex;
+  /* A quiet editorial kicker rather than a pill badge. */
+  .kicker {
+    display: flex;
     align-items: center;
-    min-height: var(--target);
-    font-size: .875rem;
-    text-underline-offset: 3px;
+    gap: 14px;
+    font-family: var(--display);
+    font-style: italic;
+    font-weight: 500;
+    font-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.4375rem);
+    color: #ecd3a0;
   }
-
-  .ways { padding-block: 40px; }
-  .ways-heading { margin-bottom: 20px; }
-  .ways-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 24px 16px;
+  .kicker::before {
+    content: "";
+    flex: none;
+    width: 36px;
+    height: 1px;
+    background: var(--gold);
+  }
+  h1 {
+    max-width: 10.5em;
+    color: var(--white);
+  }
+  h1 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+  .hero-what {
+    font-family: var(--display);
+    font-size: 1.375rem;
+    line-height: 1.3;
+    color: var(--white);
+  }
+  .hero-lede {
+    max-width: 34rem;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    color: rgb(255 255 255 / 0.92);
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 4px;
+  }
+  @media (max-width: 520px) {
+    .hero-actions .btn {
+      flex: 1 1 100%;
+    }
+  }
+  .also {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 24px;
+    margin-top: 12px;
+  }
+  .also .eyebrow {
+    color: var(--gold);
+    font-size: 0.625rem;
+  }
+  .also ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 20px;
     list-style: none;
     margin: 0;
     padding: 0;
   }
-  .way { position: relative; display: grid; gap: 8px; align-content: start; }
+  .also a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--target);
+    font-size: 0.8125rem;
+    color: var(--white);
+    text-decoration: none;
+  }
+  .also a:hover {
+    text-decoration: underline;
+  }
+  @media (max-width: 899px) {
+    .also {
+      display: none;
+    }
+  }
+
+  .ways {
+    position: relative;
+    z-index: 2;
+    padding-top: 40px;
+  }
+  .ways-heading {
+    margin-bottom: 16px;
+  }
+  .ways-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px 12px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .way {
+    position: relative;
+    display: grid;
+    gap: 8px;
+    align-content: start;
+  }
   .way :global(img) {
     width: 100%;
     aspect-ratio: 3 / 2;
     object-fit: cover;
     border-radius: var(--r-image);
   }
-  .way h3 { font-size: clamp(1.125rem, 1rem + .5vw, 1.375rem); line-height: 1.15; }
-  .way a { text-decoration: none; }
-  .way a::after { content: ""; position: absolute; inset: 0; }
-  .way a:hover { text-decoration: underline; text-underline-offset: 4px; }
-  .way a:focus-visible { box-shadow: none; }
-  .way:has(a:focus-visible) { box-shadow: var(--focus); border-radius: var(--r-image); }
+  .way .eyebrow {
+    font-size: 0.625rem;
+    margin-top: 6px;
+  }
+  .way h3 {
+    font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+    line-height: 1.15;
+  }
+  .way a {
+    text-decoration: none;
+  }
+  .way a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+  .way a:focus-visible {
+    box-shadow: none;
+  }
+  .way:has(a:focus-visible) {
+    box-shadow: var(--focus);
+    border-radius: var(--r-card);
+  }
+  .way .num {
+    display: none;
+  }
   @media (min-width: 900px) {
-    .ways { padding-block: 56px; }
-    .ways-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+    .ways {
+      margin-top: -120px;
+      padding-top: 0;
+      padding-bottom: 72px;
+    }
+    .ways-heading {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+    }
+    .ways-grid {
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+    .way {
+      background: #faf7f2;
+      padding: 12px 12px 20px;
+      border-radius: var(--r-card);
+      box-shadow: 0 24px 40px -24px rgb(34 23 15 / 0.45);
+    }
+    .way .eyebrow,
+    .way h3 {
+      padding-inline: 8px;
+    }
+    .way .num {
+      display: inline;
+    }
+  }
+  @media (max-width: 899px) {
+    .ways {
+      padding-bottom: 48px;
+    }
   }
 
   .latest-grid {

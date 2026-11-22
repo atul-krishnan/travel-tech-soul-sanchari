@@ -37,7 +37,7 @@ const defaultSizes = {
   .story-card {
     position: relative;
     display: grid;
-    gap: 12px;
+    gap: 14px;
     align-content: start;
   }
   .media {
@@ -50,13 +50,17 @@ const defaultSizes = {
     height: 100%;
     aspect-ratio: 16 / 10;
     object-fit: cover;
+    transition: transform 0.4s ease;
+  }
+  .story-card:hover .media :global(img) {
+    transform: scale(1.02);
   }
   .body {
     display: grid;
     gap: 8px;
   }
   .eyebrow {
-    font-size: 0.8125rem;
+    font-size: 0.6875rem;
   }
   .title {
     font-size: clamp(1.375rem, 1.25rem + 0.5vw, 1.625rem);
@@ -93,7 +97,7 @@ const defaultSizes = {
 
   .v-row {
     grid-template-columns: 96px 1fr;
-    gap: 12px;
+    gap: 14px;
     align-items: center;
   }
   @media (min-width: 640px) {

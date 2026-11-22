@@ -1,6 +1,7 @@
 import { defineCollection, reference } from "astro:content";
 import { glob } from "astro/loaders";
 import { z } from "astro/zod";
+import { mapAreas } from "./lib/theyyam-map";
 
 export const SECTIONS = {
   india: "India",
@@ -202,6 +203,8 @@ const theyyam = defineCollection({
     end: z.iso.date(),
     malayalamDates: z.string().trim().min(1).optional(),
     directionsUrl: z.url({ protocol: /^https$/ }).optional(),
+    mapArea: z.enum(Object.keys(mapAreas) as [keyof typeof mapAreas, ...(keyof typeof mapAreas)[]]).optional(),
+    publishLead: z.boolean().default(false),
     programmeNote: z.string().trim().min(1).optional(),
     schedule: z.array(z.object({
       name: z.string().trim().min(1),

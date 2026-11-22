@@ -1,8 +1,9 @@
 ---
 import Base from "@/layouts/Base.astro";
+import "@/styles/theyyam-calendar.css";
 import Breadcrumbs from "@/components/Breadcrumbs.astro";
 import CorrectionForm from "@/components/forms/CorrectionForm.astro";
-import { calendarPath, districts, festivalUrl, getFestivals, type Festival } from "@/lib/theyyam";
+import { calendarPath, districts, festivalMaps, festivalStatus, festivalUrl, getFestivals, planningWhatsApp, type Festival } from "@/lib/theyyam";
 import { formatDate, formatDateRange, formatRitualTime } from "@/lib/theyyam-dates";
 
 export async function getStaticPaths() {
@@ -21,6 +22,9 @@ const crumbs = [
   { name: event.shrine, href: url },
 ];
 const access = { welcome: "Visitors welcome", "ask-first": "Ask the committee first", restricted: "Visitor access restricted" };
+const status = festivalStatus(event);
+const maps = festivalMaps(event);
+const allowMap = event.status !== "cancelled" && event.approval?.visitors !== "restricted";
 const schedule = [...event.schedule].sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
 const changes = [...event.changes].sort((a, b) => b.date.localeCompare(a.date));
 ---
@@ -34,70 +38,85 @@ const changes = [...event.changes].sort((a, b) => b.date.localeCompare(a.date));
       {event.shrineMalayalam && <p lang="ml" class="local-name">{event.shrineMalayalam}</p>}
       <p class="event-date">{dates}</p>
       {event.malayalamDates && <p>{event.malayalamDates} in the Malayalam calendar</p>}
-      {
-        !event.approval ? <p class="notice">Local editorial preview · Awaiting committee check</p> :
-        event.status === "changed" ? <p class="notice">Schedule changed</p> :
-        event.status === "cancelled" && <p class="notice">This festival has been cancelled</p>
-      }
+      <p class="listing-status" data-tone={status.tone}>{status.label}</p>
       {event.programmeNote && <p class="programme">{event.programmeNote}</p>}
     </header>
 
-    {changes.length > 0 && (
-      <section aria-labelledby="changes-heading">
-        <h2 id="changes-heading">Schedule updates</h2>
-        <ul>{changes.map((change) => <li><time datetime={change.date}>{formatDate(change.date)}</time> · {change.note}</li>)}</ul>
-      </section>
-    )}
-
-    {event.status !== "cancelled" && (
-      <section aria-labelledby="visit-heading">
-        <h2 id="visit-heading">Visiting this kavu</h2>
-        {event.approval ? (
-          <>
-            <p>{access[event.approval.visitors]}</p>
-            {event.approval.visitorNote && <p>{event.approval.visitorNote}</p>}
-            <p>Last checked {formatDate(event.approval.checkedOn)} · {event.approval.credit}</p>
-            {event.directionsUrl && <p><a href={event.directionsUrl}>Directions to the kavu</a></p>}
-          </>
-        ) : (
-          <p>Visitor access and directions are awaiting committee confirmation.</p>
+    <div class="detail-layout">
+      {event.status !== "cancelled" && (
+        <aside class="visit-card" aria-labelledby="visit-heading">
+          <h2 id="visit-heading">Visiting this kavu</h2>
+          <p class="location">{location}</p>
+          {event.approval ? (
+            <>
+              <p>{access[event.approval.visitors]}</p>
+              {event.approval.visitorNote && <p>{event.approval.visitorNote}</p>}
+              <p>Last checked {formatDate(event.approval.checkedOn)} · {event.approval.credit}</p>
+            </>
+          ) : (
+            <p>Check the dates, ritual timings and visitor access with the shrine before you travel.</p>
+          )}
+          {allowMap && (
+            <div class="visit-actions">
+              <a class="calendar-btn" href={maps.href} target="_blank" rel="noopener noreferrer">{maps.label} <span aria-hidden="true">↗</span></a>
+              <a class="calendar-link" href={planningWhatsApp(event)} target="_blank" rel="noopener noreferrer">Plan on WhatsApp <span aria-hidden="true">↗</span></a>
+              <a class="calendar-link" href="/blog/how-to-watch-a-theyyam-with-respect">Read the etiquette guide</a>
+            </div>
+          )}
+        </aside>
+      )}
+      <div class="detail-content">
+        {changes.length > 0 && (
+          <section aria-labelledby="changes-heading">
+            <h2 id="changes-heading">Schedule updates</h2>
+            <ul>{changes.map((change) => <li><time datetime={change.date}>{formatDate(change.date)}</time> · {change.note}</li>)}</ul>
+          </section>
         )}
-        <p><a href="/blog/how-to-watch-a-theyyam-with-respect">How to watch a Theyyam with respect</a></p>
-      </section>
-    )}
 
-    {event.status !== "cancelled" && (
-      <section aria-labelledby="timings-heading">
-        <h2 id="timings-heading">Ritual timings</h2>
-        {schedule.length ? <dl>{schedule.map((ritual) => (
-          <div>
-            <dt>{ritual.name}</dt>
-            <dd><time datetime={ritual.date + "T" + ritual.time + ":00+05:30"}>{formatRitualTime(ritual.date, ritual.time)}</time></dd>
-          </div>
-        ))}</dl> : <p>Individual ritual times are to be confirmed.</p>}
-      </section>
-    )}
+        {event.status !== "cancelled" && (
+          <section aria-labelledby="timings-heading">
+            <h2 id="timings-heading">Ritual timings</h2>
+            {schedule.length ? <dl>{schedule.map((ritual) => (
+              <div>
+                <dt>{ritual.name}</dt>
+                <dd><time datetime={ritual.date + "T" + ritual.time + ":00+05:30"}>{formatRitualTime(ritual.date, ritual.time)}</time></dd>
+              </div>
+            ))}</dl> : <p>Individual ritual times are to be confirmed.</p>}
+          </section>
+        )}
 
-    <section aria-labelledby="source-heading">
-      <h2 id="source-heading">Sources</h2>
-      <ul>{event.sources.map((source) => <li><a href={source.url}>{source.title}</a></li>)}</ul>
-    </section>
+        <section aria-labelledby="source-heading">
+          <h2 id="source-heading">Sources</h2>
+          <ul>{event.sources.map((source) => <li><a href={source.url}>{source.title}</a></li>)}</ul>
+        </section>
 
-    <section aria-labelledby="correction-heading">
-      <h2 id="correction-heading">Send a correction</h2>
-      <CorrectionForm story={{ title, url }} labelledby="correction-heading" />
-    </section>
+        <section aria-labelledby="correction-heading">
+          <h2 id="correction-heading">Send a correction</h2>
+          <CorrectionForm story={{ title, url }} labelledby="correction-heading" />
+        </section>
+      </div>
+    </div>
   </article>
 </Base>
 
 <style>
   .festival-detail { padding-block: 24px 64px; }
-  header, article > section { width: min(100%, 46rem); }
+  header { max-width: 52rem; }
   header { padding-block: 32px 16px; }
   h1 { margin-block: 4px 8px; font-size: clamp(2.75rem, 6vw, 4.75rem); overflow-wrap: anywhere; }
   .festival-type, .local-name { color: var(--ink-soft); }
   .event-date { margin-top: 16px; color: var(--green); font-weight: 600; font-variant-numeric: tabular-nums; }
-  .notice { margin-top: 16px; border-inline-start: 2px solid var(--terracotta); padding-inline-start: 12px; }
+  .listing-status { margin-top: 12px; }
+  .detail-layout { display: grid; gap: 20px; }
+  .visit-card { padding: 20px; border: 1px solid var(--calendar-line); border-radius: 12px; background: var(--calendar-card); }
+  .visit-card .location { font-weight: 600; color: var(--calendar-green); }
+  .visit-card p + p { margin-top: 8px; }
+  .visit-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-top: 12px; }
+  @media (min-width: 880px) {
+    .detail-layout { grid-template-columns: minmax(0, 1.65fr) minmax(280px, 1fr); gap: 48px; align-items: start; }
+    .visit-card { grid-column: 2; grid-row: 1; padding: 24px; }
+    .detail-content { grid-column: 1; grid-row: 1; }
+  }
   .programme { margin-top: 12px; max-width: 52ch; }
   section { margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--line); }
   h2 { margin-bottom: 12px; font-size: 2rem; }

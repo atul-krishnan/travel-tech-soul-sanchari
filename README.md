@@ -66,11 +66,13 @@ Destinations live in `src/content/destinations/*.md`, resources in `src/content/
 
 ## Update the Theyyam calendar
 
-Festival records live in \`src/content/theyyam/\`. Use one JSON file per shrine festival and season. Keep the filename stable so date changes preserve existing links. Record the Gregorian dates as YYYY-MM-DD and add the Malayalam dates if the notice gives them. Use the dates on which the Theyyams take place, and note the wider programme separately. Enter a ritual after midnight under the following date, with its time in 24-hour IST.
+Festival records live in `src/content/theyyam/`. Use one JSON file per shrine festival and season. Keep the filename stable so date changes preserve existing links. Record the Gregorian dates as YYYY-MM-DD and add the Malayalam dates if the notice gives them. Use the dates on which the Theyyams take place, and note the wider programme separately. Enter a ritual after midnight under the following date, with its time in 24-hour IST.
 
-The development server shows research leads marked **Awaiting committee check**. Production includes a record once it has an \`approval\` object. Add it after the committee or its designated contact confirms the dates, visitor access and permission to list. It needs \`checkedOn\`, \`credit\` (a public attribution) and \`visitors\` (\`welcome\`, \`ask-first\` or \`restricted\`). Keep private contacts out of the repository. Include directions and visitor notes when the committee approves them.
+Set `publishLead` to true to share a well-sourced date before the committee confirms it. It appears with **Awaiting committee confirmation**. Draft leads stay in the development preview. Add an `approval` object after the committee or its designated contact confirms the dates, visitor access and permission to list. It needs `checkedOn`, `credit` (a public attribution) and `visitors` (`welcome`, `ask-first` or `restricted`). Keep private contacts out of the repository.
 
-For a date change or cancellation, update \`status\` to \`changed\` or \`cancelled\` and add a dated note in \`changes\`. Leave the existing file in place so its link continues to explain the change. The kavu and correction forms send submissions to the editor for review.
+Set `mapArea` when you can match the shrine to an approximate area on the local map. Add `directionsUrl` for a checked Google Maps link. Otherwise, readers get a Google Maps search for the full shrine name and locality. Include visitor notes when the committee approves them.
+
+For a date change or cancellation, update `status` to `changed` or `cancelled` and add a dated note in `changes`. Leave the existing file in place so its link continues to explain the change. The kavu and correction forms send submissions to the editor for review.
 
 ## Numbers and charts
 

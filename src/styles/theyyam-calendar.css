@@ -1,0 +1,70 @@
+.calendar-page, .festival-detail {
+  --calendar-paper: #f7f1e7;
+  --calendar-card: #fffbf3;
+  --calendar-green: #173f35;
+  --calendar-line: #d9ccba;
+  --calendar-pending: #823b29;
+  --calendar-pending-surface: #f7e8dc;
+}
+
+.calendar-btn, .calendar-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  font-size: .875rem;
+  font-weight: 600;
+}
+
+.calendar-btn {
+  justify-content: center;
+  background: var(--calendar-green);
+  color: #fffaf1;
+  border: 1px solid var(--calendar-green);
+  padding-inline: 16px;
+  border-radius: 8px;
+  text-decoration: none;
+}
+
+.calendar-btn:hover { background: #0e3027; }
+
+.calendar-link {
+  color: var(--calendar-green);
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+
+.calendar-link:hover { text-decoration-thickness: 2px; }
+
+.listing-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  padding: 4px 8px;
+  border-radius: 5px;
+  background: #e6eee4;
+  color: var(--calendar-green);
+  font-size: .8125rem;
+  line-height: 1.45;
+  font-weight: 600;
+}
+
+.listing-status::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  flex: none;
+}
+
+.listing-status[data-tone="pending"] {
+  background: var(--calendar-pending-surface);
+  color: var(--calendar-pending);
+}
+
+.listing-status[data-tone="closed"] {
+  background: #eee7e0;
+  color: #564539;
+}

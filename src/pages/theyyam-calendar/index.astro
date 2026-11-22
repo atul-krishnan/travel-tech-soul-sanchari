@@ -1,9 +1,14 @@
 ---
 import Base from "@/layouts/Base.astro";
+import "@/styles/theyyam-calendar.css";
+import Img from "@/components/Img.astro";
+import FestivalMap from "@/components/theyyam/FestivalMap.astro";
+import heroImage from "@/assets/images/theyyam-north-kerala.jpg";
+import preparationImage from "@/assets/images/theyyam-preparation-edakkad.jpg";
 import Breadcrumbs from "@/components/Breadcrumbs.astro";
 import SeasonCalendarForm from "@/components/forms/SeasonCalendarForm.astro";
 import KavuForm from "@/components/forms/KavuForm.astro";
-import { calendarPath, districts, festivalUrl, getFestivals } from "@/lib/theyyam";
+import { calendarPath, districts, festivalMaps, festivalStatus, festivalUrl, getFestivals, planningWhatsApp } from "@/lib/theyyam";
 import { formatDateRange, todayInIndia } from "@/lib/theyyam-dates";
 
 const title = "Theyyam calendar";
@@ -15,81 +20,117 @@ const crumbs = [
 ];
 const today = todayInIndia();
 const festivals = (await getFestivals()).sort((a, b) => a.data.start.localeCompare(b.data.start) || a.data.shrine.localeCompare(b.data.shrine));
-const isReview = import.meta.env.DEV && festivals.some(({ data }) => !data.approval);
+const pendingDates = festivals.some(({ data }) => !data.approval);
 ---
 
 <Base title={title} seoTitle="Theyyam Calendar 2026–27 · Kannur & Kasaragod" description={description} breadcrumbs={crumbs}>
-  <div class="container calendar-intro">
-    <Breadcrumbs items={crumbs} />
-    <h1>{title} <span>2026–27</span></h1>
-    <p>Find a shrine by date in Kannur and Kasaragod. Check visitor access and ritual timings before you go.</p>
-    <a class="link-arrow" href="/blog/how-to-watch-a-theyyam-with-respect">How to visit respectfully <span aria-hidden="true">→</span></a>
-    {isReview && <p class="review-note">Local editorial preview. Entries marked “Awaiting committee check” are research leads.</p>}
-  </div>
-
-  <section class="container agenda" aria-labelledby="agenda-heading">
-    <h2 id="agenda-heading" class="h-section">Festival dates</h2>
-    {festivals.length ? (
-      <div data-calendar>
-        <form class="filters" aria-label="Filter festival dates" data-filters hidden>
-          <div class="presets" role="group" aria-label="Date shortcuts">
-            <button type="button" data-window="upcoming" aria-pressed="true">Upcoming</button>
-            <button type="button" data-window="weekend" aria-pressed="false">This weekend</button>
-            <button type="button" data-window="month" aria-pressed="false">Next 30 days</button>
+  <div class="calendar-page">
+    <div class="container calendar-intro">
+      <Breadcrumbs items={crumbs} />
+      <section class="calendar-hero" aria-labelledby="calendar-title">
+        <div class="hero-copy">
+          <p class="season">North Malabar · 2026–27 season</p>
+          <h1 id="calendar-title">{title} <span class="visually-hidden">2026–27</span></h1>
+          <p>Find Theyyam dates in Kannur and Kasaragod, see where the kavus are, and check visitor access before you go.</p>
+          <div class="hero-actions">
+            <a class="calendar-btn" href="#festival-dates">Find a date</a>
+            <a class="calendar-link" href={planningWhatsApp()} rel="noopener noreferrer" target="_blank">Plan on WhatsApp <span aria-hidden="true">↗</span></a>
           </div>
-          <div class="fields">
-            <label>District
-              <select name="district">
-                <option value="">Both districts</option>
-                {Object.entries(districts).map(([key, label]) => <option value={key}>{label}</option>)}
-              </select>
-            </label>
-            <label>From <input type="date" name="from" /></label>
-            <label>To <input type="date" name="to" /></label>
-            <button type="submit" class="btn btn-primary">Apply filters</button>
-          </div>
-        </form>
-
-        <div class="agenda-tools" data-tools hidden>
-          <p aria-live="polite" data-count></p>
-          <button type="button" data-share>Copy calendar link</button>
-          <p class="visually-hidden" role="status" data-share-status></p>
         </div>
+        <figure class="hero-image">
+          <Img src={heroImage} alt="A Theyyam performer in a red headdress stands beside blazing oil lamps" sizes="(min-width: 860px) 44vw, 100vw" priority />
+          <figcaption>Photo <a href="https://commons.wikimedia.org/wiki/File:Theyyam_in_the_Light_of_Fire.jpg">Sidhundev</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · cropped</figcaption>
+        </figure>
+      </section>
+    </div>
 
-        <p class="empty" data-empty hidden={festivals.some(({ data }) => data.end >= today)}>
-          No festivals are listed for these dates. <span data-next hidden>Next listed date: <a data-next-link></a>.</span>
+    <section id="festival-dates" class="container agenda" aria-labelledby="agenda-heading">
+      <div class="agenda-heading">
+        <h2 id="agenda-heading" class="h-section">Festival dates</h2>
+        {pendingDates && <p><strong>Awaiting committee confirmation</strong> means the source lists these dates and the shrine still needs to confirm the schedule and visitor access.</p>}
+      </div>
+      {festivals.length ? (
+        <div data-calendar>
+          <form class="filters" aria-label="Filter festival dates" data-filters hidden>
+            <div class="presets" role="group" aria-label="Date shortcuts">
+              <button type="button" data-window="upcoming" aria-pressed="true">Upcoming</button>
+              <button type="button" data-window="weekend" aria-pressed="false">This weekend</button>
+              <button type="button" data-window="month" aria-pressed="false">Next 30 days</button>
+            </div>
+            <div class="fields">
+              <label>District
+                <select name="district">
+                  <option value="">Both districts</option>
+                  {Object.entries(districts).map(([key, label]) => <option value={key}>{label}</option>)}
+                </select>
+              </label>
+              <label>From <input type="date" name="from" /></label>
+              <label>To <input type="date" name="to" /></label>
+              <button type="submit" class="btn btn-primary">Apply filters</button>
+            </div>
+          </form>
+
+          <div class="agenda-layout">
+            <div class="agenda-map">
+              <FestivalMap festivals={festivals} today={today} />
+            </div>
+            <div class="agenda-results">
+              <div class="agenda-tools" data-tools hidden>
+                <p aria-live="polite" data-count></p>
+                <button type="button" data-share>Copy calendar link</button>
+                <p class="visually-hidden" role="status" data-share-status></p>
+              </div>
+              <p class="empty" data-empty hidden={festivals.some(({ data }) => data.end >= today)}>
+                No festivals are listed for these dates. <span data-next hidden>Next listed date <a data-next-link></a>.</span>
+                <a href="/blog/theyyam-every-day-parassinikkadavu-muthappan">Read about daily Muthappan at Parassinikkadavu</a>.
+              </p>
+              <ol class="festival-list">
+                {festivals.map(({ id, data: festival }) => {
+                  const status = festivalStatus(festival);
+                  const maps = festivalMaps(festival);
+                  const allowMap = festival.status !== "cancelled" && festival.approval?.visitors !== "restricted";
+                  return (
+                    <li id={"festival-" + id} data-festival data-start={festival.start} data-end={festival.end} data-district={festival.district}
+                        data-status={festival.status} data-area={allowMap ? festival.mapArea : undefined} hidden={festival.end < today}>
+                      <p class="date">{formatDateRange(festival.start, festival.end)}</p>
+                      <div class="festival-copy">
+                        <p class="festival-name">{festival.festival} · {districts[festival.district]}</p>
+                        <h3><a href={festivalUrl(id)}>{festival.shrine}</a></h3>
+                        <p class="locality">{festival.village}</p>
+                        <div class="festival-actions">
+                          <span class="listing-status" data-tone={status.tone}>{status.label}</span>
+                          {allowMap && <a class="calendar-link" href={maps.href} aria-label={maps.label + " for " + festival.shrine} target="_blank" rel="noopener noreferrer">{maps.label} <span aria-hidden="true">↗</span></a>}
+                        </div>
+                      </div>
+                    </li>
+                  );
+                })}
+              </ol>
+            </div>
+          </div>
+        </div>
+      ) : (
+        <p class="empty">We are checking the first dates with shrine committees.
           <a href="/blog/theyyam-every-day-parassinikkadavu-muthappan">Read about daily Muthappan at Parassinikkadavu</a>.
         </p>
+      )}
+    </section>
 
-        <ol class="festival-list">
-          {festivals.map(({ id, data: festival }) => (
-            <li data-festival data-start={festival.start} data-end={festival.end} data-district={festival.district}
-                data-status={festival.status} hidden={festival.end < today}>
-              <p class="date">{formatDateRange(festival.start, festival.end)}</p>
-              <div>
-                <p class="festival-name">{festival.festival}</p>
-                <h3><a href={festivalUrl(id)}>{festival.shrine}</a></h3>
-                <p class="locality">{festival.village} · {districts[festival.district]}</p>
-              </div>
-              <p class="listing-status">
-                {!festival.approval ? "Awaiting committee check" :
-                  festival.status === "cancelled" ? "Cancelled" :
-                  festival.status === "changed" ? "Schedule changed" :
-                  festival.approval.visitors === "welcome" ? "Visitors welcome" :
-                  festival.approval.visitors === "ask-first" ? "Ask the committee first" : "Visitor access restricted"}
-              </p>
-            </li>
-          ))}
-        </ol>
+    <section class="container visit-panel" aria-labelledby="visit-panel-heading">
+      <div class="visit-copy">
+        <h2 id="visit-panel-heading" class="h-section">Before you visit a kavu</h2>
+        <p>Check whether visitors are welcome and when the ritual begins. Dress modestly, stand back during the ritual, and ask before taking photos.</p>
+        <div class="hero-actions">
+          <a class="calendar-btn" href={planningWhatsApp()} rel="noopener noreferrer" target="_blank">Ask Soul Sanchari on WhatsApp</a>
+          <a class="calendar-link" href="/blog/how-to-watch-a-theyyam-with-respect">Read the etiquette guide <span aria-hidden="true">→</span></a>
+        </div>
       </div>
-    ) : (
-      <p class="empty">
-        The first dates are being checked with shrine committees. For a visit in the meantime,
-        <a href="/blog/theyyam-every-day-parassinikkadavu-muthappan">read about daily Muthappan at Parassinikkadavu</a>.
-      </p>
-    )}
-  </section>
-
+      <figure class="visit-image">
+        <Img src={preparationImage} alt="People paint orange and black patterns on a Theyyam performer at Kakkanam Kottam in Kannur" sizes="(min-width: 720px) 40vw, 100vw" widths={[360, 640, 960]} />
+        <figcaption>Kakkanam Kottam, Edakkad · <a href="https://commons.wikimedia.org/wiki/File:Theyyam_make-up.jpg">Shagil Kannur</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · cropped</figcaption>
+      </figure>
+    </section>
+  </div>
   <section class="band-green on-dark" aria-labelledby="calendar-email-heading">
     <div class="container section split">
       <div><h2 id="calendar-email-heading" class="h-section">Get new dates by email</h2>
@@ -100,7 +141,7 @@ const isReview = import.meta.env.DEV && festivals.some(({ data }) => !data.appro
   </section>
   <section class="container section split" id="submit-date" aria-labelledby="submit-date-heading">
     <div><h2 id="submit-date-heading" class="h-section">Share a date from your kavu</h2>
-      <p class="follow-copy">We check dates and visitor access with the committee before listing a festival.</p>
+      <p class="follow-copy">Tell us the dates, location and visitor rules. We’ll follow up with the committee to confirm the listing.</p>
       <a class="link-arrow" href="/about#corrections">Report a correction <span aria-hidden="true">→</span></a>
     </div>
     <KavuForm />
@@ -126,6 +167,10 @@ const isReview = import.meta.env.DEV && festivals.some(({ data }) => !data.appro
     const district = form.querySelector<HTMLSelectElement>("[name=district]")!;
     const presets = [...form.querySelectorAll<HTMLButtonElement>("[data-window]")];
     const rows = [...calendar.querySelectorAll<HTMLElement>("[data-festival]")];
+    const map = calendar.querySelector<HTMLDetailsElement>("[data-festival-map]");
+    const mapPins = [...calendar.querySelectorAll<HTMLAnchorElement>("[data-map-area]")];
+    const mapEmpty = calendar.querySelector<HTMLElement>("[data-map-empty]");
+    if (map && matchMedia("(min-width: 980px)").matches) map.open = true;
 
     function render() {
       const today = todayInIndia();
@@ -144,6 +189,13 @@ const isReview = import.meta.env.DEV && festivals.some(({ data }) => !data.appro
         row.hidden = !ordered || !districtMatches || !overlaps(row.dataset.start!, row.dataset.end!, firstDay, lastDay);
         if (!row.hidden) matches++;
       }
+
+      for (const pin of mapPins) {
+        const event = rows.find((row) => !row.hidden && row.dataset.area === pin.dataset.mapArea);
+        pin.hidden = !event;
+        if (event) pin.href = "#" + event.id;
+      }
+      if (mapEmpty) mapEmpty.hidden = mapPins.some((pin) => !pin.hidden);
 
       empty!.hidden = matches > 0;
       count!.textContent = matches === 1 ? "1 festival" : matches + " festivals";
@@ -168,6 +220,7 @@ const isReview = import.meta.env.DEV && festivals.some(({ data }) => !data.appro
         if (input.value) url.searchParams.set(input.name, input.value);
         else url.searchParams.delete(input.name);
       }
+      if (url.hash.startsWith("#festival-") && url.hash !== "#festival-dates") url.hash = "";
       if (url.href !== location.href) history.pushState(null, "", url);
       render();
     }
@@ -207,39 +260,103 @@ const isReview = import.meta.env.DEV && festivals.some(({ data }) => !data.appro
 </script>
 
 <style>
-  .calendar-intro { padding-block: 24px 48px; }
-  h1 { margin-block: 24px 12px; font-size: clamp(2.75rem, 7vw, 5.25rem); }
-  h1 span { color: var(--ink-muted); font-variant-numeric: lining-nums; }
-  .calendar-intro > p { max-width: 52ch; color: var(--ink-soft); }
-  .calendar-intro .link-arrow, .follow-copy + a { margin-top: 12px; }
-  .calendar-intro .review-note { margin-top: 24px; border-inline-start: 2px solid var(--terracotta); padding-inline-start: 12px; font-size: .875rem; }
-  .agenda { padding-block-end: 56px; }
-  .filters { margin-block: 16px; padding: 16px; background: var(--white); border: 1px solid var(--line); border-radius: 8px; }
+  .calendar-page { background: var(--calendar-paper); }
+  .calendar-intro { padding-block: 20px 32px; }
+  .calendar-hero {
+    margin-top: 16px;
+    overflow: hidden;
+    border: 1px solid var(--calendar-line);
+    border-radius: 16px;
+    background: var(--calendar-card);
+  }
+  .hero-copy { padding: clamp(24px, 4vw, 56px); }
+  .hero-copy h1 { margin-block: 8px 12px; color: var(--calendar-green); font-size: clamp(3rem, 6vw, 5.75rem); }
+  .season { color: var(--calendar-pending); font-size: .875rem; font-weight: 600; }
+  .hero-copy > p:not(.season) { max-width: 41ch; color: var(--ink-soft); }
+  .hero-actions { display: flex; align-items: center; flex-wrap: wrap; column-gap: 16px; row-gap: 4px; margin-top: 16px; }
+  .hero-image, .visit-image { position: relative; margin: 0; background: #18110c; }
+  .hero-image :global(img), .visit-image :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .hero-image :global(img) { aspect-ratio: 16 / 9; object-position: 43% 48%; }
+  .hero-image figcaption, .visit-image figcaption {
+    position: absolute;
+    inset: auto 0 0;
+    padding: 8px 12px;
+    color: #fffaf1;
+    background: #1a140fe0;
+    font-size: .75rem;
+  }
+  figcaption a { text-underline-offset: 2px; }
+  .agenda { padding-block-end: 48px; }
+  .agenda-heading { display: grid; gap: 8px; margin-bottom: 16px; }
+  .agenda-heading h2 { color: var(--calendar-green); }
+  .agenda-heading p, .empty { max-width: 62ch; color: var(--ink-soft); font-size: .9375rem; }
+  .agenda-heading strong { color: var(--calendar-pending); }
+  .filters { margin-block: 12px; padding: 16px; background: var(--calendar-card); border: 1px solid var(--calendar-line); border-radius: 12px; }
   .presets, .fields { display: flex; flex-wrap: wrap; gap: 8px; }
-  .presets { margin-block-end: 16px; }
-  .presets button, .agenda-tools button { min-height: 44px; padding-inline: 12px; background: transparent; border: 1px solid var(--line); border-radius: 8px; cursor: pointer; }
-  .presets button[aria-pressed="true"] { color: var(--white); background: var(--green); border-color: var(--green); }
-  .fields { align-items: end; gap: 12px; }
-  .fields label { display: grid; gap: 4px; font-size: .875rem; flex: 1 1 144px; }
-  .fields input, .fields select { min-height: 44px; min-width: 0; padding: 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--cream); }
-  .agenda-tools { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-block: 16px; color: var(--ink-soft); font-size: .875rem; }
+  .presets { margin-block-end: 12px; gap: 4px; }
+  .presets button, .agenda-tools button {
+    min-height: 44px;
+    padding-inline: 8px;
+    color: var(--calendar-green);
+    font-size: .8125rem;
+    background: transparent;
+    border: 1px solid var(--calendar-line);
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  .presets button[aria-pressed="true"] { color: var(--white); background: var(--calendar-green); border-color: var(--calendar-green); }
+  .fields { gap: 8px; align-items: end; }
+  .fields label { display: grid; gap: 4px; min-width: 0; font-size: .875rem; flex: 1 1 125px; }
+  .fields input, .fields select {
+    min-height: 44px;
+    min-width: 0;
+    padding: 8px;
+    border: 1px solid #b9ab98;
+    border-radius: 8px;
+    background: var(--calendar-paper);
+  }
+  .fields button { cursor: pointer; }
+  .agenda-layout { display: grid; gap: 8px; }
+  .agenda-map:empty { display: none; }
+  .agenda-tools { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-block: 8px 12px; color: var(--ink-soft); font-size: .875rem; }
   [hidden] { display: none; }
-  .empty { margin-top: 16px; max-width: 64ch; }
-  .festival-list { list-style: none; padding: 0; margin-block: 16px 0; }
-  .festival-list li { border-top: 1px solid var(--line); padding-block: 16px; }
-  .festival-list li:last-child { border-bottom: 1px solid var(--line); }
-  .festival-list h3 { margin-block: 4px; font-size: clamp(1.625rem, 3vw, 2rem); }
+  .empty { padding: 12px 0; }
+  .festival-list { display: grid; list-style: none; padding: 0; margin: 0; }
+  .festival-list li { padding-block: 16px; border-top: 1px solid var(--calendar-line); scroll-margin-top: 16px; }
+  .festival-list li:target { border-radius: 8px; background: var(--calendar-card); }
+  .festival-list li:last-child { border-bottom: 1px solid var(--calendar-line); }
+  .festival-list h3 { margin-block: 2px 4px; font-size: clamp(1.55rem, 3vw, 2rem); }
   .festival-list h3 a { text-decoration: none; }
   .festival-list h3 a:hover { text-decoration: underline; text-underline-offset: 4px; }
-  .date { color: var(--green); font-weight: 600; font-variant-numeric: tabular-nums; }
-  .festival-name, .locality, .listing-status { font-size: .875rem; color: var(--ink-soft); }
-  .festival-name, .listing-status { margin-top: 4px; }
-  .listing-status { align-self: center; }
-  .follow-copy { margin-top: 12px; max-width: 38ch; }
-  @media (min-width: 768px) {
-    .calendar-intro { padding-block-end: 64px; }
-    .agenda { padding-block-end: 80px; }
-    .filters { padding: 24px; }
-    .festival-list li:not([hidden]) { display: grid; grid-template-columns: minmax(176px, .8fr) minmax(0, 2fr) minmax(152px, .7fr); gap: 24px; align-items: start; }
+  .date { color: var(--calendar-green); font-weight: 600; font-size: .9375rem; font-variant-numeric: tabular-nums; }
+  .festival-name, .locality { font-size: .875rem; color: var(--ink-soft); }
+  .festival-name { margin-top: 4px; }
+  .festival-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; margin-top: 4px; }
+  .visit-panel { display: grid; margin-block-end: 56px; }
+  .visit-copy { padding: 24px; border: 1px solid var(--calendar-line); border-radius: 12px 12px 0 0; background: var(--calendar-card); }
+  .visit-copy > p { max-width: 55ch; margin-top: 8px; color: var(--ink-soft); }
+  .visit-image { overflow: hidden; border-radius: 0 0 12px 12px; }
+  .visit-image :global(img) { max-height: 320px; object-position: 55% 45%; }
+  .follow-copy { margin-top: 12px; max-width: 40ch; }
+  @media (min-width: 720px) {
+    .calendar-hero { display: grid; grid-template-columns: 1.12fr 1fr; }
+    .hero-copy { align-self: center; }
+    .hero-image :global(picture) { display: block; height: 100%; }
+    .hero-image :global(img) { aspect-ratio: auto; min-height: 316px; height: 100%; }
+    .festival-list li:not([hidden]) { display: grid; grid-template-columns: 152px minmax(0, 1fr); gap: 16px; }
+    .visit-panel { grid-template-columns: 1.45fr 1fr; }
+    .visit-copy { border-radius: 12px 0 0 12px; padding: 32px; }
+    .visit-image { border-radius: 0 12px 12px 0; }
+    .visit-image :global(picture) { display: block; height: 100%; }
+  }
+  @media (min-width: 980px) {
+    .calendar-intro { padding-block-end: 40px; }
+    .agenda { padding-block-end: 64px; }
+    .filters { padding: 16px 20px; }
+    .fields { gap: 12px; }
+    .agenda-layout { grid-template-columns: minmax(0, 1.9fr) minmax(320px, 1fr); column-gap: 28px; align-items: start; }
+    .agenda-map { grid-column: 2; grid-row: 1; position: sticky; top: 24px; }
+    .agenda-results { grid-column: 1; grid-row: 1; }
+    .agenda-tools { margin-top: 0; }
   }
 </style>

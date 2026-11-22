@@ -50,13 +50,19 @@ function gitDate(file) {
 }
 
 /**
- * Builds the lastmod lookup and the list of story URLs kept out of the sitemap.
+ * Builds the lastmod lookup and the list of URLs kept out of the sitemap.
  * @param {string} root project root
  */
 export function sitemapData(root) {
   const content = join(root, "src/content");
-  const stories = readEntries(join(content, "stories")).filter((s) => !s.noindex);
-  const hidden = readEntries(join(content, "stories")).filter((s) => s.noindex).map((s) => `/blog/${s.slug}`);
+  const storyEntries = readEntries(join(content, "stories"));
+  const stories = storyEntries.filter((s) => !s.noindex);
+  const hidden = storyEntries.filter((s) => s.noindex).map((s) => `/blog/${s.slug}`);
+  const calendar = join(content, "theyyam");
+  for (const file of readdirSync(calendar).filter((name) => name.endsWith(".json"))) {
+    const festival = JSON.parse(readFileSync(join(calendar, file), "utf8"));
+    if (!festival.approval) hidden.push(`/theyyam-calendar/${file.slice(0, -5)}`);
+  }
   const resources = readEntries(join(content, "resources"));
   const destinations = readEntries(join(content, "destinations"));
   const prompts = readEntries(join(content, "prompts"));

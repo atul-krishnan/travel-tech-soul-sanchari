@@ -21,7 +21,7 @@ export default defineConfig({
   integrations: [
     mdx(),
     sitemap({
-      filter: (page) => !/\/(saved|thanks|404)(\/|$)/.test(page) && !hidden.includes(new URL(page).pathname),
+      filter: (page) => !/\/(saved|thanks|404)(\/|$)/.test(page) && !hidden.includes(new URL(page).pathname.replace(/(.)\/$/, "$1")),
       serialize: (item) => ({ ...item, lastmod: lastmod(new URL(item.url).pathname.replace(/(.)\/$/, "$1")) }),
     }),
   ],

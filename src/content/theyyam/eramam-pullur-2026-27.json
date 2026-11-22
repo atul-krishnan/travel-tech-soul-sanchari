@@ -14,5 +14,7 @@
       "title": "Theyyakkalam",
       "url": "https://www.theyyakkalam.in/calendar/kannur"
     }
-  ]
+  ],
+  "publishLead": true,
+  "mapArea": "payyannur"
 }

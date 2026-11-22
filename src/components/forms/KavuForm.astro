@@ -6,7 +6,7 @@ import { VISITORS_WELCOME } from "@/lib/forms/definitions";
 const opts = (o: Record<string, string>) => Object.entries(o).map(([value, label]) => ({ value, label }));
 ---
 
-<Form name="kavu" class="card form-card" privacy="We use these details only to confirm the date with the committee. Nothing is listed without their consent.">
+<Form name="kavu" class="card form-card" privacy="We use these details only to follow up with the committee. We ask for permission before publishing dates submitted here.">
   <div class="grid-2">
     <Field name="kavu" label="Kavu or shrine name" required idPrefix="kv" requiredMessage="Please tell us the kavu or shrine name." />
     <Field name="village" label="Village and district" required placeholder="Village, Kannur or Kasaragod" idPrefix="kv" requiredMessage="Please add the village and district." />

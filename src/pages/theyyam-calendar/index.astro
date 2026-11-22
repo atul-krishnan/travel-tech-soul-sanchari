@@ -24,7 +24,7 @@ const isReview = import.meta.env.DEV && festivals.some(({ data }) => !data.appro
     <h1>{title} <span>2026–27</span></h1>
     <p>Find a shrine by date in Kannur and Kasaragod. Check visitor access and ritual timings before you go.</p>
     <a class="link-arrow" href="/blog/how-to-watch-a-theyyam-with-respect">How to visit respectfully <span aria-hidden="true">→</span></a>
-    {isReview && <p class="review-note">Local editorial preview. Entries marked “Awaiting committee check” are research leads.</p>}
+    {isReview && <p class="review-note">Editorial preview · Dates shown are awaiting committee checks.</p>}
   </div>
 
   <section class="container agenda" aria-labelledby="agenda-heading">
@@ -207,17 +207,18 @@ const isReview = import.meta.env.DEV && festivals.some(({ data }) => !data.appro
 </script>
 
 <style>
-  .calendar-intro { padding-block: 24px 48px; }
-  h1 { margin-block: 24px 12px; font-size: clamp(2.75rem, 7vw, 5.25rem); }
+  .calendar-intro { padding-block: 16px 32px; }
+  h1 { margin-block: 16px 8px; font-size: clamp(2.75rem, 7vw, 5.25rem); }
   h1 span { color: var(--ink-muted); font-variant-numeric: lining-nums; }
   .calendar-intro > p { max-width: 52ch; color: var(--ink-soft); }
-  .calendar-intro .link-arrow, .follow-copy + a { margin-top: 12px; }
-  .calendar-intro .review-note { margin-top: 24px; border-inline-start: 2px solid var(--terracotta); padding-inline-start: 12px; font-size: .875rem; }
+  .calendar-intro .link-arrow, .follow-copy + a { margin-top: 4px; gap: 4px; }
+  .calendar-intro .review-note { margin-top: 12px; border-inline-start: 2px solid var(--terracotta); padding-inline-start: 12px; font-size: .875rem; }
   .agenda { padding-block-end: 56px; }
   .filters { margin-block: 16px; padding: 16px; background: var(--white); border: 1px solid var(--line); border-radius: 8px; }
   .presets, .fields { display: flex; flex-wrap: wrap; gap: 8px; }
-  .presets { margin-block-end: 16px; }
+  .presets { margin-block-end: 12px; gap: 4px; }
   .presets button, .agenda-tools button { min-height: 44px; padding-inline: 12px; background: transparent; border: 1px solid var(--line); border-radius: 8px; cursor: pointer; }
+  .presets button { padding-inline: 8px; font-size: .8125rem; }
   .presets button[aria-pressed="true"] { color: var(--white); background: var(--green); border-color: var(--green); }
   .fields { align-items: end; gap: 12px; }
   .fields label { display: grid; gap: 4px; font-size: .875rem; flex: 1 1 144px; }
@@ -237,9 +238,11 @@ const isReview = import.meta.env.DEV && festivals.some(({ data }) => !data.appro
   .listing-status { align-self: center; }
   .follow-copy { margin-top: 12px; max-width: 38ch; }
   @media (min-width: 768px) {
-    .calendar-intro { padding-block-end: 64px; }
+    .calendar-intro { padding-block: 24px 40px; }
     .agenda { padding-block-end: 80px; }
-    .filters { padding: 24px; }
+    .filters { padding: 20px 24px; }
+    .presets { gap: 8px; }
+    .presets button { padding-inline: 12px; font-size: .9375rem; }
     .festival-list li:not([hidden]) { display: grid; grid-template-columns: minmax(176px, .8fr) minmax(0, 2fr) minmax(152px, .7fr); gap: 24px; align-items: start; }
   }
 </style>

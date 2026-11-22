@@ -36,18 +36,18 @@
   --text: var(--font-text), Arial, sans-serif;
 
   /* Radius */
-  --r-card: 8px;
-  --r-image: 4px;
+  --r-card: 12px;
+  --r-image: 6px;
   --r-pill: 999px;
-  --r-input: 10px;
+  --r-input: 8px;
 
   /* Layout */
   --max: 1280px;
-  --gutter: 20px;
+  --gutter: 24px;
   --target: 44px;
   --header-h: 72px;
 
-  --shadow-card: 0 18px 40px -24px rgb(34 23 15 / 0.35);
+  --shadow-card: 0 4px 16px rgb(34 23 15 / 0.08);
   --focus: 0 0 0 3px var(--cream), 0 0 0 5px var(--green);
 }
 
@@ -153,11 +153,11 @@ textarea {
 }
 
 .section {
-  padding-block: 56px;
+  padding-block: 48px;
 }
 @media (min-width: 768px) {
   .section {
-    padding-block: 88px;
+    padding-block: 80px;
   }
 }
 
@@ -194,11 +194,9 @@ textarea {
 /* ---------- Type helpers ---------- */
 .eyebrow {
   font-family: var(--text);
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--accent-text);
+  color: var(--ink-muted);
   line-height: 1.4;
 }
 .on-dark .eyebrow,
@@ -207,8 +205,8 @@ textarea {
 }
 
 .h-hero {
-  font-size: clamp(2.5rem, 1.2rem + 5.4vw, 5.5rem);
-  line-height: 1;
+  font-size: clamp(2.75rem, 1.6rem + 4vw, 4.75rem);
+  line-height: 1.02;
 }
 .h-page {
   font-size: clamp(2.5rem, 1.4rem + 4.4vw, 4.75rem);
@@ -259,9 +257,9 @@ textarea {
   justify-content: center;
   gap: 8px;
   min-height: var(--target);
-  padding: 0 22px;
-  border-radius: var(--r-pill);
-  border: 1.5px solid transparent;
+  padding: 0 20px;
+  border-radius: var(--r-input);
+  border: 1px solid transparent;
   font-family: var(--text);
   font-size: 0.9375rem;
   font-weight: 600;
@@ -335,8 +333,8 @@ textarea {
   display: inline-flex;
   align-items: center;
   min-height: var(--target);
-  padding: 0 18px;
-  border-radius: var(--r-pill);
+  padding: 0 16px;
+  border-radius: var(--r-input);
   border: 1px solid var(--line);
   background: transparent;
   font-size: 0.875rem;

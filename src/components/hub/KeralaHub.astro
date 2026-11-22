@@ -29,18 +29,18 @@ const primer = byId(stories, "theyyam-ritual-art-north-kerala");
 const keralaStories = [fieldGuide, dataStory, byId(stories, "kerala-temples-slow-travel-guide")];
 
 const reads = [
-  { n: "01", title: "What is Theyyam?", text: "A ritual in which a performer is believed to embody a deity.", href: storyUrl(primer) },
-  { n: "02", title: "The season", text: "Where and when it happens, and how to read the calendar.", href: "#season" },
-  { n: "03", title: "Who performs", text: "Families who carry a hereditary duty, and how to honour it.", href: storyUrl(primer) },
-  { n: "04", title: "How to be a good guest", text: "Quiet, covered, unhurried: a short code for visitors.", href: storyUrl(fieldGuide) },
+  { title: "What is Theyyam?", text: "A ritual in which a performer is believed to embody a deity.", href: storyUrl(primer) },
+  { title: "The season", text: "Where and when it happens, and how to read the calendar.", href: "#season" },
+  { title: "Who performs", text: "Families who carry a hereditary duty, and how to honour it.", href: storyUrl(primer) },
+  { title: "How to be a good guest", text: "Dress, photography and where to stand.", href: storyUrl(fieldGuide) },
 ];
 ---
 
 <section class="container hero">
   <div class="hero-text">
     <Breadcrumbs items={[{ name: "Destinations", href: "/destinations" }, { name: "Kerala", href: "/destinations/kerala" }]} />
-    <p class="eyebrow">Flagship · Kerala and Theyyam</p>
-    <h1 class="h-page">Kerala, in the season of the <em class="accent-italic">Gods.</em></h1>
+    <p class="eyebrow">North Malabar</p>
+    <h1 class="h-page">Kerala during Theyyam season</h1>
     <p class="lede">
       Theyyam is a living sacred practice of North Malabar, carried by particular families and watched by whole villages.
       Start here, then follow Kerala outward.
@@ -106,7 +106,6 @@ const reads = [
       {
         reads.map((r) => (
           <li>
-            <span class="read-n" aria-hidden="true">{r.n}</span>
             <h3><a href={r.href}>{r.title}</a></h3>
             <p>{r.text}</p>
           </li>
@@ -242,7 +241,7 @@ const reads = [
   }
   .stats3 {
     display: grid;
-    gap: 28px;
+    gap: 24px;
     margin-top: 48px;
   }
   @media (min-width: 640px) {
@@ -270,11 +269,11 @@ const reads = [
   }
 
   .reads-heading {
-    margin-bottom: 28px;
+    margin-bottom: 24px;
   }
   .reads {
     display: grid;
-    gap: 28px;
+    gap: 24px;
     list-style: none;
     margin: 0;
     padding: 0;
@@ -292,16 +291,9 @@ const reads = [
   .reads li {
     position: relative;
     display: grid;
-    gap: 6px;
+    gap: 8px;
     padding-top: 16px;
-    border-top: 2px solid var(--ink);
-  }
-  .read-n {
-    font-family: var(--display);
-    font-size: 1.75rem;
-    font-weight: 600;
-    color: var(--accent-text);
-    line-height: 1.2;
+    border-top: 1px solid var(--line);
   }
   .reads h3 {
     font-size: 1.5rem;

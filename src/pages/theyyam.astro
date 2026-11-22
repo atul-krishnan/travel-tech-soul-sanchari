@@ -128,7 +128,7 @@ const crumbs = [
   <div id="guide" data-guide-body tabindex="-1">
   <div class="container guide">
     <section id="when" class="block">
-      <p class="eyebrow">01 · When to go</p>
+      <p class="eyebrow">When to go</p>
       <h2 class="h-section">Late October to May</h2>
       <div class="season" role="img" aria-label="Theyyam season: from late October to May. June to September is off-season.">
         {months.map(([m, s]) => <div class={`m ${s}`}><span>{m}</span></div>)}
@@ -142,7 +142,7 @@ const crumbs = [
     </section>
 
     <section id="find" class="block">
-      <p class="eyebrow">02 · Finding tonight's Theyyam</p>
+      <p class="eyebrow">Finding tonight's Theyyam</p>
       <h2 class="h-section">Ask a local. Then check again.</h2>
       <ol class="steps">
         <li><strong>Your homestay host,</strong> or your auto driver. Locals know which kavu is "on" tonight.</li>
@@ -152,7 +152,7 @@ const crumbs = [
     </section>
 
     <section id="getting-there" class="block">
-      <p class="eyebrow">03 · Getting there</p>
+      <p class="eyebrow">Getting there</p>
       <h2 class="h-section">Base yourself in the north</h2>
       <dl class="facts">
         <div><dt>Fly into Kannur</dt><dd>Kannur International Airport is at Mattannur. Mangaluru and Kozhikode airports also work.</dd></div>
@@ -167,13 +167,13 @@ const crumbs = [
     </figure>
 
     <section id="dress" class="block">
-      <p class="eyebrow">04 · Dress and arrival</p>
+      <p class="eyebrow">Dress and arrival</p>
       <h2 class="h-section">Dress like you're visiting a temple</h2>
       <ul class="rules">{dress.map((r) => <li class={r.ok ? "do" : "dont"}><span class="mark" aria-label={r.ok ? "Do" : "Don't"}>{r.ok ? "✓" : "✕"}</span><div><strong>{r.head}</strong><p>{r.body}</p></div></li>)}</ul>
     </section>
 
     <section id="moves" class="block">
-      <p class="eyebrow">05 · When the Theyyam moves</p>
+      <p class="eyebrow">When the Theyyam moves</p>
       <h2 class="h-section">Give the god the way</h2>
       <ul class="rules">{moves.map((r) => <li class={r.ok ? "do" : "dont"}><span class="mark" aria-label={r.ok ? "Do" : "Don't"}>{r.ok ? "✓" : "✕"}</span><div><strong>{r.head}</strong><p>{r.body}</p></div></li>)}</ul>
       <figure class="wide">
@@ -183,7 +183,7 @@ const crumbs = [
 
     <section id="blessing" class="block split">
       <div>
-        <p class="eyebrow">06 · Receiving a blessing</p>
+        <p class="eyebrow">Receiving a blessing</p>
         <h2 class="h-section">Join the line. Copy the devotee before you.</h2>
         <ol class="steps">
           <li><strong>Wait your turn.</strong> Devotees queue to meet the Theyyam. Join quietly at the back.</li>
@@ -198,7 +198,7 @@ const crumbs = [
 
     <section id="photos" class="block split">
       <div>
-        <p class="eyebrow">07 · Photography</p>
+        <p class="eyebrow">Photography</p>
         <h2 class="h-section">Devotees first. Camera second.</h2>
         <ul class="rules">{photos.map((r) => <li class={r.ok ? "do" : "dont"}><span class="mark" aria-label={r.ok ? "Do" : "Don't"}>{r.ok ? "✓" : "✕"}</span><div><strong>{r.head}</strong><p>{r.body}</p></div></li>)}</ul>
       </div>
@@ -214,7 +214,7 @@ const crumbs = [
         <Img src={monsoon} alt="Monsoon rain on a window in North Malabar" sizes="(min-width: 900px) 320px, 100vw" aspect="4/5" />
       </figure>
       <div>
-        <p class="eyebrow">08 · Supporting the performer</p>
+        <p class="eyebrow">Supporting the performer</p>
         <h2 class="h-section">The god goes home to daily-wage work</h2>
         <p class="lede">
           The season lasts about seven months, and the honorarium is small. In the monsoon, many performers build, dig and drive autos.
@@ -231,7 +231,7 @@ const crumbs = [
 
   <div class="container guide">
     <section id="kit" class="block">
-      <p class="eyebrow">09 · Your night kit</p>
+      <p class="eyebrow">Your night kit</p>
       <h2 class="h-section">Pack for dusk to dawn</h2>
       <ul class="kit">{kit.map((k) => <li>{k}</li>)}</ul>
       <div class="annadanam card">

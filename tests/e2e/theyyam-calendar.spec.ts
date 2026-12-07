@@ -40,9 +40,11 @@ test("maps the filtered festival area and offers directions and WhatsApp plannin
   expect(mapsUrl.hostname).toBe("www.google.com");
   expect(mapsUrl.searchParams.get("query")).toContain("Chittarikkal");
   await page.getByRole("link", { name: "Kammadam Bhagavathy Temple", exact: true }).click();
-  await expect(page.getByText("Awaiting committee confirmation", { exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Sources", exact: true })).toBeVisible();
+  await expect(page.getByText("Awaiting committee confirmation", { exact: true })).toHaveCount(0);
   const chat = new URL((await page.getByRole("link", { name: "Plan on WhatsApp" }).getAttribute("href"))!);
   expect(chat.origin + chat.pathname).toBe("https://wa.me/917994156854");
+  expect(chat.searchParams.get("text")).toMatch(/^Hi VERV team,/);
   expect(chat.searchParams.get("text")).toContain("Kammadam Bhagavathy Temple");
 });
 

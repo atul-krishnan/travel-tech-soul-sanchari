@@ -12,7 +12,7 @@ import { calendarPath, districts, festivalMaps, festivalStatus, festivalUrl, get
 import { formatDateRange, todayInIndia } from "@/lib/theyyam-dates";
 
 const title = "Theyyam calendar";
-const description = "Find Theyyam dates in Kannur and Kasaragod, check which kavus welcome visitors and see when each date was checked.";
+const description = "Find January 2027 Theyyam dates in Kannur and Kasaragod, with shrine locations, links to sources and practical visiting tips.";
 const crumbs = [
   { name: "Home", href: "/" },
   { name: "Kerala", href: "/destinations/kerala" },
@@ -20,7 +20,6 @@ const crumbs = [
 ];
 const today = todayInIndia();
 const festivals = (await getFestivals()).sort((a, b) => a.data.start.localeCompare(b.data.start) || a.data.shrine.localeCompare(b.data.shrine));
-const pendingDates = festivals.some(({ data }) => !data.approval);
 ---
 
 <Base title={title} seoTitle="Theyyam Calendar 2026–27 · Kannur & Kasaragod" description={description} breadcrumbs={crumbs}>
@@ -47,7 +46,7 @@ const pendingDates = festivals.some(({ data }) => !data.approval);
     <section id="festival-dates" class="container agenda" aria-labelledby="agenda-heading">
       <div class="agenda-heading">
         <h2 id="agenda-heading" class="h-section">Festival dates</h2>
-        {pendingDates && <p><strong>Awaiting committee confirmation</strong> means the source lists these dates and Soul Sanchari has not independently confirmed the schedule or visitor access with the shrine. Ask the kavu before booking travel. An unlisted day does not mean there is no Theyyam.</p>}
+        <p>Each listing links to its sources. Schedules can change, so check ritual times and visitor access with the kavu before you travel.</p>
       </div>
       {festivals.length ? (
         <div data-calendar>
@@ -60,7 +59,7 @@ const pendingDates = festivals.some(({ data }) => !data.approval);
             <div class="fields">
               <label>District
                 <select name="district">
-                  <option value="">Both districts</option>
+                  <option value="">Select district</option>
                   {Object.entries(districts).map(([key, label]) => <option value={key}>{label}</option>)}
                 </select>
               </label>
@@ -98,7 +97,8 @@ const pendingDates = festivals.some(({ data }) => !data.approval);
                         <h3><a href={festivalUrl(id)}>{festival.shrine}</a></h3>
                         <p class="locality">{festival.village}</p>
                         <div class="festival-actions">
-                          <span class="listing-status" data-tone={status.tone}>{status.label}</span>
+                          {status && <span class="listing-status" data-tone={status.tone}>{status.label}</span>}
+                          <a class="calendar-link" href={festivalUrl(id) + "#source-heading"} aria-label={"Sources for " + festival.shrine}>Sources</a>
                           {allowMap && <a class="calendar-link" href={maps.href} aria-label={maps.label + " for " + festival.shrine} target="_blank" rel="noopener noreferrer">{maps.label} <span aria-hidden="true">↗</span></a>}
                         </div>
                       </div>
@@ -110,7 +110,7 @@ const pendingDates = festivals.some(({ data }) => !data.approval);
           </div>
         </div>
       ) : (
-        <p class="empty">We are checking the first dates with shrine committees.
+        <p class="empty">No festival dates are listed yet.
           <a href="/blog/theyyam-every-day-parassinikkadavu-muthappan">Read about daily Muthappan at Parassinikkadavu</a>.
         </p>
       )}
@@ -121,7 +121,7 @@ const pendingDates = festivals.some(({ data }) => !data.approval);
         <h2 id="visit-panel-heading" class="h-section">Before you visit a kavu</h2>
         <p>Check whether visitors are welcome and when the ritual begins. Dress modestly, stand back during the ritual, and ask before taking photos.</p>
         <div class="hero-actions">
-          <a class="calendar-btn" href={planningWhatsApp()} rel="noopener noreferrer" target="_blank">Ask Soul Sanchari on WhatsApp</a>
+          <a class="calendar-btn" href={planningWhatsApp()} rel="noopener noreferrer" target="_blank">Ask VERV on WhatsApp</a>
           <a class="calendar-link" href="/blog/how-to-watch-a-theyyam-with-respect">Read the etiquette guide <span aria-hidden="true">→</span></a>
         </div>
       </div>
@@ -141,7 +141,7 @@ const pendingDates = festivals.some(({ data }) => !data.approval);
   </section>
   <section class="container section split" id="submit-date" aria-labelledby="submit-date-heading">
     <div><h2 id="submit-date-heading" class="h-section">Share a date from your kavu</h2>
-      <p class="follow-copy">Tell us the dates, location and visitor rules. We’ll follow up with the committee to confirm the listing.</p>
+      <p class="follow-copy">Tell us the dates, location and visitor rules. We review submissions before publishing.</p>
       <a class="link-arrow" href="/about#corrections">Report a correction <span aria-hidden="true">→</span></a>
     </div>
     <KavuForm />

@@ -61,7 +61,7 @@ export function sitemapData(root) {
   const calendar = join(content, "theyyam");
   for (const file of readdirSync(calendar).filter((name) => name.endsWith(".json"))) {
     const festival = JSON.parse(readFileSync(join(calendar, file), "utf8"));
-    if (!festival.approval) hidden.push(`/theyyam-calendar/${file.slice(0, -5)}`);
+    if (!festival.approval && !festival.publishLead) hidden.push(`/theyyam-calendar/${file.slice(0, -5)}`);
   }
   const resources = readEntries(join(content, "resources"));
   const destinations = readEntries(join(content, "destinations"));

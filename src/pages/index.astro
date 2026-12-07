@@ -69,12 +69,11 @@ const preload = await heroPreload(heroImage, heroSizes);
       <h1 id="hero-title" class="h-hero">Where the Gods still come down to be <em>seen.</em></h1>
       <p class="hero-what">Travel stories and field guides from India's roads, rituals and seasons.</p>
       <p class="hero-lede">
-        Theyyam season opens in North Malabar this month. Start with our field guide, then read on across India: roads,
-        forts, passes and first trips abroad.
+        Find Theyyam dates in Kannur and Kasaragod, with shrine locations and sources to help you plan a visit.
       </p>
       <div class="hero-actions">
-        <a class="btn btn-gold" href={storyUrl(fieldGuide)}>Read the Theyyam guide</a>
-        <a class="btn btn-outline-light" href="/stories">Browse all stories</a>
+        <a class="btn btn-gold" href="/theyyam-calendar">View the Theyyam calendar</a>
+        <a class="btn btn-outline-light" href={storyUrl(fieldGuide)}>Read the Theyyam guide</a>
       </div>
       <div class="also">
         <p class="eyebrow">Also featured</p>
@@ -157,6 +156,7 @@ const preload = await heroPreload(heroImage, heroSizes);
         <p class="eyebrow">The Theyyam season</p>
         <p class="season-sum">{theyyamSeason.season_short}, busiest from {theyyamSeason.busiest}.</p>
         <SeasonStrip />
+        <p><a class="btn btn-outline-light" href="/theyyam-calendar">See Theyyam dates</a></p>
       </div>
     </div>
   </section>

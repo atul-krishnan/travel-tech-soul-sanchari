@@ -1,0 +1,19 @@
+{
+  "shrine": "Panniyottu Kariyil",
+  "village": "Echur",
+  "district": "kannur",
+  "festival": "Vayalthira",
+  "start": "2026-12-31",
+  "end": "2027-01-02",
+  "publishLead": true,
+  "sources": [
+    {
+      "title": "Excel India Tours festival calendar",
+      "url": "https://excelindiatours.com/theyyam-calender"
+    },
+    {
+      "title": "Ente Kannur shrine listing",
+      "url": "https://theyyam.entekannur.in/kavu/echoor-panniyottu-kariyil-vayalthira"
+    }
+  ]
+}

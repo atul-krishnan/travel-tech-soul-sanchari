@@ -1,0 +1,20 @@
+{
+  "shrine": "Valluvankadav Sree Muthappan Madappura",
+  "village": "Pullooppykadav, Kannadiparamba",
+  "district": "kannur",
+  "festival": "Thiruvappana Mahotsavam",
+  "start": "2027-01-01",
+  "end": "2027-01-08",
+  "publishLead": true,
+  "sources": [
+    {
+      "title": "Ente Kannur report on the temple poster",
+      "url": "https://theyyam.entekannur.in/kavu/valluvankadav-sree-muthappan-madappura"
+    },
+    {
+      "title": "Excel India Tours festival calendar",
+      "url": "https://excelindiatours.com/theyyam-calender"
+    }
+  ],
+  "programmeNote": "This date range follows the temple poster as reported by Ente Kannur. Another public calendar lists a different range; check the latest programme before travelling."
+}

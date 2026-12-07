@@ -18,8 +18,8 @@ export function getFestivals() {
 export function festivalStatus(event: FestivalData) {
   if (event.status === "cancelled") return { label: "Cancelled", tone: "closed" };
   if (!event.approval && !event.publishLead) return { label: "Draft · source check needed", tone: "pending" };
-  if (!event.approval) return { label: "Awaiting committee confirmation", tone: "pending" };
   if (event.status === "changed") return { label: "Schedule changed", tone: "pending" };
+  if (!event.approval) return null;
   if (event.approval.visitors === "welcome") return { label: "Visitors welcome", tone: "open" };
   if (event.approval.visitors === "ask-first") return { label: "Ask the committee first", tone: "pending" };
   return { label: "Visitor access restricted", tone: "closed" };
@@ -35,9 +35,9 @@ export function festivalMaps(event: FestivalData) {
 export function planningWhatsApp(event?: FestivalData) {
   const link = new URL(socials.find(({ label }) => label === "WhatsApp")!.href);
   const text = event
-    ? "Hi Soul Sanchari, I’m planning to visit Theyyam at " + event.shrine + " (" +
+    ? "Hi VERV team, I’m planning to visit Theyyam at " + event.shrine + " (" +
       formatDateRange(event.start, event.end) + "). Could you help me check the dates, visitor access and how to get there?"
-    : "Hi Soul Sanchari, I’m planning a Theyyam visit in North Malabar. Could you help me check dates and visitor access?";
+    : "Hi VERV team, I’m planning a Theyyam visit in North Malabar. Could you help me check dates and visitor access?";
   link.searchParams.set("text", text);
   return link.href;
 }

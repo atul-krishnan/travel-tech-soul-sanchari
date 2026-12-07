@@ -68,7 +68,7 @@ Destinations live in `src/content/destinations/*.md`, resources in `src/content/
 
 Festival records live in `src/content/theyyam/`. Use one JSON file per shrine festival and season. Keep the filename stable so date changes preserve existing links. Record the Gregorian dates as YYYY-MM-DD and add the Malayalam dates if the notice gives them. Use the dates on which the Theyyams take place, and note the wider programme separately. Enter a ritual after midnight under the following date, with its time in 24-hour IST.
 
-Set `publishLead` to true to share a well-sourced date before the committee confirms it. It appears with **Awaiting committee confirmation**. Draft leads stay in the development preview. Add an `approval` object after the committee or its designated contact confirms the dates, visitor access and permission to list. It needs `checkedOn`, `credit` (a public attribution) and `visitors` (`welcome`, `ask-first` or `restricted`). Keep private contacts out of the repository.
+Set `publishLead` to true to share a well-sourced date before the committee confirms it. Link to the sources; visitor access can remain unknown. Draft leads stay in the development preview. Add an `approval` object after the committee or its designated contact confirms the dates, visitor access and permission to list. It needs `checkedOn`, `credit` (a public attribution) and `visitors` (`welcome`, `ask-first` or `restricted`). Keep private contacts out of the repository.
 
 Set `mapArea` when you can match the shrine to an approximate area on the local map. Add `directionsUrl` for a checked Google Maps link. Otherwise, readers get a Google Maps search for the full shrine name and locality. Include visitor notes when the committee approves them.
 

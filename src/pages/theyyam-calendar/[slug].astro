@@ -29,7 +29,7 @@ const schedule = [...event.schedule].sort((a, b) => (a.date + a.time).localeComp
 const changes = [...event.changes].sort((a, b) => b.date.localeCompare(a.date));
 ---
 
-<Base title={title} description={event.festival + " in " + location + " · " + dates} breadcrumbs={crumbs} noindex={!event.approval}>
+<Base title={title} description={event.festival + " in " + location + " · " + dates} breadcrumbs={crumbs} noindex={!event.approval && !event.publishLead}>
   <article class="container festival-detail">
     <Breadcrumbs items={crumbs} />
     <header>
@@ -38,7 +38,7 @@ const changes = [...event.changes].sort((a, b) => b.date.localeCompare(a.date));
       {event.shrineMalayalam && <p lang="ml" class="local-name">{event.shrineMalayalam}</p>}
       <p class="event-date">{dates}</p>
       {event.malayalamDates && <p>{event.malayalamDates} in the Malayalam calendar</p>}
-      <p class="listing-status" data-tone={status.tone}>{status.label}</p>
+      {status && <p class="listing-status" data-tone={status.tone}>{status.label}</p>}
       {event.programmeNote && <p class="programme">{event.programmeNote}</p>}
     </header>
 
@@ -81,7 +81,7 @@ const changes = [...event.changes].sort((a, b) => b.date.localeCompare(a.date));
                 <dt>{ritual.name}</dt>
                 <dd><time datetime={ritual.date + "T" + ritual.time + ":00+05:30"}>{formatRitualTime(ritual.date, ritual.time)}</time></dd>
               </div>
-            ))}</dl> : <p>Individual ritual times are to be confirmed.</p>}
+            ))}</dl> : <p>The linked sources do not provide individual ritual times.</p>}
           </section>
         )}
 

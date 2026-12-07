@@ -1,0 +1,19 @@
+{
+  "shrine": "Sree Karinchamundeshwari Vishnumoorthi Devasthanam",
+  "village": "Mudathenpara",
+  "district": "kasaragod",
+  "festival": "Theyyam festival",
+  "start": "2027-01-30",
+  "end": "2027-02-01",
+  "publishLead": true,
+  "sources": [
+    {
+      "title": "Theyyakkalam shrine listing",
+      "url": "https://www.theyyakkalam.in/temple/mudathenpara-sri-karinjamundi-vishnumoorthi-devasthanam"
+    },
+    {
+      "title": "Ente Kannur seasonal listing",
+      "url": "https://theyyam.entekannur.in/calendar/february-2027"
+    }
+  ]
+}

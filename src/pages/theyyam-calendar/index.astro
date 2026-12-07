@@ -10,6 +10,7 @@ import SeasonCalendarForm from "@/components/forms/SeasonCalendarForm.astro";
 import KavuForm from "@/components/forms/KavuForm.astro";
 import { calendarPath, districts, festivalMaps, festivalStatus, festivalUrl, getFestivals, planningWhatsApp } from "@/lib/theyyam";
 import { formatDateRange, todayInIndia } from "@/lib/theyyam-dates";
+import { vervTripHandoff } from "@/lib/verv-handoff";
 
 const title = "Theyyam calendar";
 const description = "Find January 2027 Theyyam dates in Kannur and Kasaragod, with shrine locations, links to sources and practical visiting tips.";
@@ -19,6 +20,7 @@ const crumbs = [
   { name: title, href: calendarPath },
 ];
 const today = todayInIndia();
+const privateTrip = vervTripHandoff(import.meta.env.PUBLIC_VERV_TRIP_HANDOFF === "true");
 const festivals = (await getFestivals()).sort((a, b) => a.data.start.localeCompare(b.data.start) || a.data.shrine.localeCompare(b.data.shrine));
 ---
 
@@ -114,6 +116,20 @@ const festivals = (await getFestivals()).sort((a, b) => a.data.start.localeCompa
           <a href="/blog/theyyam-every-day-parassinikkadavu-muthappan">Read about daily Muthappan at Parassinikkadavu</a>.
         </p>
       )}
+    </section>
+
+    <section class="container section" id="private-theyyam-trip" aria-labelledby="private-trip-heading">
+      <div class="visit-copy">
+        <p class="eyebrow">Private trips · VERV Travel</p>
+        <h2 id="private-trip-heading" class="h-section">Want help planning a Theyyam trip?</h2>
+        <p>Tell VERV your dates, group size and where you’re starting. VERV can help you plan a private Kannur or Kasaragod itinerary around published festival dates, local stays and travel time.</p>
+        <p>This is an enquiry, not a reservation. Ritual schedules and visitor access can change, and no payment is taken on this site.</p>
+        <div class="hero-actions">
+          <a class="calendar-btn" href={privateTrip.href} rel={privateTrip.channel === "whatsapp" ? "noopener noreferrer" : undefined} target={privateTrip.channel === "whatsapp" ? "_blank" : undefined}>
+            {privateTrip.label} <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
     </section>
 
     <section class="container visit-panel" aria-labelledby="visit-panel-heading">

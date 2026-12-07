@@ -63,3 +63,22 @@ test("shows distinct January listings for Kannur and Kasaragod", async ({ page }
   await expect(kannurListing).toBeVisible();
   await expect(kasaragodListing).toBeHidden();
 });
+
+test("lets visitors read trip details and pricing before requesting a WhatsApp quote", async ({ page }) => {
+  await page.goto("/theyyam-calendar");
+  const explore = page.getByRole("link", { name: "Explore private Theyyam trips", exact: true });
+  await expect(explore).toHaveAttribute("href", "#private-theyyam-trip");
+  await explore.focus();
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/#private-theyyam-trip$/);
+  const trip = page.getByRole("region", { name: "Explore a private Theyyam trip" });
+  await expect(trip.getByRole("heading", { name: "What you can plan" })).toBeVisible();
+  await expect(trip.getByRole("heading", { name: "How pricing works" })).toBeVisible();
+  await expect(trip.getByRole("heading", { name: "How booking works" })).toBeVisible();
+  await expect(trip.getByText(/No online booking or payment/)).toBeVisible();
+  const quote = trip.getByRole("link", { name: "Request a quote on WhatsApp" });
+  const url = new URL((await quote.getAttribute("href"))!);
+  expect(url.origin + url.pathname).toBe("https://wa.me/917994156854");
+  expect(url.searchParams.get("text")).toMatch(/^Hi VERV team,.*quote for a private Theyyam trip/);
+  expect(url.searchParams.get("text")).toContain("Group size:");
+});

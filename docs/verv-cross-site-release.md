@@ -5,18 +5,22 @@
 Soul Sanchari explains Theyyam and attributes the published festival dates. VERV handles
 enquiries for private trips. Keep the calendar editorial and independently useful; never imply a
 calendar entry is a reservation or a guarantee of ritual access. The guide links to the calendar's
-private-trip section rather than reprinting the sales copy.
+private-trip section rather than reprinting the sales copy. The main calendar links to that
+section first so visitors can see trip scope, what affects the quote, and booking steps without
+leaving the site. Use itemised quotes for now. Publish a sample range only after VERV approves
+rates, the party size and inclusions that price covers, and the period for which it applies.
 
 ## Release order and rollback
 
 1. Confirm current main CI and the latest deployment checks for both repositories. Test desktop and
-   mobile. This change is independent of the existing calendar selector repair.
+   mobile. This branch also includes the calendar selector repair. Keep it unpublished while the
+   calendar rollout is on hold.
 2. Release VERV only when its own gate clears. This launch is enquiries only: no reservation,
    checkout, deposit, or live form/booking API. Verify the public custom domain and HTTPS,
    canonical/redirect behavior, the destination below, and the prefilled WhatsApp URL without sending.
 3. Only after step 2, set `PUBLIC_VERV_TRIP_HANDOFF=true` for Soul Sanchari production and rebuild.
-   Unset it or set it to false and rebuild on a VERV regression. On either setting the existing
-   WhatsApp link remains available; the private-trip CTA defaults to it while the domain is parked.
+   Unset it or set it to false and rebuild on a VERV regression. On either setting the primary quote link remains WhatsApp; the secondary VERV website link
+   only appears when the flag is enabled.
 4. Verify both the calendar's contextual CTA and the route through the field guide. Inspect the URL
    and greeting; don't submit a simulated live enquiry from someone else's number.
 5. Check the latest CI, production health, robots, canonicals and sitemap. Request recrawl only for

@@ -1,0 +1,16 @@
+{
+  "shrine": "Sree Kannanghattu Bhagavathi Kshethram",
+  "village": "Kokkanisseri, Payyannur",
+  "district": "kannur",
+  "festival": "Kaliyattam",
+  "start": "2026-12-07",
+  "end": "2026-12-10",
+  "sources": [
+    {
+      "title": "Kerala Theyyam",
+      "url": "https://www.keralatheyyam.com/kannur-payyannur-kokkanisseri-sree-kannanghattu-bhagavathi-kshetram/"
+    }
+  ],
+  "publishLead": false,
+  "mapArea": "payyannur"
+}

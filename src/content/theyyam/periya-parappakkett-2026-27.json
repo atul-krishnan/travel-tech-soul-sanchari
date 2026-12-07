@@ -1,0 +1,15 @@
+{
+  "shrine": "Parappakkett Sree Vayanattu Kulavan Devasthanam",
+  "village": "Periya",
+  "district": "kasaragod",
+  "festival": "Theyyamkettu Mahotsavam",
+  "start": "2027-03-09",
+  "end": "2027-03-11",
+  "sources": [
+    {
+      "title": "Ente Kannur temple-notice listing",
+      "url": "https://theyyam.entekannur.in/kavu/kasargod-periya-parappakkett-sree-vayanattu-kulavan-devasthanam"
+    }
+  ],
+  "publishLead": false
+}

@@ -1,0 +1,16 @@
+{
+  "shrine": "Kalarikkal Mulavannur Bhagavathy Kshethram",
+  "village": "Ravaneeswaram, Kanhangad",
+  "district": "kasaragod",
+  "festival": "Theyyamkettu Mahotsavam",
+  "start": "2027-03-30",
+  "end": "2027-04-01",
+  "sources": [
+    {
+      "title": "Ente Kannur temple-notice listing",
+      "url": "https://theyyam.entekannur.in/kavu/kanhangad-ravaneeswaram-kalarikkal-mulavannur-bhgavathy-kshethram"
+    }
+  ],
+  "publishLead": false,
+  "mapArea": "kanhangad"
+}

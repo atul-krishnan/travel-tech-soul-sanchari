@@ -1,0 +1,19 @@
+{
+  "shrine": "Moolayil Sree Kathivannur Veeran Palliyara",
+  "village": "Thalora, Pariyaram",
+  "district": "kannur",
+  "festival": "Kaliyatta Mahotsavam",
+  "start": "2027-01-08",
+  "end": "2027-01-10",
+  "publishLead": true,
+  "sources": [
+    {
+      "title": "Theyyakkalam shrine listing",
+      "url": "https://www.theyyakkalam.in/temple/thalora-moolayil-sree-kathivannur-veeran-palliyara"
+    },
+    {
+      "title": "Ente Kannur temple-notice index",
+      "url": "https://theyyam.entekannur.in/calendar/confirmed"
+    }
+  ]
+}

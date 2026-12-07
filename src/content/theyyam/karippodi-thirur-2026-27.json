@@ -1,0 +1,19 @@
+{
+  "shrine": "Sree Thirur Muchilottu Bhagavathi Kshethram",
+  "village": "Karippodi, Palakkunnu",
+  "district": "kasaragod",
+  "festival": "Perumkaliyattam",
+  "start": "2027-01-22",
+  "end": "2027-01-27",
+  "publishLead": true,
+  "sources": [
+    {
+      "title": "Deshabhimani report from the festival committee meeting",
+      "url": "https://www.deshabhimani.com/district-news/-35301/muchilottu-perumkaliyattam-pz2"
+    },
+    {
+      "title": "Theyyakkalam shrine listing",
+      "url": "https://www.theyyakkalam.in/temple/karippodi-sree-thirur-muchilottu-bhagavathi-kshethram"
+    }
+  ]
+}

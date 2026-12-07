@@ -1,0 +1,22 @@
+{
+  "shrine": "Sree Thiruvarkad Bhagavathy Temple",
+  "village": "Edat, Payyannur",
+  "district": "kannur",
+  "festival": "Perumkaliyattam",
+  "start": "2027-01-10",
+  "end": "2027-01-13",
+  "shrineMalayalam": "എടനാട് ശ്രീ തിരുവർക്കാട് ഭഗവതി ക്ഷേത്രം",
+  "malayalamDates": "Dhanu 25–28",
+  "sources": [
+    {
+      "title": "Ente Kannur shrine listing",
+      "url": "https://theyyam.entekannur.in/kavu/edanad-sree-thiruvarkad-bhagavathy-temple"
+    },
+    {
+      "title": "Theyyakkalam shrine listing",
+      "url": "https://www.theyyakkalam.in/temple/edanad-sree-thiruvarkad-bhagavathy-temple"
+    }
+  ],
+  "publishLead": true,
+  "mapArea": "payyannur"
+}

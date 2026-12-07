@@ -1,0 +1,16 @@
+{
+  "shrine": "Sree Puthiya Bhagavathy Kavu",
+  "village": "Kavvayi, Payyannur",
+  "district": "kannur",
+  "festival": "Kaliyattam",
+  "start": "2027-02-06",
+  "end": "2027-02-09",
+  "sources": [
+    {
+      "title": "Ente Kannur temple-notice listing",
+      "url": "https://theyyam.entekannur.in/kavu/kannur-payyanur-kavvayi-sree-puthiya-bhagavathy-kavu"
+    }
+  ],
+  "publishLead": false,
+  "mapArea": "payyannur"
+}

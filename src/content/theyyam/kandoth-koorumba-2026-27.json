@@ -1,0 +1,20 @@
+{
+  "shrine": "Sree Koorumba Bhagavathy Kavu",
+  "village": "Kandoth",
+  "district": "kannur",
+  "festival": "Kaliyatta Mahotsavam",
+  "start": "2027-01-10",
+  "end": "2027-01-13",
+  "publishLead": true,
+  "sources": [
+    {
+      "title": "Theyyakkalam shrine listing",
+      "url": "https://www.theyyakkalam.in/temple/kandoth-koormbha-bhagavathy-temple"
+    },
+    {
+      "title": "Ente Kannur temple-notice index",
+      "url": "https://theyyam.entekannur.in/calendar/confirmed"
+    }
+  ],
+  "mapArea": "payyannur"
+}

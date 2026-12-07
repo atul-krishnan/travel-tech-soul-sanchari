@@ -1,0 +1,19 @@
+{
+  "shrine": "Sree Meledath Poomala Bhagavathy Kavu Mundya",
+  "village": "Pothavoor, Cheemeni",
+  "district": "kasaragod",
+  "festival": "Theyyam festival",
+  "start": "2027-01-12",
+  "end": "2027-01-17",
+  "publishLead": true,
+  "sources": [
+    {
+      "title": "Theyyakkalam shrine listing",
+      "url": "https://www.theyyakkalam.in/temple/pothavoor-sree-meledath-poomala-bhagavathy-kavu-mundya"
+    },
+    {
+      "title": "Ente Kannur shrine listing",
+      "url": "https://theyyam.entekannur.in/kavu/pothavoor-sree-meledath-poomala-bhagavathy-kavu-mundya"
+    }
+  ]
+}

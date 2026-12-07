@@ -31,7 +31,7 @@ const pendingDates = festivals.some(({ data }) => !data.approval);
         <div class="hero-copy">
           <p class="season">North Malabar · 2026–27 season</p>
           <h1 id="calendar-title">{title} <span class="visually-hidden">2026–27</span></h1>
-          <p>Find Theyyam dates in Kannur and Kasaragod, see where the kavus are, and check visitor access before you go.</p>
+          <p>Find Theyyam dates in Kannur and Kasaragod, see where the kavus are, and check visitor access before you go. This first release covers selected January 2027 dates.</p>
           <div class="hero-actions">
             <a class="calendar-btn" href="#festival-dates">Find a date</a>
             <a class="calendar-link" href={planningWhatsApp()} rel="noopener noreferrer" target="_blank">Plan on WhatsApp <span aria-hidden="true">↗</span></a>
@@ -47,7 +47,7 @@ const pendingDates = festivals.some(({ data }) => !data.approval);
     <section id="festival-dates" class="container agenda" aria-labelledby="agenda-heading">
       <div class="agenda-heading">
         <h2 id="agenda-heading" class="h-section">Festival dates</h2>
-        {pendingDates && <p><strong>Awaiting committee confirmation</strong> means the source lists these dates and the shrine still needs to confirm the schedule and visitor access.</p>}
+        {pendingDates && <p><strong>Awaiting committee confirmation</strong> means the source lists these dates and Soul Sanchari has not independently confirmed the schedule or visitor access with the shrine. Ask the kavu before booking travel. An unlisted day does not mean there is no Theyyam.</p>}
       </div>
       {festivals.length ? (
         <div data-calendar>

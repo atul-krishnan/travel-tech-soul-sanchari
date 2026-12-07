@@ -7,10 +7,32 @@
   "end": "2027-01-03",
   "sources": [
     {
+      "title": "DTPC Kannur festival programme",
+      "url": "https://www.dtpckannur.com/theyyam-calendar"
+    },
+    {
       "title": "Ente Kannur temple-notice listing",
       "url": "https://theyyam.entekannur.in/kavu/kannur-kambil-cheruvaakkara-kuruvanparambu-sree-viswakarma-bhagavathy-kshethram"
     }
   ],
   "publishLead": true,
-  "mapArea": "kambil"
+  "mapArea": "kambil",
+  "programmeNote": "The wider event starts on 31 December; DTPC lists the Theyyam rituals from 1 to 3 January. These are selected published times, in IST.",
+  "schedule": [
+    {
+      "name": "Dharma Daivam Vellattam",
+      "date": "2027-01-01",
+      "time": "17:00"
+    },
+    {
+      "name": "Kandakarnan",
+      "date": "2027-01-02",
+      "time": "04:00"
+    },
+    {
+      "name": "Gulikan",
+      "date": "2027-01-03",
+      "time": "03:00"
+    }
+  ]
 }

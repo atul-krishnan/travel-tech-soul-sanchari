@@ -48,6 +48,8 @@ test("maps the filtered festival area and offers directions and WhatsApp plannin
   expect(chat.origin + chat.pathname).toBe("https://wa.me/917994156854");
   expect(chat.searchParams.get("text")).toMatch(/^Hi VERV team,/);
   expect(chat.searchParams.get("text")).toContain("Kammadam Bhagavathy Temple");
+  expect(chat.searchParams.get("text")).toContain("plan around these dates");
+  expect(chat.searchParams.get("text")).toContain("Group size:");
 });
 
 test("shows distinct January listings for Kannur and Kasaragod", async ({ page }) => {
@@ -64,21 +66,17 @@ test("shows distinct January listings for Kannur and Kasaragod", async ({ page }
   await expect(kasaragodListing).toBeHidden();
 });
 
-test("lets visitors read trip details and pricing before requesting a WhatsApp quote", async ({ page }) => {
+test("prefills a direct WhatsApp lead for calendar dates or a custom trip", async ({ page }) => {
   await page.goto("/theyyam-calendar");
-  const explore = page.getByRole("link", { name: "Explore private Theyyam trips", exact: true });
-  await expect(explore).toHaveAttribute("href", "#private-theyyam-trip");
-  await explore.focus();
-  await page.keyboard.press("Enter");
-  await expect(page).toHaveURL(/#private-theyyam-trip$/);
-  const trip = page.getByRole("region", { name: "Explore a private Theyyam trip" });
-  await expect(trip.getByRole("heading", { name: "What you can plan" })).toBeVisible();
-  await expect(trip.getByRole("heading", { name: "How pricing works" })).toBeVisible();
-  await expect(trip.getByRole("heading", { name: "How booking works" })).toBeVisible();
-  await expect(trip.getByText(/No online booking or payment/)).toBeVisible();
-  const quote = trip.getByRole("link", { name: "Request a quote on WhatsApp" });
-  const url = new URL((await quote.getAttribute("href"))!);
+  const chat = page.getByRole("link", { name: "Plan on WhatsApp", exact: true });
+  await expect(chat).toBeVisible();
+  const url = new URL((await chat.getAttribute("href"))!);
   expect(url.origin + url.pathname).toBe("https://wa.me/917994156854");
-  expect(url.searchParams.get("text")).toMatch(/^Hi VERV team,.*quote for a private Theyyam trip/);
-  expect(url.searchParams.get("text")).toContain("Group size:");
+  const draft = url.searchParams.get("text");
+  expect(draft).toMatch(/^Hi VERV team,/);
+  expect(draft).toContain("dates from the calendar or a trip on my own dates");
+  expect(draft).toContain("Travel date(s) or month:");
+  expect(draft).toContain("Group size:");
+  expect(draft).toContain("Starting from:");
+  expect(draft).toContain("I’d like help with:");
 });

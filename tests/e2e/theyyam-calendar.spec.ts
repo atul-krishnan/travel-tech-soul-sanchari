@@ -51,10 +51,13 @@ test("maps the filtered festival area and offers directions and WhatsApp plannin
 test("shows distinct January listings for Kannur and Kasaragod", async ({ page }) => {
   await page.clock.setFixedTime(new Date("2026-12-07T09:00:00Z"));
   await page.goto("/theyyam-calendar?district=kasaragod&from=2027-01-01&to=2027-01-31");
-  await expect(page.getByRole("link", { name: "Sree Thirur Muchilottu Bhagavathi Kshethram" })).toBeVisible();
-  await expect(page.getByRole("link", { name: "Sree Thiruvarkad Bhagavathy Temple" })).toBeHidden();
+  // The Sources and Maps links include the shrine name as well.
+  const kasaragodListing = page.getByRole("link", { name: "Sree Thirur Muchilottu Bhagavathi Kshethram", exact: true });
+  const kannurListing = page.getByRole("link", { name: "Sree Thiruvarkad Bhagavathy Temple", exact: true });
+  await expect(kasaragodListing).toBeVisible();
+  await expect(kannurListing).toBeHidden();
   await page.getByRole("combobox", { name: "District" }).selectOption("kannur");
   await page.getByRole("button", { name: "Apply filters" }).click();
-  await expect(page.getByRole("link", { name: "Sree Thiruvarkad Bhagavathy Temple" })).toBeVisible();
-  await expect(page.getByRole("link", { name: "Sree Thirur Muchilottu Bhagavathi Kshethram" })).toBeHidden();
+  await expect(kannurListing).toBeVisible();
+  await expect(kasaragodListing).toBeHidden();
 });

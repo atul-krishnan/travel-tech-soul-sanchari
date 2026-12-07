@@ -16,6 +16,9 @@ const url = festivalUrl(entry.id);
 const location = event.village + ", " + districts[event.district];
 const title = event.festival + " at " + event.shrine;
 const dates = formatDateRange(event.start, event.end);
+const shortPlace = event.village.split(",")[0];
+const seoTitle = "Theyyam in " + shortPlace + " · " + dates;
+const description = "Theyyam dates in " + location + " (" + dates + "). See published sources, shrine directions and visiting tips.";
 const crumbs = [
   { name: "Home", href: "/" },
   { name: "Theyyam calendar", href: calendarPath },
@@ -29,7 +32,7 @@ const schedule = [...event.schedule].sort((a, b) => (a.date + a.time).localeComp
 const changes = [...event.changes].sort((a, b) => b.date.localeCompare(a.date));
 ---
 
-<Base title={title} description={event.festival + " in " + location + " · " + dates} breadcrumbs={crumbs} noindex={!event.approval && !event.publishLead}>
+<Base title={title} seoTitle={seoTitle} description={description} breadcrumbs={crumbs} noindex={!event.approval && !event.publishLead}>
   <article class="container festival-detail">
     <Breadcrumbs items={crumbs} />
     <header>

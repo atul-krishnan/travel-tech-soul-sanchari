@@ -46,3 +46,10 @@ private-trip section rather than reprinting the sales copy.
   solves and how the WhatsApp handoff works. Use separate source links by profile/format.
   Compare watch time, shares/saves, calendar visits, WhatsApp starts and qualified enquiries,
   not raw reach. Test one hook at a time.
+
+## Finding festival locations
+
+The calendar uses Google's supported Maps URLs rather than drawn markers. District links
+follow the active filters; the listing link searches for the full shrine name and locality.
+A search is not a verified pin. Add a verified place link to a particular record only when
+confirmed; do not turn an approximate area into a shrine marker.

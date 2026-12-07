@@ -31,10 +31,12 @@ test("maps the filtered festival area and offers directions and WhatsApp plannin
   await expect(page.getByRole("button", { name: "Apply filters" })).toBeVisible();
   const map = page.locator("[data-festival-map]");
   if ((await map.getAttribute("open")) === null) await map.locator("summary").click();
-  await expect(map.getByRole("link", { name: "See listings in Chittarikkal" })).toBeVisible();
-  await expect(map.getByRole("link", { name: "See listings in Payyannur area" })).toBeHidden();
-  await map.getByRole("link", { name: "See listings in Chittarikkal" }).click();
-  await expect(page).toHaveURL(/#festival-chittarikkal-kammadam/);
+  const districtMap = map.getByRole("link", { name: "Open Kasaragod in Google Maps", exact: true });
+  await expect(districtMap).toBeVisible();
+  const districtUrl = new URL((await districtMap.getAttribute("href"))!);
+  expect(districtUrl.hostname).toBe("www.google.com");
+  expect(districtUrl.searchParams.get("query")).toBe("Kasaragod, Kerala, India");
+  await expect(map.locator('[data-map-district="kannur"]')).toBeHidden();
   const maps = page.getByRole("link", { name: "Search Google Maps for Kammadam Bhagavathy Temple", exact: true });
   const mapsUrl = new URL((await maps.getAttribute("href"))!);
   expect(mapsUrl.hostname).toBe("www.google.com");

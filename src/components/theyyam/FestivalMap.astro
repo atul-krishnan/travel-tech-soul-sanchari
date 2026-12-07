@@ -1,7 +1,5 @@
 ---
-import { mapAreas, mapPosition } from "@/lib/theyyam-map";
-import type { Festival } from "@/lib/theyyam";
-import { overlaps } from "@/lib/theyyam-dates";
+import { districts, type Festival } from "@/lib/theyyam";
 
 interface Props {
   festivals: Festival[];
@@ -9,32 +7,31 @@ interface Props {
 }
 
 const { festivals, today } = Astro.props;
-const areas = Object.entries(mapAreas).flatMap(([key, area]) => {
-  const entries = festivals.filter(({ data }) => data.mapArea === key && data.status !== "cancelled" && data.approval?.visitors !== "restricted");
-  if (!entries.length) return [];
-  const first = entries.find(({ data }) => overlaps(data.start, data.end, today, ""));
-  return [{ key, area, first, ...mapPosition(area) }];
-});
+const canVisit = ({ data }: Festival) => data.status !== "cancelled" && data.approval?.visitors !== "restricted";
+const options = Object.entries(districts).filter(([key]) =>
+  festivals.some((festival) => canVisit(festival) && festival.data.district === key),
+).map(([key, label]) => ({
+  key,
+  label,
+  href: "https://www.google.com/maps/search/?" + new URLSearchParams({ api: "1", query: label + ", Kerala, India" }),
+  upcoming: festivals.some((festival) => canVisit(festival) && festival.data.district === key && festival.data.end >= today),
+}));
 ---
 
-{areas.length > 0 && (
+{options.length > 0 && (
   <details class="map-panel" data-festival-map>
-    <summary>Map of festival areas</summary>
-    <div class="map-frame">
-      <img src="/maps/north-malabar.svg" alt="" width="400" height="400" loading="lazy" />
-      <span class="north" aria-hidden="true">↑ N</span>
-      <span class="sea" aria-hidden="true">Arabian Sea</span>
-      {areas.map(({ key, area, first, x, y }) => (
-        <a class="map-pin" data-map-area={key} aria-label={"See listings in " + area.name}
-          href={first ? "#festival-" + first.id : undefined} hidden={!first}
-          style={{ "--pin-x": x + "%", "--pin-y": y + "%" }}>
-          <span>{area.name}</span>
+    <summary>Explore in Google Maps</summary>
+    <p>Open a district to get your bearings. For a shrine, use its Google Maps link on the festival listing.</p>
+    <div class="map-actions">
+      {options.map(({ key, label, href, upcoming }) => (
+        <a class="btn btn-outline" data-map-district={key} href={href} hidden={!upcoming}
+          target="_blank" rel="noopener noreferrer">
+          Open {label} in Google Maps <span aria-hidden="true">↗</span>
         </a>
       ))}
     </div>
-    <p data-map-empty hidden={areas.some(({ first }) => first)}>No mapped areas match these dates.</p>
-    <p>Markers show approximate areas. Use the Google Maps link on a listing to find the shrine.</p>
-    <a class="map-credit" href="https://www.naturalearthdata.com/downloads/10m-physical-vectors/">Coastline by Natural Earth</a>
+    <p data-map-empty hidden={options.some(({ upcoming }) => upcoming)}>No listed shrine locations match these dates.</p>
+    <p class="map-note">A search result is not a verified entrance or a guarantee of visitor access. Check with the kavu before you travel.</p>
   </details>
 )}
 
@@ -46,57 +43,11 @@ const areas = Object.entries(mapAreas).flatMap(([key, area]) => {
     padding: 16px;
   }
   summary { color: var(--calendar-green); font-weight: 600; cursor: pointer; }
-  .map-frame {
-    position: relative;
-    isolation: isolate;
-    margin-block: 12px;
-    border: 1px solid #c9d2c4;
-    border-radius: 10px;
-    background: #e2ebe6;
-  }
-  .map-frame img { display: block; width: 100%; height: auto; border-radius: inherit; }
-  .north, .sea { position: absolute; color: #486658; font-size: .75rem; }
-  .north { inset-inline-end: 10px; inset-block-start: 8px; }
-  .sea { position: absolute; inset-block-start: 69%; inset-inline-start: 11%; font-style: italic; }
-  .map-pin {
-    position: absolute;
-    inset-inline-start: var(--pin-x);
-    inset-block-start: var(--pin-y);
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    transform: translate(-6px, -50%);
-    z-index: 1;
-    min-height: 36px;
-    text-decoration: none;
-    color: var(--calendar-green);
-  }
-  .map-pin::before {
-    content: "";
-    width: 12px;
-    height: 12px;
-    flex: none;
-    border-radius: 50%;
-    border: 2px solid #fffaf3;
-    background: var(--calendar-green);
-    box-shadow: 0 0 0 1px var(--calendar-green);
-  }
-  .map-pin span {
-    font-size: .6875rem;
-    line-height: 1.2;
-    white-space: nowrap;
-    font-weight: 600;
-    background: #fffaf1;
-    border-radius: 4px;
-    padding: 4px;
-  }
-  .map-pin:hover, .map-pin:focus-visible { z-index: 2; text-decoration: underline; }
-  .map-pin[data-map-area="chittarikkal"] { flex-direction: column-reverse; transform: translate(-50%, calc(-100% + 6px)); }
-  .map-pin[data-map-area="kambil"] { flex-direction: row-reverse; transform: translate(calc(-100% + 6px), -50%); }
-  .map-pin[hidden] { display: none; }
-  p, .map-credit { font-size: .8125rem; color: var(--ink-soft); }
-  p + p { margin-top: 6px; }
-  .map-credit { display: inline-block; margin-top: 8px; text-underline-offset: 3px; }
+  p { margin-block: 10px 0; font-size: .875rem; color: var(--ink-soft); }
+  .map-actions { display: grid; gap: 8px; margin-top: 12px; }
+  .map-actions a { display: flex; flex-wrap: wrap; gap: 4px; justify-content: space-between; }
+  .map-actions a[hidden] { display: none; }
+  .map-note { font-size: .8125rem; }
   @media (min-width: 980px) {
     summary { font-family: var(--display); font-size: 1.5rem; line-height: 1.35; }
   }

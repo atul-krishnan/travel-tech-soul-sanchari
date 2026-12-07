@@ -92,7 +92,7 @@ const festivals = (await getFestivals()).sort((a, b) => a.data.start.localeCompa
                   const allowMap = festival.status !== "cancelled" && festival.approval?.visitors !== "restricted";
                   return (
                     <li id={"festival-" + id} data-festival data-start={festival.start} data-end={festival.end} data-district={festival.district}
-                        data-status={festival.status} data-area={allowMap ? festival.mapArea : undefined} hidden={festival.end < today}>
+                        data-status={festival.status} data-mappable={allowMap ? "true" : "false"} hidden={festival.end < today}>
                       <p class="date">{formatDateRange(festival.start, festival.end)}</p>
                       <div class="festival-copy">
                         <p class="festival-name">{festival.festival} · {districts[festival.district]}</p>
@@ -184,7 +184,7 @@ const festivals = (await getFestivals()).sort((a, b) => a.data.start.localeCompa
     const presets = [...form.querySelectorAll<HTMLButtonElement>("[data-window]")];
     const rows = [...calendar.querySelectorAll<HTMLElement>("[data-festival]")];
     const map = calendar.querySelector<HTMLDetailsElement>("[data-festival-map]");
-    const mapPins = [...calendar.querySelectorAll<HTMLAnchorElement>("[data-map-area]")];
+    const districtMaps = [...calendar.querySelectorAll<HTMLAnchorElement>("[data-map-district]")];
     const mapEmpty = calendar.querySelector<HTMLElement>("[data-map-empty]");
     if (map && matchMedia("(min-width: 980px)").matches) map.open = true;
 
@@ -206,12 +206,10 @@ const festivals = (await getFestivals()).sort((a, b) => a.data.start.localeCompa
         if (!row.hidden) matches++;
       }
 
-      for (const pin of mapPins) {
-        const event = rows.find((row) => !row.hidden && row.dataset.area === pin.dataset.mapArea);
-        pin.hidden = !event;
-        if (event) pin.href = "#" + event.id;
+      for (const link of districtMaps) {
+        link.hidden = !rows.some((row) => !row.hidden && row.dataset.mappable === "true" && row.dataset.district === link.dataset.mapDistrict);
       }
-      if (mapEmpty) mapEmpty.hidden = mapPins.some((pin) => !pin.hidden);
+      if (mapEmpty) mapEmpty.hidden = districtMaps.some((link) => !link.hidden);
 
       empty!.hidden = matches > 0;
       count!.textContent = matches === 1 ? "1 festival" : matches + " festivals";

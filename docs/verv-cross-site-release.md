@@ -26,8 +26,8 @@ private-trip section rather than reprinting the sales copy.
 
 - **Private trips first.** Tag inbound sessions by page or channel, not by personal data in URLs.
   Manually log: new, qualified, draft plan, quoted, won/lost. Define qualified as dates or window,
-  party size, place/interest and a workable range. Use the completed Flapper Life pilot as internal
-  proof; use names, images, co-branding or testimonials publicly only with permission.
+  party size, place/interest and a workable range. Use prior completed trips as internal evidence; leave collaborators unnamed in outreach and avoid public
+  photos, co-branding or testimonials without permission.
 - **Retreat referral pilot.** Screen two places already operating a scheduled program. Verify dates,
   host, who takes the booking and refund, room capacity, access, cancellation terms, photos and price
   parity. Keep referral-only at first: the property quotes and collects; record a consented

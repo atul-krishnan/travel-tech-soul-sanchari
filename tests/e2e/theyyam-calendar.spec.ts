@@ -48,7 +48,10 @@ test("maps the filtered festival area and offers directions and WhatsApp plannin
   expect(chat.origin + chat.pathname).toBe("https://wa.me/917994156854");
   expect(chat.searchParams.get("text")).toMatch(/^Hi VERV team,/);
   expect(chat.searchParams.get("text")).toContain("Kammadam Bhagavathy Temple");
-  expect(chat.searchParams.get("text")).toContain("plan around these dates");
+  const selectedFestival = (await page.locator(".festival-type").innerText()).split(" · ")[0];
+  const selectedDates = await page.locator(".event-date").innerText();
+  expect(chat.searchParams.get("text")).toContain(`could you plan a trip for us around ${selectedFestival} at Kammadam Bhagavathy Temple in Kasaragod (${selectedDates})?`);
+  expect(chat.searchParams.get("text")).toContain("we’d like to discuss other dates");
   expect(chat.searchParams.get("text")).toContain("Group size:");
 });
 

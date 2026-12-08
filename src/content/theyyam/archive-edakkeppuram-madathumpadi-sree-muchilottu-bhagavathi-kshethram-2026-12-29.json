@@ -1,0 +1,32 @@
+{
+  "shrine": "Edakkeppuram Madathumpadi Sree Muchilottu Bhagavathi Kshethram",
+  "village": "Kannapuram",
+  "district": "kannur",
+  "festival": "Theyyam festival",
+  "start": "2026-12-29",
+  "end": "2027-01-01",
+  "publishLead": true,
+  "archive": {
+    "checkedOn": "2026-12-08",
+    "forms": [
+      "Muchilottu Bhagavathi",
+      "Puliyoor Kali",
+      "Kannangattu Bhagavathi",
+      "Puliyoor Kannan",
+      "Narambil Bhagavathi",
+      "Karivedan",
+      "Thalachilon",
+      "Gulikan"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Theyyakkalam festival calendar",
+      "url": "https://www.theyyakkalam.in/calendar/december-2026"
+    },
+    {
+      "title": "Theyyakkalam shrine archive",
+      "url": "https://www.theyyakkalam.in/temple/edakkeppuram-madathumpadi-sree-muchilottu-bhagavathi-kshethram"
+    }
+  ]
+}

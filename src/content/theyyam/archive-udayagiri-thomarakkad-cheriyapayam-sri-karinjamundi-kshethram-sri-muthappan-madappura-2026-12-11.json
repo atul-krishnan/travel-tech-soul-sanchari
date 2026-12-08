@@ -1,0 +1,36 @@
+{
+  "shrine": "Udayagiri-Thomarakkad Cheriyapayam Sri Karinjamundi Kshethram Sri Muthappan Madappura",
+  "village": "Udayagiri",
+  "district": "kannur",
+  "festival": "Theyyam festival",
+  "start": "2026-12-11",
+  "end": "2026-12-13",
+  "publishLead": true,
+  "archive": {
+    "checkedOn": "2026-12-08",
+    "forms": [
+      "Karinjamundi",
+      "Thiruvappana",
+      "Vellattam",
+      "Manikya Bhagavathi",
+      "Changalan",
+      "Pulli Bhagavathi",
+      "Mootha Chamundi",
+      "Elaya Chamundi",
+      "Paadimala Devaththaar",
+      "Karuvanjaali Devaththaar",
+      "Manjakkaatt Devan",
+      "Karinkaali Bhagavathi"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Theyyakkalam festival calendar",
+      "url": "https://www.theyyakkalam.in/calendar/december-2026"
+    },
+    {
+      "title": "Theyyakkalam shrine archive",
+      "url": "https://www.theyyakkalam.in/temple/udayagiri-thomarakkad-cheriyapayam-sri-karinjamundi-kshethram-sri-muthappan-madappura"
+    }
+  ]
+}

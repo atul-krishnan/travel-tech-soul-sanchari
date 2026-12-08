@@ -1,0 +1,31 @@
+{
+  "shrine": "Alanthatta Sree Puthiyadathara Devasthanam",
+  "village": "Alanthatta",
+  "district": "kasaragod",
+  "festival": "Theyyam festival",
+  "start": "2026-12-20",
+  "end": "2026-12-23",
+  "publishLead": true,
+  "archive": {
+    "checkedOn": "2026-12-08",
+    "forms": [
+      "Vishnumoorthi",
+      "Mecheri Chamundi",
+      "Madayil Chamundi",
+      "Kanakkara Bhagavathi",
+      "Pulikkandan",
+      "Oorppazhassi",
+      "Puliyoor Kannan"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Theyyakkalam festival calendar",
+      "url": "https://www.theyyakkalam.in/calendar/december-2026"
+    },
+    {
+      "title": "Theyyakkalam shrine archive",
+      "url": "https://www.theyyakkalam.in/temple/alanthatta-sree-puthiyadathara-devasthanam"
+    }
+  ]
+}

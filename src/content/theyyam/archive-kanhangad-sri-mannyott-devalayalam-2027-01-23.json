@@ -1,0 +1,31 @@
+{
+  "shrine": "Kanhangad Sri Mannyott Devalayalam",
+  "village": "Kanhangad",
+  "district": "kasaragod",
+  "festival": "Theyyam festival",
+  "start": "2027-01-23",
+  "end": "2027-01-28",
+  "publishLead": true,
+  "archive": {
+    "checkedOn": "2026-12-08",
+    "forms": [
+      "Vishnumoorthi",
+      "Mannyott Chamundi",
+      "Cheralath Bhagavathi",
+      "Padarkulangara Bhagavathi",
+      "Poomaruthan",
+      "Gulikan",
+      "Puthiya Bhagavathi"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Theyyakkalam festival calendar",
+      "url": "https://www.theyyakkalam.in/calendar/january-2027"
+    },
+    {
+      "title": "Theyyakkalam shrine archive",
+      "url": "https://www.theyyakkalam.in/temple/kanhangad-sri-mannyott-devalayalam"
+    }
+  ]
+}

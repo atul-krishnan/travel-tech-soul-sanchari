@@ -1,0 +1,32 @@
+{
+  "shrine": "Thekkedath Puthiyarakkal Padarkulangara Bhagavathy Temple",
+  "village": "Nileshwaram",
+  "district": "kasaragod",
+  "festival": "Theyyam festival",
+  "start": "2026-11-22",
+  "end": "2026-11-23",
+  "publishLead": true,
+  "archive": {
+    "checkedOn": "2026-12-08",
+    "forms": [
+      "Padarkulangara Bhagavathy",
+      "Cheralath Bhagavathy",
+      "Puthiya Bhagavathy",
+      "RakthaChamundi",
+      "Vishnumoorthy",
+      "Puliyoor Kannan",
+      "Poomaruthan",
+      "Thoovakaran"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Theyyakkalam festival calendar",
+      "url": "https://www.theyyakkalam.in/calendar/november-2026"
+    },
+    {
+      "title": "Theyyakkalam shrine archive",
+      "url": "https://www.theyyakkalam.in/temple/thekkedath-puthiyarakkal-padarkulangara-bhagavathy-temple"
+    }
+  ]
+}

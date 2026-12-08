@@ -2,7 +2,7 @@ import { getCollection, type CollectionEntry } from "astro:content";
 import { socials } from "./site";
 import { formatDateRange } from "./theyyam-dates";
 
-export const districts = { kannur: "Kannur", kasaragod: "Kasaragod" } as const;
+export const districts = { kannur: "Kannur", kasaragod: "Kasaragod", kozhikode: "Kozhikode" } as const;
 export const calendarPath = "/theyyam-calendar";
 export type Festival = CollectionEntry<"theyyam">;
 type FestivalData = Festival["data"];
@@ -19,6 +19,7 @@ export function festivalStatus(event: FestivalData) {
   if (event.status === "cancelled") return { label: "Cancelled", tone: "closed" };
   if (!event.approval && !event.publishLead) return { label: "Draft · source check needed", tone: "pending" };
   if (event.status === "changed") return { label: "Schedule changed", tone: "pending" };
+  if (!event.approval && event.archive) return { label: event.archive.review ? "Date needs verification" : "Listed by Theyyakkalam", tone: "pending" };
   if (!event.approval) return null;
   if (event.approval.visitors === "welcome") return { label: "Visitors welcome", tone: "open" };
   if (event.approval.visitors === "ask-first") return { label: "Ask the committee first", tone: "pending" };

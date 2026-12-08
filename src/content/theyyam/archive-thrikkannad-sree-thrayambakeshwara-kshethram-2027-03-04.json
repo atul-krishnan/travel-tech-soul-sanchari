@@ -1,0 +1,26 @@
+{
+  "shrine": "Thrikkannad Sree Thrayambakeshwara Kshethram",
+  "village": "Bekal",
+  "district": "kasaragod",
+  "festival": "Theyyam festival",
+  "start": "2027-03-04",
+  "end": "2027-03-05",
+  "publishLead": true,
+  "archive": {
+    "checkedOn": "2026-12-08",
+    "review": true,
+    "forms": [
+      "Moovalamkuzhi Chamundi"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Theyyakkalam festival calendar",
+      "url": "https://www.theyyakkalam.in/calendar/march-2027"
+    },
+    {
+      "title": "Theyyakkalam shrine archive",
+      "url": "https://www.theyyakkalam.in/temple/thrikkannad-sree-thrayambakeshwara-kshethram"
+    }
+  ]
+}

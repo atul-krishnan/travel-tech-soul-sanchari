@@ -1,0 +1,31 @@
+{
+  "shrine": "Parippayi Sreekandapuram Sree Muchilottu Bhagavathi Kshethram",
+  "village": "Sreekandapuram",
+  "district": "kannur",
+  "festival": "Theyyam festival",
+  "start": "2027-03-04",
+  "end": "2027-03-07",
+  "publishLead": true,
+  "archive": {
+    "checkedOn": "2026-12-08",
+    "forms": [
+      "Muchilottu Bhagavathi",
+      "Kannangattu Bhagavathi",
+      "Narambil Bhagavathi",
+      "Puliyoor Kali",
+      "Puliyoor Kannan",
+      "Vishnumoorthi",
+      "Vettakkorumakan"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Theyyakkalam festival calendar",
+      "url": "https://www.theyyakkalam.in/calendar/march-2027"
+    },
+    {
+      "title": "Theyyakkalam shrine archive",
+      "url": "https://www.theyyakkalam.in/temple/parippayi-sreekandapuram-sree-muchilottu-bhagavathi-kshethram"
+    }
+  ]
+}

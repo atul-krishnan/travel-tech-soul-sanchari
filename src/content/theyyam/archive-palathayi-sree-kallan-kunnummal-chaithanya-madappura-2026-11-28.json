@@ -1,0 +1,26 @@
+{
+  "shrine": "Palathayi Sree Kallan Kunnummal Chaithanya Madappura",
+  "village": "Palathayi",
+  "district": "kannur",
+  "festival": "Theyyam festival",
+  "start": "2026-11-28",
+  "end": "2026-11-29",
+  "publishLead": true,
+  "archive": {
+    "checkedOn": "2026-12-08",
+    "forms": [
+      "Muthappan Vellattam",
+      "Thiruvappana"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Theyyakkalam festival calendar",
+      "url": "https://www.theyyakkalam.in/calendar/november-2026"
+    },
+    {
+      "title": "Theyyakkalam shrine archive",
+      "url": "https://www.theyyakkalam.in/temple/palathayi-sree-kallan-kunnummal-chaithanya-madappura"
+    }
+  ]
+}

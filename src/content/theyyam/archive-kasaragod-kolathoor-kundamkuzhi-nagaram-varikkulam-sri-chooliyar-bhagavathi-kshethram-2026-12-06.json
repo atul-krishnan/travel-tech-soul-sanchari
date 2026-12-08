@@ -1,0 +1,29 @@
+{
+  "shrine": "Kasaragod Kolathoor-Kundamkuzhi Nagaram Varikkulam Sri Chooliyar Bhagavathi Kshethram",
+  "village": "Kolathoor",
+  "district": "kasaragod",
+  "festival": "Theyyam festival",
+  "start": "2026-12-06",
+  "end": "2026-12-08",
+  "publishLead": true,
+  "archive": {
+    "checkedOn": "2026-12-08",
+    "forms": [
+      "Chooliyar Bhagavathi",
+      "Moovalamkuzhi Chamundi",
+      "Vishnumoorthi",
+      "Padaveeran",
+      "Gulikan"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Theyyakkalam festival calendar",
+      "url": "https://www.theyyakkalam.in/calendar/december-2026"
+    },
+    {
+      "title": "Theyyakkalam shrine archive",
+      "url": "https://www.theyyakkalam.in/temple/kasaragod-kolathoor-kundamkuzhi-nagaram-varikkulam-sri-chooliyar-bhagavathi-kshethram"
+    }
+  ]
+}

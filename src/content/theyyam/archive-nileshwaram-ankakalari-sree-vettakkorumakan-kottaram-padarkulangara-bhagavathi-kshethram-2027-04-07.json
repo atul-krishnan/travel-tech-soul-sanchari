@@ -1,0 +1,25 @@
+{
+  "shrine": "Nileshwaram Ankakalari Sree Vettakkorumakan Kottaram Padarkulangara Bhagavathi Kshethram",
+  "village": "Nileshwaram",
+  "district": "kasaragod",
+  "festival": "Theyyam festival",
+  "start": "2027-04-07",
+  "end": "2027-04-09",
+  "publishLead": true,
+  "archive": {
+    "checkedOn": "2026-12-08",
+    "forms": [
+      "Theechamundi"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Theyyakkalam festival calendar",
+      "url": "https://www.theyyakkalam.in/calendar/april-2027"
+    },
+    {
+      "title": "Theyyakkalam shrine archive",
+      "url": "https://www.theyyakkalam.in/temple/nileshwaram-ankakalari-sree-vettakkorumakan-kottaram-padarkulangara-bhagavathi-kshethram"
+    }
+  ]
+}

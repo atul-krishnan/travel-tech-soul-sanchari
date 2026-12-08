@@ -32,7 +32,7 @@ const schedule = [...event.schedule].sort((a, b) => (a.date + a.time).localeComp
 const changes = [...event.changes].sort((a, b) => b.date.localeCompare(a.date));
 ---
 
-<Base title={title} seoTitle={seoTitle} description={description} breadcrumbs={crumbs} noindex={!event.approval && !event.publishLead}>
+<Base title={title} seoTitle={seoTitle} description={description} breadcrumbs={crumbs} noindex={!event.approval && (Boolean(event.archive) || !event.publishLead)}>
   <article class="container festival-detail">
     <Breadcrumbs items={crumbs} />
     <header>
@@ -42,6 +42,7 @@ const changes = [...event.changes].sort((a, b) => b.date.localeCompare(a.date));
       <p class="event-date">{dates}</p>
       {event.malayalamDates && <p>{event.malayalamDates} in the Malayalam calendar</p>}
       {status && <p class="listing-status" data-tone={status.tone}>{status.label}</p>}
+      {event.archive && !event.approval && <p class="programme">The archive was checked on {formatDate(event.archive.checkedOn)}. This is a festival date range, not a day-by-day ritual schedule or confirmation that visitors can attend. {event.archive.review && "The archive flags these dates for review; verify them with the shrine before making travel plans."}</p>}
       {event.programmeNote && <p class="programme">{event.programmeNote}</p>}
     </header>
 
@@ -73,6 +74,14 @@ const changes = [...event.changes].sort((a, b) => b.date.localeCompare(a.date));
           <section aria-labelledby="changes-heading">
             <h2 id="changes-heading">Schedule updates</h2>
             <ul>{changes.map((change) => <li><time datetime={change.date}>{formatDate(change.date)}</time> · {change.note}</li>)}</ul>
+          </section>
+        )}
+
+        {event.archive && event.archive.forms.length > 0 && event.status !== "cancelled" && (
+          <section aria-labelledby="forms-heading">
+            <h2 id="forms-heading">Theyyam forms listed</h2>
+            <p>The source does not necessarily assign each form to a specific day.</p>
+            <p>{event.archive.forms.join(" · ")}</p>
           </section>
         )}
 

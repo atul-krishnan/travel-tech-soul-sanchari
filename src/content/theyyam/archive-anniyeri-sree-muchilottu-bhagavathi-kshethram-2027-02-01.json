@@ -1,0 +1,31 @@
+{
+  "shrine": "Anniyeri Sree Muchilottu Bhagavathi Kshethram",
+  "village": "Anniyeri",
+  "district": "kannur",
+  "festival": "Theyyam festival",
+  "start": "2027-02-01",
+  "end": "2027-02-03",
+  "publishLead": true,
+  "archive": {
+    "checkedOn": "2026-12-08",
+    "forms": [
+      "Muchilottu Bhagavathi",
+      "Kannangattu Bhagavathi",
+      "Narambil Bhagavathi",
+      "Puliyoor Kali",
+      "Vettakkorumakan",
+      "Puliyoor Kannan",
+      "Vishnumoorthi"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Theyyakkalam festival calendar",
+      "url": "https://www.theyyakkalam.in/calendar/february-2027"
+    },
+    {
+      "title": "Theyyakkalam shrine archive",
+      "url": "https://www.theyyakkalam.in/temple/anniyeri-sree-muchilottu-bhagavathi-kshethram"
+    }
+  ]
+}

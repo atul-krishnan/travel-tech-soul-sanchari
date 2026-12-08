@@ -1,0 +1,35 @@
+{
+  "shrine": "Cherupuzha-Paadichaal Thattummal Sri Narambil Bhagavathi Kshethram (Aroodasthanam)",
+  "village": "Cherupuzha",
+  "district": "kannur",
+  "festival": "Theyyam festival",
+  "start": "2027-01-19",
+  "end": "2027-01-22",
+  "publishLead": true,
+  "archive": {
+    "checkedOn": "2026-12-08",
+    "forms": [
+      "Narambil Bhagavathi",
+      "Kuttippurath Bhagavathi",
+      "Kakkara Bhagavathi",
+      "Vishnumoorthi",
+      "Ezhuthankoodi",
+      "Puliyoor Kannan",
+      "Kaarnnon",
+      "Kannikorumakan",
+      "Raktha Chamundi",
+      "Pulli Puzhuvan",
+      "Manikundan"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Theyyakkalam festival calendar",
+      "url": "https://www.theyyakkalam.in/calendar/january-2027"
+    },
+    {
+      "title": "Theyyakkalam shrine archive",
+      "url": "https://www.theyyakkalam.in/temple/cherupuzha-paadichaal-thattummal-sri-narambil-bhagavathi-kshethram-aroodasthanam"
+    }
+  ]
+}

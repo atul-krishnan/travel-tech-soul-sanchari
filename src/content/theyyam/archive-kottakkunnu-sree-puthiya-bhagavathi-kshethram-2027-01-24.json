@@ -1,0 +1,37 @@
+{
+  "shrine": "Kottakkunnu Sree Puthiya Bhagavathi Kshethram",
+  "village": "Kattampally",
+  "district": "kannur",
+  "festival": "Theyyam festival",
+  "start": "2027-01-24",
+  "end": "2027-01-27",
+  "publishLead": true,
+  "archive": {
+    "checkedOn": "2026-12-08",
+    "forms": [
+      "Puthiya Bhagavathi",
+      "Theechamundi",
+      "Padaveeran",
+      "Kuttichathan",
+      "Veerarkali",
+      "Bhadrakali",
+      "Ilamkolam",
+      "Gulikan",
+      "Kandappuli",
+      "Malappuli",
+      "Veeran",
+      "Nagakanyaka",
+      "Valiya Thamburatti"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Theyyakkalam festival calendar",
+      "url": "https://www.theyyakkalam.in/calendar/january-2027"
+    },
+    {
+      "title": "Theyyakkalam shrine archive",
+      "url": "https://www.theyyakkalam.in/temple/kottakkunnu-sree-puthiya-bhagavathi-kshethram"
+    }
+  ]
+}

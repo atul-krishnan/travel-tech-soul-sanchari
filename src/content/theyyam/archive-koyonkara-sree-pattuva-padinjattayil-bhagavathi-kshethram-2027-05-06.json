@@ -1,0 +1,23 @@
+{
+  "shrine": "Koyonkara Sree Pattuva Padinjattayil Bhagavathi Kshethram",
+  "village": "Thrikkaripur",
+  "district": "kasaragod",
+  "festival": "Theyyam festival",
+  "start": "2027-05-06",
+  "end": "2027-05-14",
+  "publishLead": true,
+  "archive": {
+    "checkedOn": "2026-12-08",
+    "forms": []
+  },
+  "sources": [
+    {
+      "title": "Theyyakkalam festival calendar",
+      "url": "https://www.theyyakkalam.in/calendar/kasaragod"
+    },
+    {
+      "title": "Theyyakkalam shrine archive",
+      "url": "https://www.theyyakkalam.in/temple/koyonkara-sree-pattuva-padinjattayil-bhagavathi-kshethram"
+    }
+  ]
+}

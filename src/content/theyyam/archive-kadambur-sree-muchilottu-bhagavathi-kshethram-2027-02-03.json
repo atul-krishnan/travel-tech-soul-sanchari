@@ -1,0 +1,31 @@
+{
+  "shrine": "Kadambur Sree Muchilottu Bhagavathi Kshethram",
+  "village": "Kadambur",
+  "district": "kannur",
+  "festival": "Theyyam festival",
+  "start": "2027-02-03",
+  "end": "2027-02-05",
+  "publishLead": true,
+  "archive": {
+    "checkedOn": "2026-12-08",
+    "forms": [
+      "Muchilottu Bhagavathi",
+      "Puliyoor Kali",
+      "Kannangattu Bhagavathi",
+      "Puliyoor Kannan",
+      "Narambil Bhagavathi",
+      "Oorppazhassi",
+      "Vishnumoorthi"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Theyyakkalam festival calendar",
+      "url": "https://www.theyyakkalam.in/calendar/february-2027"
+    },
+    {
+      "title": "Theyyakkalam shrine archive",
+      "url": "https://www.theyyakkalam.in/temple/kadambur-sree-muchilottu-bhagavathi-kshethram"
+    }
+  ]
+}

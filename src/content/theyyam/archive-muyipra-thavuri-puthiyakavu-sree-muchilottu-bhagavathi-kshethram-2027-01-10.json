@@ -1,0 +1,33 @@
+{
+  "shrine": "Muyipra Thavuri Puthiyakavu Sree Muchilottu Bhagavathi Kshethram",
+  "village": "Muyipra",
+  "district": "kannur",
+  "festival": "Theyyam festival",
+  "start": "2027-01-10",
+  "end": "2027-01-13",
+  "publishLead": true,
+  "archive": {
+    "checkedOn": "2026-12-08",
+    "forms": [
+      "Muchilottu Bhagavathi",
+      "Kannangattu Bhagavathi",
+      "Narambil Bhagavathi",
+      "Puliyoor Kali",
+      "Puliyoor Kannan",
+      "Vishnumoorthi",
+      "Pazhassi Bhagavathi",
+      "Gulikan",
+      "Thalachilon"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Theyyakkalam festival calendar",
+      "url": "https://www.theyyakkalam.in/calendar/january-2027"
+    },
+    {
+      "title": "Theyyakkalam shrine archive",
+      "url": "https://www.theyyakkalam.in/temple/muyipra-thavuri-puthiyakavu-sree-muchilottu-bhagavathi-kshethram"
+    }
+  ]
+}

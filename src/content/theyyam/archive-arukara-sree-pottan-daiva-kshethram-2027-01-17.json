@@ -1,0 +1,30 @@
+{
+  "shrine": "Arukara Sree Pottan Daiva Kshethram",
+  "village": "Pothamkandam",
+  "district": "kasaragod",
+  "festival": "Theyyam festival",
+  "start": "2027-01-17",
+  "end": "2027-01-18",
+  "publishLead": true,
+  "archive": {
+    "checkedOn": "2026-12-08",
+    "forms": [
+      "Pottan",
+      "Vayanattu Kulavan",
+      "Vishnumoorthi",
+      "Parammal Veeran",
+      "Thurakkar",
+      "Nambala Muthappan"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Theyyakkalam festival calendar",
+      "url": "https://www.theyyakkalam.in/calendar/january-2027"
+    },
+    {
+      "title": "Theyyakkalam shrine archive",
+      "url": "https://www.theyyakkalam.in/temple/arukara-sree-pottan-daiva-kshethram"
+    }
+  ]
+}

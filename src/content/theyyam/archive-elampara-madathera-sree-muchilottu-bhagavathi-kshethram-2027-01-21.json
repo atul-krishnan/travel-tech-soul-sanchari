@@ -1,0 +1,32 @@
+{
+  "shrine": "Elampara Madathera Sree Muchilottu Bhagavathi Kshethram",
+  "village": "Elampara",
+  "district": "kannur",
+  "festival": "Theyyam festival",
+  "start": "2027-01-21",
+  "end": "2027-01-23",
+  "publishLead": true,
+  "archive": {
+    "checkedOn": "2026-12-08",
+    "forms": [
+      "Muchilottu Bhagavathi",
+      "Puliyoor Kali",
+      "Kannangattu Bhagavathi",
+      "Puliyoor Kannan",
+      "Narambil Bhagavathi",
+      "Vishnumoorthi",
+      "Oorppazhassi",
+      "Vettakkorumakan"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Theyyakkalam festival calendar",
+      "url": "https://www.theyyakkalam.in/calendar/january-2027"
+    },
+    {
+      "title": "Theyyakkalam shrine archive",
+      "url": "https://www.theyyakkalam.in/temple/elampara-madathera-sree-muchilottu-bhagavathi-kshethram"
+    }
+  ]
+}

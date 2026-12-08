@@ -1,0 +1,27 @@
+{
+  "shrine": "Madikkai Chalakkadavu Sree Karinchamundeswari Kavu",
+  "village": "Chalakkadavu",
+  "district": "kasaragod",
+  "festival": "Theyyam festival",
+  "start": "2027-01-02",
+  "end": "2027-01-03",
+  "publishLead": true,
+  "archive": {
+    "checkedOn": "2026-12-08",
+    "forms": [
+      "Karinchamundi",
+      "Gulikan",
+      "Thondachan"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Theyyakkalam festival calendar",
+      "url": "https://www.theyyakkalam.in/calendar/january-2027"
+    },
+    {
+      "title": "Theyyakkalam shrine archive",
+      "url": "https://www.theyyakkalam.in/temple/madikkai-chalakkadavu-sree-karinchamundeswari-kavu"
+    }
+  ]
+}

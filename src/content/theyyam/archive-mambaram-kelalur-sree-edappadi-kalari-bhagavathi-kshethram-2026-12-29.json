@@ -1,0 +1,32 @@
+{
+  "shrine": "Mambaram Kelalur Sree Edappadi Kalari Bhagavathi Kshethram",
+  "village": "Mambaram",
+  "district": "kannur",
+  "festival": "Theyyam festival",
+  "start": "2026-12-29",
+  "end": "2026-12-31",
+  "publishLead": true,
+  "archive": {
+    "checkedOn": "2026-12-08",
+    "forms": [
+      "Porkkali Bhagavathi",
+      "Bhairavan",
+      "Kuttichathan",
+      "Uchitta",
+      "Raktha Chamundi",
+      "Vishnumoorthi",
+      "Thekkan Gulikan",
+      "Karuval Bhagavathi"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Theyyakkalam festival calendar",
+      "url": "https://www.theyyakkalam.in/calendar/december-2026"
+    },
+    {
+      "title": "Theyyakkalam shrine archive",
+      "url": "https://www.theyyakkalam.in/temple/mambaram-kelalur-sree-edappadi-kalari-bhagavathi-kshethram"
+    }
+  ]
+}

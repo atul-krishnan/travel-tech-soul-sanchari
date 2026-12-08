@@ -1,0 +1,29 @@
+{
+  "shrine": "Kanhangad Chamundikunnu Sri Vishnu Chamundeswari Kshethram",
+  "village": "Kanhangad",
+  "district": "kasaragod",
+  "festival": "Theyyam festival",
+  "start": "2026-11-27",
+  "end": "2026-12-01",
+  "publishLead": true,
+  "archive": {
+    "checkedOn": "2026-12-08",
+    "forms": [
+      "Vishnumoorthy",
+      "RakthaChamundi",
+      "Chittezhi Bhagavathy",
+      "Poomaruthan",
+      "Gulikan"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Theyyakkalam festival calendar",
+      "url": "https://www.theyyakkalam.in/calendar/november-2026"
+    },
+    {
+      "title": "Theyyakkalam shrine archive",
+      "url": "https://www.theyyakkalam.in/temple/kanhangad-chamundikunnu-sri-vishnu-chamundeswari-kshethram"
+    }
+  ]
+}

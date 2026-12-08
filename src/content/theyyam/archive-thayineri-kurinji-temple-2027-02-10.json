@@ -1,0 +1,32 @@
+{
+  "shrine": "Sree Kurinji Temple Thayineri",
+  "village": "Thayineri",
+  "district": "kannur",
+  "festival": "Theyyam festival",
+  "start": "2027-02-10",
+  "end": "2027-02-13",
+  "publishLead": true,
+  "archive": {
+    "checkedOn": "2026-12-08",
+    "forms": [
+      "Kundor Chamundi",
+      "Kurathi",
+      "Madayil Chamundi",
+      "Poomaruthan",
+      "Puliyoor Kali",
+      "Puthiya Bhagavathy",
+      "RakthaChamundi",
+      "Vishnumoorthy"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Theyyakkalam festival calendar",
+      "url": "https://www.theyyakkalam.in/calendar/february-2027"
+    },
+    {
+      "title": "Theyyakkalam shrine archive",
+      "url": "https://www.theyyakkalam.in/temple/thayineri-kurinji-temple"
+    }
+  ]
+}

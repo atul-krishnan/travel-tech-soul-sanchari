@@ -1,0 +1,29 @@
+{
+  "shrine": "Areekkulangara Sree Muchilottu Bhagavathi Kshethram",
+  "village": "Kannapuram",
+  "district": "kannur",
+  "festival": "Theyyam festival",
+  "start": "2027-01-04",
+  "end": "2027-01-07",
+  "publishLead": true,
+  "archive": {
+    "checkedOn": "2026-12-08",
+    "forms": [
+      "Muchilottu Bhagavathi",
+      "Kannangattu Bhagavathi",
+      "Narambil Bhagavathi",
+      "Puliyoor Kali",
+      "Puliyoor Kannan"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Theyyakkalam festival calendar",
+      "url": "https://www.theyyakkalam.in/calendar/january-2027"
+    },
+    {
+      "title": "Theyyakkalam shrine archive",
+      "url": "https://www.theyyakkalam.in/temple/areekkulangara-sree-muchilottu-bhagavathi-kshethram"
+    }
+  ]
+}

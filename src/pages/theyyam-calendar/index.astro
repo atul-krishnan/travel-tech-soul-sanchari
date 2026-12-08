@@ -13,7 +13,7 @@ import { formatDateRange, todayInIndia } from "@/lib/theyyam-dates";
 import { vervTripHandoff } from "@/lib/verv-handoff";
 
 const title = "Theyyam calendar";
-const description = "Find January 2027 Theyyam dates in Kannur and Kasaragod, with shrine locations, links to sources and practical visiting tips.";
+const description = "Find Theyyam festival dates across northern Kerala, with shrine locations, links to sources and practical visiting tips.";
 const crumbs = [
   { name: "Home", href: "/" },
   { name: "Kerala", href: "/destinations/kerala" },
@@ -32,7 +32,7 @@ const festivals = (await getFestivals()).sort((a, b) => a.data.start.localeCompa
         <div class="hero-copy">
           <p class="season">North Malabar · 2026–27 season</p>
           <h1 id="calendar-title">{title} <span class="visually-hidden">2026–27</span></h1>
-          <p>Find Theyyam dates in Kannur and Kasaragod, see where the kavus are, and check visitor access before you go. This first release covers selected January 2027 dates.</p>
+          <p>Find Theyyam dates across northern Kerala, see where the kavus are, and check visitor access before you go. Browse the month view or see what’s listed for today in Kerala.</p>
           <div class="hero-actions">
             <a class="calendar-btn" href="#festival-dates">Find a date</a>
             <a class="calendar-link" href={planningWhatsApp()} rel="noopener noreferrer" target="_blank">Plan on WhatsApp <span aria-hidden="true">↗</span></a>
@@ -48,10 +48,23 @@ const festivals = (await getFestivals()).sort((a, b) => a.data.start.localeCompa
     <section id="festival-dates" class="container agenda" aria-labelledby="agenda-heading">
       <div class="agenda-heading">
         <h2 id="agenda-heading" class="h-section">Festival dates</h2>
-        <p>Each listing links to its sources. Schedules can change, so check ritual times and visitor access with the kavu before you travel.</p>
+        <p>Each listing links to its sources, including the <a href="https://www.theyyakkalam.in/calendar">Theyyakkalam archive</a> where used. A date range does not mean a ritual takes place every day. Check current dates, ritual times and visitor access with the kavu before you travel.</p>
       </div>
       {festivals.length ? (
         <div data-calendar>
+          <div data-views hidden>
+            <section class="today-panel" aria-labelledby="today-heading">
+              <div>
+                <h3 id="today-heading">Today in Theyyam</h3>
+                <p class="today-note" data-today-note></p>
+              </div>
+              <button class="calendar-btn" type="button" data-today>See today’s listings</button>
+            </section>
+            <div class="presets" role="group" aria-label="Calendar view">
+              <button type="button" data-view="list" aria-pressed="true">List</button>
+              <button type="button" data-view="month" aria-pressed="false">Month</button>
+            </div>
+          </div>
           <form class="filters" aria-label="Filter festival dates" data-filters hidden>
             <div class="presets" role="group" aria-label="Date shortcuts">
               <button type="button" data-window="upcoming" aria-pressed="true">Upcoming</button>
@@ -71,6 +84,18 @@ const festivals = (await getFestivals()).sort((a, b) => a.data.start.localeCompa
             </div>
           </form>
 
+          <section class="month-panel" data-month-panel aria-labelledby="month-heading" hidden>
+            <div class="month-nav">
+              <button type="button" data-month-step="-1" aria-label="Previous month">←</button>
+              <h3 id="month-heading" data-month-heading aria-live="polite"></h3>
+              <button type="button" data-month-step="1" aria-label="Next month">→</button>
+            </div>
+            <div class="month-grid" aria-hidden="true">
+              {["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map((day) => <span>{day}</span>)}
+            </div>
+            <div class="month-grid" data-month-grid role="group" aria-label="Days of the displayed month"></div>
+            <p>Choose a day to see its listings and sources below. Dates are shown in India Standard Time.</p>
+          </section>
           <div class="agenda-layout">
             <div class="agenda-map">
               <FestivalMap festivals={festivals} today={today} />
@@ -92,7 +117,7 @@ const festivals = (await getFestivals()).sort((a, b) => a.data.start.localeCompa
                   const allowMap = festival.status !== "cancelled" && festival.approval?.visitors !== "restricted";
                   return (
                     <li id={"festival-" + id} data-festival data-start={festival.start} data-end={festival.end} data-district={festival.district}
-                        data-status={festival.status} data-mappable={allowMap ? "true" : "false"} hidden={festival.end < today}>
+                        data-status={festival.status} data-date-review={festival.archive?.review ? "true" : undefined} data-mappable={allowMap ? "true" : "false"} hidden={festival.end < today}>
                       <p class="date">{formatDateRange(festival.start, festival.end)}</p>
                       <div class="festival-copy">
                         <p class="festival-name">{festival.festival} · {districts[festival.district]}</p>
@@ -165,7 +190,7 @@ const festivals = (await getFestivals()).sort((a, b) => a.data.start.localeCompa
 </Base>
 
 <script>
-  import { addDays, formatDateRange, overlaps, todayInIndia, weekendFrom } from "@/lib/theyyam-dates";
+  import { addDays, formatCalendarDay, formatCalendarMonth, formatDateRange, monthDays, overlaps, shiftMonth, todayInIndia, validMonth, weekendFrom } from "@/lib/theyyam-dates";
 
   const calendar = document.querySelector<HTMLElement>("[data-calendar]");
   const form = calendar?.querySelector<HTMLFormElement>("[data-filters]");
@@ -186,24 +211,80 @@ const festivals = (await getFestivals()).sort((a, b) => a.data.start.localeCompa
     const map = calendar.querySelector<HTMLDetailsElement>("[data-festival-map]");
     const districtMaps = [...calendar.querySelectorAll<HTMLAnchorElement>("[data-map-district]")];
     const mapEmpty = calendar.querySelector<HTMLElement>("[data-map-empty]");
+    const views = calendar.querySelector<HTMLElement>("[data-views]")!;
+    const viewButtons = [...views.querySelectorAll<HTMLButtonElement>("[data-view]")];
+    const todayButton = views.querySelector<HTMLButtonElement>("[data-today]")!;
+    const todayNote = views.querySelector<HTMLElement>("[data-today-note]")!;
+    const monthPanel = calendar.querySelector<HTMLElement>("[data-month-panel]")!;
+    const monthHeading = monthPanel.querySelector<HTMLElement>("[data-month-heading]")!;
+    const monthGrid = monthPanel.querySelector<HTMLElement>("[data-month-grid]")!;
+    const monthSteps = [...monthPanel.querySelectorAll<HTMLButtonElement>("[data-month-step]")];
+    let month = "";
     if (map && matchMedia("(min-width: 980px)").matches) map.open = true;
 
     function render() {
       const today = todayInIndia();
       const { searchParams } = new URL(location.href);
-      from.value = searchParams.get("from") ?? "";
-      to.value = searchParams.get("to") ?? "";
+      const isMonth = searchParams.get("view") === "month";
+      const isToday = searchParams.get("when") === "today";
+      from.value = isToday ? today : searchParams.get("from") ?? "";
+      to.value = isToday ? today : searchParams.get("to") ?? "";
+      const requestedMonth = searchParams.get("month") ?? "";
+      const fromMonth = from.value.slice(0, 7);
+      month = validMonth(requestedMonth) ? requestedMonth : validMonth(fromMonth) ? fromMonth : today.slice(0, 7);
+      const { days, offset } = monthDays(month);
+      const candidateDay = searchParams.get("day") ?? "";
+      const selectedDay = isMonth && days.includes(candidateDay) ? candidateDay : "";
+      monthPanel.hidden = !isMonth;
+      for (const button of viewButtons) button.setAttribute("aria-pressed", String(button.dataset.view === (isMonth ? "month" : "list")));
+      todayButton.setAttribute("aria-pressed", String(isToday));
       district.value = searchParams.get("district") ?? "";
       const selectedDistrict = district.value;
-      const firstDay = from.value || (to.value ? "" : today);
-      const lastDay = to.value;
+      const firstDay = from.value || (isMonth ? days[0] : to.value ? "" : today);
+      const lastDay = to.value || (isMonth ? days[days.length - 1] : "");
       const ordered = !firstDay || !lastDay || firstDay <= lastDay;
       let matches = 0;
 
+      const districtRows = rows.filter((row) => !selectedDistrict || row.dataset.district === selectedDistrict);
+      const dayMatches = (row: HTMLElement, day: string) => overlaps(row.dataset.start!, row.dataset.end!, day, day);
+      const listedToday = (row: HTMLElement) => row.dataset.status !== "cancelled" && row.dataset.dateReview !== "true";
+      const todayMatches = districtRows.filter((row) => listedToday(row) && dayMatches(row, today)).length;
+      todayNote.textContent = formatCalendarDay(today) + " (IST) · " +
+        (todayMatches ? todayMatches + (todayMatches === 1 ? " festival listed today" : " festivals listed today") : "No festivals listed today");
+      const filtered = new Set(districtRows.filter((row) => ordered &&
+        overlaps(row.dataset.start!, row.dataset.end!, firstDay, lastDay)));
       for (const row of rows) {
-        const districtMatches = !selectedDistrict || row.dataset.district === selectedDistrict;
-        row.hidden = !ordered || !districtMatches || !overlaps(row.dataset.start!, row.dataset.end!, firstDay, lastDay);
+        row.hidden = !filtered.has(row) || (isMonth && !overlaps(row.dataset.start!, row.dataset.end!, days[0], days[days.length - 1])) ||
+          Boolean(selectedDay && !dayMatches(row, selectedDay)) || (isToday && !listedToday(row));
         if (!row.hidden) matches++;
+      }
+
+      if (isMonth) {
+        monthHeading.textContent = formatCalendarMonth(month);
+        // Keep the same button focused after the selected day's results update.
+        const focused = monthGrid.contains(document.activeElement) ? (document.activeElement as HTMLElement).dataset.day : undefined;
+        const cells = Array.from({ length: offset }, () => document.createElement("span"));
+        const eligible = [...filtered];
+        for (const day of days) {
+          const button = document.createElement("button");
+          const count = day >= firstDay && day <= lastDay
+            ? eligible.filter((row) => dayMatches(row, day)).length : 0;
+          button.type = "button";
+          button.dataset.day = day;
+          button.textContent = String(Number(day.slice(-2)));
+          button.setAttribute("aria-label", formatCalendarDay(day) + ", " + count + (count === 1 ? " festival" : " festivals"));
+          button.setAttribute("aria-pressed", String(selectedDay === day));
+          if (today === day) button.setAttribute("aria-current", "date");
+          if (count) {
+            const badge = document.createElement("span");
+            badge.textContent = String(count);
+            badge.setAttribute("aria-hidden", "true");
+            button.append(badge);
+          }
+          cells.push(button);
+        }
+        monthGrid.replaceChildren(...cells);
+        if (focused) monthGrid.querySelector<HTMLButtonElement>(`[data-day="${focused}"]`)?.focus();
       }
 
       for (const link of districtMaps) {
@@ -212,9 +293,10 @@ const festivals = (await getFestivals()).sort((a, b) => a.data.start.localeCompa
       if (mapEmpty) mapEmpty.hidden = districtMaps.some((link) => !link.hidden);
 
       empty!.hidden = matches > 0;
-      count!.textContent = matches === 1 ? "1 festival" : matches + " festivals";
-      const nextRow = rows.find((row) => row.dataset.start! > (lastDay || firstDay || today) &&
-        (!selectedDistrict || row.dataset.district === selectedDistrict) && row.dataset.status !== "cancelled");
+      count!.textContent = (matches === 1 ? "1 festival" : matches + " festivals") +
+        (selectedDay || isToday ? " · " + formatCalendarDay(selectedDay || today) : "");
+      const nextRow = rows.find((row) => row.dataset.start! > (selectedDay || lastDay || firstDay || today) &&
+        (!selectedDistrict || row.dataset.district === selectedDistrict) && row.dataset.status !== "cancelled" && (!isToday || listedToday(row)));
       next!.hidden = !nextRow;
       if (nextRow) {
         nextLink!.href = nextRow.querySelector("h3 a")!.getAttribute("href")!;
@@ -228,16 +310,68 @@ const festivals = (await getFestivals()).sort((a, b) => a.data.start.localeCompa
       for (const button of presets) button.setAttribute("aria-pressed", String(button.dataset.window === active));
     }
 
-    function update() {
-      const url = new URL(location.href);
-      for (const input of [from, to, district]) {
-        if (input.value) url.searchParams.set(input.name, input.value);
-        else url.searchParams.delete(input.name);
-      }
+    function commit(url: URL) {
       if (url.hash.startsWith("#festival-") && url.hash !== "#festival-dates") url.hash = "";
       if (url.href !== location.href) history.pushState(null, "", url);
       render();
     }
+
+    function update(preset = false) {
+      const url = new URL(location.href);
+      const today = todayInIndia();
+      const keepToday = !preset && url.searchParams.get("when") === "today" && from.value === today && to.value === today;
+      if (!keepToday) url.searchParams.delete("when");
+      url.searchParams.delete("day");
+      if (url.searchParams.get("view") === "month") {
+        if (preset) {
+          url.searchParams.delete("view");
+          url.searchParams.delete("month");
+        } else {
+          url.searchParams.set("month", from.value ? from.value.slice(0, 7) : month);
+        }
+      }
+      for (const input of [from, to, district]) {
+        if (input.value && (!keepToday || input === district)) url.searchParams.set(input.name, input.value);
+        else url.searchParams.delete(input.name);
+      }
+      commit(url);
+    }
+
+    for (const button of viewButtons) button.addEventListener("click", () => {
+      const url = new URL(location.href);
+      if (button.dataset.view === "month") {
+        url.searchParams.set("view", "month");
+        url.searchParams.delete("when");
+      } else {
+        for (const key of ["view", "month", "day", "when"]) url.searchParams.delete(key);
+      }
+      commit(url);
+    });
+
+    todayButton.addEventListener("click", () => {
+      const url = new URL(location.href);
+      for (const key of ["view", "month", "day", "from", "to"]) url.searchParams.delete(key);
+      url.searchParams.set("when", "today");
+      commit(url);
+    });
+
+    for (const button of monthSteps) button.addEventListener("click", () => {
+      const url = new URL(location.href);
+      const newMonth = shiftMonth(month, Number(button.dataset.monthStep));
+      if (!validMonth(newMonth)) return;
+      for (const key of ["from", "to", "day", "when"]) url.searchParams.delete(key);
+      url.searchParams.set("month", newMonth);
+      commit(url);
+    });
+
+    monthGrid.addEventListener("click", (event) => {
+      const button = (event.target as HTMLElement).closest<HTMLButtonElement>("[data-day]");
+      if (!button) return;
+      const url = new URL(location.href);
+      if (url.searchParams.get("day") === button.dataset.day) url.searchParams.delete("day");
+      else url.searchParams.set("day", button.dataset.day!);
+      commit(url);
+    });
 
     form.addEventListener("submit", (event) => {
       event.preventDefault();
@@ -253,7 +387,7 @@ const festivals = (await getFestivals()).sort((a, b) => a.data.start.localeCompa
         from.value = days.from;
         to.value = days.to;
         to.setCustomValidity("");
-        update();
+        update(true);
       });
     }
     window.addEventListener("popstate", render);
@@ -268,6 +402,18 @@ const festivals = (await getFestivals()).sort((a, b) => a.data.start.localeCompa
       }
     });
     render();
+    // A tab left open around midnight should not show yesterday's listings.
+    let displayedDay = todayInIndia();
+    const refreshDay = () => {
+      const currentDay = todayInIndia();
+      if (displayedDay !== currentDay) {
+        displayedDay = currentDay;
+        render();
+      }
+    };
+    window.setInterval(refreshDay, 30_000);
+    document.addEventListener("visibilitychange", refreshDay);
+    views.hidden = false;
     form.hidden = false;
     tools.hidden = false;
   }

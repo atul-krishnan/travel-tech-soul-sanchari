@@ -1,0 +1,34 @@
+{
+  "shrine": "Sree Chandranellur Bhagavathy, Mahavishnu Temple",
+  "village": "Chandravayal",
+  "district": "kasaragod",
+  "festival": "Theyyam festival",
+  "start": "2026-12-16",
+  "end": "2026-12-20",
+  "publishLead": true,
+  "archive": {
+    "checkedOn": "2026-12-08",
+    "forms": [
+      "Uchitta Bhagavathy",
+      "Raktha Chamundi",
+      "Vishnumoorthy",
+      "Karimkuttichathan",
+      "Bhairavan",
+      "Kakkara Bhagvathy",
+      "Karuval Bhagavathy",
+      "Pottan Theyyam",
+      "Uchakuttichathan",
+      "Velutha Bhootham"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Theyyakkalam festival calendar",
+      "url": "https://www.theyyakkalam.in/calendar/december-2026"
+    },
+    {
+      "title": "Theyyakkalam shrine archive",
+      "url": "https://www.theyyakkalam.in/temple/sree-chandranellur-bhagavathy-mahavishnu-temple"
+    }
+  ]
+}

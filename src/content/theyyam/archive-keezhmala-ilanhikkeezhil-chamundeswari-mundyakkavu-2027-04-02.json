@@ -1,0 +1,25 @@
+{
+  "shrine": "Keezhmala Ilanhikkeezhil Chamundeswari Mundyakkavu",
+  "village": "Vellarikkundu",
+  "district": "kasaragod",
+  "festival": "Theyyam festival",
+  "start": "2027-04-02",
+  "end": "2027-04-03",
+  "publishLead": true,
+  "archive": {
+    "checkedOn": "2026-12-08",
+    "forms": [
+      "Theechamundi"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Theyyakkalam festival calendar",
+      "url": "https://www.theyyakkalam.in/calendar/april-2027"
+    },
+    {
+      "title": "Theyyakkalam shrine archive",
+      "url": "https://www.theyyakkalam.in/temple/keezhmala-ilanhikkeezhil-chamundeswari-mundyakkavu"
+    }
+  ]
+}

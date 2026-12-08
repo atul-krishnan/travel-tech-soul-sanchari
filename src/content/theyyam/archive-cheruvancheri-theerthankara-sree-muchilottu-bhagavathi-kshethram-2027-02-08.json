@@ -1,0 +1,30 @@
+{
+  "shrine": "Cheruvancheri Theerthankara Sree Muchilottu Bhagavathi Kshethram",
+  "village": "Cheruvancheri",
+  "district": "kannur",
+  "festival": "Theyyam festival",
+  "start": "2027-02-08",
+  "end": "2027-02-10",
+  "publishLead": true,
+  "archive": {
+    "checkedOn": "2026-12-08",
+    "forms": [
+      "Muchilottu Bhagavathi",
+      "Puliyoor Kali",
+      "Kannangattu Bhagavathi",
+      "Narambil Bhagavathi",
+      "Raktha Chamundi",
+      "Vishnumoorthi"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Theyyakkalam festival calendar",
+      "url": "https://www.theyyakkalam.in/calendar/february-2027"
+    },
+    {
+      "title": "Theyyakkalam shrine archive",
+      "url": "https://www.theyyakkalam.in/temple/cheruvancheri-theerthankara-sree-muchilottu-bhagavathi-kshethram"
+    }
+  ]
+}

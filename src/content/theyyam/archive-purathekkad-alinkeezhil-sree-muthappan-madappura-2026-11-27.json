@@ -1,0 +1,27 @@
+{
+  "shrine": "Purathekkad Alinkeezhil Sree Muthappan Madappura",
+  "village": "Purathekkad",
+  "district": "kannur",
+  "festival": "Theyyam festival",
+  "start": "2026-11-27",
+  "end": "2026-11-29",
+  "publishLead": true,
+  "archive": {
+    "checkedOn": "2026-12-08",
+    "forms": [
+      "Puralimala  Muthappan",
+      "Nambala Muthappan",
+      "Gulikan"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Theyyakkalam festival calendar",
+      "url": "https://www.theyyakkalam.in/calendar/november-2026"
+    },
+    {
+      "title": "Theyyakkalam shrine archive",
+      "url": "https://www.theyyakkalam.in/temple/purathekkad-alinkeezhil-sree-muthappan-madappura"
+    }
+  ]
+}

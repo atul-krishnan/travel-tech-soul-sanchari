@@ -1,0 +1,39 @@
+{
+  "shrine": "Pariyaram Sree Kottiyoor Nanmadam Kshethram",
+  "village": "Pariyaram",
+  "district": "kannur",
+  "festival": "Theyyam festival",
+  "start": "2026-11-24",
+  "end": "2026-11-27",
+  "publishLead": true,
+  "archive": {
+    "checkedOn": "2026-12-08",
+    "forms": [
+      "Gulikan",
+      "Kalappuli",
+      "Karinthiri Kannan Nair",
+      "Kundor Chamundi",
+      "Kurathiyamma",
+      "Marappuliyan",
+      "Puliyoor Kannan",
+      "Puliyoorkali",
+      "Pullikarinkali",
+      "Pulimaran",
+      "Raktha Chamundi",
+      "Kandappuliyan",
+      "Thekkan Gulikan",
+      "Vishnumoorthy",
+      "Pulikandan"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Theyyakkalam festival calendar",
+      "url": "https://www.theyyakkalam.in/calendar/november-2026"
+    },
+    {
+      "title": "Theyyakkalam shrine archive",
+      "url": "https://www.theyyakkalam.in/temple/pariyaram-sree-kottiyoor-nanmadam-kshethram"
+    }
+  ]
+}

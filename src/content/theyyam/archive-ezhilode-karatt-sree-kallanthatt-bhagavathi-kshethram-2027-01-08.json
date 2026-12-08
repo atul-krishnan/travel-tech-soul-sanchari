@@ -1,0 +1,31 @@
+{
+  "shrine": "Ezhilode Karatt Sree Kallanthatt Bhagavathi Kshethram",
+  "village": "Ezhilode",
+  "district": "kannur",
+  "festival": "Theyyam festival",
+  "start": "2027-01-08",
+  "end": "2027-01-10",
+  "publishLead": true,
+  "archive": {
+    "checkedOn": "2026-12-08",
+    "forms": [
+      "Dharmadaivam",
+      "Vishnumoorthi",
+      "Maruthiyodan Thondachan",
+      "Karinchamundi",
+      "Kalichan",
+      "Padamadakki Thamburatti",
+      "Gulikan"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Theyyakkalam festival calendar",
+      "url": "https://www.theyyakkalam.in/calendar/january-2027"
+    },
+    {
+      "title": "Theyyakkalam shrine archive",
+      "url": "https://www.theyyakkalam.in/temple/ezhilode-karatt-sree-kallanthatt-bhagavathi-kshethram"
+    }
+  ]
+}

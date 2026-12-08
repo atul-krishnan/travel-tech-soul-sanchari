@@ -1,0 +1,25 @@
+{
+  "shrine": "Mandur Kovval Thekkeveed Tharavadu Sree Kunjar Kurathiyamma Devasthanam",
+  "village": "Pilathara",
+  "district": "kannur",
+  "festival": "Theyyam festival",
+  "start": "2027-01-02",
+  "end": "2027-01-03",
+  "publishLead": true,
+  "archive": {
+    "checkedOn": "2026-12-08",
+    "forms": [
+      "Kunjar Kurathi"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Theyyakkalam festival calendar",
+      "url": "https://www.theyyakkalam.in/calendar/january-2027"
+    },
+    {
+      "title": "Theyyakkalam shrine archive",
+      "url": "https://www.theyyakkalam.in/temple/mandur-kovval-thekkeveed-tharavadu-sree-kunjar-kurathiyamma-devasthanam"
+    }
+  ]
+}

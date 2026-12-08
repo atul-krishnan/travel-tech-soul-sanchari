@@ -1,0 +1,34 @@
+{
+  "shrine": "Kannom Anchuthengil Sree Aivar Paradevatha Kshethram",
+  "village": "Kannom",
+  "district": "kannur",
+  "festival": "Theyyam festival",
+  "start": "2027-01-10",
+  "end": "2027-01-13",
+  "publishLead": true,
+  "archive": {
+    "checkedOn": "2026-12-08",
+    "forms": [
+      "Puliyoor Kali",
+      "Pullikarinkali",
+      "Pulikkandan",
+      "Puliyoor Kannan",
+      "Kandappuli",
+      "Marappuli",
+      "Kalappuli",
+      "Pulimaruthan",
+      "Karinthiri Nayar",
+      "Vishnumoorthi"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Theyyakkalam festival calendar",
+      "url": "https://www.theyyakkalam.in/calendar/january-2027"
+    },
+    {
+      "title": "Theyyakkalam shrine archive",
+      "url": "https://www.theyyakkalam.in/temple/kannom-anchuthengil-sree-aivar-paradevatha-kshethram"
+    }
+  ]
+}

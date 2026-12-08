@@ -1,0 +1,32 @@
+{
+  "shrine": "Pazhayangadi-Aduthila Sri Chittothidam Devasthanam",
+  "village": "Pazhayangadi",
+  "district": "kannur",
+  "festival": "Theyyam festival",
+  "start": "2026-12-26",
+  "end": "2026-12-27",
+  "publishLead": true,
+  "archive": {
+    "checkedOn": "2026-12-08",
+    "forms": [
+      "Thayiparadevatha",
+      "Sri Bhootham",
+      "Mamballi Bhagavathi",
+      "Bhairavan",
+      "Kuttishasthan",
+      "Uchitta",
+      "Pottan",
+      "Vishnumoorthi"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Theyyakkalam festival calendar",
+      "url": "https://www.theyyakkalam.in/calendar/december-2026"
+    },
+    {
+      "title": "Theyyakkalam shrine archive",
+      "url": "https://www.theyyakkalam.in/temple/pazhayangadi-aduthila-sri-chittothidam-devasthanam"
+    }
+  ]
+}

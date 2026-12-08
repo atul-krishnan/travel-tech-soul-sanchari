@@ -1,0 +1,42 @@
+{
+  "shrine": "Kunhimangalam Malliyott Palott Kavu",
+  "village": "Kunhimangalam",
+  "district": "kannur",
+  "festival": "Theyyam festival",
+  "start": "2027-04-15",
+  "end": "2027-04-20",
+  "publishLead": true,
+  "archive": {
+    "checkedOn": "2026-12-08",
+    "forms": [
+      "Palottu Daivathar",
+      "Puliyoor Kali",
+      "Puthiya Bhagavathi",
+      "Kundor Chamundi",
+      "Puliyoor Kannan",
+      "Pulikkandan",
+      "Pullikarinkali",
+      "Kurathi",
+      "Marappuli",
+      "Raktha Chamundi",
+      "Kalappuli",
+      "Kandappuli",
+      "Pulimaruthan",
+      "Veerarkali",
+      "Karinthiri Nayar",
+      "Padarkulangara Veeran",
+      "Villon",
+      "Kariviluan"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Theyyakkalam festival calendar",
+      "url": "https://www.theyyakkalam.in/calendar/april-2027"
+    },
+    {
+      "title": "Theyyakkalam shrine archive",
+      "url": "https://www.theyyakkalam.in/temple/kunhimangalam-mallyott-palott-kavu"
+    }
+  ]
+}

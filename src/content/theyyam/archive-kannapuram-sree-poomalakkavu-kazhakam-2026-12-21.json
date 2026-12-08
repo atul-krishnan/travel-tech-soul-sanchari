@@ -1,0 +1,31 @@
+{
+  "shrine": "Kannapuram Sree Poomalakkavu Kazhakam",
+  "village": "Kannapuram",
+  "district": "kannur",
+  "festival": "Theyyam festival",
+  "start": "2026-12-21",
+  "end": "2026-12-26",
+  "publishLead": true,
+  "archive": {
+    "checkedOn": "2026-12-08",
+    "forms": [
+      "Poomaruthan",
+      "Madayil Chamundi",
+      "Vishnumoorthi",
+      "Kundor Chamundi",
+      "Thekkan Gulikan",
+      "Kurathi",
+      "Nellukuthi Pothi"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Theyyakkalam festival calendar",
+      "url": "https://www.theyyakkalam.in/calendar/december-2026"
+    },
+    {
+      "title": "Theyyakkalam shrine archive",
+      "url": "https://www.theyyakkalam.in/temple/kannapuram-sree-poomalakkavu-kazhakam"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "shrine": "Payyannur Kavvayi Sree Puthiya Bhagavathy Kavu",
+  "village": "Payyannur",
+  "district": "kannur",
+  "festival": "Theyyam festival",
+  "start": "2027-02-06",
+  "end": "2027-02-09",
+  "publishLead": true,
+  "archive": {
+    "checkedOn": "2026-12-08",
+    "forms": [
+      "Puthiya Bhagavathy",
+      "Vishnumoorthy (Ottakolam)",
+      "Gulikan"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Theyyakkalam festival calendar",
+      "url": "https://www.theyyakkalam.in/calendar/february-2027"
+    },
+    {
+      "title": "Theyyakkalam shrine archive",
+      "url": "https://www.theyyakkalam.in/temple/payyannur-kavvayi-sree-puthiya-bhagavathy-kavu"
+    }
+  ]
+}

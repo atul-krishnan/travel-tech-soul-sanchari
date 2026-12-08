@@ -31,10 +31,12 @@ test("maps the filtered festival area and offers directions and WhatsApp plannin
   await expect(page.getByRole("button", { name: "Apply filters" })).toBeVisible();
   const map = page.locator("[data-festival-map]");
   if ((await map.getAttribute("open")) === null) await map.locator("summary").click();
-  await expect(map.getByRole("link", { name: "See listings in Chittarikkal" })).toBeVisible();
-  await expect(map.getByRole("link", { name: "See listings in Payyannur area" })).toBeHidden();
-  await map.getByRole("link", { name: "See listings in Chittarikkal" }).click();
-  await expect(page).toHaveURL(/#festival-chittarikkal-kammadam/);
+  const districtMap = map.getByRole("link", { name: "Open Kasaragod in Google Maps", exact: true });
+  await expect(districtMap).toBeVisible();
+  const districtUrl = new URL((await districtMap.getAttribute("href"))!);
+  expect(districtUrl.hostname).toBe("www.google.com");
+  expect(districtUrl.searchParams.get("query")).toBe("Kasaragod, Kerala, India");
+  await expect(map.locator('[data-map-district="kannur"]')).toBeHidden();
   const maps = page.getByRole("link", { name: "Search Google Maps for Kammadam Bhagavathy Temple", exact: true });
   const mapsUrl = new URL((await maps.getAttribute("href"))!);
   expect(mapsUrl.hostname).toBe("www.google.com");
@@ -46,15 +48,38 @@ test("maps the filtered festival area and offers directions and WhatsApp plannin
   expect(chat.origin + chat.pathname).toBe("https://wa.me/917994156854");
   expect(chat.searchParams.get("text")).toMatch(/^Hi VERV team,/);
   expect(chat.searchParams.get("text")).toContain("Kammadam Bhagavathy Temple");
+  const selectedFestival = (await page.locator(".festival-type").innerText()).split(" · ")[0];
+  const selectedDates = await page.locator(".event-date").innerText();
+  expect(chat.searchParams.get("text")).toContain(`could you plan a trip for us around ${selectedFestival} at Kammadam Bhagavathy Temple in Kasaragod (${selectedDates})?`);
+  expect(chat.searchParams.get("text")).toContain("we’d like to discuss other dates");
+  expect(chat.searchParams.get("text")).toContain("Group size:");
 });
 
 test("shows distinct January listings for Kannur and Kasaragod", async ({ page }) => {
   await page.clock.setFixedTime(new Date("2026-12-07T09:00:00Z"));
   await page.goto("/theyyam-calendar?district=kasaragod&from=2027-01-01&to=2027-01-31");
-  await expect(page.getByRole("link", { name: "Sree Thirur Muchilottu Bhagavathi Kshethram" })).toBeVisible();
-  await expect(page.getByRole("link", { name: "Sree Thiruvarkad Bhagavathy Temple" })).toBeHidden();
+  // The Sources and Maps links include the shrine name as well.
+  const kasaragodListing = page.getByRole("link", { name: "Sree Thirur Muchilottu Bhagavathi Kshethram", exact: true });
+  const kannurListing = page.getByRole("link", { name: "Sree Thiruvarkad Bhagavathy Temple", exact: true });
+  await expect(kasaragodListing).toBeVisible();
+  await expect(kannurListing).toBeHidden();
   await page.getByRole("combobox", { name: "District" }).selectOption("kannur");
   await page.getByRole("button", { name: "Apply filters" }).click();
-  await expect(page.getByRole("link", { name: "Sree Thiruvarkad Bhagavathy Temple" })).toBeVisible();
-  await expect(page.getByRole("link", { name: "Sree Thirur Muchilottu Bhagavathi Kshethram" })).toBeHidden();
+  await expect(kannurListing).toBeVisible();
+  await expect(kasaragodListing).toBeHidden();
+});
+
+test("prefills a direct WhatsApp lead for calendar dates or a custom trip", async ({ page }) => {
+  await page.goto("/theyyam-calendar");
+  const chat = page.getByRole("link", { name: "Plan on WhatsApp", exact: true });
+  await expect(chat).toBeVisible();
+  const url = new URL((await chat.getAttribute("href"))!);
+  expect(url.origin + url.pathname).toBe("https://wa.me/917994156854");
+  const draft = url.searchParams.get("text");
+  expect(draft).toMatch(/^Hi VERV team,/);
+  expect(draft).toContain("dates from the calendar or a trip on my own dates");
+  expect(draft).toContain("Travel date(s) or month:");
+  expect(draft).toContain("Group size:");
+  expect(draft).toContain("Starting from:");
+  expect(draft).toContain("I’d like help with:");
 });

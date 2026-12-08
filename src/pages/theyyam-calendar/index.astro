@@ -10,6 +10,7 @@ import SeasonCalendarForm from "@/components/forms/SeasonCalendarForm.astro";
 import KavuForm from "@/components/forms/KavuForm.astro";
 import { calendarPath, districts, festivalMaps, festivalStatus, festivalUrl, getFestivals, planningWhatsApp } from "@/lib/theyyam";
 import { formatDateRange, todayInIndia } from "@/lib/theyyam-dates";
+import { vervTripHandoff } from "@/lib/verv-handoff";
 
 const title = "Theyyam calendar";
 const description = "Find January 2027 Theyyam dates in Kannur and Kasaragod, with shrine locations, links to sources and practical visiting tips.";
@@ -19,6 +20,7 @@ const crumbs = [
   { name: title, href: calendarPath },
 ];
 const today = todayInIndia();
+const privateTrip = vervTripHandoff(import.meta.env.PUBLIC_VERV_TRIP_HANDOFF === "true");
 const festivals = (await getFestivals()).sort((a, b) => a.data.start.localeCompare(b.data.start) || a.data.shrine.localeCompare(b.data.shrine));
 ---
 
@@ -90,7 +92,7 @@ const festivals = (await getFestivals()).sort((a, b) => a.data.start.localeCompa
                   const allowMap = festival.status !== "cancelled" && festival.approval?.visitors !== "restricted";
                   return (
                     <li id={"festival-" + id} data-festival data-start={festival.start} data-end={festival.end} data-district={festival.district}
-                        data-status={festival.status} data-area={allowMap ? festival.mapArea : undefined} hidden={festival.end < today}>
+                        data-status={festival.status} data-mappable={allowMap ? "true" : "false"} hidden={festival.end < today}>
                       <p class="date">{formatDateRange(festival.start, festival.end)}</p>
                       <div class="festival-copy">
                         <p class="festival-name">{festival.festival} · {districts[festival.district]}</p>
@@ -114,6 +116,20 @@ const festivals = (await getFestivals()).sort((a, b) => a.data.start.localeCompa
           <a href="/blog/theyyam-every-day-parassinikkadavu-muthappan">Read about daily Muthappan at Parassinikkadavu</a>.
         </p>
       )}
+    </section>
+
+    <section class="container section" id="private-theyyam-trip" aria-labelledby="private-trip-heading">
+      <div class="visit-copy">
+        <p class="eyebrow">Private trips · VERV Travel</p>
+        <h2 id="private-trip-heading" class="h-section">Want help planning a Theyyam trip?</h2>
+        <p>Tell VERV your dates, group size and where you’re starting. VERV can help you plan a private Kannur or Kasaragod itinerary around published festival dates, local stays and travel time.</p>
+        <p>This is an enquiry, not a reservation. Ritual schedules and visitor access can change, and no payment is taken on this site.</p>
+        <div class="hero-actions">
+          <a class="calendar-btn" href={privateTrip.href} rel={privateTrip.channel === "whatsapp" ? "noopener noreferrer" : undefined} target={privateTrip.channel === "whatsapp" ? "_blank" : undefined}>
+            {privateTrip.label} <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
     </section>
 
     <section class="container visit-panel" aria-labelledby="visit-panel-heading">
@@ -168,7 +184,7 @@ const festivals = (await getFestivals()).sort((a, b) => a.data.start.localeCompa
     const presets = [...form.querySelectorAll<HTMLButtonElement>("[data-window]")];
     const rows = [...calendar.querySelectorAll<HTMLElement>("[data-festival]")];
     const map = calendar.querySelector<HTMLDetailsElement>("[data-festival-map]");
-    const mapPins = [...calendar.querySelectorAll<HTMLAnchorElement>("[data-map-area]")];
+    const districtMaps = [...calendar.querySelectorAll<HTMLAnchorElement>("[data-map-district]")];
     const mapEmpty = calendar.querySelector<HTMLElement>("[data-map-empty]");
     if (map && matchMedia("(min-width: 980px)").matches) map.open = true;
 
@@ -190,12 +206,10 @@ const festivals = (await getFestivals()).sort((a, b) => a.data.start.localeCompa
         if (!row.hidden) matches++;
       }
 
-      for (const pin of mapPins) {
-        const event = rows.find((row) => !row.hidden && row.dataset.area === pin.dataset.mapArea);
-        pin.hidden = !event;
-        if (event) pin.href = "#" + event.id;
+      for (const link of districtMaps) {
+        link.hidden = !rows.some((row) => !row.hidden && row.dataset.mappable === "true" && row.dataset.district === link.dataset.mapDistrict);
       }
-      if (mapEmpty) mapEmpty.hidden = mapPins.some((pin) => !pin.hidden);
+      if (mapEmpty) mapEmpty.hidden = districtMaps.some((link) => !link.hidden);
 
       empty!.hidden = matches > 0;
       count!.textContent = matches === 1 ? "1 festival" : matches + " festivals";

@@ -35,9 +35,8 @@ export function festivalMaps(event: FestivalData) {
 export function planningWhatsApp(event?: FestivalData) {
   const link = new URL(socials.find(({ label }) => label === "WhatsApp")!.href);
   const text = event
-    ? "Hi VERV team, I’m planning to visit Theyyam at " + event.shrine + " (" +
-      formatDateRange(event.start, event.end) + "). Could you help me check the dates, visitor access and how to get there?"
-    : "Hi VERV team, I’m planning a Theyyam visit in North Malabar. Could you help me check dates and visitor access?";
+    ? `Hi VERV team, could you plan a trip for us around ${event.festival} at ${event.shrine} in ${districts[event.district]} (${formatDateRange(event.start, event.end)})? If those dates don’t work, we’d like to discuss other dates.\n\nGroup size: ___\nStarting from: ___\nI’d like help with: ___`
+    : "Hi VERV team, I’d like help planning a Theyyam trip in Kannur or Kasaragod. I’m interested in dates from the calendar or a trip on my own dates.\n\nTravel date(s) or month: ___\nGroup size: ___\nStarting from: ___\nI’d like help with: ___";
   link.searchParams.set("text", text);
   return link.href;
 }

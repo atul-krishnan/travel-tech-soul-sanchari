@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { addDays, formatRitualTime, monthDays, overlaps, shiftMonth, validMonth, todayInIndia, weekendFrom } from "../../src/lib/theyyam-dates";
+import { addDays, formatCalendarDay, formatRitualTime, monthDays, overlaps, shiftMonth, validMonth, todayInIndia, weekendFrom } from "../../src/lib/theyyam-dates";
 
 describe("Theyyam calendar dates", () => {
   it("starts the new day at midnight in Kerala", () => {
@@ -24,6 +24,10 @@ describe("Theyyam calendar dates", () => {
 });
 
 describe("calendar month grid", () => {
+  it("formats calendar labels without locale-dependent punctuation", () => {
+    expect(formatCalendarDay("2026-12-25")).toBe("Friday 25 December 2026");
+  });
+
   it("uses Monday-first civil dates and includes leap days", () => {
     const february = monthDays("2024-02");
     expect(february.offset).toBe(3);

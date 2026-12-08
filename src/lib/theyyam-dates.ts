@@ -81,5 +81,7 @@ export function formatCalendarMonth(month: string) {
 }
 
 export function formatCalendarDay(day: string) {
-  return calendarDay.format(utcDate(day));
+  // ICU releases differ on whether this pattern puts a comma before the year.
+  const parts = calendarDay.formatToParts(utcDate(day));
+  return ["weekday", "day", "month", "year"].map((type) => parts.find((part) => part.type === type)!.value).join(" ");
 }

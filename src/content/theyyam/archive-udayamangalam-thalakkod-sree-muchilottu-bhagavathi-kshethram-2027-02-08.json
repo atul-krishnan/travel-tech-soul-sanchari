@@ -1,0 +1,30 @@
+{
+  "shrine": "Udayamangalam Thalakkod Sree Muchilottu Bhagavathi Kshethram",
+  "village": "Udayamangalam",
+  "district": "kannur",
+  "festival": "Theyyam festival",
+  "start": "2027-02-08",
+  "end": "2027-02-11",
+  "publishLead": true,
+  "archive": {
+    "checkedOn": "2026-12-08",
+    "forms": [
+      "Muchilottu Bhagavathi",
+      "Kannangattu Bhagavathi",
+      "Narambil Bhagavathi",
+      "Puliyoor Kali",
+      "Puliyoor Kannan",
+      "Vishnumoorthi"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Theyyakkalam festival calendar",
+      "url": "https://www.theyyakkalam.in/calendar/february-2027"
+    },
+    {
+      "title": "Theyyakkalam shrine archive",
+      "url": "https://www.theyyakkalam.in/temple/udayamangalam-thalakkod-sree-muchilottu-bhagavathi-kshethram"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "shrine": "Kodavanji Pullikkarinkali Bhagavathi Kshethram Kaliyattam",
+  "village": "Kodavanji",
+  "district": "kasaragod",
+  "festival": "Theyyam festival",
+  "start": "2027-04-05",
+  "end": "2027-04-09",
+  "publishLead": true,
+  "archive": {
+    "checkedOn": "2026-12-08",
+    "forms": [
+      "Vishnumoorthy",
+      "Pullikarinkali",
+      "Pulikandan",
+      "Kalapuli"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Theyyakkalam festival calendar",
+      "url": "https://www.theyyakkalam.in/calendar/april-2027"
+    },
+    {
+      "title": "Theyyakkalam shrine archive",
+      "url": "https://www.theyyakkalam.in/temple/kodavanji-pullikkarinkali-bhagavathi-kshethram-kaliyattam"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "shrine": "Padinhattam Kozhuval Sree Nagacheri Bhagavathi Sthanam",
+  "village": "Padinhattam Kozhuval",
+  "district": "kasaragod",
+  "festival": "Theyyam festival",
+  "start": "2026-11-29",
+  "end": "2026-12-01",
+  "publishLead": true,
+  "archive": {
+    "checkedOn": "2026-12-08",
+    "forms": [
+      "Nagacheri Bhagavathi",
+      "Padarkulangara Bhagavathi",
+      "Raktha Chamundi",
+      "Vishnumoorthi",
+      "Poomaruthan"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Theyyakkalam festival calendar",
+      "url": "https://www.theyyakkalam.in/calendar/november-2026"
+    },
+    {
+      "title": "Theyyakkalam shrine archive",
+      "url": "https://www.theyyakkalam.in/temple/padinhattam-kozhuval-sree-nagacheri-bhagavathi-sthanam"
+    }
+  ]
+}

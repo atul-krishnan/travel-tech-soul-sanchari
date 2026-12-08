@@ -1,0 +1,29 @@
+{
+  "shrine": "Uduma Odhoth Theruvathambalam Sree Chooliyar Bhagavathi Kshethram",
+  "village": "Uduma",
+  "district": "kasaragod",
+  "festival": "Theyyam festival",
+  "start": "2026-12-17",
+  "end": "2026-12-18",
+  "publishLead": true,
+  "archive": {
+    "checkedOn": "2026-12-08",
+    "forms": [
+      "Padaveeran",
+      "Vishnumoorthi",
+      "Chooliyar Bhagavathi",
+      "Moovalamkuzhi Chamundi",
+      "Gulikan"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Theyyakkalam festival calendar",
+      "url": "https://www.theyyakkalam.in/calendar/december-2026"
+    },
+    {
+      "title": "Theyyakkalam shrine archive",
+      "url": "https://www.theyyakkalam.in/temple/uduma-odhoth-theruvathambalam-sree-chooliyar-bhagavathi-kshethram"
+    }
+  ]
+}

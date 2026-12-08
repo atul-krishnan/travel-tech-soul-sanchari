@@ -1,0 +1,28 @@
+{
+  "shrine": "Kadalod Kannapuram Sree Muthappan Madappura",
+  "village": "Kannapuram",
+  "district": "kannur",
+  "festival": "Theyyam festival",
+  "start": "2027-01-06",
+  "end": "2027-01-07",
+  "publishLead": true,
+  "archive": {
+    "checkedOn": "2026-12-08",
+    "forms": [
+      "Nambala Muthappan",
+      "Puralimala  Muthappan",
+      "Kudiveeran",
+      "Dharmadaivam"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Theyyakkalam festival calendar",
+      "url": "https://www.theyyakkalam.in/calendar/january-2027"
+    },
+    {
+      "title": "Theyyakkalam shrine archive",
+      "url": "https://www.theyyakkalam.in/temple/kadalod-kannapuram-sree-muthappan-madappura"
+    }
+  ]
+}

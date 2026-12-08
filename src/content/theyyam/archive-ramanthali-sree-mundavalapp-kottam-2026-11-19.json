@@ -1,0 +1,30 @@
+{
+  "shrine": "Ramanthali Sree Mundavalapp Kottam",
+  "village": "Ramanthali",
+  "district": "kannur",
+  "festival": "Theyyam festival",
+  "start": "2026-11-19",
+  "end": "2026-11-20",
+  "publishLead": true,
+  "archive": {
+    "checkedOn": "2026-12-08",
+    "forms": [
+      "Vishnumoorthi",
+      "Kandathil Paradevatha",
+      "Pathala Chamundi",
+      "Pathala Gulikan",
+      "Pathala Moorthi",
+      "Dharmadaivam"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Theyyakkalam festival calendar",
+      "url": "https://www.theyyakkalam.in/calendar/november-2026"
+    },
+    {
+      "title": "Theyyakkalam shrine archive",
+      "url": "https://www.theyyakkalam.in/temple/ramanthali-sree-mundavalapp-kottam"
+    }
+  ]
+}

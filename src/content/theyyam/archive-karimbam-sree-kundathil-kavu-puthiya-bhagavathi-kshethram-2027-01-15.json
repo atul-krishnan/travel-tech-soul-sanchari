@@ -1,0 +1,35 @@
+{
+  "shrine": "Karimbam Sree Kundathil Kavu Puthiya Bhagavathi Kshethram",
+  "village": "Taliparamba",
+  "district": "kannur",
+  "festival": "Theyyam festival",
+  "start": "2027-01-15",
+  "end": "2027-01-19",
+  "publishLead": true,
+  "archive": {
+    "checkedOn": "2026-12-08",
+    "review": true,
+    "forms": [
+      "Puthiya Bhagavathi",
+      "Veerarkali",
+      "Padarkulangara Veeran",
+      "Bhadrakali",
+      "Mootha Bhagavathi",
+      "Karan",
+      "Vishnumoorthi",
+      "Nagakanyaka",
+      "Ilamkolam",
+      "Valiya Thamburatti"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Theyyakkalam festival calendar",
+      "url": "https://www.theyyakkalam.in/calendar/january-2027"
+    },
+    {
+      "title": "Theyyakkalam shrine archive",
+      "url": "https://www.theyyakkalam.in/temple/karimbam-sree-kundathil-kavu-puthiya-bhagavathi-kshethram"
+    }
+  ]
+}

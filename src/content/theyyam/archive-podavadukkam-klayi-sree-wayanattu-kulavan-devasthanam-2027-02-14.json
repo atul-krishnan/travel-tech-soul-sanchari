@@ -1,0 +1,26 @@
+{
+  "shrine": "Podavadukkam Klayi Sree Wayanattu Kulavan Devasthanam",
+  "village": "Podavadukkam",
+  "district": "kasaragod",
+  "festival": "Theyyam festival",
+  "start": "2027-02-14",
+  "end": "2027-02-16",
+  "publishLead": true,
+  "archive": {
+    "checkedOn": "2026-12-08",
+    "forms": [
+      "Wayanattu Kulavan",
+      "Kandanar Kelan"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Theyyakkalam festival calendar",
+      "url": "https://www.theyyakkalam.in/calendar/february-2027"
+    },
+    {
+      "title": "Theyyakkalam shrine archive",
+      "url": "https://www.theyyakkalam.in/temple/podavadukkam-klayi-sree-wayanattu-kulavan-devasthanam"
+    }
+  ]
+}

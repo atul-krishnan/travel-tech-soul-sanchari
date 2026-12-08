@@ -1,0 +1,37 @@
+{
+  "shrine": "Kavinisseri Sree Koovaprath Kavu",
+  "village": "Cherukunnu",
+  "district": "kannur",
+  "festival": "Theyyam festival",
+  "start": "2026-12-26",
+  "end": "2026-12-30",
+  "publishLead": true,
+  "archive": {
+    "checkedOn": "2026-12-08",
+    "forms": [
+      "Puthiya Bhagavathi",
+      "Marakkalathamma",
+      "Vadakkathi Bhagavathi",
+      "Puliyoor Kali",
+      "Pullikarinkali",
+      "Puliyoor Kannan",
+      "Pulikkandan",
+      "Karinthiri Nayar",
+      "Nagakanyaka",
+      "Ilamkolam",
+      "Kundor Chamundi",
+      "Karan",
+      "Vishnumoorthi"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Theyyakkalam festival calendar",
+      "url": "https://www.theyyakkalam.in/calendar/december-2026"
+    },
+    {
+      "title": "Theyyakkalam shrine archive",
+      "url": "https://www.theyyakkalam.in/temple/kavinisseri-sree-koovaprath-kavu"
+    }
+  ]
+}

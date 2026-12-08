@@ -1,0 +1,32 @@
+{
+  "shrine": "Valapattanam Sree Muchilottu Bhagavathi Kshethram",
+  "village": "Valapattanam",
+  "district": "kannur",
+  "festival": "Theyyam festival",
+  "start": "2027-01-25",
+  "end": "2027-01-29",
+  "publishLead": true,
+  "archive": {
+    "checkedOn": "2026-12-08",
+    "forms": [
+      "Muchilottu Bhagavathi",
+      "Kannangattu Bhagavathi",
+      "Narambil Bhagavathi",
+      "Puliyoor Kali",
+      "Puliyoor Kannan",
+      "Vishnumoorthi",
+      "Thekkan Gulikan",
+      "Karivedan"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Theyyakkalam festival calendar",
+      "url": "https://www.theyyakkalam.in/calendar/january-2027"
+    },
+    {
+      "title": "Theyyakkalam shrine archive",
+      "url": "https://www.theyyakkalam.in/temple/valapattanam-sree-muchilottu-bhagavathi-kshethram"
+    }
+  ]
+}

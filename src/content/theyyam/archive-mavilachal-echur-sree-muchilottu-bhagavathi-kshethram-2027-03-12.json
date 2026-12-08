@@ -1,0 +1,29 @@
+{
+  "shrine": "Mavilachal Echur Sree Muchilottu Bhagavathi Kshethram",
+  "village": "Munderi",
+  "district": "kannur",
+  "festival": "Theyyam festival",
+  "start": "2027-03-12",
+  "end": "2027-03-14",
+  "publishLead": true,
+  "archive": {
+    "checkedOn": "2026-12-08",
+    "forms": [
+      "Muchilottu Bhagavathi",
+      "Kannangattu Bhagavathi",
+      "Narambil Bhagavathi",
+      "Puliyoor Kali",
+      "Vishnumoorthi"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Theyyakkalam festival calendar",
+      "url": "https://www.theyyakkalam.in/calendar/march-2027"
+    },
+    {
+      "title": "Theyyakkalam shrine archive",
+      "url": "https://www.theyyakkalam.in/temple/mavilachal-echur-sree-muchilottu-bhagavathi-kshethram"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "shrine": "Cherupazhassi Kandanarpoyil Sree Muchilottu Bhagavathi Kshethram",
+  "village": "Cherupazhassi",
+  "district": "kannur",
+  "festival": "Theyyam festival",
+  "start": "2027-01-23",
+  "end": "2027-01-26",
+  "publishLead": true,
+  "archive": {
+    "checkedOn": "2026-12-08",
+    "forms": [
+      "Muchilottu Bhagavathi",
+      "Kannangattu Bhagavathi",
+      "Narambil Bhagavathi",
+      "Puliyoor Kali",
+      "Puliyoor Kannan",
+      "Vishnumoorthi"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Theyyakkalam festival calendar",
+      "url": "https://www.theyyakkalam.in/calendar/january-2027"
+    },
+    {
+      "title": "Theyyakkalam shrine archive",
+      "url": "https://www.theyyakkalam.in/temple/cherupazhassi-kandanarpoyil-sree-muchilottu-bhagavathi-kshethram"
+    }
+  ]
+}

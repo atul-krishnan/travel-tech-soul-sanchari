@@ -1,0 +1,30 @@
+{
+  "shrine": "Nampalli Pothiyodam Sree Muchilottu Bhagavathi Kshethram",
+  "village": "Thalassery",
+  "district": "kannur",
+  "festival": "Theyyam festival",
+  "start": "2027-02-07",
+  "end": "2027-03-09",
+  "publishLead": true,
+  "archive": {
+    "checkedOn": "2026-12-08",
+    "forms": [
+      "Muchilottu Bhagavathi",
+      "Puliyoor Kali",
+      "Kannangattu Bhagavathi",
+      "Narambil Bhagavathi",
+      "Vishnumoorthi",
+      "Puliyoor Kannan"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Theyyakkalam festival calendar",
+      "url": "https://www.theyyakkalam.in/calendar/february-2027"
+    },
+    {
+      "title": "Theyyakkalam shrine archive",
+      "url": "https://www.theyyakkalam.in/temple/nampalli-pothiyodam-sree-muchilottu-bhagavathi-kshethram"
+    }
+  ]
+}

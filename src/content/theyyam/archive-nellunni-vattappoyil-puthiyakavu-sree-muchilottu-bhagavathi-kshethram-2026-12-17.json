@@ -1,0 +1,32 @@
+{
+  "shrine": "Nellunni Vattappoyil Puthiyakavu Sree Muchilottu Bhagavathi Kshethram",
+  "village": "Mattannur",
+  "district": "kannur",
+  "festival": "Theyyam festival",
+  "start": "2026-12-17",
+  "end": "2026-12-19",
+  "publishLead": true,
+  "archive": {
+    "checkedOn": "2026-12-08",
+    "forms": [
+      "Muchilottu Bhagavathi",
+      "Puliyoor Kali",
+      "Kannangattu Bhagavathi",
+      "Narambil Bhagavathi",
+      "Puliyoor Kannan",
+      "Vettakkorumakan",
+      "Oorppazhassi",
+      "Thekkan Gulikan"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Theyyakkalam festival calendar",
+      "url": "https://www.theyyakkalam.in/calendar/december-2026"
+    },
+    {
+      "title": "Theyyakkalam shrine archive",
+      "url": "https://www.theyyakkalam.in/temple/nellunni-vattappoyil-puthiyakavu-sree-muchilottu-bhagavathi-kshethram"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "shrine": "Karatt Sree Neeliyar Bhagavathy Kshethram",
+  "village": "Ezhilode",
+  "district": "kannur",
+  "festival": "Theyyam festival",
+  "start": "2026-12-01",
+  "end": "2026-12-03",
+  "publishLead": true,
+  "archive": {
+    "checkedOn": "2026-12-08",
+    "forms": [
+      "Neeliyar Bhagavathy",
+      "Vishnumoorthy",
+      "Vettakorumakan",
+      "Oorpazhashi",
+      "Kuttitheyyam",
+      "Memundanadu Vettakorumakan",
+      "Vadakkan Gulikan"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Theyyakkalam festival calendar",
+      "url": "https://www.theyyakkalam.in/calendar/december-2026"
+    },
+    {
+      "title": "Theyyakkalam shrine archive",
+      "url": "https://www.theyyakkalam.in/temple/karatt-neeliyar-bhagavathy-kshetram"
+    }
+  ]
+}

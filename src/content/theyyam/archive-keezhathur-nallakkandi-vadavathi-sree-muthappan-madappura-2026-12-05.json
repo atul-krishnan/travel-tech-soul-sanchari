@@ -1,0 +1,33 @@
+{
+  "shrine": "Keezhathur Nallakkandi Vadavathi Sree Muthappan Madappura",
+  "village": "Keezhathur",
+  "district": "kannur",
+  "festival": "Theyyam festival",
+  "start": "2026-12-05",
+  "end": "2026-12-06",
+  "publishLead": true,
+  "archive": {
+    "checkedOn": "2026-12-08",
+    "forms": [
+      "Puralimala  Muthappan",
+      "Nambala Muthappan",
+      "Manathana Bhagavathi",
+      "Elayidath Bhagavathi",
+      "Ankakkaran",
+      "Bappooran",
+      "Kuttichathan",
+      "Thekkan Gulikan",
+      "Karanavar"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Theyyakkalam festival calendar",
+      "url": "https://www.theyyakkalam.in/calendar/december-2026"
+    },
+    {
+      "title": "Theyyakkalam shrine archive",
+      "url": "https://www.theyyakkalam.in/temple/keezhathur-nallakkandi-vadavathi-sree-muthappan-madappura"
+    }
+  ]
+}

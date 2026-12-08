@@ -1,0 +1,27 @@
+{
+  "shrine": "Eranholi Sree Panakkadan Malayan Kavu",
+  "village": "Eranholi",
+  "district": "kannur",
+  "festival": "Theyyam festival",
+  "start": "2026-12-15",
+  "end": "2026-12-18",
+  "publishLead": true,
+  "archive": {
+    "checkedOn": "2026-12-08",
+    "forms": [
+      "Karinchamundi",
+      "Kandakarnan",
+      "Vasoorimala"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Theyyakkalam festival calendar",
+      "url": "https://www.theyyakkalam.in/calendar/december-2026"
+    },
+    {
+      "title": "Theyyakkalam shrine archive",
+      "url": "https://www.theyyakkalam.in/temple/eranholi-sree-panakkadan-malayan-kavu"
+    }
+  ]
+}

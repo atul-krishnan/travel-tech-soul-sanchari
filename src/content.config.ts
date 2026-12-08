@@ -197,7 +197,7 @@ const theyyam = defineCollection({
     shrine: z.string().trim().min(1),
     shrineMalayalam: z.string().trim().min(1).optional(),
     village: z.string().trim().min(1),
-    district: z.enum(["kannur", "kasaragod"]),
+    district: z.enum(["kannur", "kasaragod", "kozhikode"]),
     festival: z.string().trim().min(1),
     start: z.iso.date(),
     end: z.iso.date(),
@@ -205,6 +205,12 @@ const theyyam = defineCollection({
     directionsUrl: z.url({ protocol: /^https$/ }).optional(),
     mapArea: z.enum(Object.keys(mapAreas) as [keyof typeof mapAreas, ...(keyof typeof mapAreas)[]]).optional(),
     publishLead: z.boolean().default(false),
+    // Third-party archive snapshot, not an organizer confirmation.
+    archive: z.object({
+      checkedOn: z.iso.date(),
+      review: z.boolean().optional(),
+      forms: z.array(z.string().trim().min(1)).default([]),
+    }).optional(),
     programmeNote: z.string().trim().min(1).optional(),
     schedule: z.array(z.object({
       name: z.string().trim().min(1),

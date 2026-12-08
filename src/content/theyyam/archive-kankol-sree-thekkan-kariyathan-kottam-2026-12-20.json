@@ -1,0 +1,29 @@
+{
+  "shrine": "Kankol Sree Thekkan Kariyathan Kottam",
+  "village": "Kankole",
+  "district": "kannur",
+  "festival": "Theyyam festival",
+  "start": "2026-12-20",
+  "end": "2026-12-23",
+  "publishLead": true,
+  "archive": {
+    "checkedOn": "2026-12-08",
+    "forms": [
+      "Thekkan Kariyathan",
+      "Kaikkolan",
+      "Raktha Chamundi",
+      "Gulikan",
+      "Theechamundi"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Theyyakkalam festival calendar",
+      "url": "https://www.theyyakkalam.in/calendar/december-2026"
+    },
+    {
+      "title": "Theyyakkalam shrine archive",
+      "url": "https://www.theyyakkalam.in/temple/kankol-sree-thekkan-kariyathan-kottam"
+    }
+  ]
+}

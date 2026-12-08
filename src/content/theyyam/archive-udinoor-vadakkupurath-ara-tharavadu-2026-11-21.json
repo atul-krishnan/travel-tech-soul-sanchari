@@ -1,0 +1,31 @@
+{
+  "shrine": "Udinoor Vadakkupurath Ara Tharavadu",
+  "village": "Udinoor",
+  "district": "kasaragod",
+  "festival": "Theyyam festival",
+  "start": "2026-11-21",
+  "end": "2026-11-22",
+  "publishLead": true,
+  "archive": {
+    "checkedOn": "2026-12-08",
+    "forms": [
+      "Ayitti Bhagavathy",
+      "Asuralan",
+      "Gulikan",
+      "RakthaChamundi",
+      "Vishnumoorthy",
+      "Angakulangara Bhagavathy",
+      "Guru Karnavar (Thulukkolam)"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Theyyakkalam festival calendar",
+      "url": "https://www.theyyakkalam.in/calendar/november-2026"
+    },
+    {
+      "title": "Theyyakkalam shrine archive",
+      "url": "https://www.theyyakkalam.in/temple/udinoor-vadakkupurath-ara-tharavadu"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "shrine": "Kayyath Moolayil Thondachan Devasthanam",
+  "village": "Kalliasseri",
+  "district": "kannur",
+  "festival": "Theyyam festival",
+  "start": "2027-03-27",
+  "end": "2027-03-28",
+  "publishLead": true,
+  "archive": {
+    "checkedOn": "2026-12-08",
+    "forms": [
+      "Vayanattu Kulavan",
+      "Kandanar Kelan",
+      "Kudiveeran"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Theyyakkalam festival calendar",
+      "url": "https://www.theyyakkalam.in/calendar/march-2027"
+    },
+    {
+      "title": "Theyyakkalam shrine archive",
+      "url": "https://www.theyyakkalam.in/temple/kayyath-moolayil-thondachan-devasthanam"
+    }
+  ]
+}

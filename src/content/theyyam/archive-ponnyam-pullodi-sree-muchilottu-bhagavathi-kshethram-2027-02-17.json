@@ -1,0 +1,29 @@
+{
+  "shrine": "Ponnyam Pullodi Sree Muchilottu Bhagavathi Kshethram",
+  "village": "Ponniam",
+  "district": "kannur",
+  "festival": "Theyyam festival",
+  "start": "2027-02-17",
+  "end": "2027-02-19",
+  "publishLead": true,
+  "archive": {
+    "checkedOn": "2026-12-08",
+    "forms": [
+      "Muchilottu Bhagavathi",
+      "Puliyoor Kali",
+      "Kannangattu Bhagavathi",
+      "Narambil Bhagavathi",
+      "Vishnumoorthi"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Theyyakkalam festival calendar",
+      "url": "https://www.theyyakkalam.in/calendar/february-2027"
+    },
+    {
+      "title": "Theyyakkalam shrine archive",
+      "url": "https://www.theyyakkalam.in/temple/ponnyam-pullodi-sree-muchilottu-bhagavathi-kshethram"
+    }
+  ]
+}

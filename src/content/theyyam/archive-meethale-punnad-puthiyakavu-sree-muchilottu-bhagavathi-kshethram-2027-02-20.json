@@ -1,0 +1,28 @@
+{
+  "shrine": "Meethale Punnad Puthiyakavu Sree Muchilottu Bhagavathi Kshethram",
+  "village": "Punnad",
+  "district": "kannur",
+  "festival": "Theyyam festival",
+  "start": "2027-02-20",
+  "end": "2027-02-22",
+  "publishLead": true,
+  "archive": {
+    "checkedOn": "2026-12-08",
+    "forms": [
+      "Muchilottu Bhagavathi",
+      "Puliyoor Kali",
+      "Kannangattu Bhagavathi",
+      "Vishnumoorthi"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Theyyakkalam festival calendar",
+      "url": "https://www.theyyakkalam.in/calendar/february-2027"
+    },
+    {
+      "title": "Theyyakkalam shrine archive",
+      "url": "https://www.theyyakkalam.in/temple/meethale-punnad-puthiyakavu-sree-muchilottu-bhagavathi-kshethram"
+    }
+  ]
+}

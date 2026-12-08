@@ -1,0 +1,30 @@
+{
+  "shrine": "Paravanthatta Sree Udayapuram Kshethram",
+  "village": "Payyannur",
+  "district": "kannur",
+  "festival": "Theyyam festival",
+  "start": "2026-12-21",
+  "end": "2026-12-24",
+  "publishLead": true,
+  "archive": {
+    "checkedOn": "2026-12-08",
+    "forms": [
+      "Puliyoor Kali",
+      "Pullikarinkali",
+      "Puliyoor Kannan",
+      "Pulikkandan",
+      "Karinthiri Nayar",
+      "Pulimaruthan"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Theyyakkalam festival calendar",
+      "url": "https://www.theyyakkalam.in/calendar/december-2026"
+    },
+    {
+      "title": "Theyyakkalam shrine archive",
+      "url": "https://www.theyyakkalam.in/temple/paravanthatta-sree-udayapuram-kshethram"
+    }
+  ]
+}

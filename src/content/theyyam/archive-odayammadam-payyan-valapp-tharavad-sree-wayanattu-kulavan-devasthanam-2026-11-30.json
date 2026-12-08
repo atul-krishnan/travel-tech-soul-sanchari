@@ -1,0 +1,27 @@
+{
+  "shrine": "Odayammadam Payyan Valapp Tharavad Sree Wayanattu Kulavan Devasthanam",
+  "village": "Odhayammadam",
+  "district": "kannur",
+  "festival": "Theyyam festival",
+  "start": "2026-11-30",
+  "end": "2026-12-01",
+  "publishLead": true,
+  "archive": {
+    "checkedOn": "2026-12-08",
+    "forms": [
+      "Vayanattu Kulavan",
+      "Kandanar Kelan",
+      "Gulikan"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Theyyakkalam festival calendar",
+      "url": "https://www.theyyakkalam.in/calendar/november-2026"
+    },
+    {
+      "title": "Theyyakkalam shrine archive",
+      "url": "https://www.theyyakkalam.in/temple/odayammadam-payyan-valapp-tharavad-sree-wayanattu-kulavan-devasthanam"
+    }
+  ]
+}

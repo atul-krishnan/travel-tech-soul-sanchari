@@ -1,0 +1,30 @@
+{
+  "shrine": "Nelliyad Vattoli Kashimukk Sree Muchilottu Bhagavathi Kshethram",
+  "village": "Chavassery",
+  "district": "kannur",
+  "festival": "Theyyam festival",
+  "start": "2026-12-03",
+  "end": "2026-12-05",
+  "publishLead": true,
+  "archive": {
+    "checkedOn": "2026-12-08",
+    "forms": [
+      "Muchilottu Bhagavathi",
+      "Puliyoor Kali",
+      "Kannangattu Bhagavathi",
+      "Narambil Bhagavathi",
+      "Vishnumoorthi",
+      "Puliyoor Kannan"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Theyyakkalam festival calendar",
+      "url": "https://www.theyyakkalam.in/calendar/december-2026"
+    },
+    {
+      "title": "Theyyakkalam shrine archive",
+      "url": "https://www.theyyakkalam.in/temple/nelliyad-vattoli-kashimukk-sree-muchilottu-bhagavathi-kshethram"
+    }
+  ]
+}

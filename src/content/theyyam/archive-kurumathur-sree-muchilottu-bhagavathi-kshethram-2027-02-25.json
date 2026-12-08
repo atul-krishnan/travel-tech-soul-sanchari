@@ -1,0 +1,31 @@
+{
+  "shrine": "Kurumathur Sree Muchilottu Bhagavathi Kshethram",
+  "village": "Kurumathur",
+  "district": "kannur",
+  "festival": "Theyyam festival",
+  "start": "2027-02-25",
+  "end": "2027-02-28",
+  "publishLead": true,
+  "archive": {
+    "checkedOn": "2026-12-08",
+    "forms": [
+      "Muchilottu Bhagavathi",
+      "Kannangattu Bhagavathi",
+      "Narambil Bhagavathi",
+      "Puliyoor Kali",
+      "Puliyoor Kannan",
+      "Karivedan",
+      "Thalachilon"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Theyyakkalam festival calendar",
+      "url": "https://www.theyyakkalam.in/calendar/february-2027"
+    },
+    {
+      "title": "Theyyakkalam shrine archive",
+      "url": "https://www.theyyakkalam.in/temple/kurumathur-sree-muchilottu-bhagavathi-kshethram"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "shrine": "Meloor Kandanal Puthiyakavu Sree Muchilottu Bhagavathi Kshethram",
+  "village": "Meloor",
+  "district": "kannur",
+  "festival": "Theyyam festival",
+  "start": "2027-01-07",
+  "end": "2027-01-09",
+  "publishLead": true,
+  "archive": {
+    "checkedOn": "2026-12-08",
+    "forms": [
+      "Muchilottu Bhagavathi",
+      "Kannangattu Bhagavathi",
+      "Narambil Bhagavathi",
+      "Puliyoor Kali",
+      "Vishnumoorthi"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Theyyakkalam festival calendar",
+      "url": "https://www.theyyakkalam.in/calendar/january-2027"
+    },
+    {
+      "title": "Theyyakkalam shrine archive",
+      "url": "https://www.theyyakkalam.in/temple/meloor-kandanal-puthiyakavu-sree-muchilottu-bhagavathi-kshethram"
+    }
+  ]
+}

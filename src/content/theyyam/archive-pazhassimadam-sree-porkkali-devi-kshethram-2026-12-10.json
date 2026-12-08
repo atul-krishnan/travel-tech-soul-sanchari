@@ -1,0 +1,31 @@
+{
+  "shrine": "Pazhassimadam Sree Porkkali Devi Kshethram",
+  "village": "Uruvachal",
+  "district": "kannur",
+  "festival": "Theyyam festival",
+  "start": "2026-12-10",
+  "end": "2026-12-11",
+  "publishLead": true,
+  "archive": {
+    "checkedOn": "2026-12-08",
+    "forms": [
+      "Porkkali Bhagavathi",
+      "Bhairavan",
+      "Kuttichathan",
+      "Thekkan Gulikan",
+      "Puliyoor Kannan",
+      "Vishnumoorthi",
+      "Mavila Chamundi"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Theyyakkalam festival calendar",
+      "url": "https://www.theyyakkalam.in/calendar/december-2026"
+    },
+    {
+      "title": "Theyyakkalam shrine archive",
+      "url": "https://www.theyyakkalam.in/temple/pazhassimadam-sree-porkkali-devi-kshethram"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "shrine": "Keecheri Sree Palottu Kavu",
+  "village": "Keecheri",
+  "district": "kannur",
+  "festival": "Theyyam festival",
+  "start": "2027-04-15",
+  "end": "2027-04-22",
+  "publishLead": true,
+  "archive": {
+    "checkedOn": "2026-12-08",
+    "forms": [
+      "Palottu Daivathar",
+      "Ankakkaran",
+      "Kundor Chamundi",
+      "Kurathi"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Theyyakkalam festival calendar",
+      "url": "https://www.theyyakkalam.in/calendar/april-2027"
+    },
+    {
+      "title": "Theyyakkalam shrine archive",
+      "url": "https://www.theyyakkalam.in/temple/keecheri-sree-palottu-kavu"
+    }
+  ]
+}

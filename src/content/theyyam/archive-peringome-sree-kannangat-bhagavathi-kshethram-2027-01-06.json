@@ -1,0 +1,29 @@
+{
+  "shrine": "Peringome Sree Kannangat Bhagavathi Kshethram",
+  "village": "Peringome",
+  "district": "kannur",
+  "festival": "Theyyam festival",
+  "start": "2027-01-06",
+  "end": "2027-01-09",
+  "publishLead": true,
+  "archive": {
+    "checkedOn": "2026-12-08",
+    "forms": [
+      "Vishnumoorthi",
+      "Kannangattu Bhagavathi",
+      "Kundor Chamundi",
+      "Pulikkandan",
+      "Koovalamthattu Bhagavathi"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Theyyakkalam festival calendar",
+      "url": "https://www.theyyakkalam.in/calendar/january-2027"
+    },
+    {
+      "title": "Theyyakkalam shrine archive",
+      "url": "https://www.theyyakkalam.in/temple/peringome-sree-kannangat-bhagavathi-kshethram"
+    }
+  ]
+}

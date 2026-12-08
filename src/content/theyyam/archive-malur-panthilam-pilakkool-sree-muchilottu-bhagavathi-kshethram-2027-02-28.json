@@ -1,0 +1,29 @@
+{
+  "shrine": "Malur Panthilam Pilakkool Sree Muchilottu Bhagavathi Kshethram",
+  "village": "Malur",
+  "district": "kannur",
+  "festival": "Theyyam festival",
+  "start": "2027-02-28",
+  "end": "2027-03-02",
+  "publishLead": true,
+  "archive": {
+    "checkedOn": "2026-12-08",
+    "forms": [
+      "Muchilottu Bhagavathi",
+      "Kannangattu Bhagavathi",
+      "Puliyoor Kali",
+      "Vishnumoorthi",
+      "Kuttichathan"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Theyyakkalam festival calendar",
+      "url": "https://www.theyyakkalam.in/calendar/february-2027"
+    },
+    {
+      "title": "Theyyakkalam shrine archive",
+      "url": "https://www.theyyakkalam.in/temple/malur-panthilam-pilakkool-sree-muchilottu-bhagavathi-kshethram"
+    }
+  ]
+}

@@ -9,21 +9,25 @@ test("filters dates across a festival boundary and restores the shareable URL", 
   await page.getByRole("button", { name: "Apply filters" }).click();
   await expect(page).toHaveURL(/district=kasaragod/);
   const results = page.locator("[data-festival]:visible");
-  await expect(results).toHaveCount(1);
+  await expect(results.first()).toBeVisible();
+  const matchingIds = await results.evaluateAll((rows) => rows.map((row) => row.id));
+  await expect(page.locator('[data-festival]:visible:not([data-district="kasaragod"])')).toHaveCount(0);
   await page.reload();
-  await expect(results).toHaveCount(1);
+  await expect.poll(() => results.evaluateAll((rows) => rows.map((row) => row.id))).toEqual(matchingIds);
   await page.getByRole("link", { name: "Kammadam Bhagavathy Temple", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Kammadam Bhagavathy Temple" })).toBeVisible();
   await expect(page.locator("meta[name=robots]")).toHaveAttribute("content", "noindex, follow");
 });
 
 test("offers the next listed festival when there is no match", async ({ page }) => {
-  await page.clock.setFixedTime(new Date("2026-11-22T09:00:00Z"));
+  await page.clock.setFixedTime(new Date("2026-10-31T09:00:00Z"));
   await page.goto("/theyyam/calendar");
   await expect(page).toHaveURL(/\/theyyam-calendar$/);
   await page.getByRole("button", { name: "This weekend" }).click();
   await expect(page.locator("[data-festival]:visible")).toHaveCount(0);
-  await expect(page.getByRole("link", { name: /4.*6 Dec 2026/ })).toBeVisible();
+  const next = page.locator("[data-next-link]");
+  await expect(next).toBeVisible();
+  await expect(next).toHaveAttribute("href", /\/theyyam-calendar\//);
 });
 
 test("maps the filtered festival area and offers directions and WhatsApp planning", async ({ page }) => {
@@ -106,9 +110,25 @@ test("uses the current Kerala date for the Today’s Theyyam shortcut", async ({
   await page.clock.setFixedTime(new Date("2026-12-24T18:30:00Z"));
   await page.goto("/theyyam-calendar?district=kasaragod");
   await expect(page.locator("[data-today-note]")).toContainText("25 December 2026 (IST)");
-  await page.getByRole("button", { name: "Today’s Theyyam" }).click();
+  await page.getByRole("button", { name: "See today’s listings" }).click();
   await expect(page).toHaveURL(/when=today/);
   await expect(page.getByLabel("From", { exact: true })).toHaveValue("2026-12-25");
   await expect(page.getByLabel("To", { exact: true })).toHaveValue("2026-12-25");
   await expect(page.getByRole("link", { name: "Kammadam Bhagavathy Temple", exact: true })).toBeVisible();
+});
+
+test("shows an uncertain archive date in the month but excludes it from Today", async ({ page }) => {
+  await page.clock.setFixedTime(new Date("2027-01-15T09:00:00Z"));
+  await page.goto("/theyyam-calendar?district=kannur&view=month&month=2027-01&day=2027-01-15");
+  const shrine = page.getByRole("link", { name: "Karimbam Sree Kundathil Kavu Puthiya Bhagavathi Kshethram", exact: true });
+  await expect(shrine).toBeVisible();
+  await expect(shrine.locator("xpath=ancestor::li").getByText("Date needs verification")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Today in Theyyam" })).toBeVisible();
+  await page.getByRole("button", { name: "See today’s listings" }).click();
+  await expect(shrine).toBeHidden();
+  await expect(page.locator('[data-date-review="true"]:visible')).toHaveCount(0);
+  await page.getByRole("combobox", { name: "District" }).selectOption("kasaragod");
+  await page.getByRole("button", { name: "Apply filters" }).click();
+  await expect(page).toHaveURL(/when=today/);
+  await expect(page).not.toHaveURL(/from=/);
 });

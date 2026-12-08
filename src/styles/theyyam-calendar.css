@@ -69,16 +69,22 @@
   color: #564539;
 }
 
-.calendar-views:not([hidden]) {
+.today-panel {
   display: flex;
   flex-wrap: wrap;
+  justify-content: space-between;
   gap: 8px 16px;
   align-items: center;
-  margin-bottom: 12px;
+  margin-bottom: 18px;
+  padding: 16px;
+  border: 1px solid var(--calendar-line);
+  border-radius: 10px;
+  background: var(--calendar-card);
 }
 
-.calendar-views .today-note { flex-basis: 100%; margin: 0; }
-.calendar-views button { cursor: pointer; }
+.today-panel h3 { margin: 0 0 4px; }
+.today-panel .today-note { margin: 0; }
+.today-panel button { cursor: pointer; }
 
 .month-panel {
   margin: 16px 0 22px;

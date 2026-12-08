@@ -13,7 +13,7 @@ import { formatDateRange, todayInIndia } from "@/lib/theyyam-dates";
 import { vervTripHandoff } from "@/lib/verv-handoff";
 
 const title = "Theyyam calendar";
-const description = "Find Theyyam festival dates in Kannur and Kasaragod, with shrine locations, links to sources and practical visiting tips.";
+const description = "Find Theyyam festival dates across northern Kerala, with shrine locations, links to sources and practical visiting tips.";
 const crumbs = [
   { name: "Home", href: "/" },
   { name: "Kerala", href: "/destinations/kerala" },
@@ -32,7 +32,7 @@ const festivals = (await getFestivals()).sort((a, b) => a.data.start.localeCompa
         <div class="hero-copy">
           <p class="season">North Malabar · 2026–27 season</p>
           <h1 id="calendar-title">{title} <span class="visually-hidden">2026–27</span></h1>
-          <p>Find Theyyam dates in Kannur and Kasaragod, see where the kavus are, and check visitor access before you go. Browse the month view or see what’s listed for today in Kerala.</p>
+          <p>Find Theyyam dates across northern Kerala, see where the kavus are, and check visitor access before you go. Browse the month view or see what’s listed for today in Kerala.</p>
           <div class="hero-actions">
             <a class="calendar-btn" href="#festival-dates">Find a date</a>
             <a class="calendar-link" href={planningWhatsApp()} rel="noopener noreferrer" target="_blank">Plan on WhatsApp <span aria-hidden="true">↗</span></a>
@@ -52,13 +52,18 @@ const festivals = (await getFestivals()).sort((a, b) => a.data.start.localeCompa
       </div>
       {festivals.length ? (
         <div data-calendar>
-          <div class="calendar-views" data-views hidden>
+          <div data-views hidden>
+            <section class="today-panel" aria-labelledby="today-heading">
+              <div>
+                <h3 id="today-heading">Today in Theyyam</h3>
+                <p class="today-note" data-today-note></p>
+              </div>
+              <button class="calendar-btn" type="button" data-today>See today’s listings</button>
+            </section>
             <div class="presets" role="group" aria-label="Calendar view">
               <button type="button" data-view="list" aria-pressed="true">List</button>
               <button type="button" data-view="month" aria-pressed="false">Month</button>
             </div>
-            <button class="calendar-btn" type="button" data-today>Today’s Theyyam</button>
-            <p class="today-note" data-today-note></p>
           </div>
           <form class="filters" aria-label="Filter festival dates" data-filters hidden>
             <div class="presets" role="group" aria-label="Date shortcuts">
@@ -112,7 +117,7 @@ const festivals = (await getFestivals()).sort((a, b) => a.data.start.localeCompa
                   const allowMap = festival.status !== "cancelled" && festival.approval?.visitors !== "restricted";
                   return (
                     <li id={"festival-" + id} data-festival data-start={festival.start} data-end={festival.end} data-district={festival.district}
-                        data-status={festival.status} data-mappable={allowMap ? "true" : "false"} hidden={festival.end < today}>
+                        data-status={festival.status} data-date-review={festival.archive?.review ? "true" : undefined} data-mappable={allowMap ? "true" : "false"} hidden={festival.end < today}>
                       <p class="date">{formatDateRange(festival.start, festival.end)}</p>
                       <div class="festival-copy">
                         <p class="festival-name">{festival.festival} · {districts[festival.district]}</p>
@@ -242,14 +247,15 @@ const festivals = (await getFestivals()).sort((a, b) => a.data.start.localeCompa
 
       const districtRows = rows.filter((row) => !selectedDistrict || row.dataset.district === selectedDistrict);
       const dayMatches = (row: HTMLElement, day: string) => overlaps(row.dataset.start!, row.dataset.end!, day, day);
-      const todayMatches = districtRows.filter((row) => row.dataset.status !== "cancelled" && dayMatches(row, today)).length;
+      const listedToday = (row: HTMLElement) => row.dataset.status !== "cancelled" && row.dataset.dateReview !== "true";
+      const todayMatches = districtRows.filter((row) => listedToday(row) && dayMatches(row, today)).length;
       todayNote.textContent = formatCalendarDay(today) + " (IST) · " +
         (todayMatches ? todayMatches + (todayMatches === 1 ? " festival listed today" : " festivals listed today") : "No festivals listed today");
       const filtered = new Set(districtRows.filter((row) => ordered &&
         overlaps(row.dataset.start!, row.dataset.end!, firstDay, lastDay)));
       for (const row of rows) {
         row.hidden = !filtered.has(row) || (isMonth && !overlaps(row.dataset.start!, row.dataset.end!, days[0], days[days.length - 1])) ||
-          Boolean(selectedDay && !dayMatches(row, selectedDay)) || (isToday && row.dataset.status === "cancelled");
+          Boolean(selectedDay && !dayMatches(row, selectedDay)) || (isToday && !listedToday(row));
         if (!row.hidden) matches++;
       }
 
@@ -258,7 +264,7 @@ const festivals = (await getFestivals()).sort((a, b) => a.data.start.localeCompa
         // Keep the same button focused after the selected day's results update.
         const focused = monthGrid.contains(document.activeElement) ? (document.activeElement as HTMLElement).dataset.day : undefined;
         const cells = Array.from({ length: offset }, () => document.createElement("span"));
-        const eligible = [...filtered].filter((row) => row.dataset.status !== "cancelled");
+        const eligible = [...filtered];
         for (const day of days) {
           const button = document.createElement("button");
           const count = day >= firstDay && day <= lastDay
@@ -290,7 +296,7 @@ const festivals = (await getFestivals()).sort((a, b) => a.data.start.localeCompa
       count!.textContent = (matches === 1 ? "1 festival" : matches + " festivals") +
         (selectedDay || isToday ? " · " + formatCalendarDay(selectedDay || today) : "");
       const nextRow = rows.find((row) => row.dataset.start! > (selectedDay || lastDay || firstDay || today) &&
-        (!selectedDistrict || row.dataset.district === selectedDistrict) && row.dataset.status !== "cancelled");
+        (!selectedDistrict || row.dataset.district === selectedDistrict) && row.dataset.status !== "cancelled" && (!isToday || listedToday(row)));
       next!.hidden = !nextRow;
       if (nextRow) {
         nextLink!.href = nextRow.querySelector("h3 a")!.getAttribute("href")!;
@@ -312,7 +318,9 @@ const festivals = (await getFestivals()).sort((a, b) => a.data.start.localeCompa
 
     function update(preset = false) {
       const url = new URL(location.href);
-      url.searchParams.delete("when");
+      const today = todayInIndia();
+      const keepToday = !preset && url.searchParams.get("when") === "today" && from.value === today && to.value === today;
+      if (!keepToday) url.searchParams.delete("when");
       url.searchParams.delete("day");
       if (url.searchParams.get("view") === "month") {
         if (preset) {
@@ -323,7 +331,7 @@ const festivals = (await getFestivals()).sort((a, b) => a.data.start.localeCompa
         }
       }
       for (const input of [from, to, district]) {
-        if (input.value) url.searchParams.set(input.name, input.value);
+        if (input.value && (!keepToday || input === district)) url.searchParams.set(input.name, input.value);
         else url.searchParams.delete(input.name);
       }
       commit(url);

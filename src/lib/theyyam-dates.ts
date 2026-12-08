@@ -19,7 +19,8 @@ function utcDate(date: string) {
 }
 
 export function todayInIndia(now = new Date()) {
-  return indiaDate.format(now);
+  const parts = indiaDate.formatToParts(now);
+  return ["year", "month", "day"].map((type) => parts.find((part) => part.type === type)!.value).join("-");
 }
 
 export function addDays(date: string, days: number) {
@@ -52,4 +53,33 @@ export function formatRitualTime(date: string, time: string) {
     ? " · " + weekday.format(utcDate(addDays(date, -1))) + " night into " + weekday.format(day)
     : "";
   return longDate.format(day) + ", " + clock + " IST" + overnight;
+}
+
+const monthName = new Intl.DateTimeFormat("en-IN", { timeZone: "UTC", month: "long", year: "numeric" });
+const calendarDay = new Intl.DateTimeFormat("en-IN", { timeZone: "UTC", weekday: "long", day: "numeric", month: "long", year: "numeric" });
+
+export function validMonth(month: string) {
+  return /^[1-9]\d{3}-(0[1-9]|1[0-2])$/.test(month) && month < "9999-12";
+}
+
+export function shiftMonth(month: string, offset: number) {
+  const date = utcDate(month + "-01");
+  date.setUTCMonth(date.getUTCMonth() + offset);
+  return date.toISOString().slice(0, 7);
+}
+
+export function monthDays(month: string) {
+  const first = month + "-01";
+  const next = shiftMonth(month, 1) + "-01";
+  const days: string[] = [];
+  for (let day = first; day < next; day = addDays(day, 1)) days.push(day);
+  return { days, offset: (utcDate(first).getUTCDay() + 6) % 7 };
+}
+
+export function formatCalendarMonth(month: string) {
+  return monthName.format(utcDate(month + "-01"));
+}
+
+export function formatCalendarDay(day: string) {
+  return calendarDay.format(utcDate(day));
 }

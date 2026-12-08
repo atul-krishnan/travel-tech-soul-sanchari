@@ -83,3 +83,32 @@ test("prefills a direct WhatsApp lead for calendar dates or a custom trip", asyn
   expect(draft).toContain("Starting from:");
   expect(draft).toContain("I’d like help with:");
 });
+
+test("browses the monthly grid and opens a shareable festival day", async ({ page }) => {
+  await page.clock.setFixedTime(new Date("2026-12-08T09:00:00Z"));
+  await page.goto("/theyyam-calendar?district=kasaragod");
+  await page.getByRole("button", { name: "Month", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "December 2026", exact: true })).toBeVisible();
+  await page.getByRole("button", { name: /25 December 2026,/ }).click();
+  await expect(page).toHaveURL(/day=2026-12-25/);
+  await expect(page.getByRole("link", { name: "Kammadam Bhagavathy Temple", exact: true })).toBeVisible();
+  await page.reload();
+  await expect(page.getByRole("button", { name: /25 December 2026,/ })).toHaveAttribute("aria-pressed", "true");
+  await page.getByRole("button", { name: "Next month" }).click();
+  await expect(page.getByRole("heading", { name: "January 2027", exact: true })).toBeVisible();
+  await expect(page).toHaveURL(/month=2027-01/);
+  await expect(page).not.toHaveURL(/day=/);
+  await page.goBack();
+  await expect(page.getByRole("heading", { name: "December 2026", exact: true })).toBeVisible();
+});
+
+test("uses the current Kerala date for the Today’s Theyyam shortcut", async ({ page }) => {
+  await page.clock.setFixedTime(new Date("2026-12-24T18:30:00Z"));
+  await page.goto("/theyyam-calendar?district=kasaragod");
+  await expect(page.locator("[data-today-note]")).toContainText("25 December 2026 (IST)");
+  await page.getByRole("button", { name: "Today’s Theyyam" }).click();
+  await expect(page).toHaveURL(/when=today/);
+  await expect(page.getByLabel("From", { exact: true })).toHaveValue("2026-12-25");
+  await expect(page.getByLabel("To", { exact: true })).toHaveValue("2026-12-25");
+  await expect(page.getByRole("link", { name: "Kammadam Bhagavathy Temple", exact: true })).toBeVisible();
+});

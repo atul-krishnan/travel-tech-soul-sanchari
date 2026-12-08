@@ -68,3 +68,46 @@
   background: #eee7e0;
   color: #564539;
 }
+
+.calendar-views:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.calendar-views .today-note { flex-basis: 100%; margin: 0; }
+.calendar-views button { cursor: pointer; }
+
+.month-panel {
+  margin: 16px 0 22px;
+  padding: clamp(8px, 2vw, 20px);
+  border: 1px solid var(--calendar-line);
+  border-radius: 12px;
+  background: var(--calendar-card);
+}
+
+.month-nav { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.month-nav h3 { margin: 0; text-align: center; }
+.month-panel p { margin: 10px 0 0; font-size: .875rem; }
+.month-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; margin-top: 6px; }
+.month-grid[aria-hidden="true"] { font-size: .75rem; font-weight: 700; text-align: center; }
+.month-grid button, .month-nav button {
+  min-width: 0;
+  min-height: 44px;
+  border: 1px solid var(--calendar-line);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--calendar-green);
+  cursor: pointer;
+  padding: 2px;
+  font: inherit;
+}
+
+.month-nav button { min-width: 44px; }
+.month-grid button { display: grid; place-content: center; line-height: 1.15; }
+.month-grid button span { font-size: .68rem; border-radius: 8px; padding: 0 3px; background: #e6eee4; color: var(--calendar-green); }
+.month-grid button[aria-current="date"] { border: 2px solid var(--calendar-green); font-weight: 700; }
+.month-grid button[aria-pressed="true"] { background: var(--calendar-green); color: var(--calendar-card); }
+.month-grid button:focus-visible, .month-nav button:focus-visible { outline: 2px solid var(--calendar-green); outline-offset: 2px; }

@@ -219,34 +219,3 @@
   .calendar-page .agenda-tools { margin-top: 0; }
 }
 .calendar-page .when { display: inline-block; margin-left: 8px; padding: 0 6px; border-radius: 4px; color: #fffaf1; background: var(--calendar-pending); font-size: .75rem; }
-
-/* Month grid: shade each day by how many festivals are running. */
-.month-grid button[data-heat="1"], .heat-key i[data-heat="1"] { background: #f3ebdf; }
-.month-grid button[data-heat="2"], .heat-key i[data-heat="2"] { background: var(--sand); }
-.month-grid button[data-heat="3"], .heat-key i[data-heat="3"] { background: #d9ad83; }
-.month-grid button[data-heat="4"], .heat-key i[data-heat="4"] { background: var(--terracotta); color: var(--white); }
-.month-grid button { min-height: 56px; font-family: var(--display); font-size: 1.35rem; color: var(--ink); }
-.month-grid button span { font-family: var(--text); font-size: .7rem; font-weight: 600; background: none; color: inherit; padding: 0; }
-.month-grid button[aria-pressed="true"] { background: var(--calendar-green); color: var(--white); border-color: var(--calendar-green); }
-.heat-key { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; margin-top: 12px; font-size: .8125rem; color: var(--ink-soft); }
-.heat-key span { display: inline-flex; align-items: center; gap: 6px; }
-.heat-key i { width: 14px; height: 14px; border-radius: 4px; border: 1px solid var(--line-soft); }
-.calendar-page .agenda-tools { flex-wrap: wrap; }
-.calendar-page .night-chat {
-  display: inline-flex; align-items: center; justify-content: center; gap: 6px; flex: 1 0 100%;
-  min-height: 48px; border-radius: var(--r-pill); background: var(--calendar-green); color: var(--white);
-  font-weight: 600; text-decoration: none;
-}
-.calendar-page .night-chat:hover { background: var(--green-deep); }
-.calendar-page [data-mode="month"] [data-count] { font-family: var(--display); font-size: 1.6rem; color: var(--ink); }
-
-@media (min-width: 980px) {
-  .calendar-page [data-calendar][data-mode="month"] { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(340px, 1fr); column-gap: 32px; align-items: start; }
-  .calendar-page [data-mode="month"] > [data-views], .calendar-page [data-mode="month"] > .filters { grid-column: 1 / -1; }
-  .calendar-page [data-mode="month"] .month-panel { grid-column: 1; margin-top: 0; position: sticky; top: 24px; }
-  .calendar-page [data-mode="month"] .agenda-layout { grid-column: 2; grid-template-columns: minmax(0, 1fr); }
-  .calendar-page [data-mode="month"] .agenda-map { grid-column: 1; grid-row: 2; position: static; }
-  .calendar-page [data-mode="month"] .agenda-results { grid-column: 1; grid-row: 1; padding: 20px; border-radius: 12px; background: var(--calendar-card); border: 1px solid var(--calendar-line); }
-  .calendar-page [data-mode="month"] .festival-list li:not([hidden]) { display: block; }
-  .calendar-page [data-mode="month"] .festival-list h3 { font-size: 1.4rem; }
-}

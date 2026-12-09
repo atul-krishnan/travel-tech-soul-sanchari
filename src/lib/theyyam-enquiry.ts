@@ -6,19 +6,26 @@ export const helpOptions = ["stay", "vehicle", "guide", "trip"] as const;
 export type Help = (typeof helpOptions)[number];
 
 const BLANK = "___";
-const nightFormat = new Intl.DateTimeFormat("en-GB", { timeZone: "UTC", weekday: "short", day: "numeric", month: "short" });
+// Built by hand: ICU releases differ on commas in Intl weekday patterns.
+const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
 export function helpLabel(help: Help, district: string) {
-  return { stay: "Stay", vehicle: "Vehicle", guide: "Storyteller / guide", trip: `Custom ${district} trip` }[help];
+  return { stay: "Stay", vehicle: "Vehicle", guide: "Storyteller / guide", trip: `Full ${district} trip` }[help];
 }
 
 function helpText(help: Help, district: string) {
-  return { stay: "stay", vehicle: "a vehicle", guide: "a storyteller / guide", trip: `a custom ${district} trip` }[help];
+  return { stay: "stay", vehicle: "a vehicle", guide: "a storyteller / guide", trip: `a wider ${district} trip` }[help];
+}
+
+/** "Fri 11" for a YYYY-MM-DD date. */
+export function nightShort(day: string) {
+  return WEEKDAYS[new Date(day + "T00:00:00Z").getUTCDay()] + " " + Number(day.slice(8, 10));
 }
 
 /** "Fri 11 Dec" for a YYYY-MM-DD date. */
 export function nightLabel(day: string) {
-  return nightFormat.format(new Date(day + "T00:00:00Z"));
+  return nightShort(day) + " " + MONTHS[Number(day.slice(5, 7)) - 1];
 }
 
 export function whatsAppLink(text: string) {
@@ -39,9 +46,9 @@ export interface VisitEnquiry {
   help?: Help[];
 }
 
-export function visitEnquiry({ festival, shrine, district, dates, nights = [], people, startingFrom = "", help = [] }: VisitEnquiry) {
+export function visitEnquiry({ shrine, district, dates, nights = [], people, startingFrom = "", help = [] }: VisitEnquiry) {
   const wanted = help.map((item) => helpText(item, district));
-  return `Hi VERV team, we’d like to visit ${shrine} in ${district} for the ${festival} (${dates}). If those dates don’t work, we’d like to discuss other dates.\n\n` +
+  return `Hi VERV team, we’d like to visit the Theyyam at ${shrine}, ${district} (${dates}).\n\n` +
     `Nights: ${nights.length ? nights.join(", ") : BLANK}\n` +
     `Group size: ${people ?? BLANK}\n` +
     `Starting from: ${startingFrom.trim() || BLANK}\n` +

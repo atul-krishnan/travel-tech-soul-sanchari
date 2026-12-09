@@ -1,8 +1,8 @@
 import { expect, test } from "@playwright/test";
 
 const stories = [
-  { path: "/blog/how-to-watch-a-theyyam-with-respect", faqs: 4, sources: 4, credit: "Wikimedia Commons" },
-  { path: "/blog/theyyam-every-day-parassinikkadavu-muthappan", faqs: 3, sources: 3, credit: "Wikimedia Commons" },
+  { path: "/blog/how-to-watch-a-theyyam-with-respect", faqs: 5, sources: 4, credit: "Wikimedia Commons" },
+  { path: "/blog/theyyam-every-day-parassinikkadavu-muthappan", faqs: 5, sources: 3, credit: "Wikimedia Commons" },
   { path: "/blog/hornbill-festival-2026-how-to-go", faqs: 3, sources: 5, credit: "Wikimedia Commons" },
 ];
 
@@ -53,7 +53,7 @@ test("the new stories appear on the Stories page and in the feed", async ({ page
   await search.fill("Hornbill");
   await expect(page.getByRole("link", { name: "Hornbill Festival 2026: a state showcase, and how to go well" })).toHaveCount(1);
   await search.fill("Muthappan");
-  await expect(page.getByRole("link", { name: "Theyyam every day: the Muthappan temple at Parassinikkadavu" })).toHaveCount(1);
+  await expect(page.getByRole("link", { name: "Theyyam every day: the Muthappan temple at Parassinikadavu" })).toHaveCount(1);
   const feed = await (await request.get("/rss.xml")).text();
   expect(feed).toContain("/blog/hornbill-festival-2026-how-to-go");
   expect(feed).toContain("/blog/theyyam-every-day-parassinikkadavu-muthappan");

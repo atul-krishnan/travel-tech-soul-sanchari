@@ -24,6 +24,7 @@ export const PAGES = [
   { name: "theyyam-today", path: "/theyyam-calendar/today" },
   { name: "theyyam-district", path: "/theyyam-calendar/kannur" },
   { name: "theyyam-month", path: "/theyyam-calendar/2027/january" },
+  { name: "theyyam-festival", path: "/theyyam-calendar/archive-elayavoor-sri-muchilott-bhagavathi-kshethram-2026-12-11" },
   { name: "about", path: "/about" },
   { name: "collaborate", path: "/collaborate" },
   { name: "privacy", path: "/privacy" },

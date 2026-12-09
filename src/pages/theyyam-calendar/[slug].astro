@@ -3,15 +3,24 @@ import Base from "@/layouts/Base.astro";
 import "@/styles/theyyam-calendar.css";
 import Breadcrumbs from "@/components/Breadcrumbs.astro";
 import CorrectionForm from "@/components/forms/CorrectionForm.astro";
-import { calendarPath, districts, festivalMaps, festivalStatus, festivalUrl, getFestivals, planningWhatsApp, type Festival } from "@/lib/theyyam";
-import { formatDate, formatDateRange, formatRitualTime } from "@/lib/theyyam-dates";
+import { calendarPath, districts, festivalMaps, festivalStatus, festivalUrl, getFestivals, type Festival } from "@/lib/theyyam";
+import { addDays, formatDate, formatDateRange, formatRitualTime, overlaps } from "@/lib/theyyam-dates";
+import { helpLabel, helpOptions, nightLabel, tripEnquiry, visitEnquiry, whatsAppLink } from "@/lib/theyyam-enquiry";
 import { festivalEventLd } from "@/lib/schema";
 
 export async function getStaticPaths() {
-  return (await getFestivals()).map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+  const festivals = await getFestivals();
+  return festivals.map((entry) => {
+    // Other festivals in the same district on overlapping dates, for a longer trip.
+    const nearby = festivals
+      .filter(({ id, data }) => id !== entry.id && data.district === entry.data.district && data.status !== "cancelled" &&
+        overlaps(data.start, data.end, entry.data.start, entry.data.end))
+      .sort((a, b) => a.data.start.localeCompare(b.data.start) || a.data.shrine.localeCompare(b.data.shrine));
+    return { params: { slug: entry.id }, props: { entry, nearby } };
+  });
 }
 
-const { entry } = Astro.props as { entry: Festival };
+const { entry, nearby } = Astro.props as { entry: Festival; nearby: Festival[] };
 const event = entry.data;
 const url = festivalUrl(entry.id);
 const location = event.village + ", " + districts[event.district];
@@ -30,6 +39,20 @@ const status = festivalStatus(event);
 const maps = festivalMaps(event);
 const allowMap = event.status !== "cancelled" && event.approval?.visitors !== "restricted";
 const schedule = [...event.schedule].sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
+const district = districts[event.district];
+// Visitors can enquire unless the festival is cancelled or closed to visitors.
+const canEnquire = event.status !== "cancelled" && event.approval?.visitors !== "restricted";
+const nights: string[] = [];
+for (let day = event.start; day <= event.end && nights.length <= 10; day = addDays(day, 1)) nights.push(day);
+const enquiry = { festival: event.festival, shrine: event.shrine, district, dates };
+const enquiryHref = whatsAppLink(visitEnquiry({ ...enquiry, people: 2 }));
+const forms = event.archive?.forms ?? [];
+const steps = [
+  ["Send your nights", "Pick the nights and what you need. Your message reaches us on WhatsApp."],
+  ["Confirm the details", "We agree the dates, group size, stay, vehicle and guide with you."],
+  ["We confirm with the temple", "We check the dates and visitor access with the temple authorities before anything is booked."],
+  ["VERV Travel takes you", "Our on-ground team in Kannur runs the trip: stay, transport and a storyteller who explains what you see."],
+];
 const changes = [...event.changes].sort((a, b) => b.date.localeCompare(a.date));
 // Event markup only where the dates are not flagged for review by the source.
 const jsonLd = event.archive?.review ? [] : [festivalEventLd({
@@ -48,41 +71,73 @@ const jsonLd = event.archive?.review ? [] : [festivalEventLd({
 <Base title={title} seoTitle={seoTitle} description={description} breadcrumbs={crumbs} jsonLd={jsonLd} noindex={!event.approval && (Boolean(event.archive) || !event.publishLead)}>
   <article class="container festival-detail">
     <Breadcrumbs items={crumbs} />
-    <header>
-      <p class="festival-type">{event.festival} · {location}</p>
-      <h1>{event.shrine}</h1>
-      {event.shrineMalayalam && <p lang="ml" class="local-name">{event.shrineMalayalam}</p>}
-      <p class="event-date">{dates}</p>
-      {event.malayalamDates && <p>{event.malayalamDates} in the Malayalam calendar</p>}
-      {status && <p class="listing-status" data-tone={status.tone}>{status.label}</p>}
-      {event.archive && !event.approval && <p class="programme">The archive was checked on {formatDate(event.archive.checkedOn)}. This is a festival date range, not a day-by-day ritual schedule or confirmation that visitors can attend. {event.archive.review && "The archive flags these dates for review; verify them with the shrine before making travel plans."}</p>}
-      {event.programmeNote && <p class="programme">{event.programmeNote}</p>}
-    </header>
-
     <div class="detail-layout">
-      {event.status !== "cancelled" && (
-        <aside class="visit-card" aria-labelledby="visit-heading">
-          <h2 id="visit-heading">Visiting this kavu</h2>
-          <p class="location">{location}</p>
-          {event.approval ? (
-            <>
-              <p>{access[event.approval.visitors]}</p>
-              {event.approval.visitorNote && <p>{event.approval.visitorNote}</p>}
-              <p>Last checked {formatDate(event.approval.checkedOn)} · {event.approval.credit}</p>
-            </>
-          ) : (
-            <p>Check the dates, ritual timings and visitor access with the shrine before you travel.</p>
-          )}
-          {allowMap && (
-            <div class="visit-actions">
-              <a class="calendar-btn" href={maps.href} target="_blank" rel="noopener noreferrer">{maps.label} <span aria-hidden="true">↗</span></a>
-              <a class="calendar-link" href={planningWhatsApp(event)} target="_blank" rel="noopener noreferrer">Plan on WhatsApp <span aria-hidden="true">↗</span></a>
-              <a class="calendar-link" href="/blog/how-to-watch-a-theyyam-with-respect">Read the etiquette guide</a>
+      <header class="detail-head">
+        <p class="festival-type">{event.festival} · {location}</p>
+        <h1>{event.shrine}</h1>
+        {event.shrineMalayalam && <p lang="ml" class="local-name">{event.shrineMalayalam}</p>}
+        <p class="event-date">{dates}</p>
+        {event.malayalamDates && <p>{event.malayalamDates} in the Malayalam calendar</p>}
+        {status && <p class="listing-status" data-tone={status.tone}>{status.label}</p>}
+        {canEnquire && nights.length <= 10 && (
+          <div class="nights" data-enhanced hidden>
+            <p id="nights-label">Which nights would you like to go?</p>
+            <div class="night-tiles" role="group" aria-labelledby="nights-label">
+              {nights.map((day) => {
+                const [weekday, number, month] = nightLabel(day).split(" ");
+                return <button type="button" data-night={day} aria-pressed="false"><span>{weekday}</span> <b>{number}</b><span class="visually-hidden"> {month}</span></button>;
+              })}
             </div>
-          )}
+          </div>
+        )}
+        {event.archive && !event.approval && <p class="programme">The archive was checked on {formatDate(event.archive.checkedOn)}. This is a festival date range, not a day-by-day ritual schedule or confirmation that visitors can attend. {event.archive.review && "The archive flags these dates for review. "}{canEnquire && "We confirm the dates and visitor access with the temple authorities before your trip is booked."}</p>}
+        {event.programmeNote && <p class="programme">{event.programmeNote}</p>}
+      </header>
+
+      {canEnquire ? (
+        <aside class="enquiry" aria-labelledby="enquiry-heading" data-enquiry data-festival={event.festival} data-shrine={event.shrine} data-district={district} data-dates={dates}>
+          <h2 id="enquiry-heading">Plan your visit with us</h2>
+          <p class="enquiry-lede">Choose what you’d like help with. VERV Travel, our on-ground team in Kannur, replies on WhatsApp and runs your visit.</p>
+          <div class="help-options" role="group" aria-label="I’d like help with" data-enhanced hidden>
+            {helpOptions.map((help) => <button type="button" data-help={help} aria-pressed="false">{helpLabel(help, district)}</button>)}
+          </div>
+          <div class="enquiry-fields" data-enhanced hidden>
+            <div class="people">
+              <span id="people-label">People</span>
+              <div class="stepper" role="group" aria-labelledby="people-label">
+                <button type="button" data-people-step="-1" aria-label="Fewer people">−</button>
+                <output data-people aria-live="polite">2</output>
+                <button type="button" data-people-step="1" aria-label="More people">+</button>
+              </div>
+            </div>
+            <label>Starting from <input type="text" name="starting-from" autocomplete="address-level2" placeholder="Your city" data-starting-from /></label>
+            <details class="preview">
+              <summary>Preview your message</summary>
+              <p data-message></p>
+            </details>
+          </div>
+          <a class="enquiry-send" href={enquiryHref} data-send target="_blank" rel="noopener noreferrer">Send enquiry on WhatsApp <span aria-hidden="true">↗</span></a>
+          <p class="enquiry-note">Opens WhatsApp with this message, which you can edit before sending. Nothing is booked until the temple authorities confirm the dates.</p>
         </aside>
+      ) : (
+        event.status !== "cancelled" && (
+          <aside class="visit-card" aria-labelledby="visit-heading">
+            <h2 id="visit-heading">Visiting this kavu</h2>
+            <p class="location">{location}</p>
+            {event.approval && <p>{access[event.approval.visitors]}</p>}
+            {event.approval?.visitorNote && <p>{event.approval.visitorNote}</p>}
+          </aside>
+        )
       )}
+
       <div class="detail-content">
+        {canEnquire && (
+          <section aria-labelledby="how-heading">
+            <h2 id="how-heading">How it works</h2>
+            <ol class="steps">{steps.map(([step, detail]) => <li><strong>{step}</strong> <span>{detail}</span></li>)}</ol>
+          </section>
+        )}
+
         {changes.length > 0 && (
           <section aria-labelledby="changes-heading">
             <h2 id="changes-heading">Schedule updates</h2>
@@ -90,11 +145,11 @@ const jsonLd = event.archive?.review ? [] : [festivalEventLd({
           </section>
         )}
 
-        {event.archive && event.archive.forms.length > 0 && event.status !== "cancelled" && (
+        {forms.length > 0 && event.status !== "cancelled" && (
           <section aria-labelledby="forms-heading">
             <h2 id="forms-heading">Theyyam forms listed</h2>
             <p>The source does not necessarily assign each form to a specific day.</p>
-            <p>{event.archive.forms.join(" · ")}</p>
+            <ul class="forms">{forms.map((form) => <li>{form}</li>)}</ul>
           </section>
         )}
 
@@ -106,7 +161,39 @@ const jsonLd = event.archive?.review ? [] : [festivalEventLd({
                 <dt>{ritual.name}</dt>
                 <dd><time datetime={ritual.date + "T" + ritual.time + ":00+05:30"}>{formatRitualTime(ritual.date, ritual.time)}</time></dd>
               </div>
-            ))}</dl> : <p>The linked sources do not provide individual ritual times.</p>}
+            ))}</dl> : <p>The linked sources do not provide individual ritual times.{canEnquire && " Ask us about timings when you enquire."}</p>}
+          </section>
+        )}
+
+        {event.status !== "cancelled" && (
+          <section aria-labelledby="getting-heading">
+            <h2 id="getting-heading">Getting there</h2>
+            <p class="location">{location}</p>
+            {event.approval ? (
+              <>
+                <p>{access[event.approval.visitors]}</p>
+                {event.approval.visitorNote && <p>{event.approval.visitorNote}</p>}
+                <p>Last checked {formatDate(event.approval.checkedOn)} · {event.approval.credit}</p>
+              </>
+            ) : (
+              <p>Check the dates, ritual timings and visitor access with the shrine before you travel.</p>
+            )}
+            <div class="visit-actions">
+              {allowMap && <a class="calendar-btn" href={maps.href} target="_blank" rel="noopener noreferrer">{maps.label} <span aria-hidden="true">↗</span></a>}
+              <a class="calendar-link" href="/blog/how-to-watch-a-theyyam-with-respect">Read the etiquette guide</a>
+            </div>
+          </section>
+        )}
+
+        {canEnquire && nearby.length > 0 && (
+          <section aria-labelledby="trip-heading">
+            <h2 id="trip-heading">Make it a {district} trip</h2>
+            <p>{nearby.length === 1 ? "One other festival" : nearby.length + " other festivals"} in {district} {nearby.length === 1 ? "overlaps" : "overlap"} these dates.</p>
+            <ul class="nearby">{nearby.slice(0, 5).map(({ id, data }) => (
+              <li><a href={festivalUrl(id)}>{data.shrine}</a> <span>{data.village} · {formatDateRange(data.start, data.end)}</span></li>
+            ))}</ul>
+            {nearby.length > 5 && <p><a href={calendarPath + "?view=month&month=" + event.start.slice(0, 7) + "&district=" + event.district + "&day=" + event.start}>See all {nearby.length} in the calendar</a></p>}
+            <a class="calendar-btn" href={whatsAppLink(tripEnquiry(enquiry))} target="_blank" rel="noopener noreferrer">Plan a custom {district} trip <span aria-hidden="true">↗</span></a>
           </section>
         )}
 
@@ -121,34 +208,155 @@ const jsonLd = event.archive?.review ? [] : [festivalEventLd({
         </section>
       </div>
     </div>
+
+    {canEnquire && (
+      <div class="enquiry-bar" data-enhanced hidden>
+        <a href={enquiryHref} data-send target="_blank" rel="noopener noreferrer">Send on WhatsApp <span aria-hidden="true">↗</span></a>
+        <p data-summary></p>
+      </div>
+    )}
   </article>
 </Base>
 
+<script>
+  import { helpOptions, nightLabel, visitEnquiry, whatsAppLink, type Help } from "@/lib/theyyam-enquiry";
+
+  const panel = document.querySelector<HTMLElement>("[data-enquiry]");
+  if (panel) {
+    const { festival = "", shrine = "", district = "", dates = "" } = panel.dataset;
+    const nights = new Set<string>();
+    const help = new Set<Help>();
+    let people = 2;
+    const nightButtons = [...document.querySelectorAll<HTMLButtonElement>("[data-night]")];
+    const helpButtons = [...panel.querySelectorAll<HTMLButtonElement>("[data-help]")];
+    const steps = [...panel.querySelectorAll<HTMLButtonElement>("[data-people-step]")];
+    const count = panel.querySelector<HTMLOutputElement>("[data-people]")!;
+    const startingFrom = panel.querySelector<HTMLInputElement>("[data-starting-from]")!;
+    const message = panel.querySelector<HTMLElement>("[data-message]")!;
+    const sends = [...document.querySelectorAll<HTMLAnchorElement>("[data-send]")];
+    const summary = document.querySelector<HTMLElement>("[data-summary]");
+
+    const toggle = <T,>(set: Set<T>, value: T) => (set.has(value) ? set.delete(value) : set.add(value));
+    const plural = (n: number, one: string, many: string) => n + " " + (n === 1 ? one : many);
+
+    function render() {
+      const text = visitEnquiry({
+        festival, shrine, district, dates, people,
+        nights: [...nights].sort().map(nightLabel),
+        startingFrom: startingFrom.value,
+        help: helpOptions.filter((option) => help.has(option)),
+      });
+      message.textContent = text;
+      for (const link of sends) link.href = whatsAppLink(text);
+      for (const button of nightButtons) button.setAttribute("aria-pressed", String(nights.has(button.dataset.night!)));
+      for (const button of helpButtons) button.setAttribute("aria-pressed", String(help.has(button.dataset.help as Help)));
+      count.textContent = String(people);
+      steps[0].disabled = people <= 1;
+      steps[1].disabled = people >= 40;
+      if (summary) summary.textContent = [nights.size ? plural(nights.size, "night", "nights") : "", plural(people, "person", "people"),
+        help.size ? help.size + " to plan" : ""].filter(Boolean).join(" · ");
+    }
+
+    for (const button of nightButtons) button.addEventListener("click", () => { toggle(nights, button.dataset.night!); render(); });
+    for (const button of helpButtons) button.addEventListener("click", () => { toggle(help, button.dataset.help as Help); render(); });
+    for (const button of steps) button.addEventListener("click", () => {
+      people = Math.min(40, Math.max(1, people + Number(button.dataset.peopleStep)));
+      render();
+    });
+    startingFrom.addEventListener("input", render);
+    render();
+    for (const element of document.querySelectorAll<HTMLElement>("[data-enhanced]")) element.hidden = false;
+    // The bottom bar on phones repeats the panel's button, so hide it while that button is on screen.
+    const bar = document.querySelector<HTMLElement>(".enquiry-bar");
+    if (bar) new IntersectionObserver(([entry]) => bar.classList.toggle("is-quiet", entry.isIntersecting))
+      .observe(panel.querySelector(".enquiry-send")!);
+  }
+</script>
+
 <style>
   .festival-detail { padding-block: 24px 64px; }
-  header { max-width: 52rem; }
-  header { padding-block: 32px 16px; }
+  .detail-head { padding-block: 24px 8px; max-width: 52rem; }
   h1 { margin-block: 4px 8px; font-size: clamp(2.75rem, 6vw, 4.75rem); overflow-wrap: anywhere; }
   .festival-type, .local-name { color: var(--ink-soft); }
   .event-date { margin-top: 16px; color: var(--green); font-weight: 600; font-variant-numeric: tabular-nums; }
   .listing-status { margin-top: 12px; }
-  .detail-layout { display: grid; gap: 20px; }
-  .visit-card { padding: 20px; border: 1px solid var(--calendar-line); border-radius: 12px; background: var(--calendar-card); }
-  .visit-card .location { font-weight: 600; color: var(--calendar-green); }
-  .visit-card p + p { margin-top: 8px; }
-  .visit-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-top: 12px; }
-  @media (min-width: 880px) {
-    .detail-layout { grid-template-columns: minmax(0, 1.65fr) minmax(280px, 1fr); gap: 48px; align-items: start; }
-    .visit-card { grid-column: 2; grid-row: 1; padding: 24px; }
-    .detail-content { grid-column: 1; grid-row: 1; }
+  .programme { margin-top: 16px; padding: 12px 14px; max-width: 60ch; border-radius: var(--r-card); background: var(--cream); color: var(--ink-soft); font-size: .9375rem; }
+  [hidden] { display: none !important; }
+
+  .nights { margin-top: 24px; }
+  .nights > p { font-weight: 600; margin-bottom: 8px; }
+  .night-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); gap: 8px; max-width: 36rem; }
+  .night-tiles button {
+    display: grid; justify-items: center; min-height: 72px; padding: 8px 4px; cursor: pointer;
+    border: 1px solid var(--line); border-radius: var(--r-card); background: var(--white); color: var(--ink);
+    font: inherit; font-size: .75rem; text-transform: uppercase; letter-spacing: .06em;
   }
-  .programme { margin-top: 12px; max-width: 52ch; }
-  section { margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--line); }
-  h2 { margin-bottom: 12px; font-size: 2rem; }
+  .night-tiles b { font-family: var(--display); font-size: 1.9rem; font-weight: 500; line-height: 1.1; letter-spacing: 0; }
+  .night-tiles button[aria-pressed="true"] { background: var(--green); border-color: var(--green); color: var(--white); }
+
+  .enquiry { padding: 24px; border-radius: 12px; background: var(--green); color: var(--on-dark); }
+  .enquiry h2 { margin: 0 0 6px; color: var(--on-dark); font-size: 2rem; }
+  .enquiry-lede { color: var(--on-dark-soft); font-size: .9375rem; }
+  .help-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 16px; }
+  .help-options button {
+    min-height: 52px; padding: 8px 12px; text-align: left; cursor: pointer;
+    border: 1px solid #3d6157; border-radius: var(--r-card); background: transparent; color: var(--on-dark); font: inherit; font-size: .9375rem; font-weight: 500;
+  }
+  .help-options button[aria-pressed="true"] { background: var(--cream); border-color: var(--cream); color: var(--green-deep); }
+  .help-options button[aria-pressed="true"]::before { content: "✓ "; }
+  .enquiry-fields { display: grid; gap: 12px; margin-top: 16px; }
+  .people { display: flex; justify-content: space-between; align-items: center; }
+  .stepper { display: flex; align-items: center; border: 1px solid #3d6157; border-radius: var(--r-pill); }
+  .stepper button { width: 44px; height: 44px; border: 0; background: transparent; color: var(--on-dark); font-size: 1.25rem; cursor: pointer; }
+  .stepper button:disabled { opacity: .45; cursor: default; }
+  .stepper output { min-width: 28px; text-align: center; font-weight: 600; }
+  .enquiry label { display: grid; gap: 6px; font-size: .9375rem; }
+  .enquiry input { min-height: 44px; padding: 8px 12px; border: 1px solid #3d6157; border-radius: var(--r-input); background: var(--green-deep); color: var(--on-dark); font: inherit; }
+  .enquiry input::placeholder { color: #a9b5ad; }
+  .preview summary { min-height: 44px; display: flex; align-items: center; color: #e3c48d; cursor: pointer; }
+  .preview p { padding: 12px 14px; border-radius: 10px 10px 10px 2px; background: var(--white); color: var(--ink); font-size: .875rem; white-space: pre-line; }
+  .enquiry-send {
+    display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 16px; min-height: 52px;
+    border-radius: var(--r-pill); background: var(--gold); color: var(--green-deep); font-weight: 600; text-decoration: none;
+  }
+  .enquiry-send:hover { background: #d8b06c; }
+  .enquiry-note { margin-top: 10px; color: var(--on-dark-soft); font-size: .8125rem; text-align: center; }
+  .enquiry :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+  .visit-card { padding: 20px; border: 1px solid var(--calendar-line); border-radius: 12px; background: var(--calendar-card); }
+  .location { font-weight: 600; color: var(--calendar-green); }
+  .visit-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-top: 12px; }
+  .steps { display: grid; gap: 16px; padding: 0; list-style: none; counter-reset: step; }
+  .steps li { display: grid; gap: 2px; padding-left: 44px; position: relative; counter-increment: step; }
+  .steps li::before { content: counter(step); position: absolute; left: 0; top: -4px; font-family: var(--display); font-size: 2rem; line-height: 1; color: var(--terracotta); }
+  .steps span { color: var(--ink-soft); }
+  .forms { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin-top: 12px; list-style: none; }
+  .forms li { padding: 6px 12px; border: 1px solid var(--line); border-radius: var(--r-pill); }
+  .nearby { margin-block: 12px 16px; padding: 0; list-style: none; }
+  .nearby li { display: grid; padding-block: 10px; border-top: 1px solid var(--line); }
+  .nearby span { color: var(--ink-soft); font-size: .875rem; }
+  .enquiry-bar {
+    position: sticky; bottom: 0; z-index: 5; margin-inline: calc(var(--gutter) * -1); margin-top: 24px;
+    padding: 10px var(--gutter) 12px; background: var(--white); border-top: 1px solid var(--line); text-align: center;
+  }
+  .enquiry-bar.is-quiet { visibility: hidden; }
+  .enquiry-bar a { display: flex; align-items: center; justify-content: center; min-height: 48px; border-radius: var(--r-pill); background: var(--gold); color: var(--green-deep); font-weight: 600; text-decoration: none; }
+  .enquiry-bar p { margin-top: 4px; font-size: .8125rem; color: var(--ink-muted); }
+
+  .detail-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  @media (min-width: 880px) {
+    .detail-layout { grid-template-columns: minmax(0, 1.65fr) minmax(320px, 1fr); column-gap: 48px; align-items: start; }
+    .detail-head { grid-column: 1; grid-row: 1; }
+    .enquiry, .visit-card { grid-column: 2; grid-row: 1 / span 2; position: sticky; top: 24px; }
+    .detail-content { grid-column: 1; grid-row: 2; }
+    .enquiry-bar { display: none; }
+  }
+  .detail-content section { margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--line); }
+  .detail-content h2 { margin-bottom: 12px; font-size: 2rem; }
   section p + p { margin-top: 4px; }
   dl { margin: 0; }
   dl div + div { margin-top: 12px; }
   dt { font-weight: 600; }
   dd { margin: 0; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
-  ul { padding-inline-start: 20px; }
+  section > ul:not(.forms, .nearby) { padding-inline-start: 20px; }
 </style>

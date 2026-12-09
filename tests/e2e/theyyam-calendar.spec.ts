@@ -48,13 +48,12 @@ test("maps the filtered festival area and offers directions and WhatsApp plannin
   await page.getByRole("link", { name: "Kammadam Bhagavathy Temple", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Sources", exact: true })).toBeVisible();
   await expect(page.getByText("Awaiting committee confirmation", { exact: true })).toHaveCount(0);
-  const chat = new URL((await page.getByRole("link", { name: "Plan on WhatsApp" }).getAttribute("href"))!);
+  const chat = new URL((await page.getByRole("link", { name: "Send enquiry on WhatsApp" }).getAttribute("href"))!);
   expect(chat.origin + chat.pathname).toBe("https://wa.me/917994156854");
   expect(chat.searchParams.get("text")).toMatch(/^Hi VERV team,/);
-  expect(chat.searchParams.get("text")).toContain("Kammadam Bhagavathy Temple");
   const selectedFestival = (await page.locator(".festival-type").innerText()).split(" · ")[0];
   const selectedDates = await page.locator(".event-date").innerText();
-  expect(chat.searchParams.get("text")).toContain(`could you plan a trip for us around ${selectedFestival} at Kammadam Bhagavathy Temple in Kasaragod (${selectedDates})?`);
+  expect(chat.searchParams.get("text")).toContain(`we’d like to visit Kammadam Bhagavathy Temple in Kasaragod for the ${selectedFestival} (${selectedDates})`);
   expect(chat.searchParams.get("text")).toContain("we’d like to discuss other dates");
   expect(chat.searchParams.get("text")).toContain("Group size:");
 });
@@ -153,4 +152,39 @@ test("month and district pages list their own dates", async ({ page }) => {
   expect(starts.every(([start, end]) => start <= "2027-01-31" && end >= "2027-01-01")).toBe(true);
   await page.goto("/theyyam-calendar/kasaragod");
   await expect(page.locator('[data-festival]:not([data-district="kasaragod"])')).toHaveCount(0);
+});
+
+test("opens on the current month, shades busy days and offers that night on WhatsApp", async ({ page }) => {
+  await page.clock.setFixedTime(new Date("2026-12-08T09:00:00Z"));
+  await page.goto("/theyyam-calendar");
+  await expect(page.getByRole("heading", { name: "December 2026", exact: true })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Month", exact: true })).toHaveAttribute("aria-pressed", "true");
+  const today = page.getByRole("button", { name: /^Tuesday 8 December 2026,/ });
+  await expect(today).toHaveAttribute("aria-pressed", "true");
+  const busy = await page.locator("[data-month-grid] [data-heat]").evaluateAll((days) => days.map((day) => day.getAttribute("data-heat")));
+  expect(busy.some((heat) => heat !== "0")).toBe(true);
+  const night = page.getByRole("link", { name: "Plan this night on WhatsApp" });
+  const text = new URL((await night.getAttribute("href"))!).searchParams.get("text");
+  expect(text).toContain("on Tue 8 Dec");
+  await page.getByRole("button", { name: "Upcoming" }).click();
+  await expect(page).toHaveURL(/view=list/);
+  await expect(page.locator("[data-month-panel]")).toBeHidden();
+});
+
+test("builds the festival enquiry from the nights and help chosen", async ({ page }) => {
+  await page.goto("/theyyam-calendar/archive-elayavoor-sri-muchilott-bhagavathi-kshethram-2026-12-11");
+  await expect(page.getByText(/VERV Travel, our on-ground team in Kannur/)).toBeVisible();
+  await expect(page.getByText(/Nothing is booked until the temple authorities confirm the dates/)).toBeVisible();
+  await page.getByRole("button", { name: /^Sat 12/ }).click();
+  await page.getByRole("button", { name: "Stay", exact: true }).click();
+  await page.getByRole("button", { name: "Storyteller / guide" }).click();
+  await page.getByRole("button", { name: "More people" }).click();
+  await page.getByLabel("Starting from").fill("Bengaluru");
+  const text = new URL((await page.getByRole("link", { name: "Send enquiry on WhatsApp" }).getAttribute("href"))!).searchParams.get("text")!;
+  expect(text).toMatch(/^Hi VERV team, we’d like to visit Elayavoor Sri Muchilott Bhagavathi Kshethram in Kannur/);
+  expect(text).toContain("Nights: Sat 12 Dec");
+  expect(text).toContain("Group size: 3");
+  expect(text).toContain("Starting from: Bengaluru");
+  expect(text).toContain("I’d like help with: stay, a storyteller / guide");
+  await expect(page.getByRole("button", { name: /^Sat 12/ })).toHaveAttribute("aria-pressed", "true");
 });

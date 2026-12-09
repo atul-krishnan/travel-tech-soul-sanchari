@@ -1,0 +1,52 @@
+---
+import CalendarHub from "@/components/theyyam/CalendarHub.astro";
+import { districts, getFestivals } from "@/lib/theyyam";
+import { formatCalendarMonth, todayInIndia } from "@/lib/theyyam-dates";
+import { calendarPath, districtPath, listJoin, season, seasonFaq, seasonMonths, topLocalities, type DistrictPage } from "@/lib/theyyam-hubs";
+
+interface Props {
+  district: DistrictPage;
+  seoTitle: string;
+  description: string;
+  /** One or two sentences about the district, written for the page. */
+  lede: string;
+  faqs: { question: string; answer: string }[];
+}
+
+const { district, seoTitle, description, lede, faqs } = Astro.props;
+const name = districts[district];
+const today = todayInIndia();
+const all = (await getFestivals())
+  .filter(({ data }) => data.district === district)
+  .sort((a, b) => a.data.start.localeCompare(b.data.start) || a.data.shrine.localeCompare(b.data.shrine));
+const festivals = all.filter(({ data }) => data.end >= today);
+const months = seasonMonths(all.map(({ data }) => data));
+const places = topLocalities(all.map(({ data }) => data), 5);
+const path = districtPath(district);
+const title = name + " Theyyam calendar " + season;
+const crumbs = [
+  { name: "Home", href: "/" },
+  { name: "Theyyam calendar", href: calendarPath },
+  { name: name, href: path },
+];
+---
+
+<CalendarHub
+  title={title}
+  seoTitle={seoTitle}
+  description={description}
+  eyebrow={"North Malabar · " + name + " district"}
+  path={path}
+  crumbs={crumbs}
+  festivals={festivals}
+  today={today}
+  mode="upcoming"
+  listHeading={"Upcoming Theyyam dates in " + name}
+  emptyText={"No more festivals are listed in " + name + " this season."}
+  faqs={[...faqs, seasonFaq]}
+>
+  <Fragment slot="intro">
+    <p>{lede}</p>
+    <p>Our calendar lists {all.length} festivals in {name} district for the {season} season, from {formatCalendarMonth(months[0])} to {formatCalendarMonth(months.at(-1)!)}. The places with the most listings are {listJoin(places)}.</p>
+  </Fragment>
+</CalendarHub>

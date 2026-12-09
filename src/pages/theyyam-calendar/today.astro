@@ -1,0 +1,54 @@
+---
+import CalendarHub from "@/components/theyyam/CalendarHub.astro";
+import { getFestivals } from "@/lib/theyyam";
+import { formatCalendarDay, todayInIndia } from "@/lib/theyyam-dates";
+import { calendarPath, seasonFaq, todayPath, upcoming } from "@/lib/theyyam-hubs";
+
+const today = todayInIndia();
+const festivals = upcoming(
+  (await getFestivals()).map((entry) => ({ ...entry, start: entry.data.start, end: entry.data.end })),
+  today,
+  30,
+).sort((a, b) => a.start.localeCompare(b.start) || a.data.shrine.localeCompare(b.data.shrine));
+const onToday = festivals.filter(({ start }) => start <= today).length;
+const title = "Theyyam today";
+const crumbs = [
+  { name: "Home", href: "/" },
+  { name: "Theyyam calendar", href: calendarPath },
+  { name: "Today", href: todayPath },
+];
+const faqs = [
+  {
+    question: "Where can I see Theyyam today?",
+    answer: "The list on this page shows every festival in our calendar that runs today, tomorrow or this weekend in Kannur and Kasaragod, with sources and a map link for each. At the Muthappan temple in Parassinikadavu, Theyyam is part of every day.",
+  },
+  {
+    question: "Does a listing mean the Theyyam happens all day?",
+    answer: "No. A festival can run over several days, with each Theyyam form appearing at particular times, often at night or before dawn. Check the ritual times with the kavu before you travel.",
+  },
+  {
+    question: "Can visitors attend?",
+    answer: "Visitor access is decided by each kavu. Listings marked Visitors welcome were confirmed with the committee; for the rest, ask before you go, dress modestly and stand back during the ritual.",
+  },
+  seasonFaq,
+];
+---
+
+<CalendarHub
+  title={title}
+  seoTitle="Theyyam Today: Festivals in Kannur and Kasaragod"
+  description="Where to see Theyyam today, tomorrow and this weekend in Kannur and Kasaragod, with shrine locations, sources and visiting tips. Updated through the season."
+  eyebrow="North Malabar · Today, tomorrow, this weekend"
+  path={todayPath}
+  crumbs={crumbs}
+  festivals={festivals}
+  today={today}
+  mode="today"
+  listHeading="Today and the next 30 days"
+  emptyText="No festivals are listed for today or the next 30 days."
+  faqs={faqs}
+>
+  <Fragment slot="intro">
+    <p><span data-count-today>{onToday === 1 ? "1 festival is" : onToday + " festivals are"}</span> listed for today, {formatCalendarDay(today)}, in our Theyyam calendar for Kannur and Kasaragod. Listings running today, tomorrow and this weekend are marked, followed by the rest of the next 30 days.</p>
+  </Fragment>
+</CalendarHub>

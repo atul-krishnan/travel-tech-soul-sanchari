@@ -150,6 +150,8 @@ const resources = defineCollection({
     type: z.enum(["checklist", "sheet", "guide"]),
     format: z.string(),
     description: z.string(),
+    /** Search-intent <title> text, when the card title is not what people search for. */
+    seoTitle: z.string().optional(),
     /** Meta description; the short `description` stays on cards and as the dek. */
     seoDescription: z.string().optional(),
     /** Path under /public of the downloadable file, once it exists. */

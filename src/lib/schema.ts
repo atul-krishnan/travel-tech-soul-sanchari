@@ -124,3 +124,66 @@ export function touristDestinationLd(input: DestinationInput, base: string | URL
     image: abs(input.image, base),
   };
 }
+
+export interface EventInput {
+  name: string;
+  description: string;
+  url: string;
+  start: string;
+  end: string;
+  status: "scheduled" | "changed" | "cancelled";
+  shrine: string;
+  locality: string;
+  district: string;
+}
+
+const eventStatus = {
+  scheduled: "https://schema.org/EventScheduled",
+  changed: "https://schema.org/EventRescheduled",
+  cancelled: "https://schema.org/EventCancelled",
+} as const;
+
+/** A festival at a shrine. Dates are whole days in India; times live on the page, not here, because most sources give none. */
+export function festivalEventLd(input: EventInput, base: string | URL) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Event",
+    name: input.name,
+    description: input.description,
+    url: abs(input.url, base),
+    startDate: input.start,
+    endDate: input.end,
+    eventStatus: eventStatus[input.status],
+    eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+    location: {
+      "@type": "Place",
+      name: input.shrine,
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: input.locality,
+        addressRegion: input.district + ", Kerala",
+        addressCountry: "IN",
+      },
+    },
+  };
+}
+
+/** An ordered list of pages, for calendar landing pages. */
+export function itemListLd(name: string, items: { name: string; url: string }[], base: string | URL) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name,
+    numberOfItems: items.length,
+    itemListElement: items.map((item, i) => ({ "@type": "ListItem", position: i + 1, name: item.name, url: abs(item.url, base) })),
+  };
+}
+
+/** FAQPage markup. Google shows FAQ rich results only for a few site types now, but AI answers still read it. */
+export function faqLd(faqs: { question: string; answer: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.question, acceptedAnswer: { "@type": "Answer", text: f.answer } })),
+  };
+}

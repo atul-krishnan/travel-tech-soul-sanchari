@@ -37,6 +37,15 @@ function readEntries(dir) {
     });
 }
 
+const MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"];
+/** "2026-12" → "2027-01" @param {string} m */
+const nextMonth = (m) => {
+  const [y, n] = m.split("-").map(Number);
+  return n === 12 ? `${y + 1}-01` : `${y}-${String(n + 1).padStart(2, "0")}`;
+};
+/** Same URL as monthPath() in src/lib/theyyam-hubs.ts. @param {string} m */
+export const monthPagePath = (m) => `/theyyam-calendar/${m.slice(0, 4)}/${MONTHS[Number(m.slice(5, 7)) - 1]}`;
+
 /** @param {(string | undefined)[]} dates */
 const newest = (dates) => dates.filter(Boolean).sort().at(-1);
 
@@ -59,10 +68,15 @@ export function sitemapData(root) {
   const stories = storyEntries.filter((s) => !s.noindex);
   const hidden = storyEntries.filter((s) => s.noindex).map((s) => `/blog/${s.slug}`);
   const calendar = join(content, "theyyam");
+  /** @type {Map<string, number>} listings per month, to keep thin month pages (noindex under 3) out */
+  const perMonth = new Map();
   for (const file of readdirSync(calendar).filter((name) => name.endsWith(".json"))) {
     const festival = JSON.parse(readFileSync(join(calendar, file), "utf8"));
     if (!festival.approval && (festival.archive || !festival.publishLead)) hidden.push(`/theyyam-calendar/${file.slice(0, -5)}`);
+    if (!festival.approval && !festival.publishLead) continue;
+    for (let m = festival.start.slice(0, 7); m <= festival.end.slice(0, 7); m = nextMonth(m)) perMonth.set(m, (perMonth.get(m) ?? 0) + 1);
   }
+  for (const [m, count] of perMonth) if (count < 3) hidden.push(monthPagePath(m));
   const resources = readEntries(join(content, "resources"));
   const destinations = readEntries(join(content, "destinations"));
   const prompts = readEntries(join(content, "prompts"));

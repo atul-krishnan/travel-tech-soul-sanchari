@@ -5,6 +5,7 @@ import Breadcrumbs from "@/components/Breadcrumbs.astro";
 import CorrectionForm from "@/components/forms/CorrectionForm.astro";
 import { calendarPath, districts, festivalMaps, festivalStatus, festivalUrl, getFestivals, planningWhatsApp, type Festival } from "@/lib/theyyam";
 import { formatDate, formatDateRange, formatRitualTime } from "@/lib/theyyam-dates";
+import { festivalEventLd } from "@/lib/schema";
 
 export async function getStaticPaths() {
   return (await getFestivals()).map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
@@ -30,9 +31,21 @@ const maps = festivalMaps(event);
 const allowMap = event.status !== "cancelled" && event.approval?.visitors !== "restricted";
 const schedule = [...event.schedule].sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
 const changes = [...event.changes].sort((a, b) => b.date.localeCompare(a.date));
+// Event markup only where the dates are not flagged for review by the source.
+const jsonLd = event.archive?.review ? [] : [festivalEventLd({
+  name: title,
+  description,
+  url,
+  start: event.start,
+  end: event.end,
+  status: event.status,
+  shrine: event.shrine,
+  locality: event.village,
+  district: districts[event.district],
+}, Astro.site!)];
 ---
 
-<Base title={title} seoTitle={seoTitle} description={description} breadcrumbs={crumbs} noindex={!event.approval && (Boolean(event.archive) || !event.publishLead)}>
+<Base title={title} seoTitle={seoTitle} description={description} breadcrumbs={crumbs} jsonLd={jsonLd} noindex={!event.approval && (Boolean(event.archive) || !event.publishLead)}>
   <article class="container festival-detail">
     <Breadcrumbs items={crumbs} />
     <header>

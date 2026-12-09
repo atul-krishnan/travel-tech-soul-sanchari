@@ -1,0 +1,36 @@
+---
+// One festival in a calendar list. The data-* attributes drive the filters on
+// /theyyam-calendar and the labels on /theyyam-calendar/today.
+import { districts, festivalMaps, festivalStatus, festivalUrl, type Festival } from "@/lib/theyyam";
+import { formatDateRange } from "@/lib/theyyam-dates";
+
+interface Props {
+  festival: Festival;
+  today: string;
+  /** Hide listings that ended before `today` (the browser re-checks on load). */
+  hidePast?: boolean;
+  /** Heading level for the shrine name. */
+  level?: "h2" | "h3";
+}
+
+const { festival: { id, data: festival }, today, hidePast = true, level = "h3" } = Astro.props;
+const status = festivalStatus(festival);
+const maps = festivalMaps(festival);
+const allowMap = festival.status !== "cancelled" && festival.approval?.visitors !== "restricted";
+const Heading = level;
+---
+
+<li id={"festival-" + id} data-festival data-start={festival.start} data-end={festival.end} data-district={festival.district}
+    data-status={festival.status} data-date-review={festival.archive?.review ? "true" : undefined} data-mappable={allowMap ? "true" : "false"} hidden={hidePast && festival.end < today}>
+  <p class="date">{formatDateRange(festival.start, festival.end)}<span class="when" data-when hidden></span></p>
+  <div class="festival-copy">
+    <p class="festival-name">{festival.festival} · {districts[festival.district]}</p>
+    <Heading><a href={festivalUrl(id)}>{festival.shrine}</a></Heading>
+    <p class="locality">{festival.village}</p>
+    <div class="festival-actions">
+      {status && <span class="listing-status" data-tone={status.tone}>{status.label}</span>}
+      <a class="calendar-link" href={festivalUrl(id) + "#source-heading"} aria-label={"Sources for " + festival.shrine}>Sources</a>
+      {allowMap && <a class="calendar-link" href={maps.href} aria-label={maps.label + " for " + festival.shrine} target="_blank" rel="noopener noreferrer">{maps.label} <span aria-hidden="true">↗</span></a>}
+    </div>
+  </div>
+</li>

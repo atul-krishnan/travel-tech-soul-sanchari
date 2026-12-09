@@ -1,9 +1,10 @@
 import { getCollection, type CollectionEntry } from "astro:content";
 import { socials } from "./site";
 import { formatDateRange } from "./theyyam-dates";
+import { calendarPath } from "./theyyam-hubs";
 
 export const districts = { kannur: "Kannur", kasaragod: "Kasaragod", kozhikode: "Kozhikode" } as const;
-export const calendarPath = "/theyyam-calendar";
+export { calendarPath };
 export type Festival = CollectionEntry<"theyyam">;
 type FestivalData = Festival["data"];
 

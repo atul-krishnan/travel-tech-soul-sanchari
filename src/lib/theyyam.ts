@@ -1,5 +1,5 @@
 import { getCollection, type CollectionEntry } from "astro:content";
-import { socials } from "./site";
+import { visitEnquiry, whatsAppLink } from "./theyyam-enquiry";
 import { formatDateRange } from "./theyyam-dates";
 import { calendarPath } from "./theyyam-hubs";
 
@@ -35,10 +35,6 @@ export function festivalMaps(event: FestivalData) {
 }
 
 export function planningWhatsApp(event?: FestivalData) {
-  const link = new URL(socials.find(({ label }) => label === "WhatsApp")!.href);
-  const text = event
-    ? `Hi VERV team, could you plan a trip for us around ${event.festival} at ${event.shrine} in ${districts[event.district]} (${formatDateRange(event.start, event.end)})? If those dates don’t work, we’d like to discuss other dates.\n\nGroup size: ___\nStarting from: ___\nI’d like help with: ___`
-    : "Hi VERV team, I’d like help planning a Theyyam trip in Kannur or Kasaragod. I’m interested in dates from the calendar or a trip on my own dates.\n\nTravel date(s) or month: ___\nGroup size: ___\nStarting from: ___\nI’d like help with: ___";
-  link.searchParams.set("text", text);
-  return link.href;
+  if (event) return whatsAppLink(visitEnquiry({ festival: event.festival, shrine: event.shrine, district: districts[event.district], dates: formatDateRange(event.start, event.end) }));
+  return whatsAppLink("Hi VERV team, I’d like help planning a Theyyam trip in Kannur or Kasaragod. I’m interested in dates from the calendar or a trip on my own dates.\n\nTravel date(s) or month: ___\nGroup size: ___\nStarting from: ___\nI’d like help with: ___");
 }

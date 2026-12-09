@@ -21,12 +21,18 @@ Trends gives relative numbers, not searches. To compare terms across separate Tr
 | Theyyam | theyyam calendar | 1.6 | Nov, then Feb |
 | Theyyam | theyyam festival | 1.3 | Feb–Mar |
 | Theyyam | gulikan theyyam | 0.5 | |
+| Theyyam | gulikan | 5.3 | Added 9 Dec 2026; the bare name is searched far more than "gulikan theyyam" |
 | Theyyam | muchilottu bhagavathi | 0.4 | |
 | Theyyam | pottan theyyam | 0.4 | |
 | Theyyam | kathivanoor veeran | 0.3 | |
 | Theyyam | theyyam today, theyyam near me, kasaragod theyyam, payyanur theyyam, theyyam december/january, what is theyyam, theyyam photography, theyyam tour, vishnumoorthi theyyam, perumkaliyattam | under 0.2 | Too small for Trends; autocomplete shows they are searched |
 | Kerala | kerala temple | 287 | |
 | Kerala | kannur tourist places | 20 | |
+| Kerala | kannur beach | 52.5 | Added 9 Dec 2026 |
+| Kerala | muzhappilangad beach | 14.3 | Added 9 Dec 2026 |
+| Kerala | payyambalam beach | 12 | Added 9 Dec 2026 |
+| Kerala | thalassery biryani | 9.1 | Added 9 Dec 2026 |
+| Kerala | st angelo fort, dharmadam island | under 1 | Added 9 Dec 2026 |
 | Kerala | kerala temple dress code | 0 | Too small for Trends |
 | Inner journeys | vipassana | 325 | December |
 | Inner journeys | pranayama | 253 | January |
@@ -72,3 +78,11 @@ Average interest by calendar month for "theyyam" (5 years, India; the peak month
 4. **Inner journeys is the biggest cluster overall:** vipassana (325), pranayama (253), ashtanga yoga (52), ashram stay (45), yoga retreat (36). We have no pranayama-led page beyond the beginners' guide, and no ashram-stay page beyond the etiquette and packing list. Both are candidates.
 5. **"sri lanka from india" (94) and "srinagar to pahalgam distance" (45) are larger than they looked** in Search Console. The P1 Sri Lanka rewrite (done) and the Srinagar–Pahalgam answer box (P2) matter more than expected.
 6. **"kerala temple" (287) is big;** the dress-code long tail is too small for Trends but appears in autocomplete. The Kerala temples guide and the etiquette resource should both answer the dress code.
+
+## 9 December 2026: three new stories
+
+A second pull, same anchor and method, picked three topics:
+
+- **Kannur beaches** ("kannur beach" 52.5, "muzhappilangad beach" 14.3, "payyambalam beach" 12): [kannur-beaches-guide](/blog/kannur-beaches-guide). We had no Kannur page that was not about Theyyam.
+- **Theyyam forms** ("gulikan" 5.3): [theyyam-forms-you-will-see-this-season](/blog/theyyam-forms-you-will-see-this-season), built on a count of the forms named in our own calendar listings.
+- **Thalassery biryani** (9.1): [thalassery-biryani-guide](/blog/thalassery-biryani-guide), the Kerala topic. "kerala food" (5,225) and "onam" (33,525) are far bigger but too broad, and Onam is an August–September search.

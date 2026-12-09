@@ -1,0 +1,26 @@
+# Rebuilds the site every morning in India so date-based pages (the Theyyam
+# calendar's Today page, "upcoming" lists) are current for search engines and
+# for visitors without JavaScript. The browser already re-checks dates on load.
+#
+# Setup: in Vercel, Project → Settings → Git → Deploy Hooks, create a hook for
+# the production branch, then add its URL as the repository secret
+# VERCEL_DEPLOY_HOOK_URL. Without the secret this job does nothing.
+name: Daily rebuild
+
+on:
+  schedule:
+    - cron: "35 0 * * *" # 06:05 IST
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Trigger the Vercel deploy hook
+        env:
+          HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK_URL }}
+        run: |
+          if [ -z "$HOOK" ]; then echo "VERCEL_DEPLOY_HOOK_URL is not set; skipping."; exit 0; fi
+          curl -fsS -X POST "$HOOK" > /dev/null

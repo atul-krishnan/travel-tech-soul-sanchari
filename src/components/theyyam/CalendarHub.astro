@@ -1,0 +1,132 @@
+---
+// Shared layout for the calendar's landing pages (/theyyam-calendar/today,
+// /theyyam-calendar/2027/january, /theyyam-calendar/kannur). Each page passes
+// its own listings and words; the list, FAQ and JSON-LD are built here.
+import Base, { type Crumb } from "@/layouts/Base.astro";
+import "@/styles/theyyam-calendar.css";
+import Breadcrumbs from "@/components/Breadcrumbs.astro";
+import CalendarNav from "@/components/theyyam/CalendarNav.astro";
+import FestivalItem from "@/components/theyyam/FestivalItem.astro";
+import { festivalUrl, planningWhatsApp, type Festival } from "@/lib/theyyam";
+import { faqLd, itemListLd } from "@/lib/schema";
+
+interface Props {
+  title: string;
+  seoTitle: string;
+  description: string;
+  eyebrow: string;
+  path: string;
+  crumbs: Crumb[];
+  festivals: Festival[];
+  today: string;
+  /** "today" labels each listing Today / Tomorrow / This weekend; "upcoming" hides past listings; "archive" shows everything. */
+  mode: "today" | "upcoming" | "archive";
+  listHeading: string;
+  emptyText: string;
+  faqs: { question: string; answer: string }[];
+  noindex?: boolean;
+}
+
+const { title, seoTitle, description, eyebrow, path, crumbs, festivals, today, mode, listHeading, emptyText, faqs, noindex = false } = Astro.props;
+const jsonLd = [
+  itemListLd(title, festivals.map(({ id, data }) => ({ name: data.festival + " at " + data.shrine, url: festivalUrl(id) })), Astro.site!),
+  ...(faqs.length ? [faqLd(faqs)] : []),
+];
+const hidePast = mode !== "archive";
+---
+
+<Base title={title} seoTitle={seoTitle} description={description} breadcrumbs={crumbs} jsonLd={jsonLd} noindex={noindex}>
+  <div class="calendar-page" data-hub={mode} data-build-today={today}>
+    <div class="container calendar-intro">
+      <Breadcrumbs items={crumbs} />
+      <section class="calendar-hero hub-hero" aria-labelledby="hub-title">
+        <div class="hero-copy">
+          <p class="season">{eyebrow}</p>
+          <h1 id="hub-title">{title}</h1>
+          <slot name="intro" />
+          <div class="hero-actions">
+            <a class="calendar-btn" href="#festival-dates">See the dates</a>
+            <a class="calendar-link" href={planningWhatsApp()} rel="noopener noreferrer" target="_blank">Plan on WhatsApp <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </section>
+      <CalendarNav current={path} />
+    </div>
+
+    <section id="festival-dates" class="container agenda" aria-labelledby="agenda-heading">
+      <div class="agenda-heading">
+        <h2 id="agenda-heading" class="h-section">{listHeading}</h2>
+        <p>A date range does not mean a ritual takes place every day. Check dates, ritual times and visitor access with the kavu before you travel.</p>
+      </div>
+      <p class="empty" data-empty hidden={festivals.some(({ data }) => !hidePast || data.end >= today)}>{emptyText} <a href="/theyyam-calendar">See all listed dates</a>.</p>
+      <ol class="festival-list">
+        {festivals.map((festival) => <FestivalItem festival={festival} today={today} hidePast={hidePast} />)}
+      </ol>
+    </section>
+
+    {faqs.length > 0 && (
+      <section class="container section hub-faq" aria-labelledby="faq-heading">
+        <h2 id="faq-heading" class="h-section">Questions</h2>
+        <dl>
+          {faqs.map(({ question, answer }) => (
+            <div><dt>{question}</dt><dd>{answer}</dd></div>
+          ))}
+        </dl>
+      </section>
+    )}
+
+    <section class="container visit-panel" aria-labelledby="visit-panel-heading">
+      <div class="visit-copy hub-visit">
+        <h2 id="visit-panel-heading" class="h-section">Before you visit a kavu</h2>
+        <p>Check whether visitors are welcome and when the ritual begins. Dress modestly, stand back during the ritual, and ask before taking photos.</p>
+        <div class="hero-actions">
+          <a class="calendar-btn" href="/blog/how-to-watch-a-theyyam-with-respect">Read the etiquette guide</a>
+          <a class="calendar-link" href="/blog/theyyam-every-day-parassinikkadavu-muthappan">Theyyam every day at Parassinikadavu <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+  </div>
+</Base>
+
+<script>
+  import { todayInIndia } from "@/lib/theyyam-dates";
+  import { whenLabel } from "@/lib/theyyam-hubs";
+
+  // The page is built ahead of time, so re-check each listing against today's date in India.
+  const hub = document.querySelector<HTMLElement>("[data-hub]");
+  if (hub && hub.dataset.hub !== "archive") {
+    const today = todayInIndia();
+    const labels = { today: "Today", tomorrow: "Tomorrow", weekend: "This weekend", later: "" };
+    let shown = 0;
+    for (const item of hub.querySelectorAll<HTMLElement>("[data-festival]")) {
+      const start = item.dataset.start!;
+      const end = item.dataset.end!;
+      item.hidden = end < today;
+      if (!item.hidden) shown++;
+      if (hub.dataset.hub === "today" && !item.hidden) {
+        const tag = item.querySelector<HTMLElement>("[data-when]");
+        const label = labels[whenLabel({ start, end }, today)];
+        if (tag) {
+          tag.textContent = label;
+          tag.hidden = !label;
+        }
+      }
+    }
+    const empty = hub.querySelector<HTMLElement>("[data-empty]");
+    if (empty) empty.hidden = shown > 0;
+    for (const count of hub.querySelectorAll<HTMLElement>("[data-count-today]")) {
+      const n = [...hub.querySelectorAll<HTMLElement>("[data-festival]")].filter((item) => !item.hidden && item.dataset.start! <= today).length;
+      count.textContent = n === 1 ? "1 festival is" : n + " festivals are";
+    }
+  }
+</script>
+
+<style>
+  .hub-hero { display: block; }
+  .hub-hero :global(.hero-copy > p:not(.season)) { max-width: 60ch; }
+  .hub-faq { padding-block: 0 48px; }
+  .hub-faq dl { display: grid; gap: 16px; max-width: 70ch; }
+  .hub-faq dt { font-weight: 600; color: var(--calendar-green); }
+  .hub-faq dd { margin: 4px 0 0; color: var(--ink-soft); }
+  .hub-visit { border-radius: 12px; }
+</style>

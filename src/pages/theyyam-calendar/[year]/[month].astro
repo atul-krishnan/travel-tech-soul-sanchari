@@ -1,0 +1,61 @@
+---
+import CalendarHub from "@/components/theyyam/CalendarHub.astro";
+import { districts, getFestivals, type Festival } from "@/lib/theyyam";
+import { formatCalendarMonth, todayInIndia } from "@/lib/theyyam-dates";
+import { calendarPath, inMonth, listJoin, monthParams, monthPath, seasonFaq, seasonMonths, topLocalities } from "@/lib/theyyam-hubs";
+
+export async function getStaticPaths() {
+  const festivals = await getFestivals();
+  const dated = festivals.map((entry) => ({ entry, start: entry.data.start, end: entry.data.end }));
+  return seasonMonths(dated).map((month) => ({
+    params: monthParams(month),
+    props: { month, festivals: inMonth(dated, month).map(({ entry }) => entry) },
+  }));
+}
+
+const { month, festivals: unsorted } = Astro.props as { month: string; festivals: Festival[] };
+const festivals = [...unsorted].sort((a, b) => a.data.start.localeCompare(b.data.start) || a.data.shrine.localeCompare(b.data.shrine));
+const today = todayInIndia();
+const label = formatCalendarMonth(month);
+const path = monthPath(month);
+const counts = Object.entries(districts)
+  .map(([key, name]) => ({ name, count: festivals.filter(({ data }) => data.district === key).length }))
+  .filter(({ count }) => count > 0);
+const places = topLocalities(festivals.map(({ data }) => data), 5);
+const past = month < today.slice(0, 7);
+const districtNames = listJoin(counts.map(({ name }) => name));
+const title = "Theyyam calendar " + label;
+const crumbs = [
+  { name: "Home", href: "/" },
+  { name: "Theyyam calendar", href: calendarPath },
+  { name: label, href: path },
+];
+const faqs = [
+  {
+    question: "How many Theyyam festivals are there in " + label + "?",
+    answer: "Our calendar lists " + festivals.length + " for " + label + ": " + listJoin(counts.map(({ name, count }) => count + " in " + name)) + ". A festival that runs across the end of a month appears in both months.",
+  },
+  seasonFaq,
+];
+---
+
+<CalendarHub
+  title={title}
+  seoTitle={"Theyyam Calendar " + label + ": " + (counts.length > 1 ? "Kannur & Kasaragod" : counts[0].name) + " Dates"}
+  description={"Theyyam festival dates for " + label + " in " + districtNames + ": " + festivals.length + " listings with shrine locations, sources and visiting tips."}
+  eyebrow={"North Malabar · " + label}
+  path={path}
+  crumbs={crumbs}
+  festivals={festivals}
+  today={today}
+  mode="archive"
+  listHeading={"Theyyam dates in " + label}
+  emptyText={"No festivals are listed for " + label + "."}
+  faqs={faqs}
+  noindex={festivals.length < 3}
+>
+  <Fragment slot="intro">
+    <p>{past ? "Our calendar listed" : "Our calendar lists"} {festivals.length} Theyyam {festivals.length === 1 ? "festival" : "festivals"} in {label}, in {districtNames}. The places with the most listings are {listJoin(places)}.</p>
+    {past && <p>This month has passed. The dates stay here as a record; see the <a href={calendarPath + "/today"}>Today page</a> for what is on now.</p>}
+  </Fragment>
+</CalendarHub>

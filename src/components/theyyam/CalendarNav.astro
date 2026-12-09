@@ -1,0 +1,48 @@
+---
+// Links between the calendar's landing pages: today, each season month, each district.
+import { getFestivals } from "@/lib/theyyam";
+import { calendarPath, districtPages, districtPath, monthPath, seasonMonths, todayPath } from "@/lib/theyyam-hubs";
+import { districts } from "@/lib/theyyam";
+import { formatCalendarMonth } from "@/lib/theyyam-dates";
+
+interface Props {
+  /** Path of the current page, marked with aria-current. */
+  current?: string;
+}
+
+const { current } = Astro.props;
+const festivals = (await getFestivals()).map(({ data }) => data);
+const months = seasonMonths(festivals);
+const links = [
+  { href: calendarPath, label: "All dates" },
+  { href: todayPath, label: "Today" },
+  ...districtPages.map((key) => ({ href: districtPath(key), label: districts[key] })),
+  ...months.map((month) => ({ href: monthPath(month), label: formatCalendarMonth(month) })),
+];
+---
+
+<nav class="calendar-nav" aria-label="Browse the Theyyam calendar">
+  <ul>
+    {links.map(({ href, label }) => (
+      <li><a href={href} aria-current={href === current ? "page" : undefined}>{label}</a></li>
+    ))}
+  </ul>
+</nav>
+
+<style>
+  .calendar-nav ul { display: flex; flex-wrap: wrap; gap: 4px 8px; list-style: none; padding: 0; margin: 12px 0 0; }
+  .calendar-nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: 12px;
+    border: 1px solid var(--calendar-line);
+    border-radius: 999px;
+    color: var(--calendar-green);
+    font-size: .875rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .calendar-nav a:hover { background: var(--calendar-card); }
+  .calendar-nav a[aria-current="page"] { color: #fffaf1; background: var(--calendar-green); border-color: var(--calendar-green); }
+</style>

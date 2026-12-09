@@ -3,17 +3,19 @@ import Base from "@/layouts/Base.astro";
 import "@/styles/theyyam-calendar.css";
 import Img from "@/components/Img.astro";
 import FestivalMap from "@/components/theyyam/FestivalMap.astro";
+import FestivalItem from "@/components/theyyam/FestivalItem.astro";
+import CalendarNav from "@/components/theyyam/CalendarNav.astro";
 import heroImage from "@/assets/images/theyyam-north-kerala.jpg";
 import preparationImage from "@/assets/images/theyyam-preparation-edakkad.jpg";
 import Breadcrumbs from "@/components/Breadcrumbs.astro";
 import SeasonCalendarForm from "@/components/forms/SeasonCalendarForm.astro";
 import KavuForm from "@/components/forms/KavuForm.astro";
-import { calendarPath, districts, festivalMaps, festivalStatus, festivalUrl, getFestivals, planningWhatsApp } from "@/lib/theyyam";
-import { formatDateRange, todayInIndia } from "@/lib/theyyam-dates";
+import { calendarPath, districts, getFestivals, planningWhatsApp } from "@/lib/theyyam";
+import { todayInIndia } from "@/lib/theyyam-dates";
 import { vervTripHandoff } from "@/lib/verv-handoff";
 
 const title = "Theyyam calendar";
-const description = "Find Theyyam festival dates across northern Kerala, with shrine locations, links to sources and practical visiting tips.";
+const description = "Theyyam festival dates for the 2026–27 season in Kannur and Kasaragod, with today’s listings, shrine locations, sources and visiting tips.";
 const crumbs = [
   { name: "Home", href: "/" },
   { name: "Kerala", href: "/destinations/kerala" },
@@ -24,7 +26,7 @@ const privateTrip = vervTripHandoff(import.meta.env.PUBLIC_VERV_TRIP_HANDOFF ===
 const festivals = (await getFestivals()).sort((a, b) => a.data.start.localeCompare(b.data.start) || a.data.shrine.localeCompare(b.data.shrine));
 ---
 
-<Base title={title} seoTitle="Theyyam Calendar 2026–27 · Kannur & Kasaragod" description={description} breadcrumbs={crumbs}>
+<Base title={title} seoTitle="Theyyam Calendar 2026–27: Kannur & Kasaragod Dates" description={description} breadcrumbs={crumbs}>
   <div class="calendar-page">
     <div class="container calendar-intro">
       <Breadcrumbs items={crumbs} />
@@ -32,7 +34,7 @@ const festivals = (await getFestivals()).sort((a, b) => a.data.start.localeCompa
         <div class="hero-copy">
           <p class="season">North Malabar · 2026–27 season</p>
           <h1 id="calendar-title">{title} <span class="visually-hidden">2026–27</span></h1>
-          <p>Find Theyyam dates across northern Kerala, see where the kavus are, and check visitor access before you go. Browse the month view or see what’s listed for today in Kerala.</p>
+          <p>Find Theyyam dates across northern Kerala, see where the kavus are, and check visitor access before you go. See <a href="/theyyam-calendar/today">Theyyam today</a>, browse by month, or open the <a href="/theyyam-calendar/kannur">Kannur</a> and <a href="/theyyam-calendar/kasaragod">Kasaragod</a> pages.</p>
           <div class="hero-actions">
             <a class="calendar-btn" href="#festival-dates">Find a date</a>
             <a class="calendar-link" href={planningWhatsApp()} rel="noopener noreferrer" target="_blank">Plan on WhatsApp <span aria-hidden="true">↗</span></a>
@@ -43,6 +45,7 @@ const festivals = (await getFestivals()).sort((a, b) => a.data.start.localeCompa
           <figcaption>Photo <a href="https://commons.wikimedia.org/wiki/File:Theyyam_in_the_Light_of_Fire.jpg">Sidhundev</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · cropped</figcaption>
         </figure>
       </section>
+      <CalendarNav current="/theyyam-calendar" />
     </div>
 
     <section id="festival-dates" class="container agenda" aria-labelledby="agenda-heading">
@@ -108,37 +111,17 @@ const festivals = (await getFestivals()).sort((a, b) => a.data.start.localeCompa
               </div>
               <p class="empty" data-empty hidden={festivals.some(({ data }) => data.end >= today)}>
                 No festivals are listed for these dates. <span data-next hidden>Next listed date <a data-next-link></a>.</span>
-                <a href="/blog/theyyam-every-day-parassinikkadavu-muthappan">Read about daily Muthappan at Parassinikkadavu</a>.
+                <a href="/blog/theyyam-every-day-parassinikkadavu-muthappan">Read about daily Muthappan at Parassinikadavu</a>.
               </p>
               <ol class="festival-list">
-                {festivals.map(({ id, data: festival }) => {
-                  const status = festivalStatus(festival);
-                  const maps = festivalMaps(festival);
-                  const allowMap = festival.status !== "cancelled" && festival.approval?.visitors !== "restricted";
-                  return (
-                    <li id={"festival-" + id} data-festival data-start={festival.start} data-end={festival.end} data-district={festival.district}
-                        data-status={festival.status} data-date-review={festival.archive?.review ? "true" : undefined} data-mappable={allowMap ? "true" : "false"} hidden={festival.end < today}>
-                      <p class="date">{formatDateRange(festival.start, festival.end)}</p>
-                      <div class="festival-copy">
-                        <p class="festival-name">{festival.festival} · {districts[festival.district]}</p>
-                        <h3><a href={festivalUrl(id)}>{festival.shrine}</a></h3>
-                        <p class="locality">{festival.village}</p>
-                        <div class="festival-actions">
-                          {status && <span class="listing-status" data-tone={status.tone}>{status.label}</span>}
-                          <a class="calendar-link" href={festivalUrl(id) + "#source-heading"} aria-label={"Sources for " + festival.shrine}>Sources</a>
-                          {allowMap && <a class="calendar-link" href={maps.href} aria-label={maps.label + " for " + festival.shrine} target="_blank" rel="noopener noreferrer">{maps.label} <span aria-hidden="true">↗</span></a>}
-                        </div>
-                      </div>
-                    </li>
-                  );
-                })}
+                {festivals.map((festival) => <FestivalItem festival={festival} today={today} />)}
               </ol>
             </div>
           </div>
         </div>
       ) : (
         <p class="empty">No festival dates are listed yet.
-          <a href="/blog/theyyam-every-day-parassinikkadavu-muthappan">Read about daily Muthappan at Parassinikkadavu</a>.
+          <a href="/blog/theyyam-every-day-parassinikkadavu-muthappan">Read about daily Muthappan at Parassinikadavu</a>.
         </p>
       )}
     </section>
@@ -418,105 +401,3 @@ const festivals = (await getFestivals()).sort((a, b) => a.data.start.localeCompa
     tools.hidden = false;
   }
 </script>
-
-<style>
-  .calendar-page { background: var(--calendar-paper); }
-  .calendar-intro { padding-block: 20px 32px; }
-  .calendar-hero {
-    margin-top: 16px;
-    overflow: hidden;
-    border: 1px solid var(--calendar-line);
-    border-radius: 16px;
-    background: var(--calendar-card);
-  }
-  .hero-copy { padding: clamp(24px, 4vw, 56px); }
-  .hero-copy h1 { margin-block: 8px 12px; color: var(--calendar-green); font-size: clamp(3rem, 6vw, 5.75rem); }
-  .season { color: var(--calendar-pending); font-size: .875rem; font-weight: 600; }
-  .hero-copy > p:not(.season) { max-width: 41ch; color: var(--ink-soft); }
-  .hero-actions { display: flex; align-items: center; flex-wrap: wrap; column-gap: 16px; row-gap: 4px; margin-top: 16px; }
-  .hero-image, .visit-image { position: relative; margin: 0; background: #18110c; }
-  .hero-image :global(img), .visit-image :global(img) { width: 100%; height: 100%; object-fit: cover; }
-  .hero-image :global(img) { aspect-ratio: 16 / 9; object-position: 43% 48%; }
-  .hero-image figcaption, .visit-image figcaption {
-    position: absolute;
-    inset: auto 0 0;
-    padding: 8px 12px;
-    color: #fffaf1;
-    background: #1a140fe0;
-    font-size: .75rem;
-  }
-  figcaption a { text-underline-offset: 2px; }
-  .agenda { padding-block-end: 48px; }
-  .agenda-heading { display: grid; gap: 8px; margin-bottom: 16px; }
-  .agenda-heading h2 { color: var(--calendar-green); }
-  .agenda-heading p, .empty { max-width: 62ch; color: var(--ink-soft); font-size: .9375rem; }
-  .agenda-heading strong { color: var(--calendar-pending); }
-  .filters { margin-block: 12px; padding: 16px; background: var(--calendar-card); border: 1px solid var(--calendar-line); border-radius: 12px; }
-  .presets, .fields { display: flex; flex-wrap: wrap; gap: 8px; }
-  .presets { margin-block-end: 12px; gap: 4px; }
-  .presets button, .agenda-tools button {
-    min-height: 44px;
-    padding-inline: 8px;
-    color: var(--calendar-green);
-    font-size: .8125rem;
-    background: transparent;
-    border: 1px solid var(--calendar-line);
-    border-radius: 8px;
-    cursor: pointer;
-  }
-  .presets button[aria-pressed="true"] { color: var(--white); background: var(--calendar-green); border-color: var(--calendar-green); }
-  .fields { gap: 8px; align-items: end; }
-  .fields label { display: grid; gap: 4px; min-width: 0; font-size: .875rem; flex: 1 1 125px; }
-  .fields input, .fields select {
-    min-height: 44px;
-    min-width: 0;
-    padding: 8px;
-    border: 1px solid #b9ab98;
-    border-radius: 8px;
-    background: var(--calendar-paper);
-  }
-  .fields button { cursor: pointer; }
-  .agenda-layout { display: grid; gap: 8px; }
-  .agenda-map:empty { display: none; }
-  .agenda-tools { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-block: 8px 12px; color: var(--ink-soft); font-size: .875rem; }
-  [hidden] { display: none; }
-  .empty { padding: 12px 0; }
-  .festival-list { display: grid; list-style: none; padding: 0; margin: 0; }
-  .festival-list li { padding-block: 16px; border-top: 1px solid var(--calendar-line); scroll-margin-top: 16px; }
-  .festival-list li:target { border-radius: 8px; background: var(--calendar-card); }
-  .festival-list li:last-child { border-bottom: 1px solid var(--calendar-line); }
-  .festival-list h3 { margin-block: 2px 4px; font-size: clamp(1.55rem, 3vw, 2rem); }
-  .festival-list h3 a { text-decoration: none; }
-  .festival-list h3 a:hover { text-decoration: underline; text-underline-offset: 4px; }
-  .date { color: var(--calendar-green); font-weight: 600; font-size: .9375rem; font-variant-numeric: tabular-nums; }
-  .festival-name, .locality { font-size: .875rem; color: var(--ink-soft); }
-  .festival-name { margin-top: 4px; }
-  .festival-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; margin-top: 4px; }
-  .visit-panel { display: grid; margin-block-end: 56px; }
-  .visit-copy { padding: 24px; border: 1px solid var(--calendar-line); border-radius: 12px 12px 0 0; background: var(--calendar-card); }
-  .visit-copy > p { max-width: 55ch; margin-top: 8px; color: var(--ink-soft); }
-  .visit-image { overflow: hidden; border-radius: 0 0 12px 12px; }
-  .visit-image :global(img) { max-height: 320px; object-position: 55% 45%; }
-  .follow-copy { margin-top: 12px; max-width: 40ch; }
-  @media (min-width: 720px) {
-    .calendar-hero { display: grid; grid-template-columns: 1.12fr 1fr; }
-    .hero-copy { align-self: center; }
-    .hero-image :global(picture) { display: block; height: 100%; }
-    .hero-image :global(img) { aspect-ratio: auto; min-height: 316px; height: 100%; }
-    .festival-list li:not([hidden]) { display: grid; grid-template-columns: 152px minmax(0, 1fr); gap: 16px; }
-    .visit-panel { grid-template-columns: 1.45fr 1fr; }
-    .visit-copy { border-radius: 12px 0 0 12px; padding: 32px; }
-    .visit-image { border-radius: 0 12px 12px 0; }
-    .visit-image :global(picture) { display: block; height: 100%; }
-  }
-  @media (min-width: 980px) {
-    .calendar-intro { padding-block-end: 40px; }
-    .agenda { padding-block-end: 64px; }
-    .filters { padding: 16px 20px; }
-    .fields { gap: 12px; }
-    .agenda-layout { grid-template-columns: minmax(0, 1.9fr) minmax(320px, 1fr); column-gap: 28px; align-items: start; }
-    .agenda-map { grid-column: 2; grid-row: 1; position: sticky; top: 24px; }
-    .agenda-results { grid-column: 1; grid-row: 1; }
-    .agenda-tools { margin-top: 0; }
-  }
-</style>

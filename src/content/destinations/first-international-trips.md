@@ -24,7 +24,7 @@ A first trip abroad goes best when it removes friction: a simple visa, a short f
 
 | Destination | Entry for Indian citizens | Getting there | Rough cost per person |
 | --- | --- | --- | --- |
-| [Nepal](/destinations/nepal) | Aadhaar card or voter ID; no passport or visa fee | Direct flights to Kathmandu from Delhi, Mumbai, Kolkata and Bengaluru | ₹35,000–60,000 for a week |
+| [Nepal](/destinations/nepal) | Passport or original voter ID (not Aadhaar); no visa fee | Direct flights to Kathmandu from Delhi, Mumbai, Kolkata and Bengaluru | ₹35,000–60,000 for a week |
 | [Sri Lanka](/destinations/sri-lanka) | Online ETA | Short direct flights to Colombo, often under 1.5 hours from the south | ₹40,000–70,000 for a week |
 | [Vietnam](/destinations/vietnam) | E-visa | One-stop and some direct flights to Hanoi and Ho Chi Minh City | ₹45,000–80,000 for a week |
 | [Thailand](/destinations/thailand) | Visa on arrival or e-visa | Direct flights to Bangkok and Phuket, often 4–4.5 hours | ₹50,000–90,000 for a week |

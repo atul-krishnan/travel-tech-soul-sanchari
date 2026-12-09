@@ -132,3 +132,25 @@ test("shows an uncertain archive date in the month but excludes it from Today", 
   await expect(page).toHaveURL(/when=today/);
   await expect(page).not.toHaveURL(/from=/);
 });
+
+test("today page labels listings for the visitor's date, not the build date", async ({ page }) => {
+  await page.clock.setFixedTime(new Date("2026-12-10T04:00:00Z"));
+  await page.goto("/theyyam-calendar/today");
+  await expect(page.getByRole("heading", { level: 1, name: "Theyyam today" })).toBeVisible();
+  const todayTags = page.locator("[data-festival]:visible [data-when]:visible", { hasText: "Today" });
+  await expect(todayTags.first()).toBeVisible();
+  // Nothing that ended before 10 December is shown.
+  const ends = await page.locator("[data-festival]:visible").evaluateAll((rows) => rows.map((row) => row.getAttribute("data-end")!));
+  expect(ends.every((end) => end >= "2026-12-10")).toBe(true);
+  await expect(page.getByRole("navigation", { name: "Browse the Theyyam calendar" }).getByRole("link", { name: "Today" })).toHaveAttribute("aria-current", "page");
+});
+
+test("month and district pages list their own dates", async ({ page }) => {
+  await page.goto("/theyyam-calendar/2027/january");
+  await expect(page.getByRole("heading", { level: 1, name: "Theyyam calendar January 2027" })).toBeVisible();
+  const starts = await page.locator("[data-festival]").evaluateAll((rows) => rows.map((row) => [row.getAttribute("data-start")!, row.getAttribute("data-end")!]));
+  expect(starts.length).toBeGreaterThan(0);
+  expect(starts.every(([start, end]) => start <= "2027-01-31" && end >= "2027-01-01")).toBe(true);
+  await page.goto("/theyyam-calendar/kasaragod");
+  await expect(page.locator('[data-festival]:not([data-district="kasaragod"])')).toHaveCount(0);
+});

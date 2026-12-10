@@ -110,3 +110,48 @@ test("builds the festival enquiry from the nights and help chosen", async ({ pag
   expect(text).toContain("I’d like help with: stay, a storyteller / guide");
   await expect(page.getByRole("button", { name: /^Sat 12/ })).toHaveAttribute("aria-pressed", "true");
 });
+
+test("keeps a review-only festival visible without adding heat or a night enquiry", async ({ page }) => {
+  await page.clock.setFixedTime(new Date("2027-03-04T05:00:00Z"));
+  await page.goto("/theyyam-calendar?month=2027-03&district=kasaragod&day=2027-03-04");
+  const cell = page.locator('[data-day="2027-03-04"]');
+  await expect(cell).toHaveAttribute("data-heat", "0");
+  await expect(cell).toHaveAccessibleName("4 March, 0 festivals");
+  await expect(page.locator("[data-day-heading]")).toHaveText("No festivals running");
+  const review = page.locator('[data-row][data-date-review="true"]:visible');
+  await expect(review).toHaveCount(1);
+  await expect(review).toContainText("Thrikkannad");
+  await expect(review.getByText("Date needs verification")).toBeVisible();
+  await expect(page.getByRole("link", { name: "Plan this night on WhatsApp" })).toBeHidden();
+  await expect(page.getByRole("link", { name: "Ask about other dates" })).toBeVisible();
+});
+
+test("counts only eligible festivals on a day with a mix of listing statuses", async ({ page }) => {
+  await page.goto("/theyyam-calendar?month=2027-01&district=kannur&day=2027-01-15");
+  await expect(page.locator('[data-row][data-date-review="true"]:visible').getByText("Date needs verification")).toBeVisible();
+  const eligible = page.locator('[data-row]:visible:not([data-date-review="true"])');
+  const n = await eligible.count();
+  expect(n).toBeGreaterThan(0);
+  const noun = n === 1 ? " festival" : " festivals";
+  await expect(page.locator("[data-day-heading]")).toHaveText(n + noun + " running");
+  await expect(page.locator('[data-day="2027-01-15"]')).toHaveAccessibleName("15 January, " + n + noun);
+  await expect(page.locator('[data-day="2027-01-15"] .count')).toHaveText(n + " on");
+  await expect(page.getByRole("link", { name: "Plan this night on WhatsApp" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Ask about other dates" })).toBeVisible();
+});
+
+test("offers an editable general WhatsApp enquiry even for an empty day", async ({ page }) => {
+  await page.goto("/theyyam-calendar?month=2026-12&district=kasaragod&day=2026-12-30");
+  await expect(page.locator("[data-day-heading]")).toHaveText("No festivals running");
+  await expect(page.locator("[data-row]:visible")).toHaveCount(0);
+  await expect(page.getByRole("link", { name: "Plan this night on WhatsApp" })).toBeHidden();
+  const other = page.getByRole("link", { name: "Ask about other dates" });
+  await expect(other).toBeVisible();
+  const link = new URL((await other.getAttribute("href"))!);
+  expect(link.origin + link.pathname).toBe("https://wa.me/917994156854");
+  const draft = link.searchParams.get("text")!;
+  expect(draft).toMatch(/^Hi VERV team,/);
+  expect(draft).toContain("a trip on my own dates");
+  expect(draft).toContain("Travel date(s) or month: ___");
+  expect(draft).not.toContain("30 Dec");
+});

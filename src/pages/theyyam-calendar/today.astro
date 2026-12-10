@@ -6,7 +6,9 @@ import { calendarPath, seasonFaq, todayPath, upcoming } from "@/lib/theyyam-hubs
 
 const today = todayInIndia();
 const festivals = upcoming(
-  (await getFestivals()).map((entry) => ({ ...entry, start: entry.data.start, end: entry.data.end })),
+  (await getFestivals())
+    .filter(({ data }) => !data.archive?.review && data.status !== "cancelled")
+    .map((entry) => ({ ...entry, start: entry.data.start, end: entry.data.end })),
   today,
   30,
 ).sort((a, b) => a.start.localeCompare(b.start) || a.data.shrine.localeCompare(b.data.shrine));

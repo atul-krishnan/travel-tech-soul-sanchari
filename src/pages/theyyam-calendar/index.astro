@@ -1,6 +1,6 @@
 ---
 import Base from "@/layouts/Base.astro";
-import { calendarPath, districts, festivalUrl, getFestivals } from "@/lib/theyyam";
+import { calendarPath, districts, festivalUrl, getFestivals, planningWhatsApp } from "@/lib/theyyam";
 import { monthDays, overlaps, shiftMonth, todayInIndia } from "@/lib/theyyam-dates";
 import { heat, longDay, monthTitle, shortRange } from "@/lib/theyyam-grid";
 import { nightEnquiry, whatsAppLink } from "@/lib/theyyam-enquiry";
@@ -24,7 +24,7 @@ const lastMonth = festivals.reduce((max, { data }) => (data.end > max ? data.end
 const today = todayInIndia();
 const month = today.slice(0, 7) < firstMonth ? firstMonth : today.slice(0, 7) > lastMonth ? lastMonth : today.slice(0, 7);
 const { days, offset } = monthDays(month);
-const running = (day: string) => festivals.filter(({ data }) => overlaps(data.start, data.end, day, day)).length;
+const running = (day: string) => festivals.filter(({ data }) => !data.archive?.review && overlaps(data.start, data.end, day, day)).length;
 const selected = days.includes(today) ? today : days.find((day) => running(day) > 0) ?? days[0];
 const selectedCount = running(selected);
 const previous = shiftMonth(month, -1);
@@ -37,7 +37,7 @@ const next = shiftMonth(month, 1);
     <div class="season-head">
       <div class="season-title">
         <h1><span class="eyebrow">Theyyam calendar 2026–27</span> See the season at a glance</h1>
-        <p>Darker days have more festivals running. Choose a day to see every kavu holding one.</p>
+        <p>Darker days have more festivals listed as running. Dates that still need verification are labeled and aren’t counted.</p>
       </div>
       <div class="month-nav">
         <a class="round" data-month-step="-1" href={"?month=" + previous} aria-label={"Previous month, " + monthTitle(previous)} aria-disabled={previous < firstMonth ? "true" : undefined}>
@@ -88,17 +88,21 @@ const next = shiftMonth(month, 1);
 
       <section class="day" aria-labelledby="day-heading">
         <p class="day-label" data-day-label>{longDay(selected)}</p>
-        <h2 id="day-heading" data-day-heading>{selectedCount === 0 ? "No festivals running" : selectedCount + (selectedCount === 1 ? " festival running" : " festivals running")}</h2>
+        <h2 id="day-heading" data-day-heading aria-live="polite">{selectedCount === 0 ? "No festivals running" : selectedCount + (selectedCount === 1 ? " festival running" : " festivals running")}</h2>
         <ol class="day-list" data-day-list>
           {festivals.map(({ id, data }) => (
-            <li data-row data-start={data.start} data-end={data.end} data-district={data.district} hidden={!overlaps(data.start, data.end, selected, selected)}>
+            <li data-row data-start={data.start} data-end={data.end} data-district={data.district} data-date-review={data.archive?.review ? "true" : undefined} hidden={!overlaps(data.start, data.end, selected, selected)}>
               <h3><a href={festivalUrl(id)}>{data.shrine}</a></h3>
               <p class="place">{data.village}, {districts[data.district]} · {shortRange(data.start, data.end)}</p>
+              {data.archive?.review && <p class="date-review">Date needs verification</p>}
               <p class="forms">{data.archive?.forms.length ? data.archive.forms.slice(0, 3).join(", ") : "Deities not yet listed"}</p>
             </li>
           ))}
         </ol>
-        <a class="night" data-night href={whatsAppLink(nightEnquiry(selected))} target="_blank" rel="noopener noreferrer" hidden={selectedCount === 0}>Plan this night on WhatsApp</a>
+        <div class="day-actions">
+          <a class="night" data-night href={whatsAppLink(nightEnquiry(selected))} target="_blank" rel="noopener noreferrer" hidden={selectedCount === 0}>Plan this night on WhatsApp</a>
+          <a class="other-dates" href={planningWhatsApp()} target="_blank" rel="noopener noreferrer">Ask about other dates <span aria-hidden="true">↗</span></a>
+        </div>
       </section>
     </div>
   </div>
@@ -136,7 +140,7 @@ const next = shiftMonth(month, 1);
       const district = params.get("district") ?? "";
       const pool = rows.filter((row) => !district || row.dataset.district === district);
       const { days, offset } = monthDays(month);
-      const count = (day: string) => pool.filter((row) => runs(row, day)).length;
+      const count = (day: string) => pool.filter((row) => row.dataset.dateReview !== "true" && runs(row, day)).length;
       const asked = params.get("day") ?? "";
       // Open on the chosen day, else today, else the month's first day with a festival.
       const day = days.includes(asked) ? asked : days.includes(today) ? today : days.find((d) => count(d) > 0) ?? days[0];
@@ -182,11 +186,8 @@ const next = shiftMonth(month, 1);
       }
       for (const button of districtButtons) button.setAttribute("aria-pressed", String(button.dataset.district === district));
 
-      let shown = 0;
-      for (const row of rows) {
-        row.hidden = !pool.includes(row) || !runs(row, day);
-        if (!row.hidden) shown++;
-      }
+      for (const row of rows) row.hidden = !pool.includes(row) || !runs(row, day);
+      const shown = count(day);
       dayLabel.textContent = longDay(day);
       dayHeading.textContent = shown === 0 ? "No festivals running" : shown + (shown === 1 ? " festival running" : " festivals running");
       night.hidden = shown === 0;
@@ -230,6 +231,10 @@ const next = shiftMonth(month, 1);
 </script>
 
 <style>
+  .date-review { margin: 4px 0 0; color: var(--terracotta); font-size: .8125rem; font-weight: 600; }
+  .day-actions { display: flex; flex-direction: column; align-items: flex-start; }
+  .day-actions .night { align-self: stretch; }
+  .other-dates { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; color: var(--green); font-size: .875rem; text-underline-offset: 3px; }
   .paper { background: var(--white); }
   .season { padding-block: 40px 72px; }
   .season-head { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-end; justify-content: space-between; }

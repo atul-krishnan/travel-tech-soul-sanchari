@@ -2,22 +2,25 @@
   "shrine": "Madikkai Malappacheri Mundyakkal Sree Vishnumoorthy Kshethram",
   "village": "Nileswaram",
   "district": "kasaragod",
-  "festival": "Theyyam festival",
+  "festival": "Brahmakalasha Mahotsavam",
   "start": "2026-12-11",
   "end": "2026-12-13",
   "publishLead": true,
   "archive": {
-    "checkedOn": "2026-12-08",
+    "checkedOn": "2026-12-12",
     "forms": []
   },
   "sources": [
     {
-      "title": "Theyyakkalam festival calendar",
-      "url": "https://www.theyyakkalam.in/calendar/december-2026"
+      "title": "Theyyakkalam Kasaragod festival calendar",
+      "url": "https://www.theyyakkalam.in/calendar/kasaragod"
     },
     {
       "title": "Theyyakkalam shrine archive",
       "url": "https://www.theyyakkalam.in/temple/nileswaram-madikai-malappacheri-mundyakkal-sri-poomala-kshethram"
     }
-  ]
+  ],
+  "eventKind": "temple-ceremony",
+  "relatedTheyyam": "archive-nileswaram-madikai-malappacheri-mundyakkal-sri-poomala-kshethram-2026-12-20",
+  "programmeNote": "This is a separate temple ceremony. The source does not list a Theyyam programme for 11–13 December."
 }

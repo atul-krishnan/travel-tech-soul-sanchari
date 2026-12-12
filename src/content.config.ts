@@ -201,6 +201,8 @@ const theyyam = defineCollection({
     village: z.string().trim().min(1),
     district: z.enum(["kannur", "kasaragod", "kozhikode"]),
     festival: z.string().trim().min(1),
+    eventKind: z.enum(["theyyam", "temple-ceremony"]).default("theyyam"),
+    relatedTheyyam: z.string().regex(/^[a-z0-9-]+$/).optional(),
     start: z.iso.date(),
     end: z.iso.date(),
     malayalamDates: z.string().trim().min(1).optional(),

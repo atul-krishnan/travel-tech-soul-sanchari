@@ -12,8 +12,11 @@ export function festivalUrl(id: string) {
   return calendarPath + "/" + id;
 }
 
-export function getFestivals() {
-  return getCollection("theyyam", ({ data }) => import.meta.env.DEV || Boolean(data.approval) || data.publishLead);
+export function getFestivals({ includeCeremonies = false } = {}) {
+  return getCollection("theyyam", ({ data }) =>
+    (includeCeremonies || data.eventKind !== "temple-ceremony") &&
+    (import.meta.env.DEV || Boolean(data.approval) || data.publishLead)
+  );
 }
 
 export function festivalStatus(event: FestivalData) {

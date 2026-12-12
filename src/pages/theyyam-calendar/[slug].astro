@@ -7,8 +7,8 @@ import { helpLabel, helpOptions, nightShort, tripEnquiry, visitEnquiry, whatsApp
 import { festivalEventLd } from "@/lib/schema";
 
 export async function getStaticPaths() {
-  const festivals = await getFestivals();
-  const live = festivals.filter(({ data }) => data.status !== "cancelled");
+  const festivals = await getFestivals({ includeCeremonies: true });
+  const live = festivals.filter(({ data }) => data.status !== "cancelled" && data.eventKind !== "temple-ceremony");
   // Festivals running on each day of a month, for the small shaded calendar.
   const counts = new Map<string, number[]>();
   const monthCounts = (month: string) => {
@@ -26,14 +26,17 @@ export async function getStaticPaths() {
 
 const { entry, nearby, monthCounts } = Astro.props as { entry: Festival; nearby: Festival[]; monthCounts: number[] };
 const event = entry.data;
+const isCeremony = event.eventKind === "temple-ceremony";
 const url = festivalUrl(entry.id);
 const district = districts[event.district];
 const place = event.village.split(",")[0];
 const location = event.village + ", " + district;
 const title = event.festival + " at " + event.shrine;
 const dates = formatDateRange(event.start, event.end);
-const seoTitle = "Theyyam in " + place + " · " + dates;
-const description = "Theyyam dates in " + location + " (" + dates + "). See published sources, shrine directions and visiting tips.";
+const seoTitle = (isCeremony ? event.festival + " in " : "Theyyam in ") + place + " · " + dates;
+const description = isCeremony
+  ? event.festival + " in " + location + " (" + dates + "). See the source and the separate Theyyam listing."
+  : "Theyyam dates in " + location + " (" + dates + "). See published sources, shrine directions and visiting tips.";
 const crumbs = [
   { name: "Home", href: "/" },
   { name: "Theyyam calendar", href: calendarPath },
@@ -54,7 +57,7 @@ const schedule = [...event.schedule].sort((a, b) => (a.date + a.time).localeComp
 const changes = [...event.changes].sort((a, b) => b.date.localeCompare(a.date));
 const access = { welcome: "Visitors welcome", "ask-first": "Ask the committee first", restricted: "Visitor access restricted" };
 // Visitors can enquire unless the festival is cancelled or closed to visitors.
-const canEnquire = event.status !== "cancelled" && event.approval?.visitors !== "restricted";
+const canEnquire = !isCeremony && event.status !== "cancelled" && event.approval?.visitors !== "restricted";
 const nights: string[] = [];
 for (let day = event.start; day <= event.end && nights.length <= 10; day = addDays(day, 1)) nights.push(day);
 const showNights = canEnquire && nights.length <= 10;
@@ -85,7 +88,7 @@ const steps = [
   ["VERV Travel takes you", "Our on-ground team in Kannur runs the trip: stay, transport and a storyteller who explains what you see."],
 ];
 // Event markup only where the dates are not flagged for review by the source.
-const jsonLd = event.archive?.review ? [] : [festivalEventLd({
+const jsonLd = isCeremony || event.archive?.review ? [] : [festivalEventLd({
   name: title,
   description,
   url,
@@ -135,7 +138,8 @@ const jsonLd = event.archive?.review ? [] : [festivalEventLd({
 
     <div class="layout">
       <article class="main">
-        <p class="note">{note}</p>
+        {!isCeremony && <p class="note">{note}</p>}
+        {isCeremony && event.relatedTheyyam && <p class="note">See the <a href={festivalUrl(event.relatedTheyyam)}>separate Theyyam listing at this shrine</a>.</p>}
         {event.programmeNote && <p class="note">{event.programmeNote}</p>}
 
         <div class="tabs-block">

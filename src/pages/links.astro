@@ -1,0 +1,464 @@
+---
+// The Instagram bio page for @soul.sanchari and @vervtravel. Not in the menu,
+// the sitemap or search (noindex). Content lives in src/lib/links.ts.
+// Trips are run by VERV; every trip button opens WhatsApp with a message that
+// carries a reel code, so enquiries arrive labelled with the reel that sent them.
+import Base from "@/layouts/Base.astro";
+import Img from "@/components/Img.astro";
+import { site, socials } from "@/lib/site";
+import { trips, guides, reels, openDates, tripWhatsApp } from "@/lib/links";
+import atul from "@/assets/images/atul-krishnan.jpg";
+import theyyamPhoto from "@/assets/images/links/theyyam-ember-dance.jpg";
+import forestPhoto from "@/assets/images/links/wayanad-fog-silver-oaks.jpg";
+import calendarPhoto from "@/assets/images/theyyam-north-kerala.jpg";
+import respectPhoto from "@/assets/images/kavu-from-the-edge.jpg";
+import biryaniPhoto from "@/assets/images/thalassery-biryani.jpg";
+import fireCrowd from "@/assets/images/theyyam-guide/fire_crowd.jpg";
+import faceTorch from "@/assets/images/theyyam-guide/face_torch.jpg";
+import phoneGod from "@/assets/images/theyyam-guide/phone_god.jpg";
+
+const today = new Date().toISOString().slice(0, 10);
+const tripPhotos = {
+  theyyam: { src: theyyamPhoto, alt: "A Theyyam performer whirls through a shower of embers during a night ritual in North Malabar" },
+  forest: { src: forestPhoto, alt: "Mist drifting through silver oaks on a tea estate in Wayanad" },
+};
+const guidePhotos = {
+  calendar: { src: calendarPhoto, alt: "A Theyyam performer beside a bank of blazing oil lamps at night" },
+  respect: { src: respectPhoto, alt: "A crowd around the fire at a night Theyyam in Kannur" },
+  biryani: { src: biryaniPhoto, alt: "Thalassery biryani on a steel plate" },
+};
+const reelPhotos = {
+  fire: { src: fireCrowd, alt: "A crowd watching a fire Theyyam" },
+  god: { src: faceTorch, alt: "A Theyyam's painted face lit by torches" },
+  rules: { src: phoneGod, alt: "Phones held up around a Theyyam at a kavu" },
+  biryani: { src: biryaniPhoto, alt: "Thalassery biryani on a steel plate" },
+};
+const whatsapp = socials.find(({ label }) => label === "WhatsApp")!.href;
+const email = "hello@soulsanchari.com";
+---
+
+<Base
+  title="Trips, guides and reels"
+  description="Everything from the Soul Sanchari and VERV reels in one place: Theyyam weekends in Kannur, a forest weekend in Wayanad and free guides."
+  noindex
+  minimal
+  ogImage={theyyamPhoto.src}
+>
+  <div class="links">
+    <header class="top">
+      <a href="/" class="me" aria-label="Soul Sanchari home">
+        <Img src={atul} alt="" sizes="64px" widths={[128]} class="avatar" priority />
+        <img class="wordmark" src="/logo.svg" alt="Soul Sanchari" width="320" height="70" />
+      </a>
+      <h1 class="hello">Everything from our reels, in one place.</h1>
+      <p class="handles">
+        <a href="https://instagram.com/soul.sanchari">@soul.sanchari</a>
+        <a href="https://instagram.com/vervtravel">@vervtravel</a>
+      </p>
+      <nav class="jump" aria-label="On this page">
+        <a href="#theyyam">Theyyam</a>
+        <a href="#forest">Forest</a>
+        <a href="#guides">Guides</a>
+      </nav>
+    </header>
+
+    <section aria-labelledby="trips-title">
+      <h2 class="eyebrow" id="trips-title">Come with us · trips run by Verv</h2>
+      {
+        trips.map((trip, i) => {
+          const photo = tripPhotos[trip.id];
+          const dates = openDates(trip, today);
+          return (
+            <article class="trip" id={trip.id}>
+              <div class="photo">
+                <Img src={photo.src} alt={photo.alt} sizes="(min-width: 560px) 520px, 100vw" widths={[480, 800, 1040]} priority={i === 0} aspect="4/3" />
+                <span class="pill-tag">{trip.pill}</span>
+              </div>
+              <div class="body">
+                <p class="kicker">{trip.eyebrow}</p>
+                <h3 class="trip-title">{trip.title}</h3>
+                <p class="summary">{trip.summary}</p>
+                <ul class="facts">{trip.facts.map((f) => <li>{f}</li>)}</ul>
+                {dates.length > 0 && (
+                  <ul class="dates" aria-label="Dates">
+                    {dates.map((d) => (
+                      <li data-book-by={d.bookBy}>
+                        <span><strong>{d.label}</strong> · {d.note}</span>
+                        <small>ask by {new Date(d.bookBy + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" })}</small>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                {trip.datesNote && <p class="small muted">{trip.datesNote}</p>}
+                <a class="btn btn-primary wa" href={tripWhatsApp(trip)} data-trip={trip.id} rel="noopener">
+                  <span class="dot" aria-hidden="true" /> Ask on WhatsApp
+                </a>
+                <details>
+                  <summary>The plan, and what's included</summary>
+                  <h4>{trip.plan.title}</h4>
+                  <ol>{trip.plan.items.map((it) => <li><strong>{it.head}.</strong> {it.body}</li>)}</ol>
+                  <h4>Included</h4>
+                  <ul>{trip.included.map((x) => <li>{x}</li>)}</ul>
+                  {trip.notIncluded && (
+                    <>
+                      <h4>Not included</h4>
+                      <ul>{trip.notIncluded.map((x) => <li>{x}</li>)}</ul>
+                    </>
+                  )}
+                  <h4>Good to know</h4>
+                  <ul>{trip.goodToKnow.map((x) => <li>{x}</li>)}</ul>
+                  {trip.photoNote && <p class="small muted">{trip.photoNote}</p>}
+                </details>
+              </div>
+            </article>
+          );
+        })
+      }
+    </section>
+
+    <section id="guides" aria-labelledby="guides-title">
+      <h2 class="eyebrow" id="guides-title">Free, from Soul Sanchari</h2>
+      <ul class="guides">
+        {
+          guides.map((g) => (
+            <li>
+              <a href={g.href}>
+                <Img src={guidePhotos[g.key].src} alt="" sizes="96px" widths={[192]} aspect="4/3" />
+                <span>
+                  <strong>{g.title}</strong>
+                  <small>{g.body}</small>
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section aria-labelledby="reels-title">
+      <h2 class="eyebrow" id="reels-title">Saw one of our reels? Tap it</h2>
+      <ul class="reels">
+        {
+          reels.map((r) => (
+            <li>
+              <a href={r.href.startsWith("#") ? `?r=${r.code}${r.href}` : `${r.href}?r=${r.code}`} data-reel={r.code}>
+                <Img src={reelPhotos[r.image].src} alt="" sizes="25vw" widths={[240]} aspect="3/4" />
+                <span>{r.title}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <footer class="foot">
+      <p><strong>Talk to a person.</strong> <a href={whatsapp}>WhatsApp +91 79941 56854</a> · <a href={`mailto:${email}`}>{email}</a></p>
+      <p class="small">Trips are run by VERV, part of {site.publisher}. Soul Sanchari stories stay free and independent.</p>
+      <p class="small credits">
+        Photos: Manyu Varma and Nab Nas, Unsplash; Sidhundev, CC BY-SA 4.0, Ashu905, CC BY-SA 4.0, and Sheetal, CC BY 2.5, via Wikimedia
+        Commons; other photos Soul Sanchari.
+      </p>
+      <p class="small"><a href="/">soulsanchari.com</a> · <a href="/privacy">Privacy</a></p>
+    </footer>
+  </div>
+</Base>
+
+<script>
+  import { trips, visitRef, tripWhatsApp } from "@/lib/links";
+
+  // Carry the reel code (?r= or utm_content) and the account (utm_campaign)
+  // into each WhatsApp message. Nothing is stored: no cookies, no storage.
+  const ref = visitRef(new URLSearchParams(location.search));
+  document.querySelectorAll<HTMLAnchorElement>("a[data-trip]").forEach((a) => {
+    const trip = trips.find((t) => t.id === a.dataset.trip);
+    if (trip) a.href = tripWhatsApp(trip, ref);
+  });
+
+  // The page is static, so hide a date once its last day to ask has passed.
+  const today = new Date().toISOString().slice(0, 10);
+  document.querySelectorAll<HTMLElement>("[data-book-by]").forEach((li) => {
+    if ((li.dataset.bookBy ?? "") < today) li.hidden = true;
+  });
+</script>
+
+<style>
+  .links {
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 20px 16px 32px;
+  }
+  .top {
+    display: grid;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+  .me {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+  }
+  .me :global(.avatar) {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--gold);
+  }
+  .wordmark {
+    height: 44px;
+    width: auto;
+  }
+  .hello {
+    font-size: 1.5rem;
+    line-height: 1.2;
+  }
+  .handles,
+  .jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .handles a,
+  .jump a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--target);
+    padding: 0 14px;
+    border-radius: var(--r-pill);
+    border: 1px solid var(--line);
+    background: var(--white);
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-decoration: none;
+  }
+  .jump a {
+    background: var(--green);
+    border-color: var(--green);
+    color: var(--white);
+  }
+  section > .eyebrow {
+    margin: 26px 0 12px;
+  }
+  .trip {
+    background: var(--white);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+    border: 1px solid var(--line-soft);
+    margin-bottom: 18px;
+    scroll-margin-top: 12px;
+  }
+  .photo {
+    position: relative;
+  }
+  .photo :global(img) {
+    width: 100%;
+    object-fit: cover;
+  }
+  .pill-tag {
+    position: absolute;
+    left: 12px;
+    top: 12px;
+    padding: 5px 11px;
+    border-radius: var(--r-pill);
+    background: rgb(15 42 35 / 0.9);
+    color: var(--white);
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+  .body {
+    padding: 16px 16px 18px;
+    display: grid;
+    gap: 10px;
+  }
+  .kicker {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+  .trip-title {
+    font-size: 1.875rem;
+    font-weight: 600;
+    color: var(--green);
+    line-height: 1.05;
+  }
+  .summary {
+    color: var(--ink-soft);
+  }
+  .facts {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .facts li {
+    padding: 4px 10px;
+    border-radius: 8px;
+    background: var(--sand);
+    font-size: 0.8125rem;
+    font-weight: 500;
+  }
+  .dates {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--line-soft);
+  }
+  .dates li {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line-soft);
+    font-size: 0.9375rem;
+  }
+  .dates li[hidden] {
+    display: none;
+  }
+  .dates small {
+    color: var(--ink-muted);
+    font-size: 0.8125rem;
+    white-space: nowrap;
+  }
+  .wa {
+    min-height: 52px;
+    border-radius: 12px;
+    font-size: 1rem;
+  }
+  .dot {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #25d366;
+  }
+  details {
+    border-top: 1px solid var(--line-soft);
+  }
+  summary {
+    min-height: var(--target);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-weight: 600;
+    color: var(--green);
+    cursor: pointer;
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary::after {
+    content: "+";
+    font-size: 1.25rem;
+    font-weight: 400;
+  }
+  details[open] summary::after {
+    content: "–";
+  }
+  details h4 {
+    font-family: var(--text);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent-text);
+    margin: 12px 0 6px;
+  }
+  details ol,
+  details ul {
+    margin: 0;
+    padding-left: 20px;
+    font-size: 0.9375rem;
+    color: var(--ink-soft);
+  }
+  details li + li {
+    margin-top: 4px;
+  }
+  .guides,
+  .reels {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .guides li + li {
+    margin-top: 10px;
+  }
+  .guides a {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    padding: 10px;
+    border-radius: 14px;
+    background: var(--white);
+    border: 1px solid var(--line-soft);
+    text-decoration: none;
+  }
+  .guides :global(img) {
+    width: 96px;
+    flex: none;
+    border-radius: 10px;
+    object-fit: cover;
+  }
+  .guides strong {
+    display: block;
+    font-family: var(--display);
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.15;
+    color: var(--green);
+  }
+  .guides small {
+    display: block;
+    margin-top: 2px;
+    font-size: 0.8125rem;
+    line-height: 1.4;
+    color: var(--ink-muted);
+  }
+  .reels {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+  }
+  .reels a {
+    position: relative;
+    display: block;
+    border-radius: 10px;
+    overflow: hidden;
+    text-decoration: none;
+  }
+  .reels :global(img) {
+    width: 100%;
+    object-fit: cover;
+  }
+  .reels span {
+    position: absolute;
+    inset: auto 0 0;
+    padding: 24px 6px 6px;
+    background: linear-gradient(transparent, rgb(0 0 0 / 0.75));
+    color: var(--white);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+  .foot {
+    margin-top: 28px;
+    padding: 18px;
+    border-radius: 14px;
+    background: var(--green);
+    color: var(--on-dark);
+    display: grid;
+    gap: 8px;
+  }
+  .foot strong {
+    color: var(--gold);
+  }
+  .credits {
+    color: var(--on-dark-soft);
+  }
+</style>

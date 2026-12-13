@@ -29,4 +29,5 @@ export const PAGES = [
   { name: "collaborate", path: "/collaborate" },
   { name: "privacy", path: "/privacy" },
   { name: "saved", path: "/saved" },
+  { name: "links", path: "/links", minimal: true },
 ] as const;

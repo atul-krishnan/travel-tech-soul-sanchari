@@ -1,0 +1,34 @@
+import { describe, expect, it } from "vitest";
+import { cleanCode, openDates, tripMessage, trips, tripWhatsApp, visitRef } from "../../src/lib/links";
+
+const theyyam = trips.find((t) => t.id === "theyyam")!;
+
+describe("/links page", () => {
+  it("labels an enquiry with the reel code and the account", () => {
+    expect(visitRef(new URLSearchParams("r=fire-v3&utm_campaign=soul_sanchari"))).toBe("fire-v3 / soul.sanchari");
+    expect(visitRef(new URLSearchParams("utm_content=cake-v2&utm_campaign=vervtravel"))).toBe("cake-v2 / vervtravel");
+    expect(visitRef(new URLSearchParams(""))).toBe("bio");
+  });
+
+  it("keeps only safe characters from the URL", () => {
+    expect(cleanCode("<script>Fire V3")).toBe("scriptfirev3");
+    expect(cleanCode("")).toBeUndefined();
+  });
+
+  it("starts each WhatsApp message with the trip keyword and ends with the ref", () => {
+    const text = tripMessage(theyyam, "fire / soul.sanchari");
+    expect(text.startsWith("THEYYAM. Hi VERV team,")).toBe(true);
+    expect(text.endsWith("(ref: fire / soul.sanchari)")).toBe(true);
+    expect(new URL(tripWhatsApp(theyyam)).hostname).toBe("wa.me");
+  });
+
+  it("hides dates once their last day to ask has passed", () => {
+    expect(openDates(theyyam, "2026-12-13")).toHaveLength(3);
+    expect(openDates(theyyam, "2027-01-01").map((d) => d.label)).toEqual(["5 – 7 Feb", "12 – 15 Feb"]);
+  });
+
+  it("never prices the forest weekend or names a guide", () => {
+    const all = JSON.stringify(trips);
+    expect(all).not.toMatch(/₹|Prakash/);
+  });
+});

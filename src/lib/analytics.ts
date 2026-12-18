@@ -73,6 +73,10 @@ export function setConsent(choice: Consent, id: string) {
   }
 }
 
+export function trackWhatsAppClick(source: string) {
+  if (loaded && getConsent() === "granted") window.gtag?.("event", "whatsapp_click", { link_placement: source });
+}
+
 export function trackFormSent(form: string) {
   if (loaded && getConsent() === "granted") window.gtag?.("event", "form_submit", { form_name: form });
 }

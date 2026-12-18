@@ -9,6 +9,7 @@ import CalendarNav from "@/components/theyyam/CalendarNav.astro";
 import FestivalItem from "@/components/theyyam/FestivalItem.astro";
 import { festivalUrl, planningWhatsApp, type Festival } from "@/lib/theyyam";
 import { faqLd, itemListLd } from "@/lib/schema";
+import { whenLabel } from "@/lib/theyyam-hubs";
 
 interface Props {
   title: string;
@@ -33,10 +34,11 @@ const jsonLd = [
   ...(faqs.length ? [faqLd(faqs)] : []),
 ];
 const hidePast = mode !== "archive";
+const labels = { today: "Today", tomorrow: "Tomorrow", weekend: "This weekend", later: "" };
 ---
 
 <Base title={title} seoTitle={seoTitle} description={description} breadcrumbs={crumbs} jsonLd={jsonLd} noindex={noindex}>
-  <div class="calendar-page" data-hub={mode} data-build-today={today}>
+  <div class="calendar-page" data-hub={mode}>
     <div class="container calendar-intro">
       <Breadcrumbs items={crumbs} />
       <section class="calendar-hero hub-hero" aria-labelledby="hub-title">
@@ -46,7 +48,7 @@ const hidePast = mode !== "archive";
           <slot name="intro" />
           <div class="hero-actions">
             <a class="calendar-btn" href="#festival-dates">See the dates</a>
-            <a class="calendar-link" href={planningWhatsApp()} rel="noopener noreferrer" target="_blank">Plan on WhatsApp <span aria-hidden="true">↗</span></a>
+            <a class="calendar-link" href={planningWhatsApp()} data-whatsapp-source="calendar_listing" rel="noopener noreferrer" target="_blank">Plan on WhatsApp <span aria-hidden="true">↗</span></a>
           </div>
         </div>
       </section>
@@ -60,7 +62,8 @@ const hidePast = mode !== "archive";
       </div>
       <p class="empty" data-empty hidden={festivals.some(({ data }) => !hidePast || data.end >= today)}>{emptyText} <a href="/theyyam-calendar">See all listed dates</a>.</p>
       <ol class="festival-list">
-        {festivals.map((festival) => <FestivalItem festival={festival} today={today} hidePast={hidePast} />)}
+        {festivals.map((festival) => <FestivalItem festival={festival} today={today} hidePast={hidePast}
+          when={mode === "today" && !festival.data.archive?.review ? labels[whenLabel(festival.data, today)] : undefined} />)}
       </ol>
     </section>
 
@@ -90,34 +93,18 @@ const hidePast = mode !== "archive";
 
 <script>
   import { todayInIndia } from "@/lib/theyyam-dates";
-  import { whenLabel } from "@/lib/theyyam-hubs";
 
-  // The page is built ahead of time, so re-check each listing against today's date in India.
-  const hub = document.querySelector<HTMLElement>("[data-hub]");
-  if (hub && hub.dataset.hub !== "archive") {
+  // Static district pages can outlive the date they were built on.
+  const hub = document.querySelector('[data-hub="upcoming"]');
+  if (hub) {
     const today = todayInIndia();
-    const labels = { today: "Today", tomorrow: "Tomorrow", weekend: "This weekend", later: "" };
     let shown = 0;
     for (const item of hub.querySelectorAll<HTMLElement>("[data-festival]")) {
-      const start = item.dataset.start!;
-      const end = item.dataset.end!;
-      item.hidden = end < today;
+      item.hidden = item.dataset.end! < today;
       if (!item.hidden) shown++;
-      if (hub.dataset.hub === "today" && !item.hidden) {
-        const tag = item.querySelector<HTMLElement>("[data-when]");
-        const label = labels[whenLabel({ start, end }, today)];
-        if (tag) {
-          tag.textContent = label;
-          tag.hidden = !label;
-        }
-      }
     }
     const empty = hub.querySelector<HTMLElement>("[data-empty]");
     if (empty) empty.hidden = shown > 0;
-    for (const count of hub.querySelectorAll<HTMLElement>("[data-count-today]")) {
-      const n = [...hub.querySelectorAll<HTMLElement>("[data-festival]")].filter((item) => !item.hidden && item.dataset.start! <= today).length;
-      count.textContent = n === 1 ? "1 festival is" : n + " festivals are";
-    }
   }
 </script>
 

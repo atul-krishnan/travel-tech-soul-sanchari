@@ -22,13 +22,15 @@ const resources = await getResources();
 const fieldGuide = byId(stories, "how-to-watch-a-theyyam-with-respect");
 const heroImage = fieldGuide.data.hero.image;
 const dataStory = byId(stories, "kerala-visitors-few-go-north");
-const lead = byId(stories, "mahabaleshwar-in-monsoon");
-const latest = [fieldGuide, byId(stories, "maharashtra-road-trips-for-weekends"), byId(stories, "kashmir-summer-guide-dal-lake-gulmarg")];
+const lead = byId(stories, "kannur-theyyam-trip-from-bengaluru");
+const shrineGuide = byId(stories, "andalur-kavu-theyyam-visitor-guide");
+const dailyGuide = byId(stories, "theyyam-every-day-parassinikkadavu-muthappan");
+const latest = [shrineGuide, dailyGuide, byId(stories, "kannur-beaches-guide")];
 
 const alsoFeatured = [
-  { label: "Mahabaleshwar in Monsoon", story: lead },
-  { label: "Kashmir in summer", story: byId(stories, "kashmir-summer-guide-dal-lake-gulmarg") },
-  { label: "Dev Deepawali in Varanasi", story: byId(stories, "dev-deepawali-varanasi-guide") },
+  { label: "Kerala travel guide", href: destinationUrl("kerala") },
+  { label: "Three days in Kannur", href: storyUrl(lead) },
+  { label: "Andalur Kavu in February", href: storyUrl(shrineGuide) },
 ];
 
 const heroOf = (e: { data: { hero: { image: ImageMetadata; alt: string } } }) => ({ img: e.data.hero.image, alt: e.data.hero.alt });
@@ -78,7 +80,7 @@ const preload = await heroPreload(heroImage, heroSizes);
       <div class="also">
         <p class="eyebrow">Also featured</p>
         <ul>
-          {alsoFeatured.map((a) => <li><a href={storyUrl(a.story)}>{a.label}</a></li>)}
+          {alsoFeatured.map((a) => <li><a href={a.href}>{a.label}</a></li>)}
         </ul>
       </div>
     </div>

@@ -75,7 +75,7 @@ import { gaMeasurementId } from "@/lib/analytics";
 </style>
 
 <script>
-  import { getConsent, setConsent, trackFormSent, type Consent } from "@/lib/analytics";
+  import { getConsent, setConsent, trackFormSent, trackWhatsAppClick, type Consent } from "@/lib/analytics";
 
   const banner = document.querySelector<HTMLElement>("[data-consent]");
   if (banner) {
@@ -99,6 +99,12 @@ import { gaMeasurementId } from "@/lib/analytics";
     document.querySelectorAll<HTMLButtonElement>("[data-open-consent]").forEach((btn) => {
       btn.hidden = false;
       btn.addEventListener("click", show);
+    });
+
+    // Record placement only. WhatsApp links can contain prefilled enquiry text.
+    document.addEventListener("click", (e) => {
+      const link = (e.target as Element | null)?.closest<HTMLAnchorElement>("a[data-whatsapp-source]");
+      if (link?.dataset.whatsappSource) trackWhatsAppClick(link.dataset.whatsappSource);
     });
 
     // Count successful form submissions by form name only (never what was typed).

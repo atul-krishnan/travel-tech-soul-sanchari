@@ -80,21 +80,20 @@ describe("Kerala tourism 2024", () => {
 
 describe("Kannur rainfall", () => {
   it("derives the monsoon and dry-season shares", () => {
-    expect(rain.total).toBe(2410);
-    expect(rain.monsoon).toBe(1742);
-    expect(rainText.monsoonShare).toBe("72%");
-    expect(rain.dry).toBe(49);
-    expect(rainText.dryShare).toBe("2%");
+    expect(rain.total).toBeCloseTo(3364.9);
+    expect(rain.monsoon).toBeCloseTo(2635.8);
+    expect(rainText.monsoonShare).toBe("78%");
+    expect(rain.dry).toBeCloseTo(44);
+    expect(rainText.dryShare).toBe("1%");
   });
 
   it("orders months June to May with season status", () => {
     expect(rain.months.map((m) => m.month)).toEqual(JUNE_TO_MAY);
     expect(rain.months.filter((m) => m.status === "edge").map((m) => m.month)).toEqual(["Oct", "May"]);
-    expect(rain.max).toMatchObject({ month: "Jun", mm: 615 });
-    expect(rain.min).toMatchObject({ month: "Feb", mm: 4 });
-    // Labelled for what it is: modelled averages, never presented as IMD station data.
-    expect(kannurRainfall.source).toMatch(/^Modelled climate averages/);
-    expect(kannurRainfall.note).toMatch(/not a weather-station record/);
+    expect(rain.max).toMatchObject({ month: "Jun", mm: 946.3 });
+    expect(rain.min).toMatchObject({ month: "Jan", mm: 0.5 });
+    expect(kannurRainfall.source).toContain("Kannur station normals");
+    expect(kannurRainfall.note).toContain("1991–2020");
     expect(kannurRainfall.todo).toBeUndefined();
   });
 

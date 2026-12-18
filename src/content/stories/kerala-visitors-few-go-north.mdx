@@ -9,6 +9,7 @@ kind: data-story
 label: "Data story · Kerala"
 destinations: [kerala]
 published: 2026-10-18
+updated: 2026-12-18
 readTime: 6
 hero:
   image: "../../assets/images/north-malabar-coast.jpg"
@@ -21,15 +22,20 @@ next:
   story: how-to-watch-a-theyyam-with-respect
   note: "The field guide, with the season chart up front."
 dataset:
-  temporalCoverage: "2019/2024"
+  temporalCoverage: "2019/2025"
   spatialCoverage: "Kerala, India"
   variables:
     - "Domestic tourist visits by district (2024)"
     - "Foreign tourist visits by district (2024)"
     - "Domestic and foreign tourist visits, Kerala (2019 to 2024)"
+    - "Domestic and foreign tourist visits in Kannur and Kasaragod (2025)"
 sources:
   - title: "Kerala Tourism, Tourist Statistics 2024"
     url: "https://www.keralatourism.org/tourismstatistics/tourists_statistics_202420250926131606.pdf"
+  - title: "Kerala Tourism, Tourist Statistics 2025, district table"
+    url: "https://www.keralatourism.org/tourismstatistics/tourists_statistics_202520260507114657.pdf#page=3"
+  - title: "India Meteorological Department, Kannur station normals 1991–2020"
+    url: "https://city.imd.gov.in/citywx/extreme/JUN/kannur2.htm"
 ---
 import { kerala, keralaText as k, keralaTourism } from "@/lib/data";
 import { int, millions } from "@/lib/format";
@@ -61,6 +67,10 @@ Domestic visits passed their {kerala.baseYear} level in {kerala.domesticFirstAbo
 
 <VisitsIndex id="visits-index" headingLevel={3} />
 
+## What changed in 2025?
+
+The [2025 district table](https://www.keralatourism.org/tourismstatistics/tourists_statistics_202520260507114657.pdf#page=3) puts Kannur and Kasaragod at 1,331,738 domestic visits, or 5.3% of Kerala's 25,058,366, and 8,417 foreign visits, or 1.0% of 821,999. Ernakulam recorded 276,096 foreign visits, about 33 times the two northern districts combined. In 2024 that gap was about 42 times. The figures count visits and cannot tell us how many were specifically for Theyyam.
+
 ## The season, and the rain
 
 Theyyam runs through the dry months in Kannur, from late October to the end of May.
@@ -78,6 +88,6 @@ If you run a kavu, a homestay or a guide service in Kannur or Kasaragod, [tell u
   <p><strong>Index.</strong> Each year's visits divided by the {kerala.baseYear} figure, times 100. Domestic and foreign visits share one axis because both are indexed.</p>
   <p><strong>Shares.</strong> Kannur plus Kasaragod, divided by the Kerala total for the same year and category.</p>
   <p><strong>Season.</strong> The Theyyam season window (10th Thulam to mid-Edavam, about late October to the end of May) follows Kerala Tourism. It should be confirmed with local kavu committees, so treat it as a guide, not a timetable.</p>
-  <p><strong>Rainfall.</strong> The rainfall chart shows modelled climate averages for Kannur, not a weather-station record.</p>
+  <p><strong>Rainfall.</strong> The rainfall chart uses India Meteorological Department monthly normals for Kannur station, 1991–2020. Conditions elsewhere in the district can differ.</p>
   <p><strong>Limits.</strong> Visits, not people; calendar years; official counts as published. Every chart has a table under it.</p>
 </MethodBox>

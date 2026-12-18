@@ -1,9 +1,14 @@
 ---
 import Base from "@/layouts/Base.astro";
+import CalendarNav from "@/components/theyyam/CalendarNav.astro";
 import { calendarPath, districts, festivalUrl, getFestivals } from "@/lib/theyyam";
-import { monthDays, overlaps, shiftMonth, todayInIndia } from "@/lib/theyyam-dates";
+import { monthDays, overlaps, shiftMonth, todayInIndia, validMonth } from "@/lib/theyyam-dates";
 import { heat, longDay, monthTitle, shortRange } from "@/lib/theyyam-grid";
 import { nightEnquiry, whatsAppLink } from "@/lib/theyyam-enquiry";
+
+export const prerender = false;
+
+Astro.response.headers.set("Cache-Control", "no-store");
 
 const title = "Theyyam calendar";
 const description = "Theyyam festival dates for the 2026–27 season in Kannur and Kasaragod on a month grid. Choose a day to see every kavu holding a festival.";
@@ -19,16 +24,31 @@ const festivals = (await getFestivals())
 const firstMonth = festivals.reduce((min, { data }) => (data.start < min ? data.start : min), "9999-12-31").slice(0, 7);
 const lastMonth = festivals.reduce((max, { data }) => (data.end > max ? data.end : max), "0000-01-01").slice(0, 7);
 
-// The page script redraws all of this for the visitor's own date; the build
-// renders the same view so the page reads correctly without JavaScript.
 const today = todayInIndia();
-const month = today.slice(0, 7) < firstMonth ? firstMonth : today.slice(0, 7) > lastMonth ? lastMonth : today.slice(0, 7);
+const params = Astro.url.searchParams;
+const requestedMonth = params.get("month") ?? "";
+const requestedDistrict = params.get("district");
+const district = requestedDistrict === "kannur" || requestedDistrict === "kasaragod" ? requestedDistrict : "";
+const todayMonth = today.slice(0, 7);
+const month = validMonth(requestedMonth) && requestedMonth >= firstMonth && requestedMonth <= lastMonth
+  ? requestedMonth
+  : todayMonth < firstMonth ? firstMonth : todayMonth > lastMonth ? lastMonth : todayMonth;
 const { days, offset } = monthDays(month);
-const running = (day: string) => festivals.filter(({ data }) => overlaps(data.start, data.end, day, day)).length;
-const selected = days.includes(today) ? today : days.find((day) => running(day) > 0) ?? days[0];
+const matches = (data: (typeof festivals)[number]["data"], day: string) =>
+  (!district || data.district === district) && overlaps(data.start, data.end, day, day);
+const running = (day: string) => festivals.filter(({ data }) => matches(data, day)).length;
+const requestedDay = params.get("day") ?? "";
+const selected = days.includes(requestedDay) ? requestedDay
+  : days.includes(today) ? today : days.find((day) => running(day) > 0) ?? days[0];
 const selectedCount = running(selected);
 const previous = shiftMonth(month, -1);
 const next = shiftMonth(month, 1);
+const monthLink = (target: string) => {
+  const query = new URLSearchParams(params);
+  query.delete("day");
+  query.set("month", target);
+  return "?" + query.toString();
+};
 ---
 
 <Base title={title} seoTitle="Theyyam Calendar 2026–27: Kannur & Kasaragod Dates" description={description} breadcrumbs={crumbs}>
@@ -37,24 +57,28 @@ const next = shiftMonth(month, 1);
     <div class="season-head">
       <div class="season-title">
         <h1><span class="eyebrow">Theyyam calendar 2026–27</span> See the season at a glance</h1>
-        <p>Darker days have more festivals running. Choose a day to see every kavu holding one.</p>
+        <p>Darker days have more festivals running. Choose a day to see the listed festivals in Kannur and Kasaragod. Confirm ritual times and visitor access with the kavu.</p>
       </div>
       <div class="month-nav">
-        <a class="round" data-month-step="-1" href={"?month=" + previous} aria-label={"Previous month, " + monthTitle(previous)} aria-disabled={previous < firstMonth ? "true" : undefined}>
+        <a class="round" data-month-step="-1" href={previous < firstMonth ? undefined : monthLink(previous)} aria-label={"Previous month, " + monthTitle(previous)} aria-disabled={previous < firstMonth ? "true" : undefined}>
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 3 5 8l5 5"></path></svg>
         </a>
         <span class="month-title" data-month-title aria-live="polite">{monthTitle(month)}</span>
-        <a class="round" data-month-step="1" href={"?month=" + next} aria-label={"Next month, " + monthTitle(next)} aria-disabled={next > lastMonth ? "true" : undefined}>
+        <a class="round" data-month-step="1" href={next > lastMonth ? undefined : monthLink(next)} aria-label={"Next month, " + monthTitle(next)} aria-disabled={next > lastMonth ? "true" : undefined}>
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m6 3 5 5-5 5"></path></svg>
         </a>
       </div>
     </div>
 
+    <div class="calendar-links">
+      <CalendarNav current={calendarPath} />
+      <p><a href="/destinations/kerala">Kerala travel guide</a> · <a href="/blog/how-to-watch-a-theyyam-with-respect">Theyyam etiquette guide</a></p>
+    </div>
     <div class="season-bar">
       <div class="districts" role="group" aria-label="District">
-        <button type="button" data-district="" aria-pressed="true">Both districts</button>
-        <button type="button" data-district="kannur" aria-pressed="false">{districts.kannur}</button>
-        <button type="button" data-district="kasaragod" aria-pressed="false">{districts.kasaragod}</button>
+        <button type="button" data-district="" aria-pressed={!district}>Both districts</button>
+        <button type="button" data-district="kannur" aria-pressed={district === "kannur"}>{districts.kannur}</button>
+        <button type="button" data-district="kasaragod" aria-pressed={district === "kasaragod"}>{districts.kasaragod}</button>
       </div>
       <div class="key" aria-label="Key">
         <span>Festivals running:</span>
@@ -91,14 +115,14 @@ const next = shiftMonth(month, 1);
         <h2 id="day-heading" data-day-heading>{selectedCount === 0 ? "No festivals running" : selectedCount + (selectedCount === 1 ? " festival running" : " festivals running")}</h2>
         <ol class="day-list" data-day-list>
           {festivals.map(({ id, data }) => (
-            <li data-row data-start={data.start} data-end={data.end} data-district={data.district} hidden={!overlaps(data.start, data.end, selected, selected)}>
+            <li data-row data-start={data.start} data-end={data.end} data-district={data.district} hidden={!matches(data, selected)}>
               <h3><a href={festivalUrl(id)}>{data.shrine}</a></h3>
               <p class="place">{data.village}, {districts[data.district]} · {shortRange(data.start, data.end)}</p>
               <p class="forms">{data.archive?.forms.length ? data.archive.forms.slice(0, 3).join(", ") : "Deities not yet listed"}</p>
             </li>
           ))}
         </ol>
-        <a class="night" data-night href={whatsAppLink(nightEnquiry(selected))} target="_blank" rel="noopener noreferrer" hidden={selectedCount === 0}>Plan this night on WhatsApp</a>
+        <a class="night" data-night href={whatsAppLink(nightEnquiry(selected, district ? districts[district] : undefined))} data-whatsapp-source="calendar_day" target="_blank" rel="noopener noreferrer" hidden={selectedCount === 0}>Plan this night on WhatsApp</a>
       </section>
     </div>
   </div>
@@ -133,7 +157,8 @@ const next = shiftMonth(month, 1);
       const thisMonth = today.slice(0, 7) < firstMonth ? firstMonth : today.slice(0, 7) > lastMonth ? lastMonth : today.slice(0, 7);
       const requested = params.get("month") ?? "";
       const month = inSeason(requested) ? requested : thisMonth;
-      const district = params.get("district") ?? "";
+      const requestedDistrict = params.get("district") ?? "";
+      const district = Object.hasOwn(districtNames, requestedDistrict) ? requestedDistrict : "";
       const pool = rows.filter((row) => !district || row.dataset.district === district);
       const { days, offset } = monthDays(month);
       const count = (day: string) => pool.filter((row) => runs(row, day)).length;
@@ -242,6 +267,9 @@ const next = shiftMonth(month, 1);
   .round:hover { background: var(--cream); color: var(--ink); }
   .round[aria-disabled="true"] { opacity: .35; pointer-events: none; }
   .month-title { font-family: var(--display); font-size: 1.875rem; font-weight: 600; min-width: 200px; text-align: center; }
+
+  .calendar-links { --calendar-line: var(--line); --calendar-green: var(--green); --calendar-card: var(--cream); margin-top: 24px; }
+  .calendar-links p { font-size: .875rem; margin-bottom: 0; }
 
   .season-bar { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; padding: 14px 0; border-block: 1px solid var(--line); }
   .districts { display: flex; flex-wrap: wrap; gap: 8px; }

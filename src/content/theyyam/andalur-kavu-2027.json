@@ -1,0 +1,20 @@
+{
+  "shrine": "Andalur Kavu",
+  "village": "Dharmadam, near Thalassery",
+  "district": "kannur",
+  "festival": "Kaliyattam",
+  "start": "2027-02-13",
+  "end": "2027-02-19",
+  "publishLead": true,
+  "programmeNote": "Kerala Tourism lists 13\u201319 February 2027. Ask the kavu committee for the ritual programme and visitor access before travelling.",
+  "sources": [
+    {
+      "title": "Kerala Tourism, Digital Event Calendar 2026\u201327",
+      "url": "https://www.keralatourism.org/ktadmin/img/file_upload/lowres/digital-event-calendar-2026-27-0c8f278c72.pdf#page=89"
+    },
+    {
+      "title": "Kerala Tourism, Thalassery Heritage Project: Andalur Kavu",
+      "url": "https://www.keralatourism.org/thalassery/tourist-circuits/culture/andalur-kavu"
+    }
+  ]
+}

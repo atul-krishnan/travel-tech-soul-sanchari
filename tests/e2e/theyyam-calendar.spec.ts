@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { addDays, formatCalendarDay, todayInIndia } from "../../src/lib/theyyam-dates";
 
 test("opens on today in the current month, shades busy days and offers that night on WhatsApp", async ({ page }) => {
   await page.clock.setFixedTime(new Date("2026-12-08T09:00:00Z"));
@@ -49,16 +50,38 @@ test("shows distinct January listings for Kannur and Kasaragod", async ({ page }
   await expect(kasaragodListing).toBeHidden();
 });
 
-test("today page labels listings for the visitor's date, not the build date", async ({ page }) => {
-  await page.clock.setFixedTime(new Date("2026-12-10T04:00:00Z"));
-  await page.goto("/theyyam-calendar/today");
-  await expect(page.getByRole("heading", { level: 1, name: "Theyyam today" })).toBeVisible();
-  const todayTags = page.locator("[data-festival]:visible [data-when]:visible", { hasText: "Today" });
-  await expect(todayTags.first()).toBeVisible();
-  // Nothing that ended before 10 December is shown.
-  const ends = await page.locator("[data-festival]:visible").evaluateAll((rows) => rows.map((row) => row.getAttribute("data-end")!));
-  expect(ends.every((end) => end >= "2026-12-10")).toBe(true);
-  await expect(page.getByRole("navigation", { name: "Browse the Theyyam calendar" }).getByRole("link", { name: "Today" })).toHaveAttribute("aria-current", "page");
+test.describe("calendar HTML without JavaScript", () => {
+  test.use({ javaScriptEnabled: false });
+
+  test("renders the current India date and valid listings on the Today page", async ({ page }) => {
+    const today = todayInIndia();
+    const response = await page.goto("/theyyam-calendar/today");
+    expect(response?.headers()["cache-control"]).toBe("no-store");
+    await expect(page.getByRole("heading", { level: 1, name: "Theyyam today" })).toBeVisible();
+    await expect(page.locator(".hub-hero")).toContainText(formatCalendarDay(today));
+
+    const running = page.locator("[data-festival]").filter({ has: page.getByText("Today", { exact: true }) });
+    const current = await running.evaluateAll((rows) => rows.map((row) => [row.getAttribute("data-start")!, row.getAttribute("data-end")!]));
+    expect(current.every(([start, end]) => start <= today && end >= today)).toBe(true);
+    await expect(page.locator(".hub-hero")).toContainText(`${current.length} festival`);
+    const invalid = page.locator('[data-festival][data-status="cancelled"], [data-festival][data-district="kozhikode"]');
+    await expect(invalid).toHaveCount(0);
+    const starts = await page.locator("[data-festival]").evaluateAll((rows) => rows.map((row) => row.getAttribute("data-start")!));
+    expect(starts.every((start) => start <= addDays(today, 30))).toBe(true);
+    await expect(page.getByRole("navigation", { name: "Browse the Theyyam calendar" }).getByRole("link", { name: "Today" })).toHaveAttribute("aria-current", "page");
+  });
+
+  test("renders the linked day and district and keeps the clean canonical", async ({ page }) => {
+    await page.goto("/theyyam-calendar?month=2027-01&district=kasaragod&day=2027-01-22");
+    await expect(page.locator("[data-day-label]")).toHaveText("Friday 22 January");
+    await expect(page.getByRole("link", { name: "Sree Thirur Muchilottu Bhagavathi Kshethram", exact: true })).toBeVisible();
+    await expect(page.locator('[data-row]:visible:not([data-district="kasaragod"])')).toHaveCount(0);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://www.soulsanchari.com/theyyam-calendar");
+    await expect(page.getByRole("link", { name: "January 2027", exact: true })).toHaveAttribute("href", "/theyyam-calendar/2027/january");
+    await page.getByRole("link", { name: "Previous month, December 2026" }).click();
+    await expect(page.locator("[data-month-title]")).toHaveText("December 2026");
+    await expect(page.getByRole("button", { name: "Kasaragod", exact: true })).toHaveAttribute("aria-pressed", "true");
+  });
 });
 
 test("month and district pages list their own dates", async ({ page }) => {

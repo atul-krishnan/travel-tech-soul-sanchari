@@ -1,0 +1,26 @@
+{
+  "shrine": "Korom Pulleri Vadhyarillam",
+  "village": "Korom, Payyanur",
+  "district": "kannur",
+  "festival": "Kaliyattam",
+  "start": "2026-12-25",
+  "end": "2026-12-26",
+  "publishLead": true,
+  "archive": {
+    "checkedOn": "2026-12-18"
+  },
+  "sources": [
+    {
+      "title": "Theyyakkalam shrine archive",
+      "url": "https://www.theyyakkalam.in/temple/korom-pulleri-vadhyarillam"
+    },
+    {
+      "title": "Theyyakkalam district calendar",
+      "url": "https://www.theyyakkalam.in/calendar/kannur"
+    },
+    {
+      "title": "Ente Kannur shrine calendar",
+      "url": "https://theyyam.entekannur.in/kavu/korom-pulleri-vadhyarillam"
+    }
+  ]
+}

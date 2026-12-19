@@ -7,7 +7,7 @@ describe("VERV trip handoff", () => {
     const url = new URL(handoff.href);
     expect(handoff.channel).toBe("whatsapp");
     expect(url.hostname).toBe("wa.me");
-    expect(url.searchParams.get("text")).toMatch(/^Hi VERV team,/);
+    expect(url.searchParams.get("text")).toMatch(/^Theyyam trip · Kannur or Kasaragod\n\nHi Verv,/);
   });
 
   it("sends visitors to the private-trip page after the release flag is enabled", () => {

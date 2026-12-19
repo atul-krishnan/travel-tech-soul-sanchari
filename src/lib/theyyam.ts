@@ -39,5 +39,5 @@ export function festivalMaps(event: FestivalData) {
 
 export function planningWhatsApp(event?: FestivalData) {
   if (event) return whatsAppLink(visitEnquiry({ festival: event.festival, shrine: event.shrine, district: districts[event.district], dates: formatDateRange(event.start, event.end) }));
-  return whatsAppLink("Hi VERV team, I’d like help planning a Theyyam trip in Kannur or Kasaragod. I’m interested in dates from the calendar or a trip on my own dates.\n\nTravel date(s) or month: ___\nGroup size: ___\nStarting from: ___\nI’d like help with: ___");
+  return whatsAppLink("Theyyam trip · Kannur or Kasaragod\n\nHi Verv, I’d like help planning a Theyyam trip, on dates from the calendar or my own dates.\n\nTravel dates or month: \nGroup size: \nStarting from: \nI’d like help with: ");
 }

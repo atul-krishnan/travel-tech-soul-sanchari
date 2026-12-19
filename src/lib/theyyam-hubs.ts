@@ -96,3 +96,15 @@ export const seasonFaq = {
   question: "When is the Theyyam season?",
   answer: "Kerala Tourism puts the season from the 10th of the Malayalam month Thulam, around late October, to the middle of Edavam, around the end of May. Each performance follows its own shrine's calendar, and the Muthappan temple at Parassinikadavu holds Theyyam every day of the year.",
 };
+
+export const keralaTheyyamFaqs = [
+  {
+    question: "Where can I see Theyyam in Kerala?",
+    answer: "Start with Kannur and Kasaragod in North Malabar. Choose a kavu from the calendar and check visitor access before you travel. Kerala Tourism describes daily Theyyam worship at Parassinikadavu Muthappan Temple in Kannur.",
+  },
+  seasonFaq,
+  {
+    question: "How do I plan a first Theyyam visit?",
+    answer: "Choose one ritual and confirm its time, visitor access and photography rules with the kavu. If it takes place at night, arrange a ride back before you leave your stay.",
+  },
+];

@@ -1,7 +1,7 @@
 {
   "shrine": "Sree Chandranellur Bhagavathy, Mahavishnu Temple",
   "village": "Chandravayal",
-  "district": "kasaragod",
+  "district": "kannur",
   "festival": "Theyyam festival",
   "start": "2026-12-16",
   "end": "2026-12-20",
@@ -29,6 +29,14 @@
     {
       "title": "Theyyakkalam shrine archive",
       "url": "https://www.theyyakkalam.in/temple/sree-chandranellur-bhagavathy-mahavishnu-temple"
+    },
+    {
+      "title": "DTPC Kannur festival calendar (Peringome Vayakkara)",
+      "url": "https://www.dtpckannur.com/theyyam-calendar"
+    },
+    {
+      "title": "Peringome Vayakkara Grama Panchayat (Kannur district)",
+      "url": "https://peringomevayakkarapanchayat.lsgkerala.gov.in/en"
     }
   ]
 }

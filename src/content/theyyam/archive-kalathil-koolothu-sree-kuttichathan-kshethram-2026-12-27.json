@@ -1,0 +1,26 @@
+{
+  "shrine": "Kalathil Koolothu Sree Kuttichathan Kshethram",
+  "village": "Chettamkunnu",
+  "district": "kannur",
+  "festival": "Kaliyattam",
+  "start": "2026-12-27",
+  "end": "2026-12-30",
+  "publishLead": true,
+  "archive": {
+    "checkedOn": "2026-12-19"
+  },
+  "sources": [
+    {
+      "title": "Theyyakkalam shrine archive",
+      "url": "https://www.theyyakkalam.in/temple/kalathil-koolothu-sree-kuttichathan-kshethram"
+    },
+    {
+      "title": "Theyyakkalam district calendar",
+      "url": "https://www.theyyakkalam.in/calendar/kannur"
+    },
+    {
+      "title": "Ente Kannur shrine calendar",
+      "url": "https://theyyam.entekannur.in/kavu/thalasseri-chettamkunnu-kalathil-koolothu-kuttichathan-kshethram"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "shrine": "Cheruvathur Mundakkandam Sree Pottan Devasthanam",
+  "village": "Mundakkandam",
+  "district": "kasaragod",
+  "festival": "Theyyamkettu Mahotsavam",
+  "start": "2026-12-29",
+  "end": "2026-12-31",
+  "publishLead": true,
+  "archive": {
+    "checkedOn": "2026-12-19"
+  },
+  "sources": [
+    {
+      "title": "Theyyakkalam shrine archive",
+      "url": "https://www.theyyakkalam.in/temple/cheruvathur-mundakkandam-sree-pottan-devasthanam"
+    },
+    {
+      "title": "Theyyakkalam district calendar",
+      "url": "https://www.theyyakkalam.in/calendar/kasaragod"
+    },
+    {
+      "title": "Ente Kannur shrine calendar",
+      "url": "https://theyyam.entekannur.in/kavu/cheruvathur-mundakkandam-sree-pottan-devasthanam"
+    }
+  ]
+}

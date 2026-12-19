@@ -1,0 +1,30 @@
+{
+  "shrine": "Keezhara Puthiyapurayil Kannarath Valappil Tharavad Devasthanam",
+  "village": "Keezhara",
+  "district": "kannur",
+  "festival": "Kaliyattam",
+  "start": "2026-12-19",
+  "end": "2026-12-20",
+  "publishLead": true,
+  "archive": {
+    "checkedOn": "2026-12-18"
+  },
+  "sources": [
+    {
+      "title": "Theyyakkalam shrine archive",
+      "url": "https://www.theyyakkalam.in/temple/keezhara-puthiyapurayil-kannarath-valappil-tharavad-devasthanam"
+    },
+    {
+      "title": "Theyyakkalam district calendar",
+      "url": "https://www.theyyakkalam.in/calendar/kannur"
+    },
+    {
+      "title": "DTPC Kannur Theyyam calendar",
+      "url": "https://www.dtpckannur.com/theyyam-calendar"
+    },
+    {
+      "title": "Kerala Theyyam Keezhara shrine calendar",
+      "url": "https://www.keralatheyyam.com/kannur-keezhara-puthiya-purayil-kannarath-valappil-tharavadu-sthanam/"
+    }
+  ]
+}

@@ -7,9 +7,10 @@ import StoryCard from "@/components/cards/StoryCard.astro";
 import KeralaHub from "@/components/hub/KeralaHub.astro";
 import NewsletterBand from "@/components/sections/NewsletterBand.astro";
 import { byId, destinationUrl, getDestinations, getStories, regionLabel, storiesFor, type Destination } from "@/lib/content";
+import { keralaTheyyamFaqs } from "@/lib/theyyam-hubs";
 import { whenToGo } from "@/lib/data";
 import { heroPreload, shareImage } from "@/lib/images";
-import { touristDestinationLd } from "@/lib/schema";
+import { faqLd, touristDestinationLd } from "@/lib/schema";
 
 export async function getStaticPaths() {
   const destinations = await getDestinations();
@@ -61,7 +62,7 @@ const h1Rest = pageTitle.startsWith(d.name) ? pageTitle.slice(d.name.length).tri
   breadcrumbs={crumbs}
   preloadImage={preload}
   ogImage={share.src}
-  jsonLd={[touristDestinationLd({ name: d.name, description, url: destinationUrl(destination), image: share.src }, Astro.site!)]}
+  jsonLd={[touristDestinationLd({ name: d.name, description, url: destinationUrl(destination), image: share.src }, Astro.site!), ...(isKerala ? [faqLd(keralaTheyyamFaqs)] : [])]}
 >
   {
     isKerala ? (

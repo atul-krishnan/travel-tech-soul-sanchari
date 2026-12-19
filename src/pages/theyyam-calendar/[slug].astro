@@ -46,7 +46,7 @@ const month = event.start.slice(0, 7);
 const backHref = calendarPath + "?month=" + month + "&day=" + event.start;
 const status = festivalStatus(event);
 // Who listed the dates, from the first source with a known publisher.
-const publishers = ["Theyyakkalam", "Ente Kannur", "DTPC Kannur", "Kerala Theyyam", "Excel India Tours", "Deshabhimani"];
+const publishers = ["Theyyakkalam", "Kerala Tourism", "Ente Kannur", "DTPC Kannur", "Kerala Theyyam", "Excel India Tours", "Deshabhimani"];
 const publisher = event.sources.map(({ title }) => publishers.find((name) => title.startsWith(name))).find(Boolean);
 const listed = event.approval ? "Confirmed by " + event.approval.credit : status?.label ?? (publisher ? "Listed by " + publisher : "From published sources");
 const forms = event.status === "cancelled" ? [] : event.archive?.forms ?? [];
@@ -87,8 +87,8 @@ const steps = [
   ["We confirm with the temple", "We check the dates and visitor access with the temple authorities before anything is booked."],
   ["VERV Travel takes you", "Our on-ground team in Kannur runs the trip: stay, transport and a storyteller who explains what you see."],
 ];
-// Event markup only where the dates are not flagged for review by the source.
-const jsonLd = isCeremony || event.archive?.review ? [] : [festivalEventLd({
+// Event markup describes festivals whose dates and public visitor access the committee has confirmed.
+const jsonLd = !isCeremony && !event.archive?.review && event.approval?.visitors === "welcome" ? [festivalEventLd({
   name: title,
   description,
   url,
@@ -98,7 +98,7 @@ const jsonLd = isCeremony || event.archive?.review ? [] : [festivalEventLd({
   shrine: event.shrine,
   locality: event.village,
   district,
-}, Astro.site!)];
+}, Astro.site!)] : [];
 ---
 
 <Base title={title} seoTitle={seoTitle} description={description} breadcrumbs={crumbs} jsonLd={jsonLd} noindex={!event.approval && (Boolean(event.archive) || !event.publishLead)}>
@@ -234,7 +234,7 @@ const jsonLd = isCeremony || event.archive?.review ? [] : [festivalEventLd({
             <summary>Preview your message</summary>
             <p class="bubble" data-message>{message}</p>
           </details>
-          <a class="send wide-only" href={enquiryHref} data-send target="_blank" rel="noopener noreferrer">
+          <a class="send wide-only" href={enquiryHref} data-whatsapp-source="festival_detail" data-send target="_blank" rel="noopener noreferrer">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"></path></svg>Send enquiry on WhatsApp
           </a>
           <p class="send-note wide-only">Opens WhatsApp with this message. You can edit it before sending.<br />Nothing is booked until the temple authorities confirm the dates.</p>
@@ -287,7 +287,7 @@ const jsonLd = isCeremony || event.archive?.review ? [] : [festivalEventLd({
 
     {canEnquire && (
       <div class="bar phone-only">
-        <a href={enquiryHref} data-send target="_blank" rel="noopener noreferrer">
+        <a href={enquiryHref} data-whatsapp-source="festival_detail" data-send target="_blank" rel="noopener noreferrer">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"></path></svg>Send enquiry on WhatsApp
         </a>
         <p data-summary>0 nights · 2 people · 0 to plan</p>

@@ -4,13 +4,19 @@ import { getFestivals } from "@/lib/theyyam";
 import { formatCalendarDay, todayInIndia } from "@/lib/theyyam-dates";
 import { calendarPath, seasonFaq, todayPath, upcoming } from "@/lib/theyyam-hubs";
 
+export const prerender = false;
+
+// The listings and labels change at midnight in India.
+Astro.response.headers.set("Cache-Control", "no-store");
+
 const today = todayInIndia();
 const festivals = upcoming(
-  (await getFestivals()).map((entry) => ({ ...entry, start: entry.data.start, end: entry.data.end })),
+  (await getFestivals()).filter(({ data }) => data.status !== "cancelled" && data.district !== "kozhikode")
+    .map((entry) => ({ ...entry, start: entry.data.start, end: entry.data.end })),
   today,
   30,
 ).sort((a, b) => a.start.localeCompare(b.start) || a.data.shrine.localeCompare(b.data.shrine));
-const onToday = festivals.filter(({ start }) => start <= today).length;
+const onToday = festivals.filter(({ start, data }) => start <= today && !data.archive?.review).length;
 const title = "Theyyam today";
 const crumbs = [
   { name: "Home", href: "/" },
@@ -49,6 +55,6 @@ const faqs = [
   faqs={faqs}
 >
   <Fragment slot="intro">
-    <p><span data-count-today>{onToday === 1 ? "1 festival is" : onToday + " festivals are"}</span> listed for today, {formatCalendarDay(today)}, in our Theyyam calendar for Kannur and Kasaragod. Listings running today, tomorrow and this weekend are marked, followed by the rest of the next 30 days.</p>
+    <p>{onToday === 1 ? "1 festival is" : onToday + " festivals are"} listed for today, {formatCalendarDay(today)}, in our Theyyam calendar for Kannur and Kasaragod. Listings running today, tomorrow and this weekend are marked, followed by the rest of the next 30 days.</p>
   </Fragment>
 </CalendarHub>

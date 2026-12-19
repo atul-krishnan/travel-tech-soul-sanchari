@@ -5,7 +5,7 @@
 import ChartFrame from "./ChartFrame.astro";
 import { kannurRainfall, rain, sources, theyyamSeason } from "@/lib/data";
 import { CHART, linear, r1, ticksUpTo, vBar } from "@/lib/chart";
-import { int } from "@/lib/format";
+const rainfallMm = new Intl.NumberFormat("en-IN", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 
 interface Props {
   id: string;
@@ -44,16 +44,16 @@ const layouts = { wide: layout(640, false), narrow: layout(340, true) };
 const inIdx = months.map((m, i) => (m.status === "in" ? i : -1)).filter((i) => i >= 0);
 
 const description =
-  `Column chart of modelled average monthly rainfall in Kannur from June to May. ` +
+  `Column chart of monthly mean rainfall at Kannur station from June to May. ` +
   `Rain peaks at ${rain.max.mm} mm in ${monthName[rain.max.month]} and falls to ${rain.min.mm} mm in ${monthName[rain.min.month]}. ` +
   `The Theyyam season, ${theyyamSeason.season_short.charAt(0).toLowerCase()}${theyyamSeason.season_short.slice(1)}, sits in the dry months: ` +
-  `${Math.round(rain.monsoonShare * 100)}% of the year's modelled rain falls from June to September and ${Math.round(rain.dryShare * 100)}% from December to March.`;
+  `${Math.round(rain.monsoonShare * 100)}% of the station’s annual rainfall falls from June to September and ${Math.round(rain.dryShare * 100)}% from December to March.`;
 ---
 
 <ChartFrame
   id={id}
   title={title}
-  subtitle="Modelled average monthly rainfall in Kannur (mm), June to May"
+  subtitle="Kannur station mean monthly rainfall (mm), 1991–2020"
   headingLevel={headingLevel}
   legend={[
     { label: "In the season", color: CHART.series1 },
@@ -61,11 +61,11 @@ const description =
     { label: "Outside the season", color: CHART.muted },
   ]}
   table={{
-    caption: "Modelled average monthly rainfall in Kannur and Theyyam season status",
+    caption: "Kannur station mean monthly rainfall, 1991–2020, and Theyyam season status",
     columns: ["Month", "Rainfall (mm)", "Theyyam season"],
     rows: months.map((m) => [
       monthName[m.month],
-      int(m.mm),
+      rainfallMm.format(m.mm),
       m.status === "in" ? "In season" : m.status === "edge" ? "Starts or ends" : "Outside",
     ]),
   }}
@@ -114,7 +114,7 @@ const description =
             const fill = m.status === "in" ? CHART.series1 : m.status === "edge" ? `url(#${hatchId})` : CHART.muted;
             const extreme = m.month === rain.max.month || m.month === rain.min.month;
             return (
-              <g class="chart-mark" data-tip={`${monthName[m.month]}: ${int(m.mm)} mm, ${statusText[m.status]}`}>
+              <g class="chart-mark" data-tip={`${monthName[m.month]}: ${rainfallMm.format(m.mm)} mm, ${statusText[m.status]}`}>
                 <rect x={r1(L.cx(i) - L.band / 2)} y={L.top} width={r1(L.band)} height={L.plotH} fill="transparent" />
                 <path
                   d={vBar(r1(x), r1(L.barW), L.y(0), L.y(m.mm))}

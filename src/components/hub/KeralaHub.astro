@@ -12,6 +12,8 @@ import SeasonCalendarForm from "@/components/forms/SeasonCalendarForm.astro";
 import KavuForm from "@/components/forms/KavuForm.astro";
 import { byId, storyUrl, type Destination, type Story } from "@/lib/content";
 import { kerala, keralaText, rainText, theyyamSeason } from "@/lib/data";
+import { keralaTheyyamFaqs } from "@/lib/theyyam-hubs";
+import { planningWhatsApp } from "@/lib/theyyam";
 
 interface Props {
   destination: Destination;
@@ -26,7 +28,11 @@ const { stories, heroImage, heroAlt, heroCredit, heroCreditUrl } = Astro.props;
 const fieldGuide = byId(stories, "how-to-watch-a-theyyam-with-respect");
 const dataStory = byId(stories, "kerala-visitors-few-go-north");
 const primer = byId(stories, "theyyam-ritual-art-north-kerala");
-const keralaStories = [fieldGuide, dataStory, byId(stories, "kerala-temples-slow-travel-guide")];
+const keralaStories = [
+  byId(stories, "kannur-theyyam-trip-from-bengaluru"),
+  byId(stories, "andalur-kavu-theyyam-visitor-guide"),
+  byId(stories, "theyyam-every-day-parassinikkadavu-muthappan"),
+];
 
 const reads = [
   { n: "01", title: "What is Theyyam?", text: "A ritual in which a performer is believed to embody a deity.", href: storyUrl(primer) },
@@ -42,8 +48,7 @@ const reads = [
     <p class="eyebrow">Flagship · Kerala and Theyyam</p>
     <h1 class="h-page">Kerala, in the season of the <em class="accent-italic">Gods.</em></h1>
     <p class="lede">
-      Theyyam is a living sacred practice of North Malabar, carried by particular families and watched by whole villages.
-      Start here, then follow Kerala outward.
+      Start in Kannur or Kasaragod. Choose a date in the Theyyam calendar and confirm the ritual time and visitor access with the kavu.
     </p>
     <div class="actions">
       <a class="btn btn-accent" href={storyUrl(fieldGuide)}>Read the field guide</a>
@@ -75,8 +80,8 @@ const reads = [
       <SeasonRainfall id="hub-rainfall" />
     </div>
     <div class="stats3">
-      <StatTile value={rainText.monsoonShare} label="of Kannur's modelled yearly rain falls from June to September" detail={rainText.monsoonDetail} />
-      <StatTile value={rainText.dryShare} label="of Kannur's modelled yearly rain falls from December to March, the heart of the season" detail={rainText.dryDetail} />
+      <StatTile value={rainText.monsoonShare} label="of annual rainfall at Kannur station falls from June to September" detail={rainText.monsoonDetail} />
+      <StatTile value={rainText.dryShare} label="of annual rainfall at Kannur station falls from December to March, the heart of the season" detail={rainText.dryDetail} />
       <StatTile value={theyyamSeason.forms_performed} label="Theyyam forms are performed across North Malabar" detail={`Source: ${theyyamSeason.source.split(",")[0]}`} />
     </div>
   </div>
@@ -137,9 +142,21 @@ const reads = [
         Browse sourced dates for both districts, and check with the kavu about timing and visitor access before you travel.
         Sign up to hear when we add dates.
       </p>
-      <a class="btn btn-outline-light" href="/theyyam-calendar">Browse Theyyam dates</a>
+      <div class="actions">
+        <a class="btn btn-outline-light" href="/theyyam-calendar">Browse Theyyam dates</a>
+        <a class="btn btn-outline-light" href={planningWhatsApp()} data-whatsapp-source="kerala_hub" target="_blank" rel="noopener noreferrer">Ask Verv on WhatsApp</a>
+      </div>
     </div>
     <SeasonCalendarForm />
+  </div>
+</section>
+
+<section class="container section" aria-labelledby="kerala-faq-heading">
+  <h2 id="kerala-faq-heading" class="h-section">Planning a Theyyam visit</h2>
+  <div class="split-intro">
+    {keralaTheyyamFaqs.map(({ question, answer }) => (
+      <details><summary>{question}</summary><p>{answer}</p></details>
+    ))}
   </div>
 </section>
 

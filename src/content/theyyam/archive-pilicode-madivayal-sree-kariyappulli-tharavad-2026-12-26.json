@@ -1,0 +1,26 @@
+{
+  "shrine": "Pilicode Madivayal Sree Kariyappulli Tharavad",
+  "village": "Madivayal, Pilicode",
+  "district": "kasaragod",
+  "festival": "Kaliyattam",
+  "start": "2026-12-26",
+  "end": "2026-12-27",
+  "publishLead": true,
+  "archive": {
+    "checkedOn": "2026-12-18"
+  },
+  "sources": [
+    {
+      "title": "Theyyakkalam shrine archive",
+      "url": "https://www.theyyakkalam.in/temple/pilicode-madivayal-sree-kariyappulli-tharavad"
+    },
+    {
+      "title": "Theyyakkalam district calendar",
+      "url": "https://www.theyyakkalam.in/calendar/kasaragod"
+    },
+    {
+      "title": "Ente Kannur shrine calendar",
+      "url": "https://theyyam.entekannur.in/kavu/pilicode-madivayal-kariyappulli-tharavad"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "shrine": "Makkuni Tharavad",
+  "village": "Azhikode",
+  "district": "kannur",
+  "festival": "Kaliyatta Mahotsavam",
+  "start": "2026-12-28",
+  "end": "2026-12-29",
+  "publishLead": true,
+  "archive": {
+    "checkedOn": "2026-12-19"
+  },
+  "sources": [
+    {
+      "title": "Theyyakkalam shrine archive",
+      "url": "https://www.theyyakkalam.in/temple/makkuni-tharavad"
+    },
+    {
+      "title": "Theyyakkalam district calendar",
+      "url": "https://www.theyyakkalam.in/calendar/kannur"
+    },
+    {
+      "title": "Ente Kannur shrine calendar",
+      "url": "https://theyyam.entekannur.in/kavu/azhikode-makkuni-tharavadu-devasthanam"
+    }
+  ],
+  "programmeNote": "Theyyakkalam lists a ban on photography and filming inside the kottam wall."
+}

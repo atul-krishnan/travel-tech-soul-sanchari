@@ -1,0 +1,27 @@
+{
+  "shrine": "Sree Neeliyath Akathoot Wayanattu Kulavan Devasthanam",
+  "village": "Mundayad",
+  "district": "kannur",
+  "festival": "Kaliyatta Mahotsavam",
+  "start": "2026-12-29",
+  "end": "2026-12-31",
+  "publishLead": true,
+  "archive": {
+    "checkedOn": "2026-12-19"
+  },
+  "sources": [
+    {
+      "title": "Theyyakkalam shrine archive",
+      "url": "https://www.theyyakkalam.in/temple/sree-neeliyath-akathoot-wayanattu-kulavan-devasthanam"
+    },
+    {
+      "title": "Theyyakkalam district calendar",
+      "url": "https://www.theyyakkalam.in/calendar/kannur"
+    },
+    {
+      "title": "Ente Kannur shrine calendar",
+      "url": "https://theyyam.entekannur.in/kavu/kannur-mundayad-sree-neeliyathakathoot-vayanatukulavan-kshetram"
+    }
+  ],
+  "programmeNote": "Theyyakkalam lists photography restrictions. Check the local rules before taking photos."
+}

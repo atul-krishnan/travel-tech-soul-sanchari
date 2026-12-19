@@ -1,0 +1,27 @@
+{
+  "shrine": "Machithol Sree Wayanattukulavan Devasthanam",
+  "village": "Pallichal",
+  "district": "kannur",
+  "festival": "Kaliyatta Mahotsavam",
+  "start": "2026-12-27",
+  "end": "2026-12-28",
+  "publishLead": true,
+  "archive": {
+    "checkedOn": "2026-12-19"
+  },
+  "sources": [
+    {
+      "title": "Theyyakkalam shrine archive",
+      "url": "https://www.theyyakkalam.in/temple/machithol-sree-wayanattukulavan-devasthanam"
+    },
+    {
+      "title": "Theyyakkalam district calendar",
+      "url": "https://www.theyyakkalam.in/calendar/kannur"
+    },
+    {
+      "title": "Ente Kannur shrine calendar",
+      "url": "https://theyyam.entekannur.in/kavu/cherukunnu-kovvappuram-machithol-vayanattukulavan-temple"
+    }
+  ],
+  "programmeNote": "Theyyakkalam lists a ban on photography and filming for this festival."
+}

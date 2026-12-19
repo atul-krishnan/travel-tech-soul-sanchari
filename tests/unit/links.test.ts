@@ -27,8 +27,14 @@ describe("/links page", () => {
     expect(openDates(theyyam, "2027-01-01").map((d) => d.label)).toEqual(["5 – 7 Feb", "12 – 15 Feb"]);
   });
 
-  it("never prices the forest weekend or names a guide", () => {
-    const all = JSON.stringify(trips);
-    expect(all).not.toMatch(/₹|Prakash/);
+  it("prices only the Theyyam night, and never names a guide", () => {
+    expect(JSON.stringify(trips.filter((t) => t.id !== "night"))).not.toMatch(/₹/);
+    expect(JSON.stringify(trips)).not.toMatch(/Prakash|Jitin|Jithin/);
+  });
+
+  it("leads with the private Theyyam night at the matched prices", () => {
+    expect(trips[0].id).toBe("night");
+    expect(trips[0].facts.slice(0, 3)).toEqual(["₹7,999 for 1–2 guests", "₹8,999 for 3–4", "₹10,499 for 5–6"]);
+    expect(tripMessage(trips[0]).startsWith("NIGHT. Hi VERV team,")).toBe(true);
   });
 });

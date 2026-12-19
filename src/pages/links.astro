@@ -19,6 +19,7 @@ import phoneGod from "@/assets/images/theyyam-guide/phone_god.jpg";
 
 const today = new Date().toISOString().slice(0, 10);
 const tripPhotos = {
+  night: { src: faceTorch, alt: "A Theyyam performer's painted face and red headdress, up close" },
   theyyam: { src: theyyamPhoto, alt: "A Theyyam performer whirls through a shower of embers during a night ritual in North Malabar" },
   forest: { src: forestPhoto, alt: "Mist drifting through silver oaks on a tea estate in Wayanad" },
 };
@@ -39,7 +40,7 @@ const email = "hello@soulsanchari.com";
 
 <Base
   title="Trips, guides and reels"
-  description="Everything from the Soul Sanchari and VERV reels in one place: Theyyam weekends in Kannur, a forest weekend in Wayanad and free guides."
+  description="Everything from the Soul Sanchari and VERV reels in one place: this week's Theyyam dates, a private Theyyam night in Kannur, Theyyam weekends, a forest weekend in Wayanad and free guides."
   noindex
   minimal
   ogImage={theyyamPhoto.src}
@@ -56,11 +57,15 @@ const email = "hello@soulsanchari.com";
         <a href="https://instagram.com/vervtravel">@vervtravel</a>
       </p>
       <nav class="jump" aria-label="On this page">
-        <a href="#theyyam">Theyyam</a>
+        <a href="/theyyam-calendar/today">Dates</a>
+        <a href="#night">Theyyam night</a>
+        <a href="#theyyam">Weekends</a>
         <a href="#forest">Forest</a>
         <a href="#guides">Guides</a>
       </nav>
     </header>
+
+    <a class="btn btn-primary dates-cta" href="/theyyam-calendar/today">This week's Theyyam dates</a>
 
     <section aria-labelledby="trips-title">
       <h2 class="eyebrow" id="trips-title">Come with us · trips run by Verv</h2>
@@ -182,6 +187,11 @@ const email = "hello@soulsanchari.com";
 </script>
 
 <style>
+  .dates-cta {
+    display: block;
+    text-align: center;
+    margin: 8px 0 20px;
+  }
   .links {
     max-width: 560px;
     margin: 0 auto;

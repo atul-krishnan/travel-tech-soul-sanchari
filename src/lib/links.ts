@@ -2,7 +2,7 @@
 // @vervtravel. Edit this file to add a date, a guide or a reel tile.
 //
 // Trip facts come from the VERV site (src/content/trips.ts, PR 10) and the
-// founder's decisions of 11 and 13 Dec 2026. Never name a host or guide here:
+// founder's decisions of 11, 13 and 19 Dec 2026. Never name a host or guide here:
 // the copy says "someone local" or "a certified forest therapy guide".
 // Nothing on this page imports astro:content, so the page script can reuse it.
 import { whatsAppLink } from "./theyyam-enquiry";
@@ -17,7 +17,7 @@ export interface TripDate {
 }
 
 export interface TripCard {
-  id: "theyyam" | "forest";
+  id: "night" | "theyyam" | "forest";
   /** First word of the WhatsApp message, so enquiries sort themselves. */
   keyword: string;
   eyebrow: string;
@@ -40,6 +40,41 @@ export interface TripCard {
 }
 
 export const trips: TripCard[] = [
+  {
+    // Priced to match the market for now (decided 19 Dec 2026): win the first guests, then revisit.
+    id: "night",
+    keyword: "NIGHT",
+    eyebrow: "Private · any festival night",
+    title: "A Theyyam night in Kannur",
+    pill: "Dec – Apr · Kannur & Thalassery",
+    summary:
+      "We pick the right shrine for your date, collect you from your hotel and stay with you through the night. A local guide explains each deity as it happens, and the driver waits until you are ready to leave.",
+    facts: ["₹7,999 for 1–2 guests", "₹8,999 for 3–4", "₹10,499 for 5–6", "No hidden charges"],
+    dates: [],
+    datesNote: "Any night with a festival, December to April. Tell us your date and we send the best shrines for it.",
+    asking: "a private Theyyam night in Kannur",
+    blank: "Date: ___\nNumber of people: ___\nStaying at: ___",
+    plan: {
+      title: "How the night goes",
+      items: [
+        { head: "Before", body: "We check the festival calendar for your date and send you the two or three best shrines, with timings." },
+        { head: "Pickup", body: "An AC cab collects you from your hotel in Kannur or Thalassery, with a short briefing on how to watch with respect." },
+        { head: "At the shrine", body: "Your guide explains who each deity is and what is happening. Chai and a snack on the way. Stay as long as you like; the cab takes you back, usually by 3 am." },
+      ],
+    },
+    included: [
+      "AC cab and driver for the whole night, pickup and drop",
+      "A local guide who explains the ritual",
+      "An etiquette briefing",
+      "Chai and a snack",
+    ],
+    notIncluded: ["Stay and dinner", "Offerings at the shrine", "Pickup outside Kannur and Thalassery towns (₹1,500 more per group)"],
+    goodToKnow: [
+      "₹2,000 holds your night. The rest is paid on the day.",
+      "Timings follow the shrine, not us. If they move, you get one free date change.",
+      "Children aged 5 to 12 are ₹999 each; under 5 come free.",
+    ],
+  },
   {
     id: "theyyam",
     keyword: "THEYYAM",

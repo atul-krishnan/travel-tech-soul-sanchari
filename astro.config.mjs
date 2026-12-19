@@ -21,8 +21,8 @@ export default defineConfig({
   integrations: [
     mdx(),
     sitemap({
-      // /theyyam is the noindex DM guide (see src/pages/theyyam.astro), so it stays out too.
-      filter: (page) => !/\/(saved|thanks|404|theyyam)(\/|$)/.test(page) && !hidden.includes(new URL(page).pathname.replace(/(.)\/$/, "$1")),
+      // /theyyam is the noindex DM guide (see src/pages/theyyam.astro), so it stays out too, and so does /links (the noindex Instagram bio page).
+      filter: (page) => !/\/(saved|thanks|404|theyyam|links)(\/|$)/.test(page) && !hidden.includes(new URL(page).pathname.replace(/(.)\/$/, "$1")),
       serialize: (item) => ({ ...item, lastmod: lastmod(new URL(item.url).pathname.replace(/(.)\/$/, "$1")) }),
     }),
   ],

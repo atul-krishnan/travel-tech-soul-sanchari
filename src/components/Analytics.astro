@@ -3,12 +3,19 @@
 // Google is requested before consent, and the choice can be changed at any
 // time from "Cookie settings" in the footer. Renders nothing unless
 // PUBLIC_GA_MEASUREMENT_ID is set at build time.
+// With prompt={false} (the /links page) the banner never appears on its own:
+// a reader who already chose keeps their choice, nobody else is asked there.
 import { gaMeasurementId } from "@/lib/analytics";
+
+interface Props {
+  prompt?: boolean;
+}
+const { prompt = true } = Astro.props;
 ---
 
 {
   gaMeasurementId && (
-    <div class="consent" role="region" aria-labelledby="consent-title" data-consent data-ga={gaMeasurementId} hidden>
+    <div class="consent" role="region" aria-labelledby="consent-title" data-consent data-ga={gaMeasurementId} data-prompt={prompt ? "yes" : "no"} hidden>
       <p id="consent-title" class="consent-title">May we count your visit?</p>
       <p class="consent-text">
         We would like to use Google Analytics to see which stories people read. It sets cookies, and only if you allow it.{" "}
@@ -87,7 +94,7 @@ import { gaMeasurementId } from "@/lib/analytics";
 
     const choice = getConsent();
     if (choice === "granted") setConsent("granted", id);
-    else if (choice === null) banner.hidden = false;
+    else if (choice === null && banner.dataset.prompt !== "no") banner.hidden = false;
 
     banner.querySelectorAll<HTMLButtonElement>("[data-consent-choice]").forEach((btn) =>
       btn.addEventListener("click", () => {

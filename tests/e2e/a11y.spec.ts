@@ -14,8 +14,10 @@ for (const page of PAGES) {
     await p.goto(page.path);
     await expect(p.locator("h1")).toHaveCount(1);
     await expect(p.locator("main#main")).toHaveCount(1);
-    await expect(p.locator("header.site-header")).toHaveCount(1);
-    await expect(p.locator("footer.site-footer")).toHaveCount(1);
+    // The Instagram /links page is bare on purpose: no site header or footer.
+    const chrome = "minimal" in page && page.minimal ? 0 : 1;
+    await expect(p.locator("header.site-header")).toHaveCount(chrome);
+    await expect(p.locator("footer.site-footer")).toHaveCount(chrome);
     const canonical = await p.locator('link[rel="canonical"]').getAttribute("href");
     expect(canonical).toMatch(/^https:\/\/www\.soulsanchari\.com/);
     // Titles fit in 60 characters; the site name is left off only when adding it would not fit.

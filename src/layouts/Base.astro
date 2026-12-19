@@ -29,6 +29,8 @@ interface Props {
   /** URL of the LCP hero image to preload. */
   preloadImage?: { href: string; srcset?: string; sizes?: string };
   noindex?: boolean;
+  /** Bare page (the Instagram /links page): no site header or footer, and no analytics prompt. */
+  minimal?: boolean;
   article?: { published?: Date; modified?: Date; section?: string };
 }
 
@@ -43,6 +45,7 @@ const {
   breadcrumbs,
   preloadImage,
   noindex = false,
+  minimal = false,
   article,
 } = Astro.props;
 
@@ -123,13 +126,13 @@ if (breadcrumbs?.length) {
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    <Header overlay={overlayHeader} />
+    {!minimal && <Header overlay={overlayHeader} />}
     <main id="main" tabindex="-1">
       <slot />
     </main>
     <slot name="before-footer" />
-    <Footer />
-    <Analytics />
+    {!minimal && <Footer />}
+    <Analytics prompt={!minimal} />
   </body>
 </html>
 

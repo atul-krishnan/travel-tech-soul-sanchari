@@ -53,7 +53,7 @@ export const trips: TripCard[] = [
     dates: [],
     datesNote: "Any night with a festival, December to April. Tell us your date and we send the best shrines for it.",
     asking: "a private Theyyam night in Kannur",
-    blank: "Date: ___\nNumber of people: ___\nStaying at: ___",
+    blank: "Date: \nNumber of people: \nStaying at: ",
     plan: {
       title: "How the night goes",
       items: [
@@ -91,7 +91,7 @@ export const trips: TripCard[] = [
     ],
     datesNote: "Or a private trip for your own people, on your dates.",
     asking: "the Theyyam weekends in Kannur",
-    blank: "Dates I'm thinking of: ___\nNumber of people: ___",
+    blank: "Dates I'm thinking of: \nNumber of people: ",
     plan: {
       title: "How a weekend goes",
       items: [
@@ -124,7 +124,7 @@ export const trips: TripCard[] = [
     facts: ["1 night", "8 people", "Details and price on WhatsApp"],
     dates: [{ label: "23 – 24 Jan", note: "Sat to Sun", bookBy: "2027-01-12" }],
     asking: "the forest weekend in Wayanad on 23 – 24 Jan",
-    blank: "Number of people: ___",
+    blank: "Number of people: ",
     plan: {
       title: "What forest bathing is",
       items: [
@@ -201,7 +201,9 @@ export function visitRef(params: URLSearchParams): string {
 }
 
 export function tripMessage(trip: TripCard, ref = "bio") {
-  return `${trip.keyword}. Hi VERV team, I'd like to ask about ${trip.asking}.\n\n${trip.blank}\n\n(ref: ${ref})`;
+  // Same layout as vervtravel.com: keyword and trip on the first line, then the details to fill in.
+  const subject = trip.asking.charAt(0).toUpperCase() + trip.asking.slice(1);
+  return `${trip.keyword} · ${subject}\n\nHi Verv, I'd like to ask about this.\n\n${trip.blank}\n\n(ref: ${ref})`;
 }
 
 export function tripWhatsApp(trip: TripCard, ref = "bio") {

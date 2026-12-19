@@ -17,7 +17,7 @@ describe("/links page", () => {
 
   it("starts each WhatsApp message with the trip keyword and ends with the ref", () => {
     const text = tripMessage(theyyam, "fire / soul.sanchari");
-    expect(text.startsWith("THEYYAM. Hi VERV team,")).toBe(true);
+    expect(text.startsWith("THEYYAM · The Theyyam weekends in Kannur\n\nHi Verv,")).toBe(true);
     expect(text.endsWith("(ref: fire / soul.sanchari)")).toBe(true);
     expect(new URL(tripWhatsApp(theyyam)).hostname).toBe("wa.me");
   });
@@ -35,6 +35,6 @@ describe("/links page", () => {
   it("leads with the private Theyyam night at the matched prices", () => {
     expect(trips[0].id).toBe("night");
     expect(trips[0].facts.slice(0, 3)).toEqual(["₹7,999 for 1–2 guests", "₹8,999 for 3–4", "₹10,499 for 5–6"]);
-    expect(tripMessage(trips[0]).startsWith("NIGHT. Hi VERV team,")).toBe(true);
+    expect(tripMessage(trips[0])).toBe("NIGHT · A private Theyyam night in Kannur\n\nHi Verv, I'd like to ask about this.\n\nDate: \nNumber of people: \nStaying at: \n\n(ref: bio)");
   });
 });

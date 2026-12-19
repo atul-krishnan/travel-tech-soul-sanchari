@@ -5,7 +5,7 @@ import { socials } from "./site";
 export const helpOptions = ["stay", "vehicle", "guide", "trip"] as const;
 export type Help = (typeof helpOptions)[number];
 
-const BLANK = "___";
+const BLANK = "";
 // Built by hand: ICU releases differ on commas in Intl weekday patterns.
 const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -48,7 +48,7 @@ export interface VisitEnquiry {
 
 export function visitEnquiry({ shrine, district, dates, nights = [], people, startingFrom = "", help = [] }: VisitEnquiry) {
   const wanted = help.map((item) => helpText(item, district));
-  return `Hi VERV team, we’d like to visit the Theyyam at ${shrine}, ${district} (${dates}).\n\n` +
+  return `Theyyam at ${shrine}, ${district} (${dates})\n\nHi Verv, we’d like to visit this Theyyam. Can you help us plan?\n\n` +
     `Nights: ${nights.length ? nights.join(", ") : BLANK}\n` +
     `Group size: ${people ?? BLANK}\n` +
     `Starting from: ${startingFrom.trim() || BLANK}\n` +
@@ -57,13 +57,13 @@ export function visitEnquiry({ shrine, district, dates, nights = [], people, sta
 
 /** A trip built around one festival, with other kavus in the same district. */
 export function tripEnquiry({ festival, shrine, district, dates }: VisitEnquiry) {
-  return `Hi VERV team, we’d like a custom ${district} trip around ${festival} at ${shrine} (${dates}), with other Theyyams nearby if possible.\n\n` +
+  return `Custom ${district} trip · ${festival} at ${shrine} (${dates})\n\nHi Verv, we’d like a trip around this festival, with other Theyyams nearby if possible.\n\n` +
     `Days we have: ${BLANK}\nGroup size: ${BLANK}\nStarting from: ${BLANK}\nI’d like help with: ${BLANK}`;
 }
 
 /** One night chosen on the month grid. */
 export function nightEnquiry(day: string, district?: string) {
   const where = district ? `in ${district}` : "in Kannur or Kasaragod";
-  return `Hi VERV team, we’d like to see Theyyam ${where} on ${nightLabel(day)}. Could you suggest a kavu and help us plan?\n\n` +
+  return `Theyyam night ${where} · ${nightLabel(day)}\n\nHi Verv, we’d like to see Theyyam on this night. Could you suggest a kavu and help us plan?\n\n` +
     `Group size: ${BLANK}\nStarting from: ${BLANK}\nI’d like help with: ${BLANK}`;
 }

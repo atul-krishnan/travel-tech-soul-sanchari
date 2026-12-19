@@ -96,6 +96,8 @@ export function datasetLd(input: DatasetInput, base: string | URL) {
     url: abs(input.url, base),
     creator: authorLd(input.author, base),
     publisher: publisherLd(base),
+    // Reuse terms are in section 3 of the terms page; Google flags Dataset markup without a license.
+    license: abs("/terms", base),
     isBasedOn: input.sources.map((s) => ({ "@type": "CreativeWork", name: s.title, url: s.url })),
     inLanguage: "en-IN",
     ...(input.keywords.length ? { keywords: input.keywords } : {}),

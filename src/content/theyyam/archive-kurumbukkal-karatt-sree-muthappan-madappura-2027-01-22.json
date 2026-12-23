@@ -1,0 +1,28 @@
+{
+  "shrine": "Kurumbukkal Karatt Sree Muthappan Madappura",
+  "village": "Kurumbukkal",
+  "district": "kannur",
+  "festival": "Thira Mahotsavam",
+  "start": "2027-01-22",
+  "end": "2027-01-24",
+  "publishLead": true,
+  "archive": {
+    "checkedOn": "2026-12-23",
+    "forms": [
+      "Puralimala Muthappan",
+      "Nambala Muthappan",
+      "Kandakarnan",
+      "Vasoorimala"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Theyyakkalam district calendar",
+      "url": "https://www.theyyakkalam.in/calendar/kannur"
+    },
+    {
+      "title": "Theyyakkalam shrine archive",
+      "url": "https://www.theyyakkalam.in/temple/kurumbukkal-karatt-sree-muthappan-madappura"
+    }
+  ]
+}

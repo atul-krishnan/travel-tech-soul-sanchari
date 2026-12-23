@@ -1,0 +1,27 @@
+{
+  "shrine": "Iringal Vayathur Sree Kaliyar Kshethram",
+  "village": "Pacheni",
+  "district": "kannur",
+  "festival": "Dhanu Mahotsavam – Theyyam",
+  "start": "2026-12-28",
+  "end": "2026-12-28",
+  "publishLead": true,
+  "archive": {
+    "checkedOn": "2026-12-23",
+    "forms": [
+      "Kundor Chamundi",
+      "Kurathi"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Theyyakkalam district calendar",
+      "url": "https://www.theyyakkalam.in/calendar/kannur"
+    },
+    {
+      "title": "Theyyakkalam shrine archive",
+      "url": "https://www.theyyakkalam.in/temple/iringal-vayathur-sree-kaliyar-kshethram"
+    }
+  ],
+  "programmeNote": "The archive lists the wider Dhanu Mahotsavam from 17 December, but the Theyyam date as 28 December."
+}

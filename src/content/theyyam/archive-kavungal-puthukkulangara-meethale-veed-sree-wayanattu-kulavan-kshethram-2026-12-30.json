@@ -1,0 +1,27 @@
+{
+  "shrine": "Kavungal Puthukkulangara Meethale Veed Sree Wayanattu Kulavan Kshethram",
+  "village": "Kavungal",
+  "district": "kannur",
+  "festival": "Kaliyattam",
+  "start": "2026-12-30",
+  "end": "2027-01-01",
+  "publishLead": true,
+  "archive": {
+    "checkedOn": "2026-12-23",
+    "forms": [
+      "Vayanattu Kulavan",
+      "Kandanar Kelan",
+      "Gulikan"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Theyyakkalam district calendar",
+      "url": "https://www.theyyakkalam.in/calendar/kannur"
+    },
+    {
+      "title": "Theyyakkalam shrine archive",
+      "url": "https://www.theyyakkalam.in/temple/kavungal-puthukkulangara-meethale-veed-sree-wayanattu-kulavan-kshethram"
+    }
+  ]
+}

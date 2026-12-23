@@ -1,0 +1,29 @@
+{
+  "shrine": "Payyannur Kavvayi Sree Kottakkeezhil Bhagavathi Kshethram",
+  "village": "Kavvayi",
+  "district": "kannur",
+  "festival": "Kaliyattam",
+  "start": "2027-02-28",
+  "end": "2027-03-03",
+  "publishLead": true,
+  "archive": {
+    "checkedOn": "2026-12-23",
+    "forms": [
+      "Vishnumoorthi",
+      "Pottan",
+      "Gulikan",
+      "Kalichan",
+      "Karinchamundi"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Theyyakkalam district calendar",
+      "url": "https://www.theyyakkalam.in/calendar/kannur"
+    },
+    {
+      "title": "Theyyakkalam shrine archive",
+      "url": "https://www.theyyakkalam.in/temple/payyannur-kavvayi-sree-kottakkeezhil-bhagavathi-kshethram"
+    }
+  ]
+}

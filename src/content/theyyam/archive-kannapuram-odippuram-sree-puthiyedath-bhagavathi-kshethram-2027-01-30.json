@@ -1,0 +1,29 @@
+{
+  "shrine": "Kannapuram Odippuram Sree Puthiyedath Bhagavathi Kshethram",
+  "village": "Kannapuram",
+  "district": "kannur",
+  "festival": "Kaliyattam",
+  "start": "2027-01-30",
+  "end": "2027-01-31",
+  "publishLead": true,
+  "archive": {
+    "checkedOn": "2026-12-23",
+    "forms": [
+      "Vishnumoorthi",
+      "Pottan",
+      "Gulikan",
+      "Kurathi",
+      "Nagakanyaka"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Theyyakkalam district calendar",
+      "url": "https://www.theyyakkalam.in/calendar/kannur"
+    },
+    {
+      "title": "Theyyakkalam shrine archive",
+      "url": "https://www.theyyakkalam.in/temple/kannapuram-odippuram-sree-puthiyedath-bhagavathi-kshethram"
+    }
+  ]
+}

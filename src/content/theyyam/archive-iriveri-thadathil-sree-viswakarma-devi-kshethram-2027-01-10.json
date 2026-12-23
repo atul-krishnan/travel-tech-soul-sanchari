@@ -1,0 +1,27 @@
+{
+  "shrine": "Iriveri Thadathil Sree Viswakarma Devi Kshethram",
+  "village": "Iriveri",
+  "district": "kannur",
+  "festival": "Thira Mahotsavam",
+  "start": "2027-01-10",
+  "end": "2027-01-12",
+  "publishLead": true,
+  "archive": {
+    "checkedOn": "2026-12-23",
+    "forms": [
+      "Bali",
+      "Thayiparadevatha",
+      "Vishnumoorthi"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Theyyakkalam district calendar",
+      "url": "https://www.theyyakkalam.in/calendar/kannur"
+    },
+    {
+      "title": "Theyyakkalam shrine archive",
+      "url": "https://www.theyyakkalam.in/temple/iriveri-thadathil-sree-viswakarma-devi-kshethram"
+    }
+  ]
+}

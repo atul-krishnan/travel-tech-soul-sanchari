@@ -1,0 +1,32 @@
+{
+  "shrine": "Morazha Palakkunnu Sree Puthiyakavu Bhagavathi Kshethram",
+  "village": "Morazha",
+  "district": "kannur",
+  "festival": "Kaliyattam",
+  "start": "2027-02-04",
+  "end": "2027-02-06",
+  "publishLead": true,
+  "archive": {
+    "checkedOn": "2026-12-23",
+    "forms": [
+      "Bali",
+      "Thayiparadevatha",
+      "Pulikkandan",
+      "Raktha Chamundi",
+      "Vishnumoorthi",
+      "Gulikan",
+      "Nagakanyaka",
+      "Ilamkolam"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Theyyakkalam district calendar",
+      "url": "https://www.theyyakkalam.in/calendar/kannur"
+    },
+    {
+      "title": "Theyyakkalam shrine archive",
+      "url": "https://www.theyyakkalam.in/temple/morazha-palakkunnu-sree-puthiyakavu-bhagavathi-kshethram"
+    }
+  ]
+}

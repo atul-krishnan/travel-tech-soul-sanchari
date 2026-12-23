@@ -1,0 +1,23 @@
+{
+  "shrine": "Madathil Sree Poovathinkeezhil Bhagavathi Kshethram",
+  "village": "Madathil",
+  "district": "kannur",
+  "festival": "Kaliyattam",
+  "start": "2027-01-30",
+  "end": "2027-02-01",
+  "publishLead": true,
+  "archive": {
+    "checkedOn": "2026-12-23",
+    "forms": []
+  },
+  "sources": [
+    {
+      "title": "Theyyakkalam district calendar",
+      "url": "https://www.theyyakkalam.in/calendar/kannur"
+    },
+    {
+      "title": "Theyyakkalam shrine archive",
+      "url": "https://www.theyyakkalam.in/temple/madathil-sree-poovathinkeezhil-bhagavathi-kshethram"
+    }
+  ]
+}

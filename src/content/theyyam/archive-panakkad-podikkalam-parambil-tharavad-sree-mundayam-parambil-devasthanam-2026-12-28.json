@@ -1,0 +1,30 @@
+{
+  "shrine": "Panakkad Podikkalam Parambil Tharavad Sree Mundayam Parambil Devasthanam",
+  "village": "Panakkad",
+  "district": "kannur",
+  "festival": "Kaliyattam",
+  "start": "2026-12-28",
+  "end": "2026-12-29",
+  "publishLead": true,
+  "archive": {
+    "checkedOn": "2026-12-23",
+    "forms": [
+      "Muthappan Vellattam",
+      "Mundayam Parambil Bhagavathi"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Theyyakkalam district calendar",
+      "url": "https://www.theyyakkalam.in/calendar/kannur"
+    },
+    {
+      "title": "Theyyakkalam shrine archive",
+      "url": "https://www.theyyakkalam.in/temple/panakkad-podikkalam-parambil-tharavad-sree-mundayam-parambil-devasthanam"
+    },
+    {
+      "title": "Ente Kannur shrine calendar",
+      "url": "https://theyyam.entekannur.in/kavu/karimbam-podikkalam-parambil-tharavad-mundayamparambil-devasthanam"
+    }
+  ]
+}

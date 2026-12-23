@@ -1,0 +1,27 @@
+{
+  "shrine": "Irinave Ooradath Sree Puthiya Bhagavathi Kshethram",
+  "village": "Irinave",
+  "district": "kannur",
+  "festival": "Kaliyattam",
+  "start": "2027-02-08",
+  "end": "2027-02-09",
+  "publishLead": true,
+  "archive": {
+    "checkedOn": "2026-12-23",
+    "forms": [
+      "Puthiya Bhagavathi",
+      "Padarkulangara Veeran",
+      "Veerarkali"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Theyyakkalam district calendar",
+      "url": "https://www.theyyakkalam.in/calendar/kannur"
+    },
+    {
+      "title": "Theyyakkalam shrine archive",
+      "url": "https://www.theyyakkalam.in/temple/irinave-ooradath-sree-puthiya-bhagavathi-kshethram"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "shrine": "Pariyaram Sree Udayapuram Kshethram",
+  "village": "Pariyaram",
+  "district": "kannur",
+  "festival": "Kaliyattam",
+  "start": "2027-01-05",
+  "end": "2027-01-08",
+  "publishLead": true,
+  "archive": {
+    "checkedOn": "2026-12-23",
+    "forms": [
+      "Puliyoor Kali",
+      "Pullikarinkali",
+      "Puthiya Bhagavathi",
+      "Puliyoor Kannan",
+      "Pulikkandan",
+      "Kalappuli",
+      "Karinthiri Nayar",
+      "Marappuli",
+      "Vishnumoorthi",
+      "Padarkulangara Veeran",
+      "Veerarkali",
+      "Kundor Chamundi",
+      "Kurathi",
+      "Gulikan"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Theyyakkalam district calendar",
+      "url": "https://www.theyyakkalam.in/calendar/kannur"
+    },
+    {
+      "title": "Theyyakkalam shrine archive",
+      "url": "https://www.theyyakkalam.in/temple/pariyaram-sree-udayapuram-kshethram"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "shrine": "Kunnirikka Palakkadavu Sree Bhagavathi Muthappan Devasthanam",
+  "village": "Kunnirikka",
+  "district": "kannur",
+  "festival": "Kaliyattam",
+  "start": "2027-01-22",
+  "end": "2027-01-24",
+  "publishLead": true,
+  "archive": {
+    "checkedOn": "2026-12-23",
+    "forms": [
+      "Puralimala Muthappan",
+      "Nambala Muthappan"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Theyyakkalam district calendar",
+      "url": "https://www.theyyakkalam.in/calendar/kannur"
+    },
+    {
+      "title": "Theyyakkalam shrine archive",
+      "url": "https://www.theyyakkalam.in/temple/kunnirikka-palakkadavu-sree-bhagavathi-muthappan-devasthanam"
+    }
+  ]
+}

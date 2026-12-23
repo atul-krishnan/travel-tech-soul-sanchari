@@ -1,0 +1,26 @@
+{
+  "shrine": "Thottada Kleenankandy Sree Wayanattu Kulavan Kshethram",
+  "village": "Thottada",
+  "district": "kannur",
+  "festival": "Kaliyattam",
+  "start": "2027-01-08",
+  "end": "2027-01-10",
+  "publishLead": true,
+  "archive": {
+    "checkedOn": "2026-12-23",
+    "forms": [
+      "Vayanattu Kulavan",
+      "Karanavar"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Theyyakkalam district calendar",
+      "url": "https://www.theyyakkalam.in/calendar/kannur"
+    },
+    {
+      "title": "Theyyakkalam shrine archive",
+      "url": "https://www.theyyakkalam.in/temple/thottada-kleenankandy-sree-wayanattu-kulavan-kshethram"
+    }
+  ]
+}

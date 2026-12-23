@@ -1,0 +1,28 @@
+{
+  "shrine": "Thalap Sree Olacheri Tharavad Kavu",
+  "village": "Thalap",
+  "district": "kannur",
+  "festival": "Thira Mahotsavam",
+  "start": "2027-02-10",
+  "end": "2027-02-12",
+  "publishLead": true,
+  "archive": {
+    "checkedOn": "2026-12-23",
+    "forms": [
+      "Kathivanoor Veeran",
+      "Gurukkal",
+      "Karanavar",
+      "Nambala Muthappan"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Theyyakkalam district calendar",
+      "url": "https://www.theyyakkalam.in/calendar/kannur"
+    },
+    {
+      "title": "Theyyakkalam shrine archive",
+      "url": "https://www.theyyakkalam.in/temple/thalap-sree-olacheri-tharavad-kavu"
+    }
+  ]
+}

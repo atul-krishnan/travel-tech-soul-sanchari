@@ -1,0 +1,29 @@
+{
+  "shrine": "Chakkarakkal Kalarikandy Sree Paradevatha Wayanattu Kulavan Devasthanam",
+  "village": "Chakkarakkal",
+  "district": "kannur",
+  "festival": "Thira Mahotsavam",
+  "start": "2027-02-08",
+  "end": "2027-02-10",
+  "publishLead": true,
+  "archive": {
+    "checkedOn": "2026-12-23",
+    "forms": [
+      "Vayanattu Kulavan",
+      "Theechamundi",
+      "Bhairavan",
+      "Pookuttichathan",
+      "Uchitta"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Theyyakkalam district calendar",
+      "url": "https://www.theyyakkalam.in/calendar/kannur"
+    },
+    {
+      "title": "Theyyakkalam shrine archive",
+      "url": "https://www.theyyakkalam.in/temple/chakkarakkal-kalarikandy-sree-paradevatha-wayanattu-kulavan-devasthanam"
+    }
+  ]
+}

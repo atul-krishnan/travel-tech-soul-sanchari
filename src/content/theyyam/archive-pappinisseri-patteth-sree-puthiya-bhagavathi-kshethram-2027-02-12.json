@@ -1,0 +1,31 @@
+{
+  "shrine": "Pappinisseri Patteth Sree Puthiya Bhagavathi Kshethram",
+  "village": "Pappinisseri",
+  "district": "kannur",
+  "festival": "Prathishta Dina Kaliyattam",
+  "start": "2027-02-12",
+  "end": "2027-02-15",
+  "publishLead": true,
+  "archive": {
+    "checkedOn": "2026-12-23",
+    "forms": [
+      "Thottunkara Bhagavathi",
+      "Puthiya Bhagavathi",
+      "Veerarkali",
+      "Padarkulangara Veeran",
+      "Bhadrakali",
+      "Vishnumoorthi",
+      "Gulikan"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Theyyakkalam district calendar",
+      "url": "https://www.theyyakkalam.in/calendar/kannur"
+    },
+    {
+      "title": "Theyyakkalam shrine archive",
+      "url": "https://www.theyyakkalam.in/temple/pappinisseri-patteth-sree-puthiya-bhagavathi-kshethram"
+    }
+  ]
+}

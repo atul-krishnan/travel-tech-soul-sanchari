@@ -1,0 +1,26 @@
+{
+  "shrine": "Pappinisseri Padinhare Veed Neroth Sree Pottan Devasthanam",
+  "village": "Mangad",
+  "district": "kannur",
+  "festival": "Thira Mahotsavam",
+  "start": "2026-12-30",
+  "end": "2027-01-02",
+  "publishLead": true,
+  "archive": {
+    "checkedOn": "2026-12-23",
+    "forms": [
+      "Pottan",
+      "Gulikan"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Theyyakkalam district calendar",
+      "url": "https://www.theyyakkalam.in/calendar/kannur"
+    },
+    {
+      "title": "Theyyakkalam shrine archive",
+      "url": "https://www.theyyakkalam.in/temple/pappinisseri-padinhare-veed-neroth-sree-pottan-devasthanam"
+    }
+  ]
+}

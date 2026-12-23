@@ -1,0 +1,25 @@
+{
+  "shrine": "Palakkunnu Mangad Puthiyapura Tharavad",
+  "village": "Mangad",
+  "district": "kasaragod",
+  "festival": "Theyyamkettu Mahotsavam",
+  "start": "2027-04-09",
+  "end": "2027-04-11",
+  "publishLead": true,
+  "archive": {
+    "checkedOn": "2026-12-23",
+    "forms": [
+      "Vayanattu Kulavan"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Theyyakkalam district calendar",
+      "url": "https://www.theyyakkalam.in/calendar/kasaragod"
+    },
+    {
+      "title": "Theyyakkalam shrine archive",
+      "url": "https://www.theyyakkalam.in/temple/palakkunnu-mangad-puthiyapura-tharavad"
+    }
+  ]
+}

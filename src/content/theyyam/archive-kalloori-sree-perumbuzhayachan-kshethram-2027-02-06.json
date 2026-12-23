@@ -1,0 +1,25 @@
+{
+  "shrine": "Kalloori Sree Perumbuzhayachan Kshethram",
+  "village": "Kalloori",
+  "district": "kannur",
+  "festival": "Kaliyattam",
+  "start": "2027-02-06",
+  "end": "2027-02-07",
+  "publishLead": true,
+  "archive": {
+    "checkedOn": "2026-12-23",
+    "forms": [
+      "Perumbuzhayachan"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Theyyakkalam district calendar",
+      "url": "https://www.theyyakkalam.in/calendar/kannur"
+    },
+    {
+      "title": "Theyyakkalam shrine archive",
+      "url": "https://www.theyyakkalam.in/temple/kalloori-sree-perumbuzhayachan-kshethram"
+    }
+  ]
+}

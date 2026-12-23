@@ -1,0 +1,26 @@
+{
+  "shrine": "Kannom Sree Vettakkorumakan Kshethram",
+  "village": "Kannom",
+  "district": "kannur",
+  "festival": "Kaliyattam",
+  "start": "2026-12-22",
+  "end": "2026-12-25",
+  "publishLead": true,
+  "archive": {
+    "checkedOn": "2026-12-23",
+    "forms": [
+      "Vettakkorumakan",
+      "Oorppazhassi"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Theyyakkalam district calendar",
+      "url": "https://www.theyyakkalam.in/calendar/kannur"
+    },
+    {
+      "title": "Theyyakkalam shrine archive",
+      "url": "https://www.theyyakkalam.in/temple/kannom-sree-vettakkorumakan-kshethram"
+    }
+  ]
+}

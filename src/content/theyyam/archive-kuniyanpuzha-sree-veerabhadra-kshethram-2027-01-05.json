@@ -1,0 +1,26 @@
+{
+  "shrine": "Kuniyanpuzha Sree Veerabhadra Kshethram",
+  "village": "Kuniyanpuzha",
+  "district": "kannur",
+  "festival": "Kaliyattam",
+  "start": "2027-01-05",
+  "end": "2027-01-07",
+  "publishLead": true,
+  "archive": {
+    "checkedOn": "2026-12-23",
+    "forms": [
+      "Veerabhadran",
+      "Kuttichathan"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Theyyakkalam district calendar",
+      "url": "https://www.theyyakkalam.in/calendar/kannur"
+    },
+    {
+      "title": "Theyyakkalam shrine archive",
+      "url": "https://www.theyyakkalam.in/temple/kuniyanpuzha-sree-veerabhadra-kshethram"
+    }
+  ]
+}

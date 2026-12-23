@@ -1,0 +1,27 @@
+{
+  "shrine": "Kayaralam Sree Mankatta Puthiyeri Wayanattu Kulavan Kshethram",
+  "village": "Kayaralam",
+  "district": "kannur",
+  "festival": "Kaliyattam",
+  "start": "2026-12-29",
+  "end": "2026-12-30",
+  "publishLead": true,
+  "archive": {
+    "checkedOn": "2026-12-23",
+    "forms": [
+      "Vayanattu Kulavan",
+      "Kandanar Kelan",
+      "Thayiparadevatha"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Theyyakkalam district calendar",
+      "url": "https://www.theyyakkalam.in/calendar/kannur"
+    },
+    {
+      "title": "Theyyakkalam shrine archive",
+      "url": "https://www.theyyakkalam.in/temple/kayaralam-sree-mankatta-puthiyeri-wayanattu-kulavan-kshethram"
+    }
+  ]
+}

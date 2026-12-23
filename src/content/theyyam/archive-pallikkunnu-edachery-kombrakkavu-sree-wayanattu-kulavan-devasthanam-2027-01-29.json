@@ -1,0 +1,28 @@
+{
+  "shrine": "Pallikkunnu Edachery Kombrakkavu Sree Wayanattu Kulavan Devasthanam",
+  "village": "Pallikkunnu",
+  "district": "kannur",
+  "festival": "Kaliyattam",
+  "start": "2027-01-29",
+  "end": "2027-01-31",
+  "publishLead": true,
+  "archive": {
+    "checkedOn": "2026-12-23",
+    "forms": [
+      "Vayanattu Kulavan",
+      "Kudiveeran",
+      "Puliyoor Kannan",
+      "Karanavar"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Theyyakkalam district calendar",
+      "url": "https://www.theyyakkalam.in/calendar/kannur"
+    },
+    {
+      "title": "Theyyakkalam shrine archive",
+      "url": "https://www.theyyakkalam.in/temple/pallikkunnu-edachery-kombrakkavu-sree-wayanattu-kulavan-devasthanam"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "shrine": "Mannur Kunnummal Tharavad Sree Wayanattu Kulavan Devasthanam",
+  "village": "Mannur",
+  "district": "kannur",
+  "festival": "Thira Mahotsavam",
+  "start": "2027-02-02",
+  "end": "2027-02-03",
+  "publishLead": true,
+  "archive": {
+    "checkedOn": "2026-12-23",
+    "forms": [
+      "Vayanattu Kulavan",
+      "Kudiveeran",
+      "Nambala Muthappan"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Theyyakkalam district calendar",
+      "url": "https://www.theyyakkalam.in/calendar/kannur"
+    },
+    {
+      "title": "Theyyakkalam shrine archive",
+      "url": "https://www.theyyakkalam.in/temple/mannur-kunnummal-tharavad-sree-wayanattu-kulavan-devasthanam"
+    }
+  ]
+}

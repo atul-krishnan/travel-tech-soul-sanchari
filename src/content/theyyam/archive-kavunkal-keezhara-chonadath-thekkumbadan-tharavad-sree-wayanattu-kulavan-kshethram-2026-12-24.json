@@ -1,0 +1,26 @@
+{
+  "shrine": "Kavunkal Keezhara Chonadath Thekkumbadan Tharavad Sree Wayanattu Kulavan Kshethram",
+  "village": "Kavunkal",
+  "district": "kannur",
+  "festival": "Kaliyattam",
+  "start": "2026-12-24",
+  "end": "2026-12-25",
+  "publishLead": true,
+  "archive": {
+    "checkedOn": "2026-12-23",
+    "forms": [
+      "Kandanar Kelan",
+      "Vayanattu Kulavan"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Theyyakkalam district calendar",
+      "url": "https://www.theyyakkalam.in/calendar/kannur"
+    },
+    {
+      "title": "Theyyakkalam shrine archive",
+      "url": "https://www.theyyakkalam.in/temple/kavunkal-keezhara-chonadath-thekkumbadan-tharavad-sree-wayanattu-kulavan-kshethram"
+    }
+  ]
+}

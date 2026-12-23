@@ -1,0 +1,33 @@
+{
+  "shrine": "Cherukunnu Sree Ponappalli Puthiya Bhagavathi Kottam",
+  "village": "Thara",
+  "district": "kannur",
+  "festival": "Kaliyattam",
+  "start": "2027-01-26",
+  "end": "2027-01-28",
+  "publishLead": true,
+  "archive": {
+    "checkedOn": "2026-12-23",
+    "forms": [
+      "Puthiya Bhagavathi",
+      "Panjuruli",
+      "Vishnumoorthi",
+      "Raktha Chamundi",
+      "Pookuttichathan",
+      "Padarkulangara Veeran",
+      "Veerarkali",
+      "Bhadrakali",
+      "Gulikan"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Theyyakkalam district calendar",
+      "url": "https://www.theyyakkalam.in/calendar/kannur"
+    },
+    {
+      "title": "Theyyakkalam shrine archive",
+      "url": "https://www.theyyakkalam.in/temple/cherukunnu-sree-ponappalli-puthiya-bhagavathi-kottam"
+    }
+  ]
+}

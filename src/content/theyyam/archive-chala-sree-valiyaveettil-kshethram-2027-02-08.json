@@ -1,0 +1,26 @@
+{
+  "shrine": "Chala Sree Valiyaveettil Kshethram",
+  "village": "Chala",
+  "district": "kannur",
+  "festival": "Thira Mahotsavam",
+  "start": "2027-02-08",
+  "end": "2027-02-09",
+  "publishLead": true,
+  "archive": {
+    "checkedOn": "2026-12-23",
+    "forms": [
+      "Vishnumoorthi",
+      "Pookuttichathan"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Theyyakkalam district calendar",
+      "url": "https://www.theyyakkalam.in/calendar/kannur"
+    },
+    {
+      "title": "Theyyakkalam shrine archive",
+      "url": "https://www.theyyakkalam.in/temple/chala-sree-valiyaveettil-kshethram"
+    }
+  ]
+}

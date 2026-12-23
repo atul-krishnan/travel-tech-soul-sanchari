@@ -1,0 +1,30 @@
+{
+  "shrine": "Kolathuvayal Chirakutti Sree Puthiya Bhagavathi Kshethram (Vayalile Kottam)",
+  "village": "Kolathuvayal",
+  "district": "kannur",
+  "festival": "Kaliyattam",
+  "start": "2027-01-11",
+  "end": "2027-01-14",
+  "publishLead": true,
+  "archive": {
+    "checkedOn": "2026-12-23",
+    "forms": [
+      "Panjuruli",
+      "Thottunkara Bhagavathi",
+      "Puthiya Bhagavathi",
+      "Veerarkali",
+      "Ilamkolam",
+      "Raktha Chamundi"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Theyyakkalam district calendar",
+      "url": "https://www.theyyakkalam.in/calendar/kannur"
+    },
+    {
+      "title": "Theyyakkalam shrine archive",
+      "url": "https://www.theyyakkalam.in/temple/kolathuvayal-chirakutti-sree-puthiya-bhagavathi-kshethram-vayalile-kottam"
+    }
+  ]
+}

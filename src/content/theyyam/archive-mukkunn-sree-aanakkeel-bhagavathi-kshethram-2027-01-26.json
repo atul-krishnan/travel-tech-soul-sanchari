@@ -1,0 +1,36 @@
+{
+  "shrine": "Mukkunn Sree Aanakkeel Bhagavathi Kshethram",
+  "village": "Mukkunn",
+  "district": "kannur",
+  "festival": "Kaliyattam",
+  "start": "2027-01-26",
+  "end": "2027-01-29",
+  "publishLead": true,
+  "archive": {
+    "checkedOn": "2026-12-23",
+    "forms": [
+      "Puliyoor Kali",
+      "Pullikarinkali",
+      "Pulikkandan",
+      "Puliyoor Kannan",
+      "Kalappuli",
+      "Marappuli",
+      "Karinthiri Nayar",
+      "Puthiya Bhagavathi",
+      "Veerarkali",
+      "Padarkulangara Veeran",
+      "Kundor Chamundi",
+      "Kurathi"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Theyyakkalam district calendar",
+      "url": "https://www.theyyakkalam.in/calendar/kannur"
+    },
+    {
+      "title": "Theyyakkalam shrine archive",
+      "url": "https://www.theyyakkalam.in/temple/mukkunn-sree-aanakkeel-bhagavathi-kshethram"
+    }
+  ]
+}

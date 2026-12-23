@@ -1,0 +1,27 @@
+{
+  "shrine": "Kanithottathil Sree Kathivannur Veeran Devasthanam",
+  "village": "Kalliasseri",
+  "district": "kannur",
+  "festival": "Kaliyattam",
+  "start": "2027-02-03",
+  "end": "2027-02-06",
+  "publishLead": true,
+  "archive": {
+    "checkedOn": "2026-12-23",
+    "forms": [
+      "Kathivanoor Veeran",
+      "Gurukkal",
+      "Gulikan"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Theyyakkalam district calendar",
+      "url": "https://www.theyyakkalam.in/calendar/kannur"
+    },
+    {
+      "title": "Theyyakkalam shrine archive",
+      "url": "https://www.theyyakkalam.in/temple/kanithottathil-sree-kathivannur-veeran-devasthanam"
+    }
+  ]
+}

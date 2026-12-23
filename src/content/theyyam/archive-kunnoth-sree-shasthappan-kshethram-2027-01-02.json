@@ -1,0 +1,27 @@
+{
+  "shrine": "Kunnoth Sree Shasthappan Kshethram",
+  "village": "Kunnoth",
+  "district": "kannur",
+  "festival": "Thira Mahotsavam",
+  "start": "2027-01-02",
+  "end": "2027-01-03",
+  "publishLead": true,
+  "archive": {
+    "checkedOn": "2026-12-23",
+    "forms": [
+      "Kandakarnan",
+      "Pottan",
+      "Vasoorimala"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Theyyakkalam district calendar",
+      "url": "https://www.theyyakkalam.in/calendar/kannur"
+    },
+    {
+      "title": "Theyyakkalam shrine archive",
+      "url": "https://www.theyyakkalam.in/temple/kunnoth-sree-shasthappan-kshethram"
+    }
+  ]
+}

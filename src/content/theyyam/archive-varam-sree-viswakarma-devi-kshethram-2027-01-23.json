@@ -1,0 +1,29 @@
+{
+  "shrine": "Varam Sree Viswakarma Devi Kshethram",
+  "village": "Varam",
+  "district": "kannur",
+  "festival": "Kaliyattam",
+  "start": "2027-01-23",
+  "end": "2027-01-26",
+  "publishLead": true,
+  "archive": {
+    "checkedOn": "2026-12-23",
+    "forms": [
+      "Vettakkorumakan",
+      "Oorppazhassi",
+      "Thayiparadevatha",
+      "Arayil Chukannamma",
+      "Pottan"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Theyyakkalam district calendar",
+      "url": "https://www.theyyakkalam.in/calendar/kannur"
+    },
+    {
+      "title": "Theyyakkalam shrine archive",
+      "url": "https://www.theyyakkalam.in/temple/varam-sree-viswakarma-devi-kshethram"
+    }
+  ]
+}

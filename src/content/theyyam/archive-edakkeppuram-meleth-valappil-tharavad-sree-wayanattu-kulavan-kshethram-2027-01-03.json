@@ -1,0 +1,28 @@
+{
+  "shrine": "Edakkeppuram Meleth Valappil Tharavad Sree Wayanattu Kulavan Kshethram",
+  "village": "Edakkeppuram",
+  "district": "kannur",
+  "festival": "Kaliyattam",
+  "start": "2027-01-03",
+  "end": "2027-01-04",
+  "publishLead": true,
+  "archive": {
+    "checkedOn": "2026-12-23",
+    "forms": [
+      "Vayanattu Kulavan",
+      "Kandanar Kelan",
+      "Kudiveeran",
+      "Gulikan"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Theyyakkalam district calendar",
+      "url": "https://www.theyyakkalam.in/calendar/kannur"
+    },
+    {
+      "title": "Theyyakkalam shrine archive",
+      "url": "https://www.theyyakkalam.in/temple/edakkeppuram-meleth-valappil-tharavad-sree-wayanattu-kulavan-kshethram"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "shrine": "Klayikode Muzhakkom Chalakkatt Madam Sree Chekkippara Bhagavathi Kshethram",
+  "village": "Klayikode",
+  "district": "kasaragod",
+  "festival": "Kaliyattam",
+  "start": "2027-01-31",
+  "end": "2027-02-03",
+  "publishLead": true,
+  "archive": {
+    "checkedOn": "2026-12-23",
+    "forms": [
+      "Vairajathan"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Theyyakkalam district calendar",
+      "url": "https://www.theyyakkalam.in/calendar/kasaragod"
+    },
+    {
+      "title": "Theyyakkalam shrine archive",
+      "url": "https://www.theyyakkalam.in/temple/klayikode-muzhakkom-chalakkatt-madam-sree-chekkippara-bhagavathi-kshethram"
+    }
+  ]
+}

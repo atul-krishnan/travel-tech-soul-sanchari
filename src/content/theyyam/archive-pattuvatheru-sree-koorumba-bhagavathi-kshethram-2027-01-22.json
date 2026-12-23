@@ -1,0 +1,30 @@
+{
+  "shrine": "Pattuvatheru Sree Koorumba Bhagavathi Kshethram",
+  "village": "Puthiyatheru",
+  "district": "kannur",
+  "festival": "Kaliyattam",
+  "start": "2027-01-22",
+  "end": "2027-01-25",
+  "publishLead": true,
+  "archive": {
+    "checkedOn": "2026-12-23",
+    "forms": [
+      "Moovalamkuzhi Chamundi",
+      "Thayiparadevatha",
+      "Vettakkorumakan",
+      "Oorppazhassi",
+      "Vishnumoorthi",
+      "Gulikan"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Theyyakkalam district calendar",
+      "url": "https://www.theyyakkalam.in/calendar/kannur"
+    },
+    {
+      "title": "Theyyakkalam shrine archive",
+      "url": "https://www.theyyakkalam.in/temple/pattuvatheru-sree-koorumba-bhagavathi-kshethram"
+    }
+  ]
+}

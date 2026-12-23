@@ -1,0 +1,26 @@
+{
+  "shrine": "Nileshwaram Theru Anjoottambalam Sree Veerar Kavu",
+  "village": "Nileshwaram",
+  "district": "kasaragod",
+  "festival": "Kaliyattam",
+  "start": "2027-02-23",
+  "end": "2027-02-24",
+  "publishLead": true,
+  "archive": {
+    "checkedOn": "2026-12-23",
+    "forms": [
+      "Moovalamkuzhi Chamundi"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Theyyakkalam district calendar",
+      "url": "https://www.theyyakkalam.in/calendar/kasaragod"
+    },
+    {
+      "title": "Theyyakkalam shrine archive",
+      "url": "https://www.theyyakkalam.in/temple/nileshwaram-theru-anjoottambalam-sree-veerar-kavu"
+    }
+  ],
+  "programmeNote": "The archive lists Brahmakalasham on 15–18 February separately; Kaliyattam is listed on 23–24 February."
+}

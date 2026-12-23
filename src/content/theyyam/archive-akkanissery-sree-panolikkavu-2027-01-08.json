@@ -1,0 +1,26 @@
+{
+  "shrine": "Akkanissery Sree Panolikkavu",
+  "village": "Akkanissery",
+  "district": "kannur",
+  "festival": "Kaliyattam",
+  "start": "2027-01-08",
+  "end": "2027-01-09",
+  "publishLead": true,
+  "archive": {
+    "checkedOn": "2026-12-23",
+    "forms": [
+      "Nambala Muthappan",
+      "Vasoorimala"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Theyyakkalam district calendar",
+      "url": "https://www.theyyakkalam.in/calendar/kannur"
+    },
+    {
+      "title": "Theyyakkalam shrine archive",
+      "url": "https://www.theyyakkalam.in/temple/akkanissery-sree-panolikkavu"
+    }
+  ]
+}

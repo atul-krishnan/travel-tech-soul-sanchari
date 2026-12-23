@@ -1,0 +1,32 @@
+{
+  "shrine": "Kunhimangalam Kandamkulangara Muthuvadath Kalari",
+  "village": "Kunhimangalam",
+  "district": "kannur",
+  "festival": "Kaliyattam",
+  "start": "2026-12-26",
+  "end": "2026-12-27",
+  "publishLead": true,
+  "archive": {
+    "checkedOn": "2026-12-23",
+    "forms": [
+      "Thayiparadevatha",
+      "Kakkara Bhagavathi",
+      "Raktha Chamundi",
+      "Kundor Chamundi",
+      "Uchitta",
+      "Pookuttichathan",
+      "Bhairavan",
+      "Nellukuthi Pothi"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Theyyakkalam district calendar",
+      "url": "https://www.theyyakkalam.in/calendar/kannur"
+    },
+    {
+      "title": "Theyyakkalam shrine archive",
+      "url": "https://www.theyyakkalam.in/temple/kunhimangalam-kandamkulangara-muthuvadath-kalari"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "shrine": "Pinarayi Pandyancheri Sree Bhagavathi Kshethram",
+  "village": "Pinarayi",
+  "district": "kannur",
+  "festival": "Thira Mahotsavam",
+  "start": "2026-12-21",
+  "end": "2026-12-23",
+  "publishLead": true,
+  "archive": {
+    "checkedOn": "2026-12-23",
+    "forms": [
+      "Vishnumoorthi",
+      "Bhairavan"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Theyyakkalam district calendar",
+      "url": "https://www.theyyakkalam.in/calendar/kannur"
+    },
+    {
+      "title": "Theyyakkalam shrine archive",
+      "url": "https://www.theyyakkalam.in/temple/pinarayi-pandyancheri-sree-bhagavathi-kshethram"
+    }
+  ]
+}

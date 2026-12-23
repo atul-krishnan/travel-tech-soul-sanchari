@@ -1,0 +1,28 @@
+{
+  "shrine": "Kuniyan Sree Parambath Bhagavathi Kshethram",
+  "village": "Kuniyan",
+  "district": "kannur",
+  "festival": "Moovandu Kaliyattam",
+  "start": "2027-03-06",
+  "end": "2027-03-09",
+  "publishLead": true,
+  "archive": {
+    "checkedOn": "2026-12-23",
+    "forms": [
+      "Vishnumoorthi",
+      "Raktha Chamundi",
+      "Madayil Chamundi"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Theyyakkalam district calendar",
+      "url": "https://www.theyyakkalam.in/calendar/kannur"
+    },
+    {
+      "title": "Theyyakkalam shrine archive",
+      "url": "https://www.theyyakkalam.in/temple/kuniyan-sree-parambath-bhagavathi-kshethram"
+    }
+  ],
+  "programmeNote": "The archive lists festivities from 28 February separately from the Kaliyattam dates shown here."
+}

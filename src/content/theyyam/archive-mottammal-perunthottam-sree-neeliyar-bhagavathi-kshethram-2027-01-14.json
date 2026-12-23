@@ -1,0 +1,27 @@
+{
+  "shrine": "Mottammal Perunthottam Sree Neeliyar Bhagavathi Kshethram",
+  "village": "Mottammal",
+  "district": "kannur",
+  "festival": "Kaliyattam",
+  "start": "2027-01-14",
+  "end": "2027-01-19",
+  "publishLead": true,
+  "archive": {
+    "checkedOn": "2026-12-23",
+    "forms": [
+      "Neeliyar Bhagavathi",
+      "Oorppazhassi",
+      "Vettakkorumakan"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Theyyakkalam district calendar",
+      "url": "https://www.theyyakkalam.in/calendar/kannur"
+    },
+    {
+      "title": "Theyyakkalam shrine archive",
+      "url": "https://www.theyyakkalam.in/temple/mottammal-perunthottam-sree-neeliyar-bhagavathi-kshethram"
+    }
+  ]
+}

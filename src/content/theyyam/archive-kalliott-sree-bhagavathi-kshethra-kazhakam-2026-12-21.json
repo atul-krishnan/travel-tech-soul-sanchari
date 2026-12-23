@@ -1,0 +1,27 @@
+{
+  "shrine": "Kalliott Sree Bhagavathi Kshethra Kazhakam",
+  "village": "Kalliott",
+  "district": "kasaragod",
+  "festival": "Kaliyattam",
+  "start": "2026-12-21",
+  "end": "2026-12-24",
+  "publishLead": true,
+  "archive": {
+    "checkedOn": "2026-12-23",
+    "forms": [
+      "Pottan",
+      "Vishnumoorthi",
+      "Raktha Chamundi"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Theyyakkalam district calendar",
+      "url": "https://www.theyyakkalam.in/calendar/kasaragod"
+    },
+    {
+      "title": "Theyyakkalam shrine archive",
+      "url": "https://www.theyyakkalam.in/temple/kalliott-sree-bhagavathi-kshethra-kazhakam"
+    }
+  ]
+}

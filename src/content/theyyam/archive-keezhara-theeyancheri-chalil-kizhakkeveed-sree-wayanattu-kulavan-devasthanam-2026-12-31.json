@@ -1,0 +1,25 @@
+{
+  "shrine": "Keezhara Theeyancheri Chalil Kizhakkeveed Sree Wayanattu Kulavan Devasthanam",
+  "village": "Keezhara",
+  "district": "kannur",
+  "festival": "Kaliyattam",
+  "start": "2026-12-31",
+  "end": "2027-01-01",
+  "publishLead": true,
+  "archive": {
+    "checkedOn": "2026-12-23",
+    "forms": [
+      "Vayanattu Kulavan"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Theyyakkalam district calendar",
+      "url": "https://www.theyyakkalam.in/calendar/kannur"
+    },
+    {
+      "title": "Theyyakkalam shrine archive",
+      "url": "https://www.theyyakkalam.in/temple/keezhara-theeyancheri-chalil-kizhakkeveed-sree-wayanattu-kulavan-devasthanam"
+    }
+  ]
+}

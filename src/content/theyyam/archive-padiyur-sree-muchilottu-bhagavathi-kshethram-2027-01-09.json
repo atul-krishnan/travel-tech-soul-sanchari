@@ -3,11 +3,11 @@
   "village": "Padiyoor",
   "district": "kannur",
   "festival": "Theyyam festival",
-  "start": "2027-01-09",
+  "start": "2027-01-08",
   "end": "2027-01-11",
   "publishLead": true,
   "archive": {
-    "checkedOn": "2026-12-08",
+    "checkedOn": "2026-12-23",
     "forms": [
       "Muchilottu Bhagavathi",
       "Kannangattu Bhagavathi",
@@ -24,6 +24,11 @@
     {
       "title": "Theyyakkalam shrine archive",
       "url": "https://www.theyyakkalam.in/temple/padiyur-sree-muchilottu-bhagavathi-kshethram"
+    },
+    {
+      "title": "Kerala Theyyam shrine calendar",
+      "url": "https://www.keralatheyyam.com/kannur-padiyoor-sree-muchilottu-bhagavathi-kshetram/"
     }
-  ]
+  ],
+  "programmeNote": "The current archive and Kerala Theyyam list 8–11 January, rather than the earlier 9–11 January range. Confirm ritual dates locally."
 }

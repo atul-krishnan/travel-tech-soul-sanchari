@@ -1,0 +1,27 @@
+{
+  "shrine": "Edakkeppuram Thundivalappil Sree Wayanattu Kulavan Devasthanam",
+  "village": "Edakkeppuram",
+  "district": "kannur",
+  "festival": "Kaliyattam",
+  "start": "2027-01-02",
+  "end": "2027-01-03",
+  "publishLead": true,
+  "archive": {
+    "checkedOn": "2026-12-23",
+    "forms": [
+      "Vayanattu Kulavan",
+      "Kandanar Kelan",
+      "Kudiveeran"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Theyyakkalam district calendar",
+      "url": "https://www.theyyakkalam.in/calendar/kannur"
+    },
+    {
+      "title": "Theyyakkalam shrine archive",
+      "url": "https://www.theyyakkalam.in/temple/edakkeppuram-thundivalappil-sree-wayanattu-kulavan-devasthanam"
+    }
+  ]
+}

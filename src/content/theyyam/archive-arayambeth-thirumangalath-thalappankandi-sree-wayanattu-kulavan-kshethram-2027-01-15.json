@@ -1,0 +1,27 @@
+{
+  "shrine": "Arayambeth Thirumangalath Thalappankandi Sree Wayanattu Kulavan Kshethram",
+  "village": "Arayambeth",
+  "district": "kannur",
+  "festival": "Kaliyattam",
+  "start": "2027-01-15",
+  "end": "2027-01-17",
+  "publishLead": true,
+  "archive": {
+    "checkedOn": "2026-12-23",
+    "forms": [
+      "Vayanattu Kulavan",
+      "Kudiveeran",
+      "Vishnumoorthi"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Theyyakkalam district calendar",
+      "url": "https://www.theyyakkalam.in/calendar/kannur"
+    },
+    {
+      "title": "Theyyakkalam shrine archive",
+      "url": "https://www.theyyakkalam.in/temple/arayambeth-thirumangalath-thalappankandi-sree-wayanattu-kulavan-kshethram"
+    }
+  ]
+}

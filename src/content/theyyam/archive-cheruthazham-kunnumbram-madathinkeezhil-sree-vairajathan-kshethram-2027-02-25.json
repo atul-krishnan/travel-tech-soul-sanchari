@@ -1,0 +1,26 @@
+{
+  "shrine": "Cheruthazham Kunnumbram Madathinkeezhil Sree Vairajathan Kshethram",
+  "village": "Mandur",
+  "district": "kannur",
+  "festival": "Kaliyattam",
+  "start": "2027-02-25",
+  "end": "2027-02-28",
+  "publishLead": true,
+  "archive": {
+    "checkedOn": "2026-12-23",
+    "forms": [
+      "Vairajathan",
+      "Thayiparadevatha"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Theyyakkalam district calendar",
+      "url": "https://www.theyyakkalam.in/calendar/kannur"
+    },
+    {
+      "title": "Theyyakkalam shrine archive",
+      "url": "https://www.theyyakkalam.in/temple/cheruthazham-kunnumbram-madathinkeezhil-sree-vairajathan-kshethram"
+    }
+  ]
+}

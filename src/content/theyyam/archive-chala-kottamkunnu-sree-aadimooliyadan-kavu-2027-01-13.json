@@ -1,0 +1,25 @@
+{
+  "shrine": "Chala Kottamkunnu Sree Aadimooliyadan Kavu",
+  "village": "Chala",
+  "district": "kannur",
+  "festival": "Thira Mahotsavam",
+  "start": "2027-01-13",
+  "end": "2027-01-18",
+  "publishLead": true,
+  "archive": {
+    "checkedOn": "2026-12-23",
+    "forms": [
+      "Aadimooliyadan"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Theyyakkalam district calendar",
+      "url": "https://www.theyyakkalam.in/calendar/kannur"
+    },
+    {
+      "title": "Theyyakkalam shrine archive",
+      "url": "https://www.theyyakkalam.in/temple/chala-kottamkunnu-sree-aadimooliyadan-kavu"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "shrine": "Alavil Sree Kalathil Kavu",
+  "village": "Alavil",
+  "district": "kannur",
+  "festival": "Kaliyattam",
+  "start": "2026-12-31",
+  "end": "2027-01-02",
+  "publishLead": true,
+  "archive": {
+    "checkedOn": "2026-12-23",
+    "forms": [
+      "Bhairavan",
+      "Kuttichathan",
+      "Padaveeran",
+      "Gurukaranavar",
+      "Gulikan"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Theyyakkalam district calendar",
+      "url": "https://www.theyyakkalam.in/calendar/kannur"
+    },
+    {
+      "title": "Theyyakkalam shrine archive",
+      "url": "https://www.theyyakkalam.in/temple/alavil-sree-kalathil-kavu"
+    },
+    {
+      "title": "Ente Kannur shrine calendar",
+      "url": "https://theyyam.entekannur.in/kavu/sree-kalathil-kaavu-alavil"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "shrine": "Koothatt Sree Madayil Bhagavathi Kshethram",
+  "village": "Koothatt",
+  "district": "kannur",
+  "festival": "Kaliyattam",
+  "start": "2027-01-23",
+  "end": "2027-01-25",
+  "publishLead": true,
+  "archive": {
+    "checkedOn": "2026-12-23",
+    "forms": [
+      "Madayil Chamundi",
+      "Pottan",
+      "Gulikan",
+      "Kurathi",
+      "Vishnumoorthi"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Theyyakkalam district calendar",
+      "url": "https://www.theyyakkalam.in/calendar/kannur"
+    },
+    {
+      "title": "Theyyakkalam shrine archive",
+      "url": "https://www.theyyakkalam.in/temple/koothatt-sree-madayil-bhagavathi-kshethram"
+    }
+  ]
+}

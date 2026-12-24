@@ -2,8 +2,8 @@
   "shrine": "Payyannur Kotti Sree Aadi Kannanghatt Bhagavathi Kshethram",
   "village": "Payyannur",
   "district": "kannur",
-  "festival": "Theyyam festival",
-  "start": "2026-12-23",
+  "festival": "Kaliyatta Mahotsavam",
+  "start": "2026-12-22",
   "end": "2026-12-27",
   "publishLead": true,
   "archive": {
@@ -23,6 +23,14 @@
   },
   "sources": [
     {
+      "title": "Kolathnadu: festival committee programme (22–27 December 2026)",
+      "url": "https://kolathnadu.in/event/3095"
+    },
+    {
+      "title": "DTPC Kannur festival calendar",
+      "url": "https://www.dtpckannur.com/theyyam-calendar"
+    },
+    {
       "title": "Theyyakkalam festival calendar",
       "url": "https://www.theyyakkalam.in/calendar/december-2026"
     },
@@ -30,5 +38,6 @@
       "title": "Theyyakkalam shrine archive",
       "url": "https://www.theyyakkalam.in/temple/payyannur-kotti-sree-aadi-kannanghatt-bhagavathi-kshethram"
     }
-  ]
+  ],
+  "programmeNote": "The temple committee's programme lists the Kaliyatta Mahotsavam from 22 to 27 December, including a ritual appearance on the opening night. Confirm the day's details before travelling."
 }

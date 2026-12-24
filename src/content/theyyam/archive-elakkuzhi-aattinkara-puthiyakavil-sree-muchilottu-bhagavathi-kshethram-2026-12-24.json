@@ -2,7 +2,7 @@
   "shrine": "Elakkuzhi Aattinkara Puthiyakavil Sree Muchilottu Bhagavathi Kshethram",
   "village": "Elakkuzhi",
   "district": "kannur",
-  "festival": "Theyyam festival",
+  "festival": "Kaliyatta Mahotsavam",
   "start": "2026-12-24",
   "end": "2026-12-26",
   "publishLead": true,
@@ -20,6 +20,14 @@
   },
   "sources": [
     {
+      "title": "Theyyam Calendar: temple notice (23–26 December 2026)",
+      "url": "https://www.theyyamcalendar.in/kavu_pages/mattannur-elakkuzhi-attinkara-puthiyavkavu-sree-muchilottu-bhagavathi-kshetram-kav_0071.html"
+    },
+    {
+      "title": "Ente Kannur report on temple notice",
+      "url": "https://theyyam.entekannur.in/kavu/kuthuparambu-neerveli-attinkara-puthiyakavil-muchilottu-kavu"
+    },
+    {
       "title": "Theyyakkalam festival calendar",
       "url": "https://www.theyyakkalam.in/calendar/december-2026"
     },
@@ -27,5 +35,6 @@
       "title": "Theyyakkalam shrine archive",
       "url": "https://www.theyyakkalam.in/temple/elakkuzhi-aattinkara-puthiyakavil-sree-muchilottu-bhagavathi-kshethram"
     }
-  ]
+  ],
+  "programmeNote": "The temple notice includes opening ceremonies and cultural programmes on 23 December. The archive lists Theyyam performance dates from 24 to 26 December; confirm the ritual programme before travelling."
 }

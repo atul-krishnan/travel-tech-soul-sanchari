@@ -37,6 +37,8 @@ export interface TripCard {
   notIncluded?: string[];
   goodToKnow: string[];
   photoNote?: string;
+  /** Bookings closed: the card stays, but its dates, details and WhatsApp button do not show. */
+  closed?: boolean;
 }
 
 export const trips: TripCard[] = [
@@ -114,7 +116,9 @@ export const trips: TripCard[] = [
     ],
   },
   {
+    // Closed by the founder on 1 Jan 2027. To reopen: remove `closed` and update the dates.
     id: "forest",
+    closed: true,
     keyword: "FOREST",
     eyebrow: "One night, 8 people",
     title: "A forest weekend in Wayanad",
@@ -212,5 +216,5 @@ export function tripWhatsApp(trip: TripCard, ref = "bio") {
 
 /** Dates still open to ask about on `today` (YYYY-MM-DD). */
 export function openDates(trip: TripCard, today: string) {
-  return trip.dates.filter((d) => d.bookBy >= today);
+  return trip.closed ? [] : trip.dates.filter((d) => d.bookBy >= today);
 }

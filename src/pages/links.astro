@@ -40,7 +40,7 @@ const email = "hello@soulsanchari.com";
 
 <Base
   title="Trips, guides and reels"
-  description="Everything from the Soul Sanchari and VERV reels in one place: this week's Theyyam dates, a private Theyyam night in Kannur, Theyyam weekends, a forest weekend in Wayanad and free guides."
+  description="Everything from the Soul Sanchari and VERV reels in one place: this week's Theyyam dates, a private Theyyam night in Kannur, Theyyam weekends and free guides."
   noindex
   minimal
   ogImage={theyyamPhoto.src}
@@ -60,7 +60,7 @@ const email = "hello@soulsanchari.com";
         <a href="/theyyam-calendar/today">Dates</a>
         <a href="#night">Theyyam night</a>
         <a href="#theyyam">Weekends</a>
-        <a href="#forest">Forest</a>
+        {trips.some((t) => t.id === "forest" && !t.closed) && <a href="#forest">Forest</a>}
         <a href="#guides">Guides</a>
       </nav>
     </header>
@@ -77,13 +77,13 @@ const email = "hello@soulsanchari.com";
             <article class="trip" id={trip.id}>
               <div class="photo">
                 <Img src={photo.src} alt={photo.alt} sizes="(min-width: 560px) 520px, 100vw" widths={[480, 800, 1040]} priority={i === 0} aspect="4/3" />
-                <span class="pill-tag">{trip.pill}</span>
+                <span class="pill-tag">{trip.closed ? "Bookings closed" : trip.pill}</span>
               </div>
               <div class="body">
-                <p class="kicker">{trip.eyebrow}</p>
+                {!trip.closed && <p class="kicker">{trip.eyebrow}</p>}
                 <h3 class="trip-title">{trip.title}</h3>
                 <p class="summary">{trip.summary}</p>
-                <ul class="facts">{trip.facts.map((f) => <li>{f}</li>)}</ul>
+                {trip.closed ? <p class="closed">Bookings closed for now</p> : <ul class="facts">{trip.facts.map((f) => <li>{f}</li>)}</ul>}
                 {dates.length > 0 && (
                   <ul class="dates" aria-label="Dates">
                     {dates.map((d) => (
@@ -94,11 +94,11 @@ const email = "hello@soulsanchari.com";
                     ))}
                   </ul>
                 )}
-                {trip.datesNote && <p class="small muted">{trip.datesNote}</p>}
-                <a class="btn btn-primary wa" href={tripWhatsApp(trip)} data-trip={trip.id} rel="noopener">
+                {!trip.closed && trip.datesNote && <p class="small muted">{trip.datesNote}</p>}
+                {!trip.closed && <a class="btn btn-primary wa" href={tripWhatsApp(trip)} data-trip={trip.id} rel="noopener">
                   <span class="dot" aria-hidden="true" /> Ask on WhatsApp
-                </a>
-                <details>
+                </a>}
+                {!trip.closed && <details>
                   <summary>The plan, and what's included</summary>
                   <h4>{trip.plan.title}</h4>
                   <ol>{trip.plan.items.map((it) => <li><strong>{it.head}.</strong> {it.body}</li>)}</ol>
@@ -113,7 +113,7 @@ const email = "hello@soulsanchari.com";
                   <h4>Good to know</h4>
                   <ul>{trip.goodToKnow.map((x) => <li>{x}</li>)}</ul>
                   {trip.photoNote && <p class="small muted">{trip.photoNote}</p>}
-                </details>
+                </details>}
               </div>
             </article>
           );
@@ -312,6 +312,13 @@ const email = "hello@soulsanchari.com";
     background: var(--sand);
     font-size: 0.8125rem;
     font-weight: 500;
+  }
+  .closed {
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--sand);
+    font-weight: 600;
+    text-align: center;
   }
   .dates {
     list-style: none;

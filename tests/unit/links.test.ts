@@ -27,6 +27,12 @@ describe("/links page", () => {
     expect(openDates(theyyam, "2027-01-01").map((d) => d.label)).toEqual(["5 – 7 Feb", "12 – 15 Feb"]);
   });
 
+  it("keeps the closed forest weekend on the page without dates to ask about", () => {
+    const forest = trips.find((t) => t.id === "forest")!;
+    expect(forest.closed).toBe(true);
+    expect(openDates(forest, "2027-01-01")).toEqual([]);
+  });
+
   it("prices only the Theyyam night, and never names a guide", () => {
     expect(JSON.stringify(trips.filter((t) => t.id !== "night"))).not.toMatch(/₹/);
     expect(JSON.stringify(trips)).not.toMatch(/Prakash|Jitin|Jithin/);

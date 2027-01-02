@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 const stories = [
   { path: "/blog/how-to-watch-a-theyyam-with-respect", faqs: 5, sources: 4, credit: "Wikimedia Commons" },
-  { path: "/blog/theyyam-every-day-parassinikkadavu-muthappan", faqs: 5, sources: 3, credit: "Wikimedia Commons" },
+  { path: "/blog/theyyam-every-day-parassinikkadavu-muthappan", faqs: 5, sources: 4, credit: "Wikimedia Commons" },
   { path: "/blog/hornbill-festival-2026-how-to-go", faqs: 3, sources: 5, credit: "Wikimedia Commons" },
 ];
 
@@ -16,6 +16,10 @@ for (const s of stories) {
     await expect(page.locator(".glance dt").first()).toBeVisible();
     await expect(page.locator(".faqs details")).toHaveCount(s.faqs);
     await expect(page.locator(".sources li")).toHaveCount(s.sources);
+    if (s.path === "/blog/theyyam-every-day-parassinikkadavu-muthappan") {
+      await expect(page.locator('.sources a[href="https://www.parassinimadappurasreemuthappan.com/offerings"]')).toHaveCount(1);
+      await expect(page.locator(".faqs details").first()).toContainText("early-morning ritual");
+    }
     await expect(page.locator("#corrections")).toBeAttached();
 
     // Every internal /blog/ link in the body resolves.

@@ -1,0 +1,20 @@
+{
+  "shrine": "Kodakkad Puthilottu Payyadakkath Vadakkeveedu Tharavadu Sree Korakkottu Bhagavathi Temple",
+  "village": "Pollappoyil, Kodakkad",
+  "district": "kasaragod",
+  "festival": "Theyyam festival",
+  "start": "2026-12-24",
+  "end": "2026-12-25",
+  "publishLead": true,
+  "programmeNote": "DTPC Kannur and Kerala Theyyam list 24–25 December. Confirm the ritual programme and visitor access with the shrine before travelling.",
+  "sources": [
+    {
+      "title": "DTPC Kannur festival calendar",
+      "url": "https://www.dtpckannur.com/theyyam-calendar"
+    },
+    {
+      "title": "Kerala Theyyam shrine calendar",
+      "url": "https://www.keralatheyyam.com/kasaragod-pollappoyil-kodakkad-puthilottu-payyadakkath-vadakkeveedu-tharavadu-sree-korakkottu-bhagavathi-kshetram/"
+    }
+  ]
+}
